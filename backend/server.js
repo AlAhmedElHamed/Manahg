@@ -87,6 +87,21 @@ app.use('/api/content-dripping', require('./routes/content-dripping.routes'));
 app.use('/api/offline-content', require('./routes/offline-content.routes'));
 app.use('/api/content-import-export', require('./routes/content-import-export.routes'));
 app.use('/api/content-versions', require('./routes/content-version.routes'));
+app.use('/api/payment', require('./routes/payment.routes'));
+app.use('/api/billing', require('./routes/billing.routes'));
+app.use('/api/analytics', require('./routes/analytics.routes'));
+app.use('/api/bundles', require('./routes/bundle.routes'));
+app.use('/api/offers', require('./routes/offer.routes'));
+app.use('/api/integrations', require('./routes/integration.routes'));
+app.use('/api/media/enhanced', require('./routes/media.enhanced.routes'));
+app.use('/api/orders', require('./routes/order.routes'));
+app.use('/api/contacts', require('./routes/contact.routes'));
+app.use('/api/affiliates', require('./routes/affiliate.routes'));
+app.use('/api/messages', require('./routes/message.routes'));
+app.use('/api/forum', require('./routes/forum.routes'));
+app.use('/api/roles', require('./routes/role.routes'));
+app.use('/api/teams', require('./routes/team.routes'));
+app.use('/api/audit', require('./routes/audit.routes'));
 
 // School routes
 app.use('/api', require('./routes/school.routes'));

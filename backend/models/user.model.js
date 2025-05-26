@@ -12,16 +12,16 @@ const ROLES = {
 
 // Define available permissions
 const PERMISSIONS = {
-  // Course permissions
-  CREATE_COURSE: 'create:course',
-  EDIT_COURSE: 'edit:course',
-  DELETE_COURSE: 'delete:course',
-  VIEW_COURSE: 'view:course',
+  // User management
+  MANAGE_USERS: 'manage_users',
+  INVITE_USERS: 'invite_users',
+  MANAGE_ROLES: 'manage_roles',
   
-  // User permissions
-  MANAGE_USERS: 'manage:users',
-  EDIT_PROFILE: 'edit:profile',
-  ASSIGN_ROLES: 'assign:roles',
+  // Content management
+  MANAGE_CONTENT: 'manage_content',
+  PUBLISH_CONTENT: 'publish_content',
+  REVIEW_CONTENT: 'review_content',
+  MANAGE_CATEGORIES: 'manage_categories',
   
   // Content permissions
   CREATE_CONTENT: 'create:content',
