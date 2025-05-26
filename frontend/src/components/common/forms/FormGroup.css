@@ -1,0 +1,51 @@
+/* FormGroup Container */
+.form-group {
+  margin-bottom: 1rem;
+  width: 100%;
+}
+
+/* Vertical Layout (default) */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Horizontal Layout */
+.form-group-horizontal {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.form-group-horizontal .form-label {
+  width: 30%;
+  margin-bottom: 0;
+  padding-top: 0.5rem;
+  padding-right: 1rem;
+}
+
+.form-group-horizontal .form-control-container {
+  width: 70%;
+}
+
+/* Form Control Container */
+.form-control-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .form-group-horizontal {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  
+  .form-group-horizontal .form-label,
+  .form-group-horizontal .form-control-container {
+    width: 100%;
+    padding-right: 0;
+  }
+}

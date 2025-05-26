@@ -1,0 +1,120 @@
+.offline-content-manager {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+/* Storage Info Card */
+.storage-info-card {
+  background-color: #f8f9fa;
+  border: none;
+}
+
+.storage-info {
+  margin-top: 15px;
+}
+
+.storage-details {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #6c757d;
+}
+
+/* Content Items */
+.content-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.content-item:hover {
+  background-color: #f8f9fa;
+  border-left-color: #3498db;
+}
+
+.content-info {
+  flex: 1;
+}
+
+.content-type {
+  font-size: 12px;
+  color: #6c757d;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.content-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #343a40;
+  margin-bottom: 5px;
+}
+
+.content-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 12px;
+  color: #6c757d;
+}
+
+.content-size,
+.download-date,
+.expiry-date {
+  display: flex;
+  align-items: center;
+}
+
+.content-status {
+  margin-top: 5px;
+}
+
+.download-progress {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.content-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* Empty State */
+.empty-state {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  color: #6c757d;
+}
+
+/* Loading State */
+.offline-content-manager.loading {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .content-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .content-actions {
+    margin-top: 15px;
+    align-self: flex-end;
+  }
+  
+  .content-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

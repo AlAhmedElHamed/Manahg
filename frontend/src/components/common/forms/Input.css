@@ -1,0 +1,180 @@
+/* Input Container */
+.input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Input Prefix */
+.input-prefix {
+  position: absolute;
+  left: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #6b7280);
+  pointer-events: none;
+}
+
+/* Input Suffix */
+.input-suffix {
+  position: absolute;
+  right: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary, #6b7280);
+  pointer-events: none;
+}
+
+/* Input with Prefix/Suffix */
+.input-container .form-control.has-prefix {
+  padding-left: 2.5rem;
+}
+
+.input-container .form-control.has-suffix {
+  padding-right: 2.5rem;
+}
+
+/* Input States */
+.input-container.disabled .input-prefix,
+.input-container.disabled .input-suffix,
+.input-container.readonly .input-prefix,
+.input-container.readonly .input-suffix {
+  opacity: 0.7;
+}
+
+/* Input with Icon Button Suffix */
+.input-suffix-button {
+  position: absolute;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+
+.input-suffix-button:hover {
+  color: var(--text-primary, #1f2937);
+}
+
+.input-suffix-button:focus {
+  outline: none;
+  color: var(--primary-color, #2563eb);
+}
+
+/* Input with Icon Button */
+.input-container .form-control.has-button-suffix {
+  padding-right: 2.5rem;
+}
+
+/* Input Types */
+/* Password Toggle */
+.password-toggle {
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Search Input */
+.search-input-container {
+  position: relative;
+}
+
+.search-input-prefix {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary, #6b7280);
+  pointer-events: none;
+}
+
+.search-input {
+  padding-left: 2.5rem;
+}
+
+.search-clear-button {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s;
+}
+
+.search-clear-button:hover {
+  color: var(--text-primary, #1f2937);
+}
+
+/* Number Input */
+.number-input-container {
+  position: relative;
+}
+
+.number-controls {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.number-control-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  padding: 0.125rem;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.number-control-button:hover {
+  color: var(--text-primary, #1f2937);
+}
+
+.number-control-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.number-input {
+  padding-right: 2.5rem;
+}
+
+/* Date Input */
+.date-input-container {
+  position: relative;
+}
+
+.date-input-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary, #6b7280);
+  pointer-events: none;
+}
+
+.date-input {
+  padding-right: 2.5rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .input-container {
+    width: 100%;
+  }
+}

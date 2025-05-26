@@ -1,0 +1,129 @@
+.multi-step-form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--light-dark);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Form Stepper */
+.multi-step-form-stepper {
+  padding: 16px;
+  background-color: var(--light);
+  border-bottom: 1px solid var(--light-dark);
+}
+
+/* Form Content */
+.multi-step-form-content {
+  flex: 1;
+  padding: 24px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Form Error */
+.multi-step-form-error {
+  padding: 12px;
+  margin-bottom: 16px;
+  background-color: var(--danger-light);
+  border-left: 4px solid var(--danger);
+  color: var(--danger-dark);
+  border-radius: 4px;
+}
+
+/* Form Actions */
+.multi-step-form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--light-dark);
+}
+
+/* Form Buttons */
+.multi-step-form-back-button,
+.multi-step-form-next-button,
+.multi-step-form-submit-button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.multi-step-form-back-button {
+  background-color: transparent;
+  border: 1px solid var(--secondary);
+  color: var(--secondary);
+}
+
+.multi-step-form-back-button:hover:not(:disabled) {
+  background-color: rgba(var(--secondary-rgb), 0.1);
+}
+
+.multi-step-form-back-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.multi-step-form-next-button {
+  background-color: var(--primary);
+  border: 1px solid var(--primary);
+  color: white;
+}
+
+.multi-step-form-next-button:hover {
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.multi-step-form-submit-button {
+  background-color: var(--success);
+  border: 1px solid var(--success);
+  color: white;
+}
+
+.multi-step-form-submit-button:hover {
+  background-color: var(--success-dark);
+  border-color: var(--success-dark);
+}
+
+/* RTL Support */
+[dir="rtl"] .multi-step-form-error {
+  border-left: none;
+  border-right: 4px solid var(--danger);
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .multi-step-form {
+  border-color: var(--dark-light);
+}
+
+[data-theme="dark"] .multi-step-form-stepper {
+  background-color: var(--dark);
+  border-color: var(--dark-light);
+}
+
+[data-theme="dark"] .multi-step-form-actions {
+  border-color: var(--dark-light);
+}
+
+[data-theme="dark"] .multi-step-form-error {
+  background-color: rgba(var(--danger-rgb), 0.2);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .multi-step-form-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .multi-step-form-back-button,
+  .multi-step-form-next-button,
+  .multi-step-form-submit-button {
+    width: 100%;
+  }
+}

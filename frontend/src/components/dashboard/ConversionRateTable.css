@@ -1,0 +1,94 @@
+.conversion-rate-table {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 24px;
+  height: 100%;
+}
+
+.conversion-rate-header {
+  margin-bottom: 24px;
+}
+
+.conversion-rate-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.conversion-rate-content {
+  overflow-x: auto;
+}
+
+.conversion-rate-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.conversion-rate-table th {
+  text-align: left;
+  padding: 16px 20px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #6b7280;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.conversion-rate-table td {
+  padding: 16px 20px;
+  font-size: 14px;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.conversion-rate-table tr:last-child td {
+  border-bottom: none;
+}
+
+.percentage-column {
+  text-align: right;
+}
+
+.conversion-step {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.conversion-step-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: #fff;
+  font-size: 16px;
+}
+
+.conversion-step-name {
+  font-weight: 500;
+}
+
+@media (max-width: 767.98px) {
+  .conversion-rate-table {
+    padding: 16px;
+  }
+  
+  .conversion-rate-table th,
+  .conversion-rate-table td {
+    padding: 12px 16px;
+  }
+  
+  .conversion-step {
+    gap: 12px;
+  }
+  
+  .conversion-step-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+}

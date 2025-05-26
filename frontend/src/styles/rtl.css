@@ -1,0 +1,243 @@
+/* RTL (Right-to-Left) Styles */
+.rtl-layout {
+  direction: rtl;
+  text-align: right;
+}
+
+/* App Layout RTL adjustments */
+.rtl-layout .App {
+  direction: rtl;
+}
+
+/* Navbar RTL adjustments */
+.rtl-layout .navbar-left {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.rtl-layout .navbar-right {
+  margin-left: 0;
+  margin-right: auto;
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .navbar-search-icon {
+  left: auto;
+  right: 12px;
+}
+
+.rtl-layout .navbar-search input {
+  padding-left: 16px;
+  padding-right: 40px;
+}
+
+.rtl-layout .navbar-dropdown {
+  right: auto;
+  left: 0;
+  text-align: right;
+}
+
+.rtl-layout .navbar-user-button .navbar-dropdown-icon {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+.rtl-layout .navbar-date,
+.rtl-layout .navbar-button,
+.rtl-layout .navbar-icon-button,
+.rtl-layout .navbar-user-button {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .navbar-item {
+  margin-left: 0;
+  margin-right: 16px;
+}
+
+.rtl-layout .navbar-badge {
+  right: auto;
+  left: -5px;
+}
+
+/* Sidebar RTL adjustments */
+.rtl-layout .sidebar {
+  left: auto;
+  right: 0;
+  transform: translateX(100%);
+  border-right: none;
+  border-left: 1px solid #e5e7eb;
+}
+
+.rtl-layout .sidebar.open,
+.rtl-layout .sidebar:not(.closed) {
+  transform: translateX(0);
+}
+
+.rtl-layout .sidebar.closed {
+  transform: translateX(calc(100% - 70px));
+}
+
+.rtl-layout .sidebar-toggle {
+  right: auto;
+  left: 16px;
+}
+
+.rtl-layout .sidebar-toggle-fixed {
+  left: auto;
+  right: 16px;
+}
+
+.rtl-layout .sidebar-menu-icon {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+.rtl-layout .sidebar-menu-arrow {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.rtl-layout .sidebar-submenu {
+  padding-left: 0;
+  padding-right: 40px;
+}
+
+.rtl-layout .sidebar-menu-link,
+.rtl-layout .sidebar-menu-button {
+  text-align: right;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.rtl-layout .sidebar-submenu-link {
+  padding-left: 0;
+  padding-right: 16px;
+}
+
+/* Dashboard RTL adjustments */
+.rtl-layout .dashboard-container {
+  margin-left: 0;
+  margin-right: 280px;
+}
+
+.rtl-layout .dashboard-section-header {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .dashboard-section-header h2 {
+  margin-right: 0;
+  margin-left: auto;
+}
+
+.rtl-layout .analytics-grid,
+.rtl-layout .dashboard-metrics-grid {
+  direction: rtl;
+}
+
+.rtl-layout .analytics-card-header {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .analytics-card-value {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .analytics-card-percentage {
+  flex-direction: row-reverse;
+  margin-right: 8px;
+  margin-left: 0;
+}
+
+/* Course cards, landing pages, and funnels RTL adjustments */
+.rtl-layout .course-meta,
+.rtl-layout .landing-page-meta,
+.rtl-layout .funnel-meta {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .course-meta span,
+.rtl-layout .landing-page-meta span,
+.rtl-layout .funnel-meta span {
+  flex-direction: row-reverse;
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+.rtl-layout .course-actions,
+.rtl-layout .landing-page-actions,
+.rtl-layout .funnel-actions {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .funnel-info {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .funnel-info .funnel-icon {
+  margin-right: 0;
+  margin-left: 16px;
+}
+
+/* Progress bars RTL adjustments */
+.rtl-layout .progress-container {
+  transform: scaleX(-1);
+}
+
+.rtl-layout .progress-text {
+  transform: scaleX(-1);
+  right: auto;
+  left: 0;
+}
+
+/* Conversion rate table RTL adjustments */
+.rtl-layout .conversion-rate-table th,
+.rtl-layout .conversion-rate-table td {
+  text-align: right;
+}
+
+.rtl-layout .conversion-step {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .percentage-column {
+  text-align: left;
+}
+
+/* Top selling funnels RTL adjustments */
+.rtl-layout .funnel-header {
+  flex-direction: row-reverse;
+}
+
+.rtl-layout .funnel-metrics {
+  direction: rtl;
+}
+
+.rtl-layout .metric-header {
+  flex-direction: row-reverse;
+}
+
+/* Upsells tracker RTL adjustments */
+.rtl-layout .upsells-table th,
+.rtl-layout .upsells-table td {
+  text-align: right;
+}
+
+.rtl-layout .table-header {
+  flex-direction: row-reverse;
+}
+
+/* Empty state RTL adjustments */
+.rtl-layout .empty-state-container {
+  text-align: center;
+}
+
+/* Responsive RTL adjustments */
+@media (max-width: 991.98px) {
+  .rtl-layout .dashboard-container {
+    margin-right: 0;
+  }
+  
+  .rtl-layout .sidebar.closed {
+    transform: translateX(100%);
+  }
+}

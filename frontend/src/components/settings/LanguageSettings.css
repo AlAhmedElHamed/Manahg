@@ -1,0 +1,155 @@
+.language-settings {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.settings-header {
+  margin-bottom: 30px;
+}
+
+.settings-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.settings-description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.settings-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.language-options {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.language-option:hover {
+  border-color: #ccc;
+  background-color: #f9f9f9;
+}
+
+.language-option.active {
+  border-color: #007bff;
+  background-color: #f0f7ff;
+}
+
+.language-option-content {
+  display: flex;
+  align-items: center;
+}
+
+.language-flag {
+  font-size: 1.8rem;
+  margin-right: 15px;
+}
+
+.language-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.language-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 1rem;
+}
+
+.language-native-name {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 3px;
+}
+
+.language-selected {
+  color: #007bff;
+  font-size: 1.2rem;
+}
+
+.language-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-card {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  gap: 15px;
+}
+
+.info-card.rtl-info {
+  background-color: #fff3cd;
+}
+
+.info-icon {
+  font-size: 1.5rem;
+  color: #007bff;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 3px;
+}
+
+.info-card.rtl-info .info-icon {
+  color: #ffc107;
+}
+
+.info-content h3 {
+  font-size: 1.1rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.info-content p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* RTL Support */
+[dir="rtl"] .language-flag {
+  margin-right: 0;
+  margin-left: 15px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .settings-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .language-option {
+    padding: 12px 15px;
+  }
+  
+  .language-flag {
+    font-size: 1.5rem;
+    margin-right: 12px;
+  }
+  
+  [dir="rtl"] .language-flag {
+    margin-left: 12px;
+  }
+}

@@ -1,0 +1,161 @@
+.fab {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  z-index: 1000;
+}
+
+.fab:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.fab:active {
+  transform: scale(0.95);
+}
+
+.fab:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25), 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.fab:disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* FAB Sizes */
+.fab-sm {
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.fab-md {
+  width: 56px;
+  height: 56px;
+  font-size: 1.5rem;
+}
+
+.fab-lg {
+  width: 72px;
+  height: 72px;
+  font-size: 2rem;
+}
+
+/* FAB Positions */
+.fab-bottom-right {
+  bottom: 24px;
+  right: 24px;
+}
+
+.fab-bottom-left {
+  bottom: 24px;
+  left: 24px;
+}
+
+.fab-top-right {
+  top: 24px;
+  right: 24px;
+}
+
+.fab-top-left {
+  top: 24px;
+  left: 24px;
+}
+
+.fab-center {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.fab-center:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.fab-center:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* FAB Variants */
+.fab-primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.fab-primary:hover {
+  background-color: var(--primary-dark);
+}
+
+.fab-secondary {
+  background-color: var(--secondary);
+  color: white;
+}
+
+.fab-secondary:hover {
+  background-color: var(--secondary-dark);
+}
+
+.fab-success {
+  background-color: var(--success);
+  color: white;
+}
+
+.fab-success:hover {
+  background-color: var(--success-dark);
+}
+
+.fab-danger {
+  background-color: var(--danger);
+  color: white;
+}
+
+.fab-danger:hover {
+  background-color: var(--danger-dark);
+}
+
+.fab-warning {
+  background-color: var(--warning);
+  color: var(--dark);
+}
+
+.fab-warning:hover {
+  background-color: var(--warning-dark);
+}
+
+.fab-info {
+  background-color: var(--info);
+  color: white;
+}
+
+.fab-info:hover {
+  background-color: var(--info-dark);
+}
+
+/* RTL Support */
+[dir="rtl"] .fab-bottom-right {
+  right: auto;
+  left: 24px;
+}
+
+[dir="rtl"] .fab-bottom-left {
+  left: auto;
+  right: 24px;
+}
+
+[dir="rtl"] .fab-top-right {
+  right: auto;
+  left: 24px;
+}
+
+[dir="rtl"] .fab-top-left {
+  left: auto;
+  right: 24px;
+}

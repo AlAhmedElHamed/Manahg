@@ -1,0 +1,220 @@
+.student-dashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.student-dashboard-header {
+  margin-bottom: 24px;
+}
+
+.student-dashboard-header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.student-dashboard-header p {
+  font-size: 1rem;
+  color: var(--secondary);
+}
+
+.student-dashboard-tabs {
+  margin-bottom: 24px;
+}
+
+.student-dashboard-content {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+  min-height: 500px;
+}
+
+/* Placeholder Tab Styles */
+.placeholder-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  height: 100%;
+  min-height: 400px;
+}
+
+.placeholder-icon {
+  font-size: 3rem;
+  color: var(--primary);
+  margin-bottom: 24px;
+  opacity: 0.7;
+}
+
+.placeholder-tab h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+.placeholder-tab p {
+  font-size: 1rem;
+  color: var(--secondary);
+  max-width: 500px;
+}
+
+/* Course List Styles */
+.student-courses h2,
+.student-recommendations h2 {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+.course-list,
+.recommendation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.course-card,
+.recommendation-card {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover,
+.recommendation-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.course-card h3,
+.recommendation-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.course-card p {
+  font-size: 0.9rem;
+  color: var(--secondary);
+  margin-bottom: 12px;
+}
+
+.course-progress {
+  margin: 12px 0;
+}
+
+.course-continue-btn,
+.recommendation-view-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  width: 100%;
+}
+
+.course-continue-btn:hover,
+.recommendation-view-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Recommendation Styles */
+.recommendation-match {
+  background-color: var(--success-light);
+  color: var(--success);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* Empty State Styles */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background-color: var(--light);
+  border-radius: 8px;
+}
+
+.empty-state p {
+  color: var(--secondary);
+  font-size: 1rem;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+/* RTL Support */
+[dir="rtl"] .recommendation-match {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .student-dashboard-header h1 {
+  color: var(--light);
+}
+
+[data-theme="dark"] .student-dashboard-header p {
+  color: var(--light-dark);
+}
+
+[data-theme="dark"] .student-dashboard-content {
+  background-color: var(--dark);
+}
+
+[data-theme="dark"] .course-card,
+[data-theme="dark"] .recommendation-card {
+  background-color: var(--dark);
+}
+
+[data-theme="dark"] .course-card h3,
+[data-theme="dark"] .recommendation-card h3 {
+  color: var(--light);
+}
+
+[data-theme="dark"] .empty-state {
+  background-color: var(--dark-light);
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .course-list,
+  .recommendation-list {
+    grid-template-columns: 1fr;
+  }
+  
+  .student-dashboard-header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .student-dashboard {
+    padding: 12px;
+  }
+  
+  .student-dashboard-content {
+    padding: 16px;
+  }
+}

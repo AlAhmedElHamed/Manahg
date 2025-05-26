@@ -1,0 +1,172 @@
+/* Advanced Question Types Styles */
+
+/* Drag and Drop Question Styles */
+.drag-item-editor, .drop-zone-editor {
+  background-color: #f8f9fa;
+  transition: all 0.2s ease;
+}
+
+.drag-item-editor:hover, .drop-zone-editor:hover {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.drag-item-preview {
+  background-color: #e9ecef;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  cursor: move;
+  display: flex;
+  align-items: center;
+  min-width: 120px;
+}
+
+.drag-handle {
+  margin-right: 8px;
+  color: #6c757d;
+}
+
+.drop-zone-preview {
+  background-color: #f1f8ff;
+  border: 2px dashed #b8daff;
+  border-radius: 4px;
+  padding: 10px;
+  min-width: 150px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.zone-name {
+  color: #6c757d;
+  font-weight: bold;
+}
+
+/* Hotspot Question Styles */
+.hotspot-editor-container {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.hotspot-canvas {
+  border: 1px solid #dee2e6;
+  background-color: #f8f9fa;
+  position: relative;
+}
+
+.hotspot-area {
+  position: absolute;
+  border: 2px solid #007bff;
+  background-color: rgba(0, 123, 255, 0.2);
+  cursor: pointer;
+}
+
+.hotspot-area.correct {
+  border-color: #28a745;
+  background-color: rgba(40, 167, 69, 0.2);
+}
+
+.hotspot-area-controls {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  display: flex;
+  gap: 5px;
+}
+
+.hotspot-image-container {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.hotspot-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Drawing Question Styles */
+.drawing-canvas-container {
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.drawing-toolbar {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.drawing-tool-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  cursor: pointer;
+  background-color: white;
+  border: 1px solid #dee2e6;
+}
+
+.drawing-tool-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.drawing-canvas {
+  background-color: white;
+  cursor: crosshair;
+}
+
+.reference-image-container {
+  margin-top: 20px;
+  border: 1px solid #dee2e6;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.reference-image {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Common styles for all advanced question types */
+.preview-section {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  padding: 15px;
+}
+
+.preview-section h5 {
+  margin-bottom: 15px;
+  color: #495057;
+}
+
+.color-picker {
+  width: 40px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+
+.size-slider {
+  width: 100px;
+}
+
+.tool-label {
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 2px;
+  text-align: center;
+}

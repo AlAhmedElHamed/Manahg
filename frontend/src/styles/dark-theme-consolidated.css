@@ -1,0 +1,505 @@
+/**
+ * Consolidated Dark Theme CSS
+ * This file combines all dark mode styling into a single file
+ * for better organization and performance
+ */
+
+/* ========== VARIABLES ========== */
+[data-theme="dark"] {
+  /* Base colors */
+  --color-background: #121212;
+  --color-surface: #1e1e1e;
+  --color-surface-alt: #2c2c2c;
+  --color-border: rgba(255, 255, 255, 0.1);
+  
+  /* Text colors */
+  --color-text: rgba(255, 255, 255, 0.87);
+  --color-text-secondary: rgba(255, 255, 255, 0.6);
+  --color-text-disabled: rgba(255, 255, 255, 0.38);
+  
+  /* Force text colors */
+  --force-text-color: rgba(255, 255, 255, 0.87);
+  --force-heading-color: rgba(255, 255, 255, 0.95);
+  --force-secondary-text-color: rgba(255, 255, 255, 0.6);
+  
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* ========== MAIN CONTENT AREA ========== */
+/* Main content area background */
+[data-theme="dark"] .layout-content,
+[data-theme="dark"] main,
+[data-theme="dark"] .main-content,
+[data-theme="dark"] #main-content,
+[data-theme="dark"] .content-wrapper,
+[data-theme="dark"] .content-area,
+[data-theme="dark"] .dashboard-container {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* Force all containers to use dark background */
+[data-theme="dark"] .container,
+[data-theme="dark"] .container-fluid,
+[data-theme="dark"] .row,
+[data-theme="dark"] .col,
+[data-theme="dark"] [class*="col-"],
+[data-theme="dark"] .section,
+[data-theme="dark"] .page-content {
+  background-color: var(--color-background) !important;
+}
+
+/* Target specific dashboard elements */
+[data-theme="dark"] .dashboard-header,
+[data-theme="dark"] .dashboard-title,
+[data-theme="dark"] .dashboard-subtitle,
+[data-theme="dark"] .dashboard-actions,
+[data-theme="dark"] .dashboard-filters,
+[data-theme="dark"] .dashboard-content,
+[data-theme="dark"] .dashboard-footer {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* ========== CARDS AND WIDGETS ========== */
+/* Dashboard cards and widgets */
+[data-theme="dark"] .card,
+[data-theme="dark"] .widget,
+[data-theme="dark"] .analytics-card,
+[data-theme="dark"] .stats-card,
+[data-theme="dark"] .info-card,
+[data-theme="dark"] .chart-container,
+[data-theme="dark"] .data-card,
+[data-theme="dark"] .metric-card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .box,
+[data-theme="dark"] [class*="card"],
+[data-theme="dark"] [class*="widget"],
+[data-theme="dark"] [class*="panel"],
+[data-theme="dark"] [class*="box"] {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* Card components */
+[data-theme="dark"] .card-body,
+[data-theme="dark"] .widget-body,
+[data-theme="dark"] .panel-body,
+[data-theme="dark"] .box-body,
+[data-theme="dark"] [class*="card-body"],
+[data-theme="dark"] [class*="widget-body"],
+[data-theme="dark"] [class*="panel-body"],
+[data-theme="dark"] [class*="box-body"],
+[data-theme="dark"] .card-footer,
+[data-theme="dark"] .widget-footer,
+[data-theme="dark"] .panel-footer,
+[data-theme="dark"] .box-footer,
+[data-theme="dark"] [class*="card-footer"],
+[data-theme="dark"] [class*="widget-footer"],
+[data-theme="dark"] [class*="panel-footer"],
+[data-theme="dark"] [class*="box-footer"],
+[data-theme="dark"] .card-header,
+[data-theme="dark"] .widget-header,
+[data-theme="dark"] .panel-header,
+[data-theme="dark"] .box-header,
+[data-theme="dark"] [class*="card-header"],
+[data-theme="dark"] [class*="widget-header"],
+[data-theme="dark"] [class*="panel-header"],
+[data-theme="dark"] [class*="box-header"] {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Force all direct children of cards */
+[data-theme="dark"] .card > *,
+[data-theme="dark"] .widget > *,
+[data-theme="dark"] .panel > *,
+[data-theme="dark"] .box > *,
+[data-theme="dark"] [class*="card"] > *,
+[data-theme="dark"] [class*="widget"] > *,
+[data-theme="dark"] [class*="panel"] > *,
+[data-theme="dark"] [class*="box"] > * {
+  background-color: var(--color-surface) !important;
+}
+
+/* Ensure all text is visible */
+[data-theme="dark"] .card-title,
+[data-theme="dark"] .widget-title,
+[data-theme="dark"] .card-subtitle,
+[data-theme="dark"] .widget-subtitle,
+[data-theme="dark"] .card-text,
+[data-theme="dark"] .widget-text,
+[data-theme="dark"] .metric-value,
+[data-theme="dark"] .metric-label,
+[data-theme="dark"] .stat-value,
+[data-theme="dark"] .stat-label {
+  color: var(--color-text) !important;
+}
+
+/* ========== TABLES ========== */
+/* Dashboard tables */
+[data-theme="dark"] table,
+[data-theme="dark"] .table,
+[data-theme="dark"] [class*="table"] {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] th,
+[data-theme="dark"] .table-header,
+[data-theme="dark"] thead {
+  background-color: var(--color-surface-alt) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] td,
+[data-theme="dark"] .table-cell {
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] tr:nth-child(even),
+[data-theme="dark"] .table-row-alt {
+  background-color: var(--color-surface-alt) !important;
+}
+
+/* ========== IMAGE GALLERIES AND PRODUCT CARDS ========== */
+/* Target all image cards and containers */
+[data-theme="dark"] .image-card,
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .media-card,
+[data-theme="dark"] .gallery-card,
+[data-theme="dark"] .image-container,
+[data-theme="dark"] .product-listing,
+[data-theme="dark"] .media-item,
+[data-theme="dark"] .gallery-item,
+[data-theme="dark"] [class*="image-card"],
+[data-theme="dark"] [class*="product-card"],
+[data-theme="dark"] [class*="media-card"],
+[data-theme="dark"] [class*="gallery-card"],
+[data-theme="dark"] [class*="image-container"],
+[data-theme="dark"] [class*="product-listing"],
+[data-theme="dark"] [class*="media-item"],
+[data-theme="dark"] [class*="gallery-item"] {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+/* Target all direct children of image cards */
+[data-theme="dark"] .image-card > *,
+[data-theme="dark"] .product-card > *,
+[data-theme="dark"] .media-card > *,
+[data-theme="dark"] .gallery-card > *,
+[data-theme="dark"] .image-container > *,
+[data-theme="dark"] .product-listing > *,
+[data-theme="dark"] .media-item > *,
+[data-theme="dark"] .gallery-item > *,
+[data-theme="dark"] [class*="image-card"] > *,
+[data-theme="dark"] [class*="product-card"] > *,
+[data-theme="dark"] [class*="media-card"] > *,
+[data-theme="dark"] [class*="gallery-card"] > *,
+[data-theme="dark"] [class*="image-container"] > *,
+[data-theme="dark"] [class*="product-listing"] > *,
+[data-theme="dark"] [class*="media-item"] > *,
+[data-theme="dark"] [class*="gallery-item"] > * {
+  background-color: var(--color-surface) !important;
+}
+
+/* Target image card components */
+[data-theme="dark"] .image-card-body,
+[data-theme="dark"] .image-card-footer,
+[data-theme="dark"] .image-card-header,
+[data-theme="dark"] .product-card-body,
+[data-theme="dark"] .product-card-footer,
+[data-theme="dark"] .product-card-header,
+[data-theme="dark"] [class*="image-card-body"],
+[data-theme="dark"] [class*="image-card-footer"],
+[data-theme="dark"] [class*="image-card-header"],
+[data-theme="dark"] [class*="product-card-body"],
+[data-theme="dark"] [class*="product-card-footer"],
+[data-theme="dark"] [class*="product-card-header"] {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+
+/* Target product card content */
+[data-theme="dark"] .product-title,
+[data-theme="dark"] .product-description,
+[data-theme="dark"] .product-price,
+[data-theme="dark"] .product-meta,
+[data-theme="dark"] .gallery-title,
+[data-theme="dark"] .gallery-description,
+[data-theme="dark"] .gallery-meta,
+[data-theme="dark"] [class*="product-"] h1,
+[data-theme="dark"] [class*="product-"] h2,
+[data-theme="dark"] [class*="product-"] h3,
+[data-theme="dark"] [class*="product-"] h4,
+[data-theme="dark"] [class*="product-"] h5,
+[data-theme="dark"] [class*="product-"] h6,
+[data-theme="dark"] [class*="product-"] p,
+[data-theme="dark"] [class*="product-"] span,
+[data-theme="dark"] [class*="gallery-"] h1,
+[data-theme="dark"] [class*="gallery-"] h2,
+[data-theme="dark"] [class*="gallery-"] h3,
+[data-theme="dark"] [class*="gallery-"] h4,
+[data-theme="dark"] [class*="gallery-"] h5,
+[data-theme="dark"] [class*="gallery-"] h6,
+[data-theme="dark"] [class*="gallery-"] p,
+[data-theme="dark"] [class*="gallery-"] span {
+  color: var(--color-text) !important;
+}
+
+/* Target the image container backgrounds */
+[data-theme="dark"] .image-wrapper,
+[data-theme="dark"] .image-container,
+[data-theme="dark"] .product-image,
+[data-theme="dark"] .gallery-image,
+[data-theme="dark"] .media-image,
+[data-theme="dark"] [class*="image-wrapper"],
+[data-theme="dark"] [class*="image-container"],
+[data-theme="dark"] [class*="product-image"],
+[data-theme="dark"] [class*="gallery-image"],
+[data-theme="dark"] [class*="media-image"] {
+  background-color: var(--color-surface-alt) !important;
+}
+
+/* Target the image gallery section */
+[data-theme="dark"] .gallery-container,
+[data-theme="dark"] .gallery-grid,
+[data-theme="dark"] .image-grid,
+[data-theme="dark"] .product-grid,
+[data-theme="dark"] .gallery-section,
+[data-theme="dark"] .product-section,
+[data-theme="dark"] .media-section,
+[data-theme="dark"] .image-section,
+[data-theme="dark"] [class*="gallery-container"],
+[data-theme="dark"] [class*="gallery-grid"],
+[data-theme="dark"] [class*="image-grid"],
+[data-theme="dark"] [class*="product-grid"],
+[data-theme="dark"] [class*="gallery-section"],
+[data-theme="dark"] [class*="product-section"],
+[data-theme="dark"] [class*="media-section"],
+[data-theme="dark"] [class*="image-section"] {
+  background-color: var(--color-background) !important;
+}
+
+/* ========== BOTTOM SECTIONS ========== */
+/* Target the bottom section specifically */
+[data-theme="dark"] .row:last-child,
+[data-theme="dark"] .row:last-child > div,
+[data-theme="dark"] .row:last-child > div > div,
+[data-theme="dark"] .container-fluid > div:last-child,
+[data-theme="dark"] .container-fluid > div:last-child > div,
+[data-theme="dark"] .container-fluid > div:last-child > div > div,
+[data-theme="dark"] .row:nth-last-child(-n+3),
+[data-theme="dark"] .row:nth-last-child(-n+3) > div,
+[data-theme="dark"] .row:nth-last-child(-n+3) > div > div,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3),
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) > div,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) > div > div,
+[data-theme="dark"] .dashboard-content > div:last-child,
+[data-theme="dark"] .dashboard-content > div:last-child > div,
+[data-theme="dark"] .dashboard-content > div:last-child > div > div,
+[data-theme="dark"] .py-4.container-fluid > div:last-child,
+[data-theme="dark"] .py-4.container-fluid > div:last-child > div,
+[data-theme="dark"] .py-4.container-fluid > div:last-child > div > div {
+  background-color: var(--color-background) !important;
+}
+
+/* Target the bottom section cards */
+[data-theme="dark"] .row:last-child .card,
+[data-theme="dark"] .row:last-child .widget,
+[data-theme="dark"] .row:last-child .panel,
+[data-theme="dark"] .row:last-child .box,
+[data-theme="dark"] .container-fluid > div:last-child .card,
+[data-theme="dark"] .container-fluid > div:last-child .widget,
+[data-theme="dark"] .container-fluid > div:last-child .panel,
+[data-theme="dark"] .container-fluid > div:last-child .box,
+[data-theme="dark"] .row:nth-last-child(-n+3) .card,
+[data-theme="dark"] .row:nth-last-child(-n+3) .widget,
+[data-theme="dark"] .row:nth-last-child(-n+3) .panel,
+[data-theme="dark"] .row:nth-last-child(-n+3) .box,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .card,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .widget,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .panel,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .box,
+[data-theme="dark"] .dashboard-content > div:last-child .card,
+[data-theme="dark"] .dashboard-content > div:last-child .widget,
+[data-theme="dark"] .dashboard-content > div:last-child .panel,
+[data-theme="dark"] .dashboard-content > div:last-child .box {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Target the bottom section card components */
+[data-theme="dark"] .row:last-child .card-body,
+[data-theme="dark"] .row:last-child .card-footer,
+[data-theme="dark"] .row:last-child .card-header,
+[data-theme="dark"] .container-fluid > div:last-child .card-body,
+[data-theme="dark"] .container-fluid > div:last-child .card-footer,
+[data-theme="dark"] .container-fluid > div:last-child .card-header,
+[data-theme="dark"] .row:nth-last-child(-n+3) .card-body,
+[data-theme="dark"] .row:nth-last-child(-n+3) .card-footer,
+[data-theme="dark"] .row:nth-last-child(-n+3) .card-header,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .card-body,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .card-footer,
+[data-theme="dark"] .container-fluid > div:nth-last-child(-n+3) .card-header {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* ========== BUTTONS ========== */
+/* Ensure buttons remain visible */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] .card .btn-primary,
+[data-theme="dark"] .widget .btn-primary,
+[data-theme="dark"] .panel .btn-primary,
+[data-theme="dark"] .box .btn-primary,
+[data-theme="dark"] .image-card .btn-primary,
+[data-theme="dark"] .product-card .btn-primary,
+[data-theme="dark"] .media-card .btn-primary,
+[data-theme="dark"] .gallery-card .btn-primary {
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+  border-color: var(--color-primary) !important;
+}
+
+[data-theme="dark"] .btn-secondary,
+[data-theme="dark"] .card .btn-secondary,
+[data-theme="dark"] .widget .btn-secondary,
+[data-theme="dark"] .panel .btn-secondary,
+[data-theme="dark"] .box .btn-secondary,
+[data-theme="dark"] .image-card .btn-secondary,
+[data-theme="dark"] .product-card .btn-secondary,
+[data-theme="dark"] .media-card .btn-secondary,
+[data-theme="dark"] .gallery-card .btn-secondary {
+  background-color: var(--color-secondary) !important;
+  color: var(--color-secondary-contrast) !important;
+  border-color: var(--color-secondary) !important;
+}
+
+/* ========== TEXT VISIBILITY ========== */
+/* Apply to all elements except those that should be excluded */
+[data-theme="dark"] *:not(i):not([class*="icon"]):not([class*="btn"]):not(button):not([role="button"]):not([class*="badge"]):not([class*="progress"]):not([class*="alert"]):not([class*="bg-"]) {
+  color: var(--force-text-color) !important;
+}
+
+/* Target headings specifically */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] [class*="title"],
+[data-theme="dark"] [class*="heading"] {
+  color: var(--force-heading-color) !important;
+}
+
+/* Target all text elements */
+[data-theme="dark"] p,
+[data-theme="dark"] span:not([class*="icon"]),
+[data-theme="dark"] div:not([class*="bg-"]) > span:not([class*="icon"]),
+[data-theme="dark"] label,
+[data-theme="dark"] td,
+[data-theme="dark"] th,
+[data-theme="dark"] li,
+[data-theme="dark"] small,
+[data-theme="dark"] [class*="text"],
+[data-theme="dark"] [class*="label"],
+[data-theme="dark"] [class*="value"] {
+  color: var(--force-text-color) !important;
+}
+
+/* Target secondary text */
+[data-theme="dark"] [class*="secondary"],
+[data-theme="dark"] [class*="muted"],
+[data-theme="dark"] [class*="subtle"],
+[data-theme="dark"] small,
+[data-theme="dark"] .small {
+  color: var(--force-secondary-text-color) !important;
+}
+
+/* Ensure inputs have proper text color */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea,
+[data-theme="dark"] .form-control {
+  color: var(--force-text-color) !important;
+}
+
+/* Ensure links have proper colors */
+[data-theme="dark"] a:not([class*="btn"]):not(button):not([role="button"]) {
+  color: var(--color-primary) !important;
+}
+
+[data-theme="dark"] a:not([class*="btn"]):not(button):not([role="button"]):hover {
+  color: var(--color-primary-hover) !important;
+}
+
+/* ========== OVERRIDE INLINE STYLES ========== */
+/* Target any elements with inline white background styles */
+[data-theme="dark"] [style*="background-color: white"],
+[data-theme="dark"] [style*="background-color: #fff"],
+[data-theme="dark"] [style*="background-color: #ffffff"],
+[data-theme="dark"] [style*="background: white"],
+[data-theme="dark"] [style*="background: #fff"],
+[data-theme="dark"] [style*="background: #ffffff"] {
+  background-color: var(--color-surface) !important;
+}
+
+/* Target any elements with white background classes */
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .white-bg,
+[data-theme="dark"] .background-white,
+[data-theme="dark"] .white-background,
+[data-theme="dark"] [class*="bg-white"],
+[data-theme="dark"] [class*="background-white"],
+[data-theme="dark"] [class*="white-bg"],
+[data-theme="dark"] [class*="white-background"] {
+  background-color: var(--color-surface) !important;
+}
+
+/* Target all white divs */
+[data-theme="dark"] div[style*="background-color: white"],
+[data-theme="dark"] div[style*="background-color: #fff"],
+[data-theme="dark"] div[style*="background-color: #ffffff"],
+[data-theme="dark"] div[style*="background: white"],
+[data-theme="dark"] div[style*="background: #fff"],
+[data-theme="dark"] div[style*="background: #ffffff"] {
+  background-color: var(--color-surface) !important;
+}
+
+/* Target all white sections */
+[data-theme="dark"] section[style*="background-color: white"],
+[data-theme="dark"] section[style*="background-color: #fff"],
+[data-theme="dark"] section[style*="background-color: #ffffff"],
+[data-theme="dark"] section[style*="background: white"],
+[data-theme="dark"] section[style*="background: #fff"],
+[data-theme="dark"] section[style*="background: #ffffff"] {
+  background-color: var(--color-background) !important;
+}
+
+/* Override any inline styles with !important */
+[data-theme="dark"] [style*="background-color"] {
+  background-color: var(--color-background) !important;
+}
+
+[data-theme="dark"] [style*="color"] {
+  color: var(--color-text) !important;
+}
+
+/* Apply to all direct text nodes */
+[data-theme="dark"] *::before,
+[data-theme="dark"] *::after {
+  color: inherit !important;
+}

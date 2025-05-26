@@ -1,0 +1,164 @@
+.toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  line-height: 1.5;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.toggle-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
+}
+
+.toggle-btn-disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+/* Toggle Button Sizes */
+.toggle-btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+.toggle-btn-md {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+
+.toggle-btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1.125rem;
+}
+
+/* Toggle Button Variants - Unchecked State */
+.toggle-btn-primary {
+  background-color: transparent;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.toggle-btn-secondary {
+  background-color: transparent;
+  color: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.toggle-btn-success {
+  background-color: transparent;
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.toggle-btn-danger {
+  background-color: transparent;
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.toggle-btn-warning {
+  background-color: transparent;
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.toggle-btn-info {
+  background-color: transparent;
+  color: var(--info);
+  border-color: var(--info);
+}
+
+/* Toggle Button Variants - Checked State */
+.toggle-btn-primary.toggle-btn-checked {
+  background-color: var(--primary);
+  color: white;
+}
+
+.toggle-btn-secondary.toggle-btn-checked {
+  background-color: var(--secondary);
+  color: white;
+}
+
+.toggle-btn-success.toggle-btn-checked {
+  background-color: var(--success);
+  color: white;
+}
+
+.toggle-btn-danger.toggle-btn-checked {
+  background-color: var(--danger);
+  color: white;
+}
+
+.toggle-btn-warning.toggle-btn-checked {
+  background-color: var(--warning);
+  color: var(--dark);
+}
+
+.toggle-btn-info.toggle-btn-checked {
+  background-color: var(--info);
+  color: white;
+}
+
+/* Hover States */
+.toggle-btn-primary:hover:not(.toggle-btn-disabled) {
+  background-color: rgba(var(--primary-rgb), 0.1);
+}
+
+.toggle-btn-secondary:hover:not(.toggle-btn-disabled) {
+  background-color: rgba(var(--secondary-rgb), 0.1);
+}
+
+.toggle-btn-success:hover:not(.toggle-btn-disabled) {
+  background-color: rgba(var(--success-rgb), 0.1);
+}
+
+.toggle-btn-danger:hover:not(.toggle-btn-disabled) {
+  background-color: rgba(var(--danger-rgb), 0.1);
+}
+
+.toggle-btn-warning:hover:not(.toggle-btn-disabled) {
+  background-color: rgba(var(--warning-rgb), 0.1);
+}
+
+.toggle-btn-info:hover:not(.toggle-btn-disabled) {
+  background-color: rgba(var(--info-rgb), 0.1);
+}
+
+/* Checked Hover States */
+.toggle-btn-primary.toggle-btn-checked:hover:not(.toggle-btn-disabled) {
+  background-color: var(--primary-dark);
+}
+
+.toggle-btn-secondary.toggle-btn-checked:hover:not(.toggle-btn-disabled) {
+  background-color: var(--secondary-dark);
+}
+
+.toggle-btn-success.toggle-btn-checked:hover:not(.toggle-btn-disabled) {
+  background-color: var(--success-dark);
+}
+
+.toggle-btn-danger.toggle-btn-checked:hover:not(.toggle-btn-disabled) {
+  background-color: var(--danger-dark);
+}
+
+.toggle-btn-warning.toggle-btn-checked:hover:not(.toggle-btn-disabled) {
+  background-color: var(--warning-dark);
+}
+
+.toggle-btn-info.toggle-btn-checked:hover:not(.toggle-btn-disabled) {
+  background-color: var(--info-dark);
+}
+
+/* RTL Support */
+[dir="rtl"] .toggle-btn {
+  direction: rtl;
+}

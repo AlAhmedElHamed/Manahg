@@ -1,0 +1,15 @@
+.chart-container {
+  position: relative;
+  margin: auto;
+  box-sizing: border-box;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .chart-container {
+  background-color: transparent;
+}

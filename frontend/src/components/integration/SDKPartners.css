@@ -1,0 +1,370 @@
+.sdk-partners {
+  background-color: var(--background-color);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.sdk-header {
+  margin-bottom: 20px;
+}
+
+.sdk-header h2 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-color);
+}
+
+.sdk-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.sdk-tabs {
+  display: flex;
+  overflow-x: auto;
+  gap: 5px;
+  margin-bottom: 20px;
+  padding-bottom: 5px;
+}
+
+.sdk-tab {
+  padding: 10px 16px;
+  background: none;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.sdk-tab:hover {
+  background-color: var(--hover-color);
+  color: var(--text-color);
+}
+
+.sdk-tab.active {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.sdk-icon {
+  display: flex;
+  align-items: center;
+  font-size: 1.1rem;
+}
+
+.sdk-content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 30px;
+}
+
+.sdk-info {
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.sdk-details h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.sdk-description {
+  margin: 0 0 20px 0;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  line-height: 1.5;
+}
+
+.sdk-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.meta-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.meta-value {
+  font-size: 0.9rem;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.sdk-features {
+  margin-bottom: 20px;
+}
+
+.sdk-features h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.sdk-features ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.sdk-features li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-color);
+}
+
+.check-icon {
+  color: #4caf50;
+  font-size: 0.9rem;
+}
+
+.sdk-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.install-command {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.command-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.command-code {
+  position: relative;
+  padding: 10px 15px;
+  background-color: var(--code-bg-color, #2d2d2d);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.command-code code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: var(--code-text-color, #f8f8f2);
+}
+
+.sdk-links {
+  display: flex;
+  gap: 10px;
+}
+
+.github-link,
+.docs-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: var(--background-color-light);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.github-link:hover,
+.docs-link:hover {
+  background-color: var(--hover-color);
+}
+
+.sdk-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sdk-examples h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.examples-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.example-block {
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.example-block h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.code-block {
+  position: relative;
+  padding: 15px;
+  background-color: var(--code-bg-color, #2d2d2d);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.9rem;
+  color: var(--code-text-color, #f8f8f2);
+  line-height: 1.5;
+}
+
+.copy-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.copy-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sdk-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color-light);
+}
+
+.custom-integration {
+  background-color: var(--card-bg-color);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.custom-integration h3 {
+  margin: 0 0 10px 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.custom-integration p {
+  margin: 0 0 20px 0;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-button {
+  padding: 10px 20px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.contact-button:hover {
+  background-color: var(--primary-color-dark);
+}
+
+/* Language-specific styling */
+.language-javascript,
+.language-java,
+.language-python,
+.language-php,
+.language-ruby,
+.language-bash,
+.language-markup {
+  color: #f8f8f2;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .sdk-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .sdk-features ul {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .sdk-tabs {
+    flex-wrap: wrap;
+  }
+  
+  .sdk-tab {
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .sdk-links {
+    flex-direction: column;
+  }
+  
+  .github-link,
+  .docs-link {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .sdk-features ul {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,188 @@
+.role-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--bg-element);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+}
+
+.role-hierarchy h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.hierarchy-visualization {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.role-level {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background-color: var(--bg-card);
+  border-radius: 6px;
+  border-left: 4px solid var(--primary);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.role-level:hover {
+  transform: translateX(5px);
+  box-shadow: var(--shadow-md);
+}
+
+.role-level.selected {
+  background-color: var(--primary-light);
+  border-left-color: var(--primary-dark);
+}
+
+.role-badge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.role-name {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+.role-level-indicator {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-element);
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+}
+
+.role-description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.75rem;
+}
+
+.role-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.edit-role-btn,
+.delete-role-btn,
+.add-role-btn {
+  padding: 0.4rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-role-btn {
+  background-color: var(--bg-element);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.edit-role-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.delete-role-btn {
+  background-color: var(--danger-light);
+  border: 1px solid var(--danger-light);
+  color: var(--danger-dark);
+}
+
+.delete-role-btn:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+.add-role-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.add-role-btn {
+  background-color: var(--primary);
+  border: none;
+  color: white;
+  padding: 0.6rem 1.25rem;
+  border-radius: 6px;
+}
+
+.add-role-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.role-details {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background-color: var(--bg-card);
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.role-details h4 {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+  text-transform: capitalize;
+}
+
+.role-details p {
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+
+.permissions-inheritance {
+  margin-top: 1rem;
+}
+
+.permissions-inheritance h5 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.permissions-inheritance ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.permissions-inheritance li {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+  text-transform: capitalize;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .role-level {
+    margin-left: 0 !important;
+  }
+  
+  .role-badge {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .role-level-indicator {
+    align-self: flex-start;
+  }
+}

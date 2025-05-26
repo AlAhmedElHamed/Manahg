@@ -1,0 +1,93 @@
+/* DataCard Container */
+.data-card {
+  background-color: white;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* DataCard Header */
+.data-card-header {
+  padding: 1rem;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  background-color: var(--background-secondary, #f9fafb);
+}
+
+/* DataCard Content */
+.data-card-content {
+  padding: 1rem;
+}
+
+/* DataCard Footer */
+.data-card-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--border-color, #e0e0e0);
+  background-color: var(--background-secondary, #f9fafb);
+}
+
+/* DataCard Field */
+.data-card-field {
+  margin-bottom: 0.75rem;
+}
+
+.data-card-field:last-child {
+  margin-bottom: 0;
+}
+
+/* DataCard Field Label */
+.data-card-field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary, #6b7280);
+  margin-bottom: 0.25rem;
+  text-transform: uppercase;
+}
+
+/* DataCard Field Value */
+.data-card-field-value {
+  font-size: 0.875rem;
+  color: var(--text-primary, #1f2937);
+}
+
+/* DataCard Select Checkbox */
+.data-card-select {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
+}
+
+/* DataCard Variants */
+.data-card-hoverable {
+  cursor: pointer;
+}
+
+.data-card-hoverable:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+}
+
+.data-card-selectable {
+  padding-right: 2.5rem;
+}
+
+.data-card-selected {
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 0 0 1px var(--primary-color, #2563eb);
+}
+
+/* DataCard Grid Layout */
+.data-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 640px) {
+  .data-card-grid {
+    grid-template-columns: 1fr;
+  }
+}

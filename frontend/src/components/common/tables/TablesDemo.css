@@ -1,0 +1,189 @@
+/* Tables Demo Container */
+.tables-demo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Demo Header */
+.tables-demo h1 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.tables-demo .description {
+  margin-bottom: 2rem;
+  color: var(--text-secondary, #6b7280);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Demo Content */
+.demo-content {
+  margin-top: 2rem;
+}
+
+/* Demo Section */
+.demo-section {
+  margin-bottom: 3rem;
+}
+
+.demo-section h2 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.demo-section > p {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* Demo Example */
+.demo-example {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: white;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Example */
+.card-example {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Demo Code */
+.demo-code {
+  background-color: var(--background-secondary, #f9fafb);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.demo-code h3 {
+  padding: 1rem;
+  margin: 0;
+  background-color: var(--background-tertiary, #f3f4f6);
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  font-size: 1rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.demo-code pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-badge.active {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: rgb(16, 185, 129);
+}
+
+.status-badge.inactive {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: rgb(239, 68, 68);
+}
+
+/* Category Badge */
+.category-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  background-color: var(--primary-color-light, rgba(37, 99, 235, 0.1));
+  color: var(--primary-color, #2563eb);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Course Card Header */
+.course-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.course-card-header h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Course Card Footer */
+.course-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Buttons */
+.btn-view,
+.btn-enroll {
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-view {
+  background-color: white;
+  border: 1px solid var(--primary-color, #2563eb);
+  color: var(--primary-color, #2563eb);
+}
+
+.btn-view:hover {
+  background-color: var(--primary-color-light, rgba(37, 99, 235, 0.1));
+}
+
+.btn-enroll {
+  background-color: var(--primary-color, #2563eb);
+  border: 1px solid var(--primary-color, #2563eb);
+  color: white;
+}
+
+.btn-enroll:hover {
+  background-color: var(--primary-color-dark, #1d4ed8);
+}
+
+/* Rating */
+.rating {
+  color: #f59e0b;
+  font-weight: 600;
+}
+
+/* Price */
+.price {
+  font-weight: 600;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .tables-demo {
+    padding: 1rem;
+  }
+  
+  .demo-example {
+    padding: 1rem;
+    overflow-x: auto;
+  }
+}

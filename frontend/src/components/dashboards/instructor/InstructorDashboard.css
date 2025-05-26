@@ -1,0 +1,338 @@
+.instructor-dashboard {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.instructor-dashboard-header {
+  margin-bottom: 24px;
+}
+
+.instructor-dashboard-header h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--dark);
+}
+
+.instructor-dashboard-header p {
+  font-size: 1rem;
+  color: var(--secondary);
+}
+
+.instructor-dashboard-tabs {
+  margin-bottom: 24px;
+}
+
+.instructor-dashboard-content {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 24px;
+}
+
+/* Section Headers */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+  color: var(--dark);
+  margin: 0;
+}
+
+.create-course-btn,
+.create-funnel-btn {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+}
+
+.create-course-btn:hover,
+.create-funnel-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Chart Widget */
+.chart-widget {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.chart-widget h3 {
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+  color: var(--dark);
+}
+
+/* Table Styles */
+.course-table,
+.funnel-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.course-table-header,
+.funnel-table-header {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 2fr;
+  background-color: var(--light);
+  border-radius: 4px 4px 0 0;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.funnel-table-header {
+  grid-template-columns: 3fr 1fr 1fr 1fr 2fr;
+}
+
+.course-table-row,
+.funnel-table-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 2fr;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--light);
+  align-items: center;
+}
+
+.funnel-table-row {
+  grid-template-columns: 3fr 1fr 1fr 1fr 2fr;
+}
+
+.course-table-row:hover,
+.funnel-table-row:hover {
+  background-color: var(--light-hover);
+}
+
+.course-title-col,
+.funnel-name-col {
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.course-students-col,
+.funnel-visitors-col,
+.funnel-conversions-col {
+  text-align: center;
+}
+
+.course-revenue-col,
+.course-rating-col,
+.funnel-rate-col {
+  text-align: center;
+  font-weight: 500;
+}
+
+.course-rating-col {
+  color: var(--warning);
+}
+
+.course-actions-col,
+.funnel-actions-col {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.course-edit-btn,
+.course-view-btn,
+.funnel-edit-btn,
+.funnel-view-btn {
+  background-color: transparent;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.course-view-btn,
+.funnel-view-btn {
+  border-color: var(--secondary);
+  color: var(--secondary);
+}
+
+.course-edit-btn:hover,
+.funnel-edit-btn:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+.course-view-btn:hover,
+.funnel-view-btn:hover {
+  background-color: var(--secondary);
+  color: white;
+}
+
+/* Empty State Styles */
+.empty-state {
+  text-align: center;
+  padding: 48px 24px;
+  background-color: var(--light);
+  border-radius: 8px;
+}
+
+.empty-state p {
+  color: var(--secondary);
+  font-size: 1rem;
+}
+
+/* Loading State */
+.loading-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  font-size: 1.2rem;
+  color: var(--secondary);
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .instructor-dashboard-header h1 {
+  color: var(--light);
+}
+
+[data-theme="dark"] .instructor-dashboard-header p {
+  color: var(--light-dark);
+}
+
+[data-theme="dark"] .instructor-dashboard-content,
+[data-theme="dark"] .chart-widget {
+  background-color: var(--dark);
+}
+
+[data-theme="dark"] .section-header h2,
+[data-theme="dark"] .chart-widget h3 {
+  color: var(--light);
+}
+
+[data-theme="dark"] .course-table-header,
+[data-theme="dark"] .funnel-table-header {
+  background-color: var(--dark-light);
+  color: var(--light);
+}
+
+[data-theme="dark"] .course-table-row,
+[data-theme="dark"] .funnel-table-row {
+  border-bottom-color: var(--dark-light);
+}
+
+[data-theme="dark"] .course-table-row:hover,
+[data-theme="dark"] .funnel-table-row:hover {
+  background-color: var(--dark-hover);
+}
+
+[data-theme="dark"] .empty-state {
+  background-color: var(--dark-light);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .course-table-header,
+  .course-table-row,
+  .funnel-table-header,
+  .funnel-table-row {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .course-table-header,
+  .funnel-table-header {
+    display: none;
+  }
+  
+  .course-table-row,
+  .funnel-table-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--light);
+    border-radius: 8px;
+  }
+  
+  .course-title-col,
+  .funnel-name-col {
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+  
+  .course-students-col,
+  .course-revenue-col,
+  .course-rating-col,
+  .funnel-visitors-col,
+  .funnel-conversions-col,
+  .funnel-rate-col {
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+  }
+  
+  .course-students-col:before,
+  .funnel-visitors-col:before {
+    content: 'Students:';
+    font-weight: 500;
+  }
+  
+  .course-revenue-col:before {
+    content: 'Revenue:';
+    font-weight: 500;
+  }
+  
+  .course-rating-col:before {
+    content: 'Rating:';
+    font-weight: 500;
+  }
+  
+  .funnel-conversions-col:before {
+    content: 'Conversions:';
+    font-weight: 500;
+  }
+  
+  .funnel-rate-col:before {
+    content: 'Conversion Rate:';
+    font-weight: 500;
+  }
+  
+  .course-actions-col,
+  .funnel-actions-col {
+    justify-content: flex-start;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .instructor-dashboard {
+    padding: 12px;
+  }
+  
+  .instructor-dashboard-content {
+    padding: 16px;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

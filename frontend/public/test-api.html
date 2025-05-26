@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    #results {
+      background-color: #f5f5f5;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 15px;
+      margin-top: 20px;
+      white-space: pre-wrap;
+      font-family: monospace;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .success {
+      color: green;
+    }
+    .error {
+      color: red;
+    }
+    button {
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 16px;
+      margin: 4px 2px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h1>API Test</h1>
+  <p>This page tests the API endpoints to ensure they're working correctly.</p>
+  
+  <button id="testButton">Run API Tests</button>
+  
+  <div id="results">Results will appear here...</div>
+
+  <script>
+    document.getElementById('testButton').addEventListener('click', async () => {
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.innerHTML = 'Testing API endpoints...\n';
+      
+      try {
+        // Test authentication endpoint
+        resultsDiv.innerHTML += '\nTesting /api/auth/me endpoint...\n';
+        const authResponse = await fetch('http://localhost:5000/api/auth/me');
+        if (!authResponse.ok) {
+          throw new Error(`HTTP error! Status: ${authResponse.status}`);
+        }
+        const authData = await authResponse.json();
+        resultsDiv.innerHTML += `Auth endpoint response: ${JSON.stringify(authData, null, 2)}\n`;
+        
+        // Test landing pages endpoint
+        resultsDiv.innerHTML += '\nTesting /api/landing-pages endpoint...\n';
+        const landingPagesResponse = await fetch('http://localhost:5000/api/landing-pages');
+        if (!landingPagesResponse.ok) {
+          throw new Error(`HTTP error! Status: ${landingPagesResponse.status}`);
+        }
+        const landingPagesData = await landingPagesResponse.json();
+        resultsDiv.innerHTML += `Landing pages endpoint response: ${JSON.stringify(landingPagesData, null, 2)}\n`;
+        
+        // Test affiliate stats endpoint
+        resultsDiv.innerHTML += '\nTesting /api/affiliate/stats endpoint...\n';
+        const affiliateStatsResponse = await fetch('http://localhost:5000/api/affiliate/stats');
+        if (!affiliateStatsResponse.ok) {
+          throw new Error(`HTTP error! Status: ${affiliateStatsResponse.status}`);
+        }
+        const affiliateStatsData = await affiliateStatsResponse.json();
+        resultsDiv.innerHTML += `Affiliate stats endpoint response: ${JSON.stringify(affiliateStatsData, null, 2)}\n`;
+        
+        resultsDiv.innerHTML += '\n<span class="success">All API tests completed successfully!</span>';
+      } catch (error) {
+        resultsDiv.innerHTML += `\n<span class="error">API test failed: ${error.message}</span>`;
+      }
+    });
+  </script>
+</body>
+</html>

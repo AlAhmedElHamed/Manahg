@@ -1,0 +1,83 @@
+/* Checkbox Container */
+.form-check.checkbox {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+/* Checkbox Input */
+.form-check.checkbox .form-check-input {
+  margin-right: 0.5rem;
+  cursor: pointer;
+}
+
+/* Checkbox Label */
+.form-check.checkbox .form-check-label {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Disabled State */
+.form-check.checkbox .form-check-input:disabled,
+.form-check.checkbox .form-check-input:disabled ~ .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Custom Checkbox Styling */
+.form-check.checkbox .form-check-input {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.25rem;
+  background-color: white;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.form-check.checkbox .form-check-input:checked {
+  background-color: var(--primary-color, #2563eb);
+  border-color: var(--primary-color, #2563eb);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M10.97 4.97a.75.75 0 0 1 1.07 1.05l-3.99 4.99a.75.75 0 0 1-1.08.02L4.324 8.384a.75.75 0 1 1 1.06-1.06l2.094 2.093 3.473-4.425a.267.267 0 0 1 .02-.022z'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem;
+}
+
+.form-check.checkbox .form-check-input:indeterminate {
+  background-color: var(--primary-color, #2563eb);
+  border-color: var(--primary-color, #2563eb);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' viewBox='0 0 16 16'%3E%3Cpath d='M4 8a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7A.5.5 0 0 1 4 8z'/%3E%3C/svg%3E");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 0.75rem;
+}
+
+.form-check.checkbox .form-check-input:focus {
+  outline: none;
+  border-color: var(--primary-color, #2563eb);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Checkbox Group */
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.checkbox-group.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .checkbox-group.horizontal {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

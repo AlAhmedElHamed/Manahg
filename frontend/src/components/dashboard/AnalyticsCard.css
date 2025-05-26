@@ -1,0 +1,198 @@
+.analytics-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.analytics-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 0 0 8px 0;
+}
+
+.analytics-card-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.analytics-card-change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 16px;
+}
+
+/* Chart container for responsive charts */
+.chart-container {
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  max-height: 180px;
+}
+
+/* Media queries for different laptop screen sizes */
+@media (max-width: 1440px) {
+  .analytics-card {
+    padding: 16px;
+  }
+  
+  .analytics-card-title {
+    font-size: 13px;
+    margin: 0 0 6px 0;
+  }
+  
+  .analytics-card-value {
+    font-size: 22px;
+  }
+  
+  .analytics-card-header {
+    margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 1366px) {
+  .analytics-card {
+    padding: 14px;
+    max-height: 200px;
+  }
+  
+  .analytics-card-value {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 1280px) {
+  .analytics-card {
+    padding: 12px;
+    max-height: 180px;
+  }
+  
+  .analytics-card-header {
+    margin-bottom: 10px;
+  }
+  
+  .analytics-card-title {
+    font-size: 12px;
+    margin: 0 0 4px 0;
+  }
+  
+  .analytics-card-value {
+    font-size: 18px;
+  }
+}
+
+.analytics-card-change.positive {
+  color: #10b981;
+}
+
+.analytics-card-change.negative {
+  color: #ef4444;
+}
+
+.analytics-card-change-icon {
+  display: flex;
+  align-items: center;
+}
+
+.analytics-card-percentage {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.percentage-up {
+  color: #10b981;
+}
+
+.percentage-down {
+  color: #ef4444;
+}
+
+.analytics-card-chart {
+  margin-top: auto;
+  height: 80px;
+  width: 100%;
+}
+
+.recharts-surface {
+  overflow: visible;
+}
+
+.recharts-default-tooltip {
+  background-color: #fff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06) !important;
+  padding: 8px 12px !important;
+}
+
+.recharts-tooltip-label {
+  color: #6b7280 !important;
+  font-size: 12px !important;
+  margin-bottom: 4px !important;
+}
+
+.recharts-tooltip-item {
+  color: #111827 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+.analytics-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.analytics-card-value-container {
+  margin-bottom: var(--spacing-md);
+}
+
+.analytics-card-timeframe {
+  color: var(--neutral-500);
+  font-weight: var(--font-weight-normal);
+}
+
+@media (max-width: 767.98px) {
+  .analytics-card {
+    padding: 16px;
+  }
+  
+  .analytics-card-title {
+    font-size: 13px;
+  }
+  
+  .analytics-card-value {
+    font-size: 24px;
+  }
+  
+  .analytics-card-percentage {
+    font-size: 13px;
+  }
+  
+  .analytics-card-chart {
+    height: 60px;
+  }
+}

@@ -1,0 +1,156 @@
+.analytics-dashboard {
+  padding: 20px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.header-left h1 {
+  margin: 0 0 10px;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.header-left p {
+  margin: 0;
+  color: #666;
+}
+
+.analytics-tabs {
+  margin-top: 30px;
+}
+
+.tab-content-container {
+  padding: 20px 0;
+}
+
+.chart-row {
+  margin-bottom: 30px;
+}
+
+.chart-container {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.chart-container.full-width {
+  width: 100%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .header-right {
+    margin-top: 15px;
+  }
+  
+  .chart-container {
+    padding: 15px;
+  }
+}
+
+/* RTL support */
+[dir="rtl"] .header-right {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+[dir="rtl"] .filter-actions {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .analytics-dashboard {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+  }
+  
+  .header-left p {
+    color: #aaa;
+  }
+  
+  .chart-container {
+    background-color: #2d2d2d;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  }
+  
+  .analytics-filter {
+    background-color: #2d2d2d;
+  }
+  
+  .custom-tooltip {
+    background-color: #2d2d2d !important;
+    color: #f0f0f0 !important;
+    border-color: #444 !important;
+  }
+}
+
+/* Animation for summary cards */
+.summary-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Custom styles for tabs */
+.analytics-tabs .nav-tabs {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.analytics-tabs .nav-tabs .nav-link {
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #666;
+  font-weight: 500;
+  padding: 10px 15px;
+  margin-right: 5px;
+  transition: all 0.2s ease;
+}
+
+.analytics-tabs .nav-tabs .nav-link:hover {
+  border-bottom-color: #ccc;
+  background-color: #f8f9fa;
+}
+
+.analytics-tabs .nav-tabs .nav-link.active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+  background-color: transparent;
+}
+
+/* Print styles for reports */
+@media print {
+  .dashboard-header,
+  .analytics-filter,
+  .analytics-tabs .nav-tabs {
+    display: none;
+  }
+  
+  .chart-container {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    break-inside: avoid;
+  }
+  
+  .tab-content-container {
+    display: block !important;
+  }
+}

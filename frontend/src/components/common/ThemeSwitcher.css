@@ -1,0 +1,209 @@
+/* ThemeSwitcher Component Styles */
+
+.theme-switcher {
+  display: inline-block;
+  position: relative;
+}
+
+/* Toggle Variant */
+.theme-toggle {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  width: 48px;
+  height: 24px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  transition: transform 0.3s ease;
+  transform: translateX(0);
+}
+
+[data-theme="dark"] .theme-toggle::before {
+  transform: translateX(24px);
+}
+
+.theme-toggle svg {
+  color: var(--color-text-secondary);
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  transition: opacity 0.3s ease;
+}
+
+.theme-toggle svg:first-child {
+  left: 6px;
+  opacity: 1;
+}
+
+.theme-toggle svg:last-child {
+  right: 6px;
+  opacity: 0;
+}
+
+[data-theme="dark"] .theme-toggle svg:first-child {
+  opacity: 0;
+}
+
+[data-theme="dark"] .theme-toggle svg:last-child {
+  opacity: 1;
+}
+
+/* Icon Variant */
+.theme-icon {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-icon:hover {
+  background-color: var(--color-background-hover);
+  color: var(--color-text);
+}
+
+.theme-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Dropdown Variant */
+.theme-dropdown {
+  position: relative;
+}
+
+.theme-dropdown-toggle {
+  background: none;
+  border: none;
+  color: var(--color-text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-dropdown-toggle:hover {
+  background-color: var(--color-background-hover);
+  color: var(--color-text);
+}
+
+.theme-dropdown-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-dropdown-menu {
+  position: absolute;
+  z-index: 100;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  padding: 0.5rem;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Dropdown Positions */
+.theme-dropdown.top-left .theme-dropdown-menu {
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 0.5rem;
+}
+
+.theme-dropdown.top-right .theme-dropdown-menu {
+  bottom: 100%;
+  right: 0;
+  margin-bottom: 0.5rem;
+}
+
+.theme-dropdown.bottom-left .theme-dropdown-menu {
+  top: 100%;
+  left: 0;
+  margin-top: 0.5rem;
+}
+
+.theme-dropdown.bottom-right .theme-dropdown-menu {
+  top: 100%;
+  right: 0;
+  margin-top: 0.5rem;
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  color: var(--color-text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.theme-option:hover {
+  background-color: var(--color-background-hover);
+}
+
+.theme-option.active {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.theme-option svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* RTL Support */
+[dir="rtl"] .theme-option {
+  text-align: right;
+}
+
+[dir="rtl"] .theme-dropdown.top-left .theme-dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .theme-dropdown.top-right .theme-dropdown-menu {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .theme-dropdown.bottom-left .theme-dropdown-menu {
+  left: auto;
+  right: 0;
+}
+
+[dir="rtl"] .theme-dropdown.bottom-right .theme-dropdown-menu {
+  right: auto;
+  left: 0;
+}

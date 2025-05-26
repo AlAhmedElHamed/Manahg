@@ -1,0 +1,304 @@
+/**
+ * Button Styles
+ * Based on the CourseFunnels Design System
+ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  vertical-align: middle;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid transparent;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius-md);
+  transition: color var(--transition-fast) ease-in-out,
+              background-color var(--transition-fast) ease-in-out,
+              border-color var(--transition-fast) ease-in-out,
+              box-shadow var(--transition-fast) ease-in-out;
+}
+
+.btn:focus {
+  outline: 0;
+  box-shadow: 0 0 0 0.25rem rgba(92, 96, 245, 0.25);
+}
+
+.btn:disabled,
+.btn.disabled {
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+/* Button Sizes */
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: var(--font-size-sm);
+  border-radius: var(--border-radius-sm);
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: var(--font-size-lg);
+  border-radius: var(--border-radius-lg);
+}
+
+/* Primary Button */
+.btn-primary {
+  color: var(--neutral-50);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  color: var(--neutral-50);
+  background-color: var(--primary-dark);
+  border-color: var(--primary-dark);
+  text-decoration: none;
+}
+
+.btn-primary:focus {
+  box-shadow: 0 0 0 0.25rem rgba(92, 96, 245, 0.5);
+}
+
+/* Secondary Button */
+.btn-secondary {
+  color: var(--neutral-50);
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+  color: var(--neutral-50);
+  background-color: var(--secondary-dark);
+  border-color: var(--secondary-dark);
+  text-decoration: none;
+}
+
+.btn-secondary:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 200, 175, 0.5);
+}
+
+/* Success Button */
+.btn-success {
+  color: var(--neutral-50);
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.btn-success:hover {
+  color: var(--neutral-50);
+  background-color: #23ad62;
+  border-color: #23ad62;
+  text-decoration: none;
+}
+
+.btn-success:focus {
+  box-shadow: 0 0 0 0.25rem rgba(40, 199, 111, 0.5);
+}
+
+/* Danger Button */
+.btn-danger {
+  color: var(--neutral-50);
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+  color: var(--neutral-50);
+  background-color: #d64a4a;
+  border-color: #d64a4a;
+  text-decoration: none;
+}
+
+.btn-danger:focus {
+  box-shadow: 0 0 0 0.25rem rgba(234, 84, 85, 0.5);
+}
+
+/* Warning Button */
+.btn-warning {
+  color: var(--neutral-900);
+  background-color: var(--warning-color);
+  border-color: var(--warning-color);
+}
+
+.btn-warning:hover {
+  color: var(--neutral-900);
+  background-color: #e68f3c;
+  border-color: #e68f3c;
+  text-decoration: none;
+}
+
+.btn-warning:focus {
+  box-shadow: 0 0 0 0.25rem rgba(255, 159, 67, 0.5);
+}
+
+/* Info Button */
+.btn-info {
+  color: var(--neutral-900);
+  background-color: var(--info-color);
+  border-color: var(--info-color);
+}
+
+.btn-info:hover {
+  color: var(--neutral-900);
+  background-color: #00b7ce;
+  border-color: #00b7ce;
+  text-decoration: none;
+}
+
+.btn-info:focus {
+  box-shadow: 0 0 0 0.25rem rgba(0, 207, 232, 0.5);
+}
+
+/* Outline Buttons */
+.btn-outline-primary {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+  color: var(--neutral-50);
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  text-decoration: none;
+}
+
+.btn-outline-secondary {
+  color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  background-color: transparent;
+}
+
+.btn-outline-secondary:hover {
+  color: var(--neutral-50);
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  text-decoration: none;
+}
+
+.btn-outline-success {
+  color: var(--success-color);
+  border-color: var(--success-color);
+  background-color: transparent;
+}
+
+.btn-outline-success:hover {
+  color: var(--neutral-50);
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+  text-decoration: none;
+}
+
+.btn-outline-danger {
+  color: var(--danger-color);
+  border-color: var(--danger-color);
+  background-color: transparent;
+}
+
+.btn-outline-danger:hover {
+  color: var(--neutral-50);
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+  text-decoration: none;
+}
+
+.btn-outline-warning {
+  color: var(--warning-color);
+  border-color: var(--warning-color);
+  background-color: transparent;
+}
+
+.btn-outline-warning:hover {
+  color: var(--neutral-900);
+  background-color: var(--warning-color);
+  border-color: var(--warning-color);
+  text-decoration: none;
+}
+
+.btn-outline-info {
+  color: var(--info-color);
+  border-color: var(--info-color);
+  background-color: transparent;
+}
+
+.btn-outline-info:hover {
+  color: var(--neutral-900);
+  background-color: var(--info-color);
+  border-color: var(--info-color);
+  text-decoration: none;
+}
+
+/* Link Button */
+.btn-link {
+  font-weight: var(--font-weight-regular);
+  color: var(--primary-color);
+  text-decoration: none;
+  border: none;
+  background: none;
+  padding: 0;
+}
+
+.btn-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.btn-link:focus {
+  text-decoration: underline;
+  box-shadow: none;
+}
+
+/* Button with Icon */
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-icon i,
+.btn-icon svg {
+  margin-right: 0.5rem;
+}
+
+.btn-icon-only {
+  padding: 0.5rem;
+  border-radius: var(--border-radius-md);
+}
+
+.btn-icon-only.btn-sm {
+  padding: 0.25rem;
+}
+
+.btn-icon-only.btn-lg {
+  padding: 0.75rem;
+}
+
+/* Button Group */
+.btn-group {
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+}
+
+.btn-group > .btn {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.btn-group > .btn:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.btn-group > .btn:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}

@@ -1,0 +1,155 @@
+#!/bin/bash
+# CourseFunnels Project Runner (Mac Version)
+# This shell script starts both the backend and frontend servers for the CourseFunnels project
+
+# Create logs directory if it doesn't exist
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
+mkdir -p "$PROJECT_ROOT/logs/backend" "$PROJECT_ROOT/logs/frontend"
+
+# Set log file paths with timestamps
+TIMESTAMP=$(date +"%Y%m%d_%H%M%S")
+BACKEND_LOG="$PROJECT_ROOT/logs/backend/backend_$TIMESTAMP.log"
+FRONTEND_LOG="$PROJECT_ROOT/logs/frontend/frontend_$TIMESTAMP.log"
+
+echo
+echo "========================================================="
+echo "           COURSEFUNNELS PROJECT LAUNCHER              "
+echo "========================================================="
+echo
+echo "Log files will be created at:"
+echo "Backend: $BACKEND_LOG"
+echo "Frontend: $FRONTEND_LOG"
+
+# Check if Node.js is installed
+if ! command -v node &> /dev/null; then
+    echo
+    echo "ERROR: Node.js is not installed or not in PATH."
+    echo "Please install Node.js from https://nodejs.org/"
+    echo
+    read -p "Press Enter to exit..."
+    exit 1
+fi
+
+# Display Node.js version
+echo
+echo "Node.js Version:"
+node -v
+
+# Define project paths
+BACKEND_PATH="$PROJECT_ROOT/coursefunnels/backend"
+FRONTEND_PATH="$PROJECT_ROOT/coursefunnels/frontend"
+
+# Check if directories exist
+if [ ! -d "$BACKEND_PATH" ]; then
+    echo
+    echo "ERROR: Backend directory not found at $BACKEND_PATH"
+    echo
+    read -p "Press Enter to exit..."
+    exit 1
+fi
+
+if [ ! -d "$FRONTEND_PATH" ]; then
+    echo
+    echo "ERROR: Frontend directory not found at $FRONTEND_PATH"
+    echo
+    read -p "Press Enter to exit..."
+    exit 1
+fi
+
+# Check for backend dependencies
+echo
+echo "Checking backend dependencies..."
+if [ ! -d "$BACKEND_PATH/node_modules" ] || [ ! -f "$BACKEND_PATH/node_modules/.package-lock.json" ]; then
+    echo "Installing backend dependencies..."
+    (cd "$BACKEND_PATH" && npm install)
+    
+    # Install additional backend dependencies
+    echo "Installing additional backend dependencies..."
+    (cd "$BACKEND_PATH" && npm install passport express-session passport-google-oauth20 passport-facebook nodemailer mongoose pg cors dotenv express bcryptjs jsonwebtoken multer uuid helmet express-rate-limit --save)
+    
+    echo "Backend dependencies installed successfully."
+else
+    echo "Backend dependencies already installed."
+fi
+
+# Check for frontend dependencies
+echo
+echo "Checking frontend dependencies..."
+if [ ! -d "$FRONTEND_PATH/node_modules" ] || [ ! -f "$FRONTEND_PATH/node_modules/.package-lock.json" ]; then
+    echo "Installing frontend dependencies..."
+    (cd "$FRONTEND_PATH" && npm install --legacy-peer-deps)
+    echo "Frontend dependencies installed successfully."
+else
+    echo "Frontend dependencies already installed."
+fi
+
+# Copy the fixed server-dev.js file
+echo
+echo "Creating simplified server.js for development..."
+cp "$PROJECT_ROOT/common/server-dev-fixed.js" "$BACKEND_PATH/server-dev.js"
+echo "Simplified server.js created successfully."
+
+# Start the backend server
+echo
+echo "========================================================="
+echo "Starting Backend Server (Development Mode)..."
+echo "========================================================="
+
+# Log the start time
+echo "Backend server started at $(date)" > "$BACKEND_LOG"
+echo "=========================================================" >> "$BACKEND_LOG"
+
+# Start backend in background
+(cd "$BACKEND_PATH" && node server-dev.js >> "$BACKEND_LOG" 2>&1) &
+BACKEND_PID=$!
+
+# Give the backend a moment to start
+sleep 3
+
+# Start the frontend server
+echo
+echo "========================================================="
+echo "Starting Frontend Server..."
+echo "========================================================="
+
+# Log the start time
+echo "Frontend server started at $(date)" > "$FRONTEND_LOG"
+echo "=========================================================" >> "$FRONTEND_LOG"
+
+# Start frontend in background
+(cd "$FRONTEND_PATH" && npm start >> "$FRONTEND_LOG" 2>&1) &
+FRONTEND_PID=$!
+
+# Display success message and instructions
+echo
+echo "========================================================="
+echo "CourseFunnels servers are starting!"
+echo "========================================================="
+echo
+echo "Backend server (Development Mode) should be running at: http://localhost:5000"
+echo "Frontend server should be running at: http://localhost:3000"
+echo
+echo "Note: Your browser should automatically open to the frontend URL."
+echo "If not, you can manually navigate to http://localhost:3000"
+echo
+echo "To stop the servers, press Ctrl+C"
+echo
+echo "Log files are being written to:"
+echo "Backend: $BACKEND_LOG"
+echo "Frontend: $FRONTEND_LOG"
+echo
+
+# Function to kill processes on exit
+cleanup() {
+    echo "Stopping servers..."
+    kill $BACKEND_PID $FRONTEND_PID 2>/dev/null
+    exit 0
+}
+
+# Register the cleanup function for when script receives SIGINT
+trap cleanup SIGINT
+
+# Wait for user to press Ctrl+C
+echo "Press Ctrl+C to stop the servers"
+wait

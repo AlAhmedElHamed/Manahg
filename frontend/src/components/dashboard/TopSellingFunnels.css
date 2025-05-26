@@ -1,0 +1,185 @@
+.top-selling-funnels {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  padding: 20px;
+  height: 100%;
+}
+
+.top-selling-header {
+  margin-bottom: 16px;
+}
+
+.top-selling-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.funnel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.funnel-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #f9fafb;
+  transition: all 0.2s ease;
+  margin-bottom: 8px;
+}
+
+.funnel-item:last-child {
+  margin-bottom: 0;
+}
+
+.funnel-item:hover {
+  background-color: #f3f4f6;
+}
+
+.funnel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.funnel-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background-color: #e0e7ff;
+  color: #4f46e5;
+  font-size: 16px;
+}
+
+.funnel-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.funnel-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.funnel-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.metric-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.metric-icon.visitors {
+  background-color: #6366F1;
+}
+
+.metric-icon.conversion {
+  background-color: #F59E0B;
+}
+
+.metric-icon.revenue {
+  background-color: #10B981;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+}
+
+.metric-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background-color: #e5e7eb;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 3px;
+}
+
+.progress-bar.visitors {
+  background-color: #6366F1;
+}
+
+.progress-bar.conversion {
+  background-color: #F59E0B;
+}
+
+.progress-bar.revenue {
+  background-color: #10B981;
+}
+
+@media (max-width: 991.98px) {
+  .funnel-metrics {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .top-selling-funnels {
+    padding: 16px;
+  }
+  
+  .funnel-item {
+    padding: 12px;
+    gap: 10px;
+  }
+  
+  .funnel-header {
+    gap: 10px;
+  }
+  
+  .funnel-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+  }
+  
+  .metric-header {
+    gap: 6px;
+  }
+  
+  .metric-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+  }
+}

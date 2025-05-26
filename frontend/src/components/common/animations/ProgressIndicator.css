@@ -1,0 +1,193 @@
+/* ProgressIndicator Component Styles */
+
+.progress-indicator {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 1rem 0;
+}
+
+/* Progress Bar Variant */
+.progress-bar-container {
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s ease-out;
+}
+
+/* Progress Bar Sizes */
+.progress-bar-container.progress-small {
+  height: 4px;
+}
+
+.progress-bar-container.progress-medium {
+  height: 8px;
+}
+
+.progress-bar-container.progress-large {
+  height: 12px;
+}
+
+/* Progress Steps Variant */
+.progress-steps-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  position: relative;
+  flex: 1;
+}
+
+.progress-step:last-child {
+  flex: 0;
+}
+
+.progress-step-indicator {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #fff;
+  border: 2px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #6b7280;
+  position: relative;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.progress-step-active .progress-step-indicator {
+  border-color: currentColor;
+  background-color: currentColor;
+  color: white;
+}
+
+.progress-step-check {
+  font-size: 14px;
+}
+
+.progress-step-connector {
+  flex: 1;
+  height: 2px;
+  background-color: #e5e7eb;
+  margin: 0 4px;
+  transition: background-color 0.3s ease;
+}
+
+.progress-step-connector-active {
+  background-color: currentColor;
+}
+
+/* Progress Circular Variant */
+.progress-circular-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progress-circular {
+  transform: rotate(-90deg);
+  overflow: visible;
+}
+
+.progress-circular-background {
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: 8;
+}
+
+.progress-circular-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.5s ease-out;
+}
+
+.progress-circular-text {
+  fill: #1f2937;
+  font-size: 20px;
+  font-weight: 600;
+  transform: rotate(90deg);
+}
+
+/* Circular Progress Sizes */
+.progress-circular-container.progress-small {
+  width: 60px;
+  height: 60px;
+}
+
+.progress-circular-container.progress-medium {
+  width: 100px;
+  height: 100px;
+}
+
+.progress-circular-container.progress-large {
+  width: 150px;
+  height: 150px;
+}
+
+/* Progress Info */
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.progress-step-count {
+  font-weight: 500;
+}
+
+.progress-percentage {
+  font-weight: 600;
+}
+
+/* Progress Colors */
+.progress-primary {
+  color: #2563eb;
+}
+
+.progress-secondary {
+  color: #6b7280;
+}
+
+.progress-success {
+  color: #10b981;
+}
+
+.progress-danger {
+  color: #ef4444;
+}
+
+.progress-warning {
+  color: #f59e0b;
+}
+
+.progress-info {
+  color: #3b82f6;
+}
+
+/* RTL Support */
+[dir="rtl"] .progress-circular {
+  transform: rotate(90deg);
+}
+
+[dir="rtl"] .progress-circular-text {
+  transform: rotate(-90deg);
+}

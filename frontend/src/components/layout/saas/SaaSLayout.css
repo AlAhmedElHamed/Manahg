@@ -1,0 +1,107 @@
+/* SaaS Layout Styles */
+.saas-layout {
+  --saas-primary-color: #4a6cf7;
+  --saas-secondary-color: #6b7cff;
+  --saas-accent-color: #36f;
+  --saas-text-color: #333;
+  --saas-bg-color: #f8faff;
+  --saas-border-color: #e1e5f2;
+  --saas-header-height: 60px;
+  --saas-sidebar-width: 260px;
+}
+
+/* SaaS specific header styling */
+.saas-layout .header-base {
+  background: linear-gradient(90deg, var(--saas-primary-color), var(--saas-secondary-color));
+  color: white;
+  border-bottom: 1px solid var(--saas-border-color);
+}
+
+/* SaaS specific sidebar styling */
+.saas-layout .sidebar-base {
+  background-color: white;
+  border-right: 1px solid var(--saas-border-color);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+.saas-layout .sidebar-menu a {
+  color: var(--saas-text-color);
+  transition: all 0.2s ease;
+}
+
+.saas-layout .sidebar-menu a:hover,
+.saas-layout .sidebar-menu a.active {
+  color: var(--saas-primary-color);
+  background-color: rgba(74, 108, 247, 0.05);
+}
+
+.saas-layout .sidebar-header {
+  border-bottom: 1px solid var(--saas-border-color);
+  padding: 15px 20px;
+}
+
+/* SaaS specific main content styling */
+.saas-layout .main-content {
+  background-color: var(--saas-bg-color);
+  padding: 20px;
+}
+
+/* SaaS specific dashboard widgets */
+.saas-layout .dashboard-widget {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.saas-layout .dashboard-widget-header {
+  border-bottom: 1px solid var(--saas-border-color);
+  padding-bottom: 10px;
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saas-layout .dashboard-widget-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--saas-text-color);
+  margin: 0;
+}
+
+.saas-layout .dashboard-stat {
+  text-align: center;
+  padding: 15px;
+}
+
+.saas-layout .dashboard-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--saas-primary-color);
+  margin-bottom: 5px;
+}
+
+.saas-layout .dashboard-stat-label {
+  font-size: 14px;
+  color: #666;
+}
+
+/* SaaS specific buttons */
+.saas-layout .btn-primary {
+  background-color: var(--saas-primary-color);
+  border-color: var(--saas-primary-color);
+}
+
+.saas-layout .btn-primary:hover {
+  background-color: var(--saas-secondary-color);
+  border-color: var(--saas-secondary-color);
+}
+
+/* SaaS specific alerts */
+.saas-layout .alert-primary {
+  background-color: rgba(74, 108, 247, 0.1);
+  border-color: var(--saas-primary-color);
+  color: var(--saas-primary-color);
+}

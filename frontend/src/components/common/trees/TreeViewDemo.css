@@ -1,0 +1,244 @@
+/* TreeView Demo Container */
+.tree-view-demo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Demo Header */
+.tree-view-demo h1 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.tree-view-demo .description {
+  margin-bottom: 2rem;
+  color: var(--text-secondary, #6b7280);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Demo Tabs */
+.demo-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  margin-bottom: 2rem;
+}
+
+.demo-tab {
+  padding: 0.75rem 1.5rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 1rem;
+  color: var(--text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.demo-tab:hover {
+  color: var(--text-primary, #1f2937);
+}
+
+.demo-tab.active {
+  color: var(--primary-color, #2563eb);
+  border-bottom-color: var(--primary-color, #2563eb);
+}
+
+/* Demo Content */
+.demo-content {
+  margin-top: 2rem;
+}
+
+/* Demo Section */
+.demo-section {
+  margin-bottom: 3rem;
+}
+
+.demo-section h2 {
+  margin-bottom: 0.5rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.demo-section > p {
+  margin-bottom: 1.5rem;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* Demo Example */
+.demo-example {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background-color: white;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* File Explorer */
+.file-explorer,
+.course-explorer {
+  display: flex;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.25rem;
+  overflow: hidden;
+  height: 400px;
+}
+
+.file-explorer-tree,
+.course-explorer-tree {
+  flex: 1;
+  padding: 1rem;
+  border-right: 1px solid var(--border-color, #e0e0e0);
+  overflow: auto;
+}
+
+.file-explorer-preview,
+.course-explorer-preview {
+  flex: 1;
+  padding: 1rem;
+  background-color: var(--background-secondary, #f9fafb);
+  overflow: auto;
+}
+
+/* File Preview */
+.file-preview h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.file-preview p {
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* No Selection State */
+.no-selection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-secondary, #6b7280);
+  font-style: italic;
+}
+
+/* Selected Items List */
+.selected-items-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.selected-items-list li {
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  background-color: white;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.25rem;
+}
+
+.item-type {
+  color: var(--text-secondary, #6b7280);
+  font-size: 0.75rem;
+}
+
+/* Tree File Icons */
+.tree-file-icon {
+  color: var(--text-secondary, #6b7280);
+}
+
+.tree-file-icon.folder {
+  color: #f59e0b;
+}
+
+.tree-file-icon.js {
+  color: #3b82f6;
+}
+
+.tree-file-icon.css {
+  color: #ec4899;
+}
+
+.tree-file-icon.html {
+  color: #ef4444;
+}
+
+.tree-file-icon.document {
+  color: #10b981;
+}
+
+/* Tree Course Icons */
+.tree-course-icon {
+  color: var(--text-secondary, #6b7280);
+}
+
+.tree-course-icon.course {
+  color: #8b5cf6;
+}
+
+.tree-course-icon.module {
+  color: #3b82f6;
+}
+
+.tree-course-icon.video {
+  color: #ef4444;
+}
+
+.tree-course-icon.document {
+  color: #10b981;
+}
+
+.tree-course-icon.quiz {
+  color: #f59e0b;
+}
+
+/* Demo Code */
+.demo-code {
+  background-color: var(--background-secondary, #f9fafb);
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.demo-code h3 {
+  padding: 1rem;
+  margin: 0;
+  background-color: var(--background-tertiary, #f3f4f6);
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  font-size: 1rem;
+  color: var(--text-primary, #1f2937);
+}
+
+.demo-code pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+  font-family: monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .tree-view-demo {
+    padding: 1rem;
+  }
+  
+  .file-explorer,
+  .course-explorer {
+    flex-direction: column;
+    height: auto;
+  }
+  
+  .file-explorer-tree,
+  .course-explorer-tree,
+  .file-explorer-preview,
+  .course-explorer-preview {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color, #e0e0e0);
+    max-height: 300px;
+  }
+}

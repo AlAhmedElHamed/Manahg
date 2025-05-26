@@ -1,0 +1,27 @@
+.state-manager {
+  position: relative;
+  width: 100%;
+}
+
+.state-manager-content {
+  width: 100%;
+}
+
+.state-manager-controls {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .state-manager-controls {
+    bottom: 15px;
+    right: 15px;
+    gap: 8px;
+  }
+}

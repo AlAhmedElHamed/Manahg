@@ -1,0 +1,19 @@
+.forum-page {
+  padding: 20px 0;
+  max-width: 1400px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .forum-page {
+    padding: 10px 0;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .forum-page {
+    background-color: #1e1e1e;
+    color: #f0f0f0;
+  }
+}

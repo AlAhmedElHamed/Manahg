@@ -1,0 +1,267 @@
+.drip-rule-list {
+  margin-bottom: 30px;
+}
+
+/* Empty State */
+.drip-rule-list.empty {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 30px;
+  text-align: center;
+}
+
+.empty-message {
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+/* Rules Table */
+.rules-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.rules-table thead {
+  background-color: #34495e;
+  color: white;
+}
+
+.rules-table th {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.rules-table tbody tr {
+  border-bottom: 1px solid #ecf0f1;
+  background-color: #fff;
+  transition: background-color 0.2s;
+}
+
+.rules-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.rules-table tbody tr.inactive {
+  background-color: #f8f9fa;
+  color: #95a5a6;
+}
+
+.rules-table td {
+  padding: 12px 15px;
+  vertical-align: middle;
+}
+
+/* Column Widths */
+.content-col {
+  width: 30%;
+}
+
+.release-col {
+  width: 40%;
+}
+
+.status-col {
+  width: 10%;
+}
+
+.actions-col {
+  width: 20%;
+  text-align: right;
+}
+
+/* Content Type Badge */
+.content-type-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: #3498db;
+  color: white;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 8px;
+  font-weight: 500;
+}
+
+/* Content Name */
+.content-name {
+  display: inline-block;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+/* Release Type */
+.release-type {
+  color: #34495e;
+  font-size: 14px;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status-badge.active {
+  background-color: #2ecc71;
+  color: white;
+}
+
+.status-badge.inactive {
+  background-color: #95a5a6;
+  color: white;
+}
+
+/* Action Buttons */
+.details-button,
+.edit-button,
+.delete-button {
+  margin-left: 8px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.details-button {
+  background-color: #ecf0f1;
+  color: #34495e;
+}
+
+.details-button:hover {
+  background-color: #bdc3c7;
+}
+
+.edit-button {
+  background-color: #3498db;
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #2980b9;
+}
+
+.delete-button {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #c0392b;
+}
+
+.delete-button.confirm {
+  background-color: #c0392b;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Details Row */
+.details-row {
+  background-color: #f8f9fa !important;
+}
+
+.rule-details {
+  padding: 15px;
+}
+
+.details-section {
+  margin-bottom: 20px;
+}
+
+.details-section h4 {
+  font-size: 14px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #ecf0f1;
+  padding-bottom: 5px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.detail-label {
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-size: 14px;
+  color: #2c3e50;
+}
+
+.detail-value.message {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ecf0f1;
+  white-space: pre-line;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+  .rules-table th,
+  .rules-table td {
+    padding: 10px;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .rules-table {
+    display: block;
+    overflow-x: auto;
+  }
+  
+  .content-col,
+  .release-col,
+  .status-col,
+  .actions-col {
+    width: auto;
+  }
+  
+  .details-button,
+  .edit-button,
+  .delete-button {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+}

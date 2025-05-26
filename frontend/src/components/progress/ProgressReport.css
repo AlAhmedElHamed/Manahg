@@ -1,0 +1,537 @@
+.progress-report {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.progress-report.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  gap: 20px;
+}
+
+.spinner-border {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  vertical-align: text-bottom;
+  border: 0.25em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border .75s linear infinite;
+}
+
+@keyframes spinner-border {
+  to { transform: rotate(360deg); }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.header-left h1 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  color: #343a40;
+}
+
+.header-left p {
+  margin: 0;
+  color: #6c757d;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.date-range-selector {
+  display: flex;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.range-btn {
+  padding: 8px 15px;
+  background-color: #fff;
+  border: none;
+  font-size: 0.9rem;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.range-btn:hover {
+  background-color: #f8f9fa;
+}
+
+.range-btn.active {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.report-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.report-section {
+  background-color: #fff;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  padding: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.user-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.user-details h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+  color: #343a40;
+}
+
+.user-details p {
+  margin: 0 0 5px 0;
+  color: #6c757d;
+}
+
+.summary-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.stat-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #e9ecef;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  color: #6c757d;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: #343a40;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.charts-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.chart-card {
+  flex: 1;
+  min-width: 300px;
+}
+
+.chart-card h3 {
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+  color: #343a40;
+}
+
+.chart-container {
+  height: 300px;
+  position: relative;
+}
+
+.course-progress-list h3,
+.recent-achievements h3,
+.recommendations h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.2rem;
+  color: #343a40;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.no-courses,
+.no-achievements,
+.no-recommendations {
+  padding: 20px;
+  text-align: center;
+  color: #6c757d;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.courses-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-header {
+  display: flex;
+  background-color: #f8f9fa;
+  font-weight: 500;
+  color: #343a40;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.table-row {
+  display: flex;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.table-row:last-child {
+  border-bottom: none;
+}
+
+.table-row:hover {
+  background-color: #f8f9fa;
+}
+
+.table-cell {
+  padding: 15px;
+  display: flex;
+  align-items: center;
+}
+
+.course-name {
+  flex: 2;
+  font-weight: 500;
+}
+
+.progress {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-bar-container {
+  flex: 1;
+  height: 8px;
+  background-color: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #28a745;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-value {
+  min-width: 40px;
+  text-align: right;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.status {
+  flex: 1;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.status-completed {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-in_progress {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.status-not_started {
+  background-color: #f8f9fa;
+  color: #6c757d;
+}
+
+.last-activity {
+  flex: 1;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.achievements-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  min-width: 250px;
+  flex: 1;
+}
+
+.achievement-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #fff3cd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: #ffc107;
+}
+
+.achievement-info {
+  flex: 1;
+}
+
+.achievement-title {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #343a40;
+}
+
+.achievement-date {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+.recommendation-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #cce5ff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.2rem;
+  color: #007bff;
+}
+
+.recommendation-content {
+  flex: 1;
+}
+
+.recommendation-title {
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #343a40;
+}
+
+.recommendation-description {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.progress-report.error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 20px;
+}
+
+.alert {
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  max-width: 600px;
+  width: 100%;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+/* Button styles */
+.btn {
+  display: inline-block;
+  font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  border: 1px solid transparent;
+  padding: 0.375rem 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  border-radius: 0.25rem;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  color: #fff;
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+.btn-primary:hover {
+  color: #fff;
+  background-color: #0069d9;
+  border-color: #0062cc;
+}
+
+.btn-primary:disabled {
+  color: #fff;
+  background-color: #007bff;
+  border-color: #007bff;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 992px) {
+  .summary-stats {
+    flex-wrap: wrap;
+  }
+  
+  .stat-card {
+    min-width: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 768px) {
+  .report-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .header-right {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+  
+  .date-range-selector {
+    width: 100%;
+  }
+  
+  .range-btn {
+    flex: 1;
+    text-align: center;
+  }
+  
+  .header-right .btn {
+    width: 100%;
+  }
+  
+  .stat-card {
+    min-width: 100%;
+  }
+  
+  .table-header,
+  .table-row {
+    flex-direction: column;
+  }
+  
+  .table-cell {
+    width: 100%;
+    padding: 10px 15px;
+  }
+  
+  .table-header {
+    display: none;
+  }
+  
+  .course-name::before {
+    content: "Course: ";
+    font-weight: normal;
+    color: #6c757d;
+  }
+  
+  .progress::before {
+    content: "Progress: ";
+    color: #6c757d;
+  }
+  
+  .status::before {
+    content: "Status: ";
+    color: #6c757d;
+  }
+  
+  .last-activity::before {
+    content: "Last Activity: ";
+    color: #6c757d;
+  }
+}

@@ -1,0 +1,383 @@
+.video-migration-assistant {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+  margin-bottom: 30px;
+  max-width: 800px;
+  width: 100%;
+}
+
+/* Header Styles */
+.migration-header {
+  margin-bottom: 25px;
+}
+
+.migration-header h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.migration-description {
+  color: #7f8c8d;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.migration-description.error {
+  color: #e74c3c;
+}
+
+/* Summary Styles */
+.migration-summary {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.migration-summary p {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #34495e;
+}
+
+.migration-summary p:last-child {
+  margin-bottom: 0;
+}
+
+.migration-summary p strong {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+/* Analyzing Indicator */
+.analyzing-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(52, 152, 219, 0.3);
+  border-radius: 50%;
+  border-top-color: #3498db;
+  animation: spin 1s ease-in-out infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.analyzing-indicator p {
+  font-size: 16px;
+  color: #34495e;
+}
+
+/* Progress Bar */
+.migration-progress {
+  margin-bottom: 25px;
+}
+
+.progress-bar {
+  height: 12px;
+  background-color: #ecf0f1;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: #3498db;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  text-align: center;
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+/* Migration Stats */
+.migration-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat {
+  background-color: #f8f9fa;
+  padding: 12px 15px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+.stat-value {
+  font-size: 15px;
+  font-weight: 600;
+  color: #34495e;
+}
+
+/* Summary Stats */
+.migration-summary {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.summary-stat {
+  text-align: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  flex: 1;
+  margin-right: 15px;
+}
+
+.summary-stat:last-child {
+  margin-right: 0;
+}
+
+.summary-stat .stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.summary-stat .stat-label {
+  font-size: 14px;
+  color: #7f8c8d;
+}
+
+.summary-stat.success .stat-value {
+  color: #2ecc71;
+}
+
+.summary-stat.failed .stat-value {
+  color: #e74c3c;
+}
+
+.summary-stat.skipped .stat-value {
+  color: #f39c12;
+}
+
+/* Video List */
+.video-list {
+  margin-bottom: 25px;
+}
+
+.video-list h4 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #2c3e50;
+}
+
+.video-items {
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid #ecf0f1;
+  border-radius: 6px;
+}
+
+.video-item {
+  padding: 15px;
+  border-bottom: 1px solid #ecf0f1;
+  display: flex;
+  flex-direction: column;
+}
+
+.video-item:last-child {
+  border-bottom: none;
+}
+
+.video-item.success {
+  border-left: 4px solid #2ecc71;
+}
+
+.video-item.failed {
+  border-left: 4px solid #e74c3c;
+}
+
+.video-item.incompatible {
+  border-left: 4px solid #f39c12;
+  background-color: #fef9e7;
+}
+
+.video-item.migrating {
+  border-left: 4px solid #3498db;
+}
+
+.video-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #2c3e50;
+}
+
+.video-status {
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.video-item.success .video-status {
+  color: #2ecc71;
+}
+
+.video-item.failed .video-status {
+  color: #e74c3c;
+}
+
+.video-item.incompatible .video-status {
+  color: #f39c12;
+}
+
+.video-message {
+  font-size: 13px;
+  color: #7f8c8d;
+  margin-bottom: 8px;
+}
+
+.video-url {
+  font-size: 14px;
+}
+
+.video-url a {
+  color: #3498db;
+  text-decoration: none;
+}
+
+.video-url a:hover {
+  text-decoration: underline;
+}
+
+/* Video Progress */
+.video-progress {
+  display: flex;
+  align-items: center;
+}
+
+.video-progress-bar {
+  flex: 1;
+  height: 8px;
+  background-color: #ecf0f1;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-right: 10px;
+}
+
+.video-progress-fill {
+  height: 100%;
+  background-color: #3498db;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.video-progress span {
+  font-size: 12px;
+  color: #7f8c8d;
+  min-width: 35px;
+  text-align: right;
+}
+
+/* Error Message */
+.error-message {
+  background-color: #fdedec;
+  color: #e74c3c;
+  padding: 15px;
+  border-radius: 6px;
+  margin-bottom: 25px;
+  font-size: 15px;
+}
+
+/* Action Buttons */
+.migration-actions {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.migration-actions button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.analyze-button, .start-button, .done-button {
+  background-color: #3498db;
+  color: white;
+}
+
+.analyze-button:hover, .start-button:hover, .done-button:hover {
+  background-color: #2980b9;
+}
+
+.retry-button {
+  background-color: #f39c12;
+  color: white;
+}
+
+.retry-button:hover {
+  background-color: #e67e22;
+}
+
+.cancel-button {
+  background-color: #ecf0f1;
+  color: #7f8c8d;
+}
+
+.cancel-button:hover {
+  background-color: #bdc3c7;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .migration-stats {
+    grid-template-columns: 1fr;
+  }
+  
+  .migration-summary {
+    flex-direction: column;
+  }
+  
+  .summary-stat {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  
+  .summary-stat:last-child {
+    margin-bottom: 0;
+  }
+  
+  .migration-actions {
+    flex-direction: column;
+  }
+  
+  .migration-actions button {
+    width: 100%;
+  }
+}

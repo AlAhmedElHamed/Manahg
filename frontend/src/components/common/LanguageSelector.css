@@ -1,0 +1,128 @@
+/* Language Selector Component Styles */
+
+.language-selector {
+  display: inline-flex;
+  align-items: center;
+  font-family: inherit;
+}
+
+/* Dropdown variant */
+.language-selector--dropdown {
+  position: relative;
+}
+
+.language-selector__dropdown {
+  padding: 0.5rem 2rem 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 1em;
+}
+
+/* Buttons variant */
+.language-selector--buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.language-selector__button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.language-selector__button:hover {
+  background-color: #f5f5f5;
+}
+
+.language-selector__button--active {
+  background-color: #f0f7ff;
+  border-color: #90caf9;
+  font-weight: 500;
+}
+
+/* Minimal variant */
+.language-selector--minimal {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.language-selector__button-minimal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid #e0e0e0;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.language-selector__button-minimal:hover {
+  background-color: #f5f5f5;
+}
+
+.language-selector__button-minimal--active {
+  background-color: #f0f7ff;
+  border-color: #90caf9;
+}
+
+/* Size variants */
+.language-selector--small .language-selector__dropdown,
+.language-selector--small .language-selector__button {
+  font-size: 0.75rem;
+  padding: 0.25rem 1.5rem 0.25rem 0.5rem;
+}
+
+.language-selector--small .language-selector__button-minimal {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.language-selector--large .language-selector__dropdown,
+.language-selector--large .language-selector__button {
+  font-size: 1rem;
+  padding: 0.75rem 2.5rem 0.75rem 1.5rem;
+}
+
+.language-selector--large .language-selector__button-minimal {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+/* RTL Support */
+[dir="rtl"] .language-selector__dropdown {
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  background-position: left 0.5rem center;
+}
+
+[dir="rtl"] .language-selector--small .language-selector__dropdown {
+  padding: 0.25rem 0.5rem 0.25rem 1.5rem;
+}
+
+[dir="rtl"] .language-selector--large .language-selector__dropdown {
+  padding: 0.75rem 1.5rem 0.75rem 2.5rem;
+}
+
+/* Flag and name styling */
+.language-selector__flag {
+  font-size: 1.2em;
+}
+
+.language-selector__name {
+  white-space: nowrap;
+}

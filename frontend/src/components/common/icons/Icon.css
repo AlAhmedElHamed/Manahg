@@ -1,0 +1,283 @@
+/* Icon base styles */
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-family: 'Font Awesome 5 Free', sans-serif; /* Assuming Font Awesome is used */
+  font-weight: 900; /* For solid icons */
+}
+
+/* Icon sizes */
+.icon-sm {
+  font-size: 14px;
+  width: 16px;
+  height: 16px;
+}
+
+.icon-md {
+  font-size: 18px;
+  width: 20px;
+  height: 20px;
+}
+
+.icon-lg {
+  font-size: 24px;
+  width: 28px;
+  height: 28px;
+}
+
+.icon-xl {
+  font-size: 32px;
+  width: 36px;
+  height: 36px;
+}
+
+/* Icon colors */
+.icon-color-primary {
+  color: var(--primary-color, #2563eb);
+}
+
+.icon-color-secondary {
+  color: var(--secondary-color, #6b7280);
+}
+
+.icon-color-success {
+  color: var(--success-color, #10b981);
+}
+
+.icon-color-danger {
+  color: var(--danger-color, #ef4444);
+}
+
+.icon-color-warning {
+  color: var(--warning-color, #f59e0b);
+}
+
+.icon-color-info {
+  color: var(--info-color, #3b82f6);
+}
+
+.icon-color-light {
+  color: var(--light-color, #f3f4f6);
+}
+
+.icon-color-dark {
+  color: var(--dark-color, #1f2937);
+}
+
+.icon-color-white {
+  color: #ffffff;
+}
+
+/* Clickable icon styles */
+.icon-clickable {
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.icon-clickable:hover {
+  opacity: 0.8;
+}
+
+.icon-clickable:focus {
+  outline: 2px solid var(--primary-color, #2563eb);
+  outline-offset: 2px;
+}
+
+/* Individual icon definitions using content property */
+.icon-user::before {
+  content: "\f007"; /* Font Awesome user icon */
+}
+
+.icon-lock::before {
+  content: "\f023"; /* Font Awesome lock icon */
+}
+
+.icon-envelope::before {
+  content: "\f0e0"; /* Font Awesome envelope icon */
+}
+
+.icon-google::before {
+  content: "\f1a0"; /* Font Awesome google icon */
+}
+
+.icon-facebook::before {
+  content: "\f39e"; /* Font Awesome facebook icon */
+}
+
+.icon-twitter::before {
+  content: "\f099"; /* Font Awesome twitter icon */
+}
+
+.icon-home::before {
+  content: "\f015"; /* Font Awesome home icon */
+}
+
+.icon-dashboard::before {
+  content: "\f3fd"; /* Font Awesome dashboard icon */
+}
+
+.icon-settings::before {
+  content: "\f013"; /* Font Awesome settings icon */
+}
+
+.icon-logout::before {
+  content: "\f2f5"; /* Font Awesome sign-out icon */
+}
+
+.icon-plus::before {
+  content: "\f067"; /* Font Awesome plus icon */
+}
+
+.icon-minus::before {
+  content: "\f068"; /* Font Awesome minus icon */
+}
+
+.icon-check::before {
+  content: "\f00c"; /* Font Awesome check icon */
+}
+
+.icon-times::before {
+  content: "\f00d"; /* Font Awesome times icon */
+}
+
+.icon-search::before {
+  content: "\f002"; /* Font Awesome search icon */
+}
+
+.icon-bell::before {
+  content: "\f0f3"; /* Font Awesome bell icon */
+}
+
+.icon-info-circle::before {
+  content: "\f05a"; /* Font Awesome info-circle icon */
+}
+
+.icon-question-circle::before {
+  content: "\f059"; /* Font Awesome question-circle icon */
+}
+
+.icon-exclamation-circle::before {
+  content: "\f06a"; /* Font Awesome exclamation-circle icon */
+}
+
+.icon-chevron-down::before {
+  content: "\f078"; /* Font Awesome chevron-down icon */
+}
+
+.icon-chevron-up::before {
+  content: "\f077"; /* Font Awesome chevron-up icon */
+}
+
+.icon-chevron-left::before {
+  content: "\f053"; /* Font Awesome chevron-left icon */
+}
+
+.icon-chevron-right::before {
+  content: "\f054"; /* Font Awesome chevron-right icon */
+}
+
+.icon-arrow-left::before {
+  content: "\f060"; /* Font Awesome arrow-left icon */
+}
+
+.icon-arrow-right::before {
+  content: "\f061"; /* Font Awesome arrow-right icon */
+}
+
+.icon-arrow-up::before {
+  content: "\f062"; /* Font Awesome arrow-up icon */
+}
+
+.icon-arrow-down::before {
+  content: "\f063"; /* Font Awesome arrow-down icon */
+}
+
+.icon-cog::before {
+  content: "\f013"; /* Font Awesome cog icon */
+}
+
+.icon-trash::before {
+  content: "\f1f8"; /* Font Awesome trash icon */
+}
+
+.icon-edit::before {
+  content: "\f044"; /* Font Awesome edit icon */
+}
+
+.icon-save::before {
+  content: "\f0c7"; /* Font Awesome save icon */
+}
+
+.icon-download::before {
+  content: "\f019"; /* Font Awesome download icon */
+}
+
+.icon-upload::before {
+  content: "\f093"; /* Font Awesome upload icon */
+}
+
+.icon-calendar::before {
+  content: "\f133"; /* Font Awesome calendar icon */
+}
+
+.icon-clock::before {
+  content: "\f017"; /* Font Awesome clock icon */
+}
+
+.icon-globe::before {
+  content: "\f0ac"; /* Font Awesome globe icon */
+}
+
+.icon-language::before {
+  content: "\f1ab"; /* Font Awesome language icon */
+}
+
+.icon-chart::before {
+  content: "\f080"; /* Font Awesome chart icon */
+}
+
+.icon-funnel::before {
+  content: "\f0b0"; /* Font Awesome funnel/filter icon */
+}
+
+.icon-course::before {
+  content: "\f19d"; /* Font Awesome graduation-cap icon */
+}
+
+.icon-dollar::before {
+  content: "\f155"; /* Font Awesome dollar icon */
+}
+
+.icon-credit-card::before {
+  content: "\f09d"; /* Font Awesome credit-card icon */
+}
+
+.icon-eye::before {
+  content: "\f06e"; /* Font Awesome eye icon */
+}
+
+.icon-eye-slash::before {
+  content: "\f070"; /* Font Awesome eye-slash icon */
+}
+
+.icon-copy::before {
+  content: "\f0c5"; /* Font Awesome copy icon */
+}
+
+.icon-link::before {
+  content: "\f0c1"; /* Font Awesome link icon */
+}
+
+.icon-external-link::before {
+  content: "\f35d"; /* Font Awesome external-link icon */
+}
+
+.icon-moon::before {
+  content: "\f186"; /* Font Awesome moon icon */
+}
+
+.icon-sun::before {
+  content: "\f185"; /* Font Awesome sun icon */
+}

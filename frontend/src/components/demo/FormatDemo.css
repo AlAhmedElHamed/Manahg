@@ -1,0 +1,212 @@
+.format-demo {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.demo-header {
+  margin-bottom: 30px;
+}
+
+.demo-header h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.demo-description {
+  color: #666;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.demo-info {
+  background-color: #f8f9fa;
+  padding: 10px 15px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.info-label {
+  font-weight: 500;
+  color: #666;
+}
+
+.info-value {
+  font-weight: 500;
+  color: #333;
+}
+
+.demo-section {
+  margin-bottom: 40px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  padding: 25px;
+}
+
+.demo-section h3 {
+  font-size: 1.4rem;
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #eee;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.demo-table th {
+  background-color: #f8f9fa;
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 500;
+  color: #495057;
+  border-bottom: 2px solid #dee2e6;
+}
+
+.demo-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+  color: #333;
+}
+
+.demo-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.demo-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.price-value {
+  font-weight: 500;
+  color: #28a745;
+}
+
+.purchase-amount {
+  font-weight: 500;
+  color: #28a745;
+}
+
+.refund-amount {
+  font-weight: 500;
+  color: #dc3545;
+}
+
+.refund-row {
+  background-color: #fff9f9;
+}
+
+.transaction-type {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.transaction-type.purchase {
+  background-color: #e8f5e9;
+  color: #1b5e20;
+}
+
+.transaction-type.refund {
+  background-color: #ffebee;
+  color: #b71c1c;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-title {
+  font-size: 0.9rem;
+  color: #666;
+  font-weight: 500;
+}
+
+.card-value {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.revenue-value {
+  color: #28a745;
+}
+
+.average-value {
+  color: #007bff;
+}
+
+.orders-value {
+  color: #6610f2;
+}
+
+.refund-rate-value {
+  color: #dc3545;
+}
+
+.demo-note {
+  display: flex;
+  gap: 15px;
+  background-color: #e8f4fd;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #007bff;
+}
+
+.note-icon {
+  font-size: 1.5rem;
+  color: #007bff;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 3px;
+}
+
+.note-content p {
+  color: #333;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* RTL Support */
+[dir="rtl"] .demo-table th,
+[dir="rtl"] .demo-table td {
+  text-align: right;
+}
+
+[dir="rtl"] .demo-note {
+  border-left: none;
+  border-right: 4px solid #007bff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .summary-cards {
+    grid-template-columns: 1fr;
+  }
+}

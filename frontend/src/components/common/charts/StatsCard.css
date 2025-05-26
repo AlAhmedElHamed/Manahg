@@ -1,0 +1,128 @@
+.stats-card {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Stats Card Header */
+.stats-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.stats-card-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+.stats-card-icon {
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+/* Stats Card Value */
+.stats-card-value {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+/* Stats Card Trend */
+.stats-card-trend {
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  margin-bottom: 12px;
+}
+
+.trend-icon {
+  margin-right: 4px;
+  font-weight: bold;
+}
+
+.trend-percentage {
+  margin-right: 4px;
+  font-weight: 500;
+}
+
+.trend-timeframe {
+  color: var(--secondary);
+  font-size: 0.75rem;
+}
+
+/* Trend Colors */
+.trend-up {
+  color: var(--success);
+}
+
+.trend-down {
+  color: var(--danger);
+}
+
+.trend-neutral {
+  color: var(--secondary);
+}
+
+/* Stats Card Chart */
+.stats-card-chart {
+  margin-top: auto;
+  height: 60px;
+}
+
+/* Stats Card Variants */
+.stats-card-default {
+  border-top: 3px solid var(--primary);
+}
+
+.stats-card-success {
+  border-top: 3px solid var(--success);
+}
+
+.stats-card-danger {
+  border-top: 3px solid var(--danger);
+}
+
+.stats-card-warning {
+  border-top: 3px solid var(--warning);
+}
+
+.stats-card-info {
+  border-top: 3px solid var(--info);
+}
+
+/* RTL Support */
+[dir="rtl"] .trend-icon {
+  margin-right: 0;
+  margin-left: 4px;
+}
+
+[dir="rtl"] .trend-percentage {
+  margin-right: 0;
+  margin-left: 4px;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .stats-card {
+  background-color: var(--dark);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .stats-card-title {
+  color: var(--light-dark);
+}
+
+[data-theme="dark"] .stats-card-value {
+  color: var(--light);
+}
+
+[data-theme="dark"] .trend-timeframe {
+  color: var(--light-dark);
+}

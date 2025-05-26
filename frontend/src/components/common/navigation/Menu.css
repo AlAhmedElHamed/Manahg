@@ -1,0 +1,206 @@
+/* Menu Container */
+.menu-container {
+  width: 100%;
+}
+
+/* Menu List */
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* Menu Item */
+.menu-item {
+  position: relative;
+}
+
+/* Menu Link */
+.menu-link,
+.menu-item-content {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: var(--text-primary, #1f2937);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.menu-link:hover,
+.menu-item-content:hover {
+  background-color: var(--background-hover, #f3f4f6);
+}
+
+.menu-link:focus,
+.menu-item-content:focus {
+  outline: none;
+  background-color: var(--background-hover, #f3f4f6);
+}
+
+/* Active Menu Item */
+.menu-item.active > .menu-link,
+.menu-item.active > .menu-item-content {
+  background-color: rgba(37, 99, 235, 0.1);
+  color: var(--primary-color, #2563eb);
+  font-weight: 500;
+}
+
+/* Disabled Menu Item */
+.menu-item.disabled > .menu-link,
+.menu-item.disabled > .menu-item-content {
+  color: var(--text-disabled, #9ca3af);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Menu Icon */
+.menu-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.75rem;
+  color: inherit;
+}
+
+/* Menu Badge */
+.menu-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: white;
+  background-color: var(--primary-color, #2563eb);
+  border-radius: 9999px;
+}
+
+/* Menu Expand Button */
+.menu-expand-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  color: inherit;
+  padding: 0.25rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.menu-expand-button:focus {
+  outline: none;
+}
+
+.menu-item.expanded > .menu-link .menu-expand-button,
+.menu-item.expanded > .menu-item-content .menu-expand-button {
+  transform: rotate(0deg);
+}
+
+/* Submenu */
+.menu-submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.3s ease;
+}
+
+.menu-submenu.expanded {
+  max-height: 1000px; /* Arbitrary large value */
+}
+
+/* Menu Variants */
+/* Vertical Menu */
+.menu-vertical .menu-item {
+  border-left: 2px solid transparent;
+}
+
+.menu-vertical .menu-item.active {
+  border-left-color: var(--primary-color, #2563eb);
+}
+
+.menu-vertical .menu-level-1 > .menu-link,
+.menu-vertical .menu-level-1 > .menu-item-content {
+  padding-left: 2.5rem;
+}
+
+.menu-vertical .menu-level-2 > .menu-link,
+.menu-vertical .menu-level-2 > .menu-item-content {
+  padding-left: 4rem;
+}
+
+.menu-vertical .menu-level-3 > .menu-link,
+.menu-vertical .menu-level-3 > .menu-item-content {
+  padding-left: 5.5rem;
+}
+
+/* Horizontal Menu */
+.menu-horizontal {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.menu-horizontal > .menu-item {
+  position: relative;
+}
+
+.menu-horizontal > .menu-item > .menu-submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 12rem;
+  background-color: white;
+  border: 1px solid var(--border-color, #e0e0e0);
+  border-radius: 0.25rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  z-index: 1000;
+}
+
+.menu-horizontal > .menu-item > .menu-submenu .menu-submenu {
+  position: absolute;
+  top: 0;
+  left: 100%;
+}
+
+/* Menu Sizes */
+.menu-sm .menu-link,
+.menu-sm .menu-item-content {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.75rem;
+}
+
+.menu-sm .menu-icon {
+  margin-right: 0.5rem;
+}
+
+.menu-lg .menu-link,
+.menu-lg .menu-item-content {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+}
+
+.menu-lg .menu-icon {
+  margin-right: 1rem;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .menu-horizontal {
+    flex-direction: column;
+  }
+  
+  .menu-horizontal > .menu-item > .menu-submenu {
+    position: static;
+    box-shadow: none;
+    border: none;
+    border-left: 2px solid var(--border-color, #e0e0e0);
+    margin-left: 1rem;
+  }
+}

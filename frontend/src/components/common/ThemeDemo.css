@@ -1,0 +1,368 @@
+/* ThemeDemo Component Styles */
+
+.theme-demo {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.theme-demo h1 {
+  margin-bottom: 2rem;
+  color: var(--color-heading);
+  border-bottom: 2px solid var(--color-border);
+  padding-bottom: 0.75rem;
+}
+
+/* Demo Sections */
+.demo-section {
+  margin-bottom: 3rem;
+  background-color: var(--color-surface);
+  border-radius: 8px;
+  box-shadow: var(--shadow-sm);
+  padding: 1.5rem;
+}
+
+.demo-section h2 {
+  color: var(--color-heading);
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.demo-section p {
+  color: var(--color-text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.demo-section h3 {
+  color: var(--color-text);
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Theme Controls */
+.theme-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.theme-control-item {
+  flex: 1;
+  min-width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Color Palette */
+.color-palette {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.color-category {
+  margin-bottom: 1rem;
+}
+
+.color-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.color-swatch {
+  width: 120px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.swatch-color {
+  height: 80px;
+}
+
+.swatch-label {
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  text-align: center;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Base Colors */
+.color-swatch.background .swatch-color {
+  background-color: var(--color-background);
+}
+
+.color-swatch.background-alt .swatch-color {
+  background-color: var(--color-background-alt);
+}
+
+.color-swatch.surface .swatch-color {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.color-swatch.border .swatch-color {
+  background-color: var(--color-border);
+}
+
+/* Text Colors */
+.color-swatch.text .swatch-color {
+  background-color: var(--color-text);
+}
+
+.color-swatch.text-secondary .swatch-color {
+  background-color: var(--color-text-secondary);
+}
+
+.color-swatch.text-tertiary .swatch-color {
+  background-color: var(--color-text-tertiary);
+}
+
+.color-swatch.text-disabled .swatch-color {
+  background-color: var(--color-text-disabled);
+}
+
+/* Brand Colors */
+.color-swatch.primary .swatch-color {
+  background-color: var(--color-primary);
+}
+
+.color-swatch.secondary .swatch-color {
+  background-color: var(--color-secondary);
+}
+
+.color-swatch.success .swatch-color {
+  background-color: var(--color-success);
+}
+
+.color-swatch.danger .swatch-color {
+  background-color: var(--color-danger);
+}
+
+.color-swatch.warning .swatch-color {
+  background-color: var(--color-warning);
+}
+
+.color-swatch.info .swatch-color {
+  background-color: var(--color-info);
+}
+
+/* Component Examples */
+.component-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.component-category {
+  margin-bottom: 1rem;
+}
+
+.component-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* Demo Buttons */
+.demo-button {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.demo-button.primary {
+  background-color: var(--color-primary);
+  color: var(--color-primary-contrast);
+}
+
+.demo-button.primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.demo-button.secondary {
+  background-color: var(--color-secondary);
+  color: var(--color-secondary-contrast);
+}
+
+.demo-button.secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.demo-button.outline {
+  background-color: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.demo-button.outline:hover {
+  background-color: var(--color-background-hover);
+}
+
+.demo-button.text {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.demo-button.text:hover {
+  background-color: var(--color-background-hover);
+}
+
+/* Form Controls */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 200px;
+}
+
+.form-group label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.form-group input[type="text"],
+.form-group select {
+  padding: 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+.form-group input[type="text"]:focus,
+.form-group select:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.form-group.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Cards */
+.demo-card {
+  width: 250px;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  overflow: hidden;
+}
+
+.demo-card.elevated {
+  box-shadow: var(--shadow-md);
+  border: none;
+}
+
+.demo-card-header {
+  padding: 1rem;
+  font-weight: 600;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.demo-card-body {
+  padding: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.demo-card-footer {
+  padding: 1rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Contrast Examples */
+.contrast-examples {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.contrast-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.contrast-item {
+  flex: 1;
+  min-width: 250px;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.contrast-item.inverted {
+  background-color: var(--color-text);
+  color: var(--color-background);
+}
+
+.normal-text {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: inherit;
+}
+
+.small-text {
+  font-size: 0.75rem;
+  color: inherit;
+  opacity: 0.8;
+}
+
+.contrast-item.inverted .demo-button.primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+.demo-link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.demo-link:hover {
+  text-decoration: underline;
+}
+
+.contrast-item.inverted .demo-link {
+  color: var(--color-primary-light);
+}
+
+/* RTL Support */
+[dir="rtl"] .demo-card-footer {
+  justify-content: flex-start;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .theme-demo {
+    padding: 1rem;
+  }
+  
+  .theme-controls,
+  .color-swatches,
+  .component-row,
+  .contrast-row {
+    flex-direction: column;
+  }
+  
+  .color-swatch {
+    width: 100%;
+  }
+}

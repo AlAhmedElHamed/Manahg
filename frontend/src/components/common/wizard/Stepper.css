@@ -1,0 +1,255 @@
+.stepper {
+  display: flex;
+  padding: 24px 0;
+}
+
+/* Horizontal Stepper */
+.stepper-horizontal {
+  flex-direction: row;
+  align-items: center;
+}
+
+/* Vertical Stepper */
+.stepper-vertical {
+  flex-direction: column;
+}
+
+/* Alternative Label (labels below icons) */
+.stepper-alternative-label {
+  align-items: flex-start;
+}
+
+.stepper-alternative-label .step {
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepper-alternative-label .step-header {
+  flex-direction: column;
+  align-items: center;
+}
+
+.stepper-alternative-label .step-label-container {
+  margin-top: 8px;
+  margin-left: 0;
+  text-align: center;
+}
+
+/* Step */
+.step {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.stepper-horizontal .step {
+  flex-direction: row;
+}
+
+.stepper-vertical .step {
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 72px;
+}
+
+/* Step Header */
+.step-header {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.step-header:focus {
+  outline: none;
+}
+
+.step-header:focus .step-icon,
+.step-header:focus .step-dot {
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), 0.25);
+}
+
+/* Step Icon */
+.step-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--light);
+  border: 2px solid var(--secondary);
+  color: var(--secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  z-index: 1;
+}
+
+.step-icon.step-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.step-icon.step-completed {
+  background-color: var(--success);
+  border-color: var(--success);
+  color: white;
+}
+
+/* Step Dot (for dot variant) */
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--light);
+  border: 2px solid var(--secondary);
+  transition: all 0.2s ease-in-out;
+  z-index: 1;
+}
+
+.step-dot.step-active {
+  background-color: var(--primary);
+  border-color: var(--primary);
+}
+
+.step-dot.step-completed {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+/* Step Label Container */
+.step-label-container {
+  margin-left: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.stepper-vertical .step-label-container {
+  margin-left: 8px;
+}
+
+/* Step Label */
+.step-label {
+  font-weight: 500;
+  color: var(--dark);
+}
+
+.step-active .step-label {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Step Description */
+.step-description {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  margin-top: 2px;
+}
+
+/* Step Connector */
+.step-connector {
+  flex: 1;
+  z-index: 0;
+}
+
+.stepper-horizontal .step-connector {
+  height: 1px;
+  background-color: var(--secondary);
+  margin: 0 8px;
+}
+
+.stepper-vertical .step-connector {
+  width: 1px;
+  background-color: var(--secondary);
+  margin: 8px 0;
+  height: 100%;
+  position: absolute;
+  left: 12px;
+  top: 24px;
+  bottom: 0;
+}
+
+.step-connector-completed {
+  background-color: var(--success);
+}
+
+/* RTL Support */
+[dir="rtl"] .step-label-container {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+[dir="rtl"] .stepper-vertical .step-connector {
+  left: auto;
+  right: 12px;
+}
+
+/* Dark Mode Support */
+[data-theme="dark"] .step-icon {
+  background-color: var(--dark);
+  border-color: var(--light);
+  color: var(--light);
+}
+
+[data-theme="dark"] .step-dot {
+  background-color: var(--dark);
+  border-color: var(--light);
+}
+
+[data-theme="dark"] .step-label {
+  color: var(--light);
+}
+
+[data-theme="dark"] .step-description {
+  color: var(--light-dark);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 640px) {
+  .stepper-horizontal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .stepper-horizontal .step {
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  
+  .stepper-horizontal .step-connector {
+    width: 1px;
+    height: 16px;
+    margin: 8px 0;
+    position: absolute;
+    left: 12px;
+    top: 24px;
+  }
+  
+  .stepper-alternative-label {
+    align-items: flex-start;
+  }
+  
+  .stepper-alternative-label .step {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .stepper-alternative-label .step-header {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .stepper-alternative-label .step-label-container {
+    margin-top: 0;
+    margin-left: 8px;
+    text-align: left;
+  }
+  
+  [dir="rtl"] .stepper-alternative-label .step-label-container {
+    margin-left: 0;
+    margin-right: 8px;
+    text-align: right;
+  }
+}

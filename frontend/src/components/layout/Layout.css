@@ -1,0 +1,47 @@
+/* Layout Styles */
+.layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.layout-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 250px;
+  transition: margin-left 0.3s ease;
+  overflow-x: hidden;
+}
+
+.layout.sidebar-closed .layout-content {
+  margin-left: 0;
+}
+
+.main-content {
+  flex: 1;
+  background-color: #f9fafb;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .layout-content {
+    margin-left: 250px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .layout-content {
+    margin-left: 0;
+  }
+  
+  .layout.sidebar-open .layout-content {
+    margin-left: 0;
+  }
+  
+  .main-content {
+    padding: 16px;
+  }
+}

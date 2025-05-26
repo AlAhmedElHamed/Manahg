@@ -1,0 +1,175 @@
+.forum-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.forum-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.forum-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.forum-header p {
+  font-size: 1.1rem;
+  color: #666;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.forum-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.search-and-filter {
+  display: flex;
+  gap: 15px;
+  flex: 1;
+  max-width: 700px;
+}
+
+.category-filter {
+  min-width: 200px;
+}
+
+.forums-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.forum-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.forum-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.forum-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 10px;
+}
+
+.forum-card .card-title {
+  margin-bottom: 0;
+  font-size: 1.25rem;
+}
+
+.forum-card .card-title a {
+  color: #0056b3;
+  text-decoration: none;
+}
+
+.forum-card .card-title a:hover {
+  text-decoration: underline;
+}
+
+.popular-badge {
+  margin-left: 10px;
+  font-size: 0.7rem;
+  padding: 0.25em 0.5em;
+  vertical-align: middle;
+}
+
+.forum-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-icon {
+  color: #0056b3;
+}
+
+.category-badge {
+  font-size: 0.8rem;
+  font-weight: normal;
+  text-transform: capitalize;
+}
+
+.no-forums {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px 0;
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* RTL Support */
+[dir="rtl"] .popular-badge {
+  margin-left: 0;
+  margin-right: 10px;
+}
+
+[dir="rtl"] .stat {
+  flex-direction: row-reverse;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .forum-actions {
+    flex-direction: column;
+  }
+  
+  .search-and-filter {
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+  }
+  
+  .forums-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .forum-header h2 {
+    color: #e1e1e1;
+  }
+  
+  .forum-header p {
+    color: #b0b0b0;
+  }
+  
+  .forum-card {
+    background-color: #2d2d2d;
+    border-color: #444;
+  }
+  
+  .forum-card .card-title a {
+    color: #66b0ff;
+  }
+  
+  .forum-stats {
+    color: #b0b0b0;
+  }
+  
+  .no-forums {
+    color: #b0b0b0;
+  }
+}

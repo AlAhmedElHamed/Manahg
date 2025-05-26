@@ -1,0 +1,291 @@
+.property-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.panel-header {
+  padding: 15px;
+  border-bottom: 1px solid #e9ecef;
+  background-color: #fff;
+}
+
+.panel-header h3 {
+  margin: 0 0 5px 0;
+  font-size: 1.1rem;
+  color: #343a40;
+}
+
+.panel-header p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.panel-tabs {
+  display: flex;
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.tab-btn {
+  padding: 10px 15px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9rem;
+  color: #6c757d;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  text-align: center;
+}
+
+.tab-btn:hover {
+  color: #343a40;
+  background-color: #f8f9fa;
+}
+
+.tab-btn.active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+  font-weight: 500;
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+.empty-panel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.no-selection {
+  text-align: center;
+  color: #6c757d;
+}
+
+.no-selection i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.no-selection p {
+  margin: 0;
+}
+
+.property-group {
+  margin-bottom: 15px;
+}
+
+.property-group:last-child {
+  margin-bottom: 0;
+}
+
+.property-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: 500;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+.property-input {
+  display: block;
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #495057;
+  background-color: #fff;
+  background-clip: padding-box;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.property-input:focus {
+  color: #495057;
+  background-color: #fff;
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+.color-picker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.color-input {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+}
+
+.input-with-unit .property-input {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.unit {
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  color: #495057;
+  background-color: #e9ecef;
+  border: 1px solid #ced4da;
+  border-left: none;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.button-group {
+  display: flex;
+  gap: 5px;
+}
+
+.style-btn {
+  flex: 1;
+  padding: 8px;
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #6c757d;
+  transition: all 0.2s ease;
+}
+
+.style-btn:hover {
+  background-color: #f8f9fa;
+}
+
+.style-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.border-controls, .padding-controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.position-controls, .size-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.position-input, .size-input {
+  flex: 1;
+}
+
+.position-input label, .size-input label {
+  font-size: 0.8rem;
+  margin-bottom: 3px;
+}
+
+.group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.add-field-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-field-btn:hover {
+  background-color: #218838;
+}
+
+.form-field-item {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.field-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background-color: #e9ecef;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.remove-field-btn {
+  background: none;
+  border: none;
+  color: #dc3545;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.field-properties {
+  padding: 10px;
+}
+
+.field-property {
+  margin-bottom: 10px;
+}
+
+.field-property:last-child {
+  margin-bottom: 0;
+}
+
+.field-property label {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 992px) {
+  .panel-content {
+    padding: 10px;
+  }
+  
+  .position-controls, .size-controls {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

@@ -1,0 +1,137 @@
+.settings-page {
+  padding: 30px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.settings-container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 30px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.settings-sidebar {
+  background-color: #f8f9fa;
+  padding: 30px 0;
+  border-right: 1px solid #e9ecef;
+  height: 100%;
+}
+
+.settings-title {
+  padding: 0 25px;
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+  color: #343a40;
+}
+
+.settings-tabs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.settings-tab {
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #495057;
+  font-weight: 500;
+  border-left: 3px solid transparent;
+}
+
+.settings-tab:hover {
+  background-color: #e9ecef;
+  color: #212529;
+}
+
+.settings-tab.active {
+  background-color: #e9ecef;
+  color: #007bff;
+  border-left-color: #007bff;
+}
+
+.settings-content-container {
+  padding: 30px;
+  min-height: 600px;
+}
+
+.tab-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  color: #6c757d;
+  font-size: 1.1rem;
+  text-align: center;
+  padding: 20px;
+}
+
+/* RTL Support */
+[dir="rtl"] .settings-sidebar {
+  border-right: none;
+  border-left: 1px solid #e9ecef;
+}
+
+[dir="rtl"] .settings-tab {
+  border-left: none;
+  border-right: 3px solid transparent;
+}
+
+[dir="rtl"] .settings-tab.active {
+  border-right-color: #007bff;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .settings-container {
+    grid-template-columns: 1fr;
+  }
+  
+  .settings-sidebar {
+    border-right: none;
+    border-bottom: 1px solid #e9ecef;
+    padding: 20px 0;
+  }
+  
+  .settings-tabs {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 10px;
+  }
+  
+  .settings-tab {
+    padding: 10px 15px;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+  
+  .settings-tab.active {
+    border-left-color: transparent;
+    border-bottom-color: #007bff;
+  }
+  
+  .settings-content-container {
+    padding: 20px;
+  }
+  
+  [dir="rtl"] .settings-sidebar {
+    border-left: none;
+  }
+  
+  [dir="rtl"] .settings-tab {
+    border-right: none;
+    border-bottom: 3px solid transparent;
+  }
+  
+  [dir="rtl"] .settings-tab.active {
+    border-right-color: transparent;
+    border-bottom-color: #007bff;
+  }
+}

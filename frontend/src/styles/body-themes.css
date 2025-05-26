@@ -1,0 +1,27 @@
+/**
+ * Body-specific theme styles
+ * These styles ensure that components that rely on body selectors
+ * will properly reflect the current theme.
+ */
+
+/* Light mode styles */
+body.light-mode {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Dark mode styles */
+body.dark-mode {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+/* Apply transitions for smooth theme switching */
+body {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure all elements inherit the transition */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}

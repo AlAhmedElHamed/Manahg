@@ -1,0 +1,168 @@
+/**
+ * Theme Override CSS
+ * This file contains direct style overrides to ensure theme changes are visible
+ */
+
+/* Force application of theme colors to main elements */
+body {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* Main layout elements */
+.layout {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+.sidebar {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+.layout-content {
+  background-color: var(--color-background) !important;
+  color: var(--color-text) !important;
+}
+
+/* Navigation elements */
+.navbar {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+.sidebar-menu-item a, 
+.sidebar-menu-item button {
+  color: var(--color-text) !important;
+}
+
+.sidebar-menu-item:hover a,
+.sidebar-menu-item:hover button {
+  background-color: var(--color-background-hover) !important;
+}
+
+.sidebar-menu-item.active a,
+.sidebar-menu-item.active button {
+  background-color: var(--color-background-active) !important;
+}
+
+/* Cards and content containers */
+.card {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+.card-header {
+  background-color: var(--color-surface-alt) !important;
+  border-color: var(--color-border) !important;
+}
+
+.card-footer {
+  background-color: var(--color-surface-alt) !important;
+  border-color: var(--color-border) !important;
+}
+
+/* Form elements */
+input, 
+select, 
+textarea {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+  border-color: var(--color-primary) !important;
+}
+
+/* Tables */
+table {
+  background-color: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  border-color: var(--color-border) !important;
+}
+
+th {
+  background-color: var(--color-surface-alt) !important;
+  color: var(--color-text) !important;
+}
+
+tr:nth-child(even) {
+  background-color: var(--color-surface-alt) !important;
+}
+
+/* Buttons that should maintain their colors */
+.btn-primary {
+  background-color: var(--color-primary) !important;
+  color: var(--color-primary-contrast) !important;
+  border-color: var(--color-primary) !important;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover) !important;
+  border-color: var(--color-primary-hover) !important;
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary) !important;
+  color: var(--color-secondary-contrast) !important;
+  border-color: var(--color-secondary) !important;
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-secondary-hover) !important;
+  border-color: var(--color-secondary-hover) !important;
+}
+
+/* Force text colors */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--color-heading) !important;
+}
+
+p, span:not([class*="icon"]), div:not([class*="bg-"]):not([class*="background"]) {
+  color: var(--color-text) !important;
+}
+
+/* More specific text color overrides for dark mode */
+[data-theme="dark"] .sidebar-menu-item a,
+[data-theme="dark"] .sidebar-menu-text,
+[data-theme="dark"] .navbar-item,
+[data-theme="dark"] .card-title,
+[data-theme="dark"] .card-text,
+[data-theme="dark"] .nav-link,
+[data-theme="dark"] .dropdown-item,
+[data-theme="dark"] label,
+[data-theme="dark"] .form-label,
+[data-theme="dark"] .table td,
+[data-theme="dark"] .table th,
+[data-theme="dark"] .list-group-item,
+[data-theme="dark"] .modal-title,
+[data-theme="dark"] .modal-body,
+[data-theme="dark"] .toast-body,
+[data-theme="dark"] .alert-heading,
+[data-theme="dark"] .alert-content {
+  color: var(--color-text) !important;
+}
+
+/* Links */
+a {
+  color: var(--color-primary) !important;
+}
+
+a:hover {
+  color: var(--color-primary-hover) !important;
+}
+
+/* Dark mode specific link colors */
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item) {
+  color: var(--color-primary) !important;
+}
+
+[data-theme="dark"] a:not(.btn):not(.nav-link):not(.dropdown-item):hover {
+  color: var(--color-primary-hover) !important;
+}

@@ -1,0 +1,148 @@
+.rich-text-editor {
+  margin-bottom: 20px;
+}
+
+.ql-container {
+  min-height: 200px;
+  max-height: 500px;
+  overflow-y: auto;
+  font-size: 16px;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+
+.ql-toolbar {
+  background-color: #f8f9fa;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  border: 1px solid #ced4da;
+}
+
+.ql-editor {
+  min-height: 200px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  padding: 12px 15px;
+}
+
+.ql-editor p,
+.ql-editor ol,
+.ql-editor ul,
+.ql-editor pre,
+.ql-editor blockquote,
+.ql-editor h1,
+.ql-editor h2,
+.ql-editor h3,
+.ql-editor h4,
+.ql-editor h5,
+.ql-editor h6 {
+  margin-bottom: 10px;
+}
+
+.ql-editor h1 {
+  font-size: 2em;
+}
+
+.ql-editor h2 {
+  font-size: 1.5em;
+}
+
+.ql-editor h3 {
+  font-size: 1.17em;
+}
+
+.ql-editor h4 {
+  font-size: 1em;
+}
+
+.ql-editor h5 {
+  font-size: 0.83em;
+}
+
+.ql-editor h6 {
+  font-size: 0.67em;
+}
+
+.ql-editor img {
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+}
+
+.ql-editor a {
+  color: #007bff;
+  text-decoration: underline;
+}
+
+.ql-editor blockquote {
+  border-left: 4px solid #ced4da;
+  padding-left: 16px;
+  color: #6c757d;
+}
+
+.ql-editor pre {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.ql-editor code {
+  background-color: #f8f9fa;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.ql-formats {
+  display: inline-block;
+}
+
+.ql-snow .ql-picker.ql-size .ql-picker-label::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item::before {
+  content: attr(data-value) !important;
+}
+
+/* Custom styles for editor content when rendered */
+.lesson-content {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+}
+
+.lesson-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.lesson-content blockquote {
+  border-left: 4px solid #ced4da;
+  padding-left: 16px;
+  color: #6c757d;
+  margin: 10px 0;
+}
+
+.lesson-content pre {
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  padding: 12px;
+  overflow-x: auto;
+  margin: 10px 0;
+}
+
+.lesson-content code {
+  background-color: #f8f9fa;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.editor-image {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 10px auto;
+  border-radius: 4px;
+}

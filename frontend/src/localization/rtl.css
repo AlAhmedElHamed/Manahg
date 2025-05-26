@@ -1,0 +1,205 @@
+/* RTL Support Styles */
+[dir="rtl"] {
+  /* Text alignment */
+  text-align: right;
+  
+  /* Floats */
+  .float-left {
+    float: right !important;
+  }
+  
+  .float-right {
+    float: left !important;
+  }
+  
+  /* Margins and paddings */
+  .ml-1, .ml-2, .ml-3, .ml-4, .ml-5 {
+    margin-left: 0 !important;
+  }
+  
+  .mr-1, .mr-2, .mr-3, .mr-4, .mr-5 {
+    margin-right: 0 !important;
+  }
+  
+  .ml-1 { margin-right: 0.25rem !important; }
+  .ml-2 { margin-right: 0.5rem !important; }
+  .ml-3 { margin-right: 1rem !important; }
+  .ml-4 { margin-right: 1.5rem !important; }
+  .ml-5 { margin-right: 3rem !important; }
+  
+  .mr-1 { margin-left: 0.25rem !important; }
+  .mr-2 { margin-left: 0.5rem !important; }
+  .mr-3 { margin-left: 1rem !important; }
+  .mr-4 { margin-left: 1.5rem !important; }
+  .mr-5 { margin-left: 3rem !important; }
+  
+  .pl-1, .pl-2, .pl-3, .pl-4, .pl-5 {
+    padding-left: 0 !important;
+  }
+  
+  .pr-1, .pr-2, .pr-3, .pr-4, .pr-5 {
+    padding-right: 0 !important;
+  }
+  
+  .pl-1 { padding-right: 0.25rem !important; }
+  .pl-2 { padding-right: 0.5rem !important; }
+  .pl-3 { padding-right: 1rem !important; }
+  .pl-4 { padding-right: 1.5rem !important; }
+  .pl-5 { padding-right: 3rem !important; }
+  
+  .pr-1 { padding-left: 0.25rem !important; }
+  .pr-2 { padding-left: 0.5rem !important; }
+  .pr-3 { padding-left: 1rem !important; }
+  .pr-4 { padding-left: 1.5rem !important; }
+  .pr-5 { padding-left: 3rem !important; }
+  
+  /* Border radius */
+  .rounded-left {
+    border-radius: 0 !important;
+    border-top-right-radius: 0.25rem !important;
+    border-bottom-right-radius: 0.25rem !important;
+  }
+  
+  .rounded-right {
+    border-radius: 0 !important;
+    border-top-left-radius: 0.25rem !important;
+    border-bottom-left-radius: 0.25rem !important;
+  }
+  
+  /* Form controls */
+  .form-check {
+    padding-left: 0;
+    padding-right: 1.25rem;
+  }
+  
+  .form-check-input {
+    margin-left: 0;
+    margin-right: -1.25rem;
+  }
+  
+  /* Input groups */
+  .input-group > .input-group-prepend > .btn,
+  .input-group > .input-group-prepend > .input-group-text,
+  .input-group > .input-group-append:not(:last-child) > .btn,
+  .input-group > .input-group-append:not(:last-child) > .input-group-text,
+  .input-group > .input-group-append:last-child > .btn:not(:last-child):not(.dropdown-toggle),
+  .input-group > .input-group-append:last-child > .input-group-text:not(:last-child) {
+    border-radius: 0;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+  }
+  
+  .input-group > .input-group-append > .btn,
+  .input-group > .input-group-append > .input-group-text,
+  .input-group > .input-group-prepend:not(:first-child) > .btn,
+  .input-group > .input-group-prepend:not(:first-child) > .input-group-text,
+  .input-group > .input-group-prepend:first-child > .btn:not(:first-child),
+  .input-group > .input-group-prepend:first-child > .input-group-text:not(:first-child) {
+    border-radius: 0;
+    border-top-right-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+  }
+  
+  /* List groups */
+  .list-group {
+    padding-right: 0;
+  }
+  
+  /* Dropdown menus */
+  .dropdown-menu {
+    right: 0;
+    left: auto;
+    text-align: right;
+  }
+  
+  .dropdown-item {
+    text-align: right;
+  }
+  
+  /* Modals */
+  .modal-header .close {
+    margin: -1rem auto -1rem -1rem;
+  }
+  
+  /* Alerts */
+  .alert-dismissible {
+    padding-right: 1.25rem;
+    padding-left: 4rem;
+  }
+  
+  .alert-dismissible .close {
+    right: auto;
+    left: 0;
+  }
+  
+  /* Cards */
+  .card-header-tabs {
+    margin-right: -0.625rem;
+    margin-left: -0.625rem;
+  }
+  
+  /* Navs */
+  .nav {
+    padding-right: 0;
+  }
+  
+  /* Pagination */
+  .page-item:first-child .page-link {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-top-right-radius: 0.25rem;
+    border-bottom-right-radius: 0.25rem;
+  }
+  
+  .page-item:last-child .page-link {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-top-left-radius: 0.25rem;
+    border-bottom-left-radius: 0.25rem;
+  }
+  
+  /* Tables */
+  .table th,
+  .table td {
+    text-align: right;
+  }
+  
+  /* Breadcrumbs */
+  .breadcrumb-item + .breadcrumb-item::before {
+    padding-right: 0;
+    padding-left: 0.5rem;
+  }
+  
+  .breadcrumb-item + .breadcrumb-item {
+    padding-left: 0;
+    padding-right: 0.5rem;
+  }
+  
+  /* Progress bars */
+  .progress-bar {
+    float: right;
+  }
+  
+  /* Icons and badges */
+  .badge {
+    margin-right: 0;
+    margin-left: 0.25rem;
+  }
+  
+  /* Flexbox utilities */
+  .justify-content-start {
+    justify-content: flex-end !important;
+  }
+  
+  .justify-content-end {
+    justify-content: flex-start !important;
+  }
+  
+  .text-left {
+    text-align: right !important;
+  }
+  
+  .text-right {
+    text-align: left !important;
+  }
+}

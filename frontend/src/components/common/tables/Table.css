@@ -1,0 +1,135 @@
+/* Table Responsive Wrapper */
+.table-responsive-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Base Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Table Header */
+.table thead {
+  background-color: var(--background-secondary, #f9fafb);
+}
+
+.table th {
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+  white-space: nowrap;
+}
+
+/* Table Header Content */
+.table-header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Sort Indicator */
+.sort-indicator {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 0.5rem;
+}
+
+.sort-icon {
+  width: 16px;
+  height: 16px;
+  opacity: 0.6;
+}
+
+.sort-icon-placeholder {
+  width: 16px;
+  height: 16px;
+}
+
+/* Sortable Header */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable:hover {
+  background-color: var(--background-hover, #f3f4f6);
+}
+
+/* Table Body */
+.table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color, #e0e0e0);
+}
+
+/* Table Variants */
+/* Striped Table */
+.table-striped tbody tr:nth-child(odd) {
+  background-color: var(--background-secondary, #f9fafb);
+}
+
+/* Bordered Table */
+.table-bordered {
+  border: 1px solid var(--border-color, #e0e0e0);
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: 1px solid var(--border-color, #e0e0e0);
+}
+
+/* Compact Table */
+.table-compact th,
+.table-compact td {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Hoverable Table */
+.table-hover tbody tr:hover {
+  background-color: var(--background-hover, #f3f4f6);
+}
+
+/* Selected Row */
+.table tr.selected {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+}
+
+/* Checkbox Cell */
+.table-checkbox-cell {
+  width: 40px;
+  text-align: center;
+  padding: 0.75rem 0.5rem !important;
+}
+
+.table-checkbox-cell input[type="checkbox"] {
+  margin: 0;
+}
+
+/* Empty Table */
+.table-empty-cell {
+  text-align: center;
+  padding: 2rem !important;
+  color: var(--text-secondary, #6b7280);
+}
+
+/* Responsive Table */
+@media (max-width: 768px) {
+  .table-responsive {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .table-responsive thead {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+}

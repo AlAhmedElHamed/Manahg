@@ -1,0 +1,96 @@
+/* Arabic Language Specific Styles */
+
+/* Font settings for Arabic */
+.rtl-layout {
+  font-family: 'Tajawal', 'Noto Sans Arabic', 'Cairo', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+/* Increase font weight for better readability in Arabic */
+.rtl-layout h1, 
+.rtl-layout h2, 
+.rtl-layout h3, 
+.rtl-layout h4, 
+.rtl-layout h5, 
+.rtl-layout h6 {
+  font-weight: 700;
+}
+
+/* Adjust font size for better readability */
+.rtl-layout {
+  font-size: 1.05em;
+}
+
+/* Adjust button text for better alignment */
+.rtl-layout button,
+.rtl-layout .btn {
+  letter-spacing: 0;
+}
+
+/* Adjust dashboard specific elements */
+.rtl-layout .dashboard-section-title {
+  font-weight: 700;
+}
+
+/* Adjust navbar elements */
+.rtl-layout .navbar {
+  font-weight: 500;
+}
+
+/* Adjust sidebar elements */
+.rtl-layout .sidebar-menu-link {
+  font-weight: 500;
+}
+
+/* Adjust card elements */
+.rtl-layout .course-card h3,
+.rtl-layout .landing-page-card h3,
+.rtl-layout .funnel-card h3 {
+  font-weight: 700;
+}
+
+/* Adjust analytics cards */
+.rtl-layout .analytics-card-value {
+  font-weight: 700;
+}
+
+/* Ensure proper number display in Arabic context */
+.rtl-layout .analytics-card-value,
+.rtl-layout .analytics-card-percentage,
+.rtl-layout .course-meta span,
+.rtl-layout .landing-page-meta span,
+.rtl-layout .funnel-meta span {
+  direction: ltr;
+  display: inline-block;
+}
+
+/* Fix for input fields in RTL */
+.rtl-layout input[type="text"],
+.rtl-layout input[type="email"],
+.rtl-layout input[type="password"],
+.rtl-layout textarea {
+  text-align: right;
+}
+
+/* Fix for tables in RTL */
+.rtl-layout table th,
+.rtl-layout table td {
+  text-align: right;
+}
+
+/* Fix for dropdown menus in RTL */
+.rtl-layout .dropdown-menu {
+  text-align: right;
+}
+
+/* Fix for charts in RTL */
+.rtl-layout .recharts-wrapper {
+  direction: ltr;
+}
+
+/* Fix for date display in RTL */
+.rtl-layout .navbar-date span {
+  direction: rtl;
+  display: inline-block;
+}

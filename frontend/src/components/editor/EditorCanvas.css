@@ -1,0 +1,195 @@
+.editor-canvas {
+  height: 100%;
+  position: relative;
+  overflow: auto;
+}
+
+.editor-canvas.desktop .canvas-container {
+  width: 100%;
+  min-height: 1200px;
+}
+
+.editor-canvas.tablet .canvas-container {
+  width: 768px;
+  min-height: 1024px;
+  margin: 0 auto;
+}
+
+.editor-canvas.mobile .canvas-container {
+  width: 375px;
+  min-height: 667px;
+  margin: 0 auto;
+}
+
+.canvas-container {
+  position: relative;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 20px;
+}
+
+.canvas-container.show-grid {
+  background-image: linear-gradient(#e9ecef 1px, transparent 1px),
+                    linear-gradient(90deg, #e9ecef 1px, transparent 1px);
+  background-size: 10px 10px;
+}
+
+.canvas-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 5px;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.canvas-control-btn {
+  background: none;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  padding: 5px 10px;
+  cursor: pointer;
+  color: #6c757d;
+  transition: all 0.2s ease;
+}
+
+.canvas-control-btn:hover {
+  background-color: #f8f9fa;
+}
+
+.canvas-control-btn.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #007bff;
+}
+
+.element-wrapper {
+  position: absolute;
+  cursor: move;
+  user-select: none;
+}
+
+.element-wrapper.selected {
+  outline: 2px solid #007bff;
+}
+
+.element-content {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.element-controls {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  display: flex;
+  gap: 5px;
+  background-color: #007bff;
+  padding: 3px;
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.element-wrapper.selected .element-controls {
+  opacity: 1;
+}
+
+.element-control-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.element-control-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.resize-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background-color: #007bff;
+  border: 1px solid white;
+  border-radius: 50%;
+}
+
+.resize-handle.n {
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: n-resize;
+}
+
+.resize-handle.e {
+  top: 50%;
+  right: -4px;
+  transform: translateY(-50%);
+  cursor: e-resize;
+}
+
+.resize-handle.s {
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: s-resize;
+}
+
+.resize-handle.w {
+  top: 50%;
+  left: -4px;
+  transform: translateY(-50%);
+  cursor: w-resize;
+}
+
+.resize-handle.ne {
+  top: -4px;
+  right: -4px;
+  cursor: ne-resize;
+}
+
+.resize-handle.nw {
+  top: -4px;
+  left: -4px;
+  cursor: nw-resize;
+}
+
+.resize-handle.se {
+  bottom: -4px;
+  right: -4px;
+  cursor: se-resize;
+}
+
+.resize-handle.sw {
+  bottom: -4px;
+  left: -4px;
+  cursor: sw-resize;
+}
+
+@media (max-width: 992px) {
+  .editor-canvas.tablet .canvas-container,
+  .editor-canvas.mobile .canvas-container {
+    width: 100%;
+    max-width: 768px;
+  }
+  
+  .canvas-container {
+    margin: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .editor-canvas.mobile .canvas-container {
+    max-width: 375px;
+  }
+}

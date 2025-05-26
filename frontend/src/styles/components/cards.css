@@ -1,0 +1,263 @@
+/**
+ * Card Styles
+ * Based on the CourseFunnels Design System
+ */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  word-wrap: break-word;
+  background-color: var(--neutral-50);
+  background-clip: border-box;
+  border: 1px solid var(--neutral-300);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-normal) ease, 
+              box-shadow var(--transition-normal) ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-bottom: 0;
+  background-color: var(--neutral-100);
+  border-bottom: 1px solid var(--neutral-300);
+  border-top-left-radius: calc(var(--border-radius-md) - 1px);
+  border-top-right-radius: calc(var(--border-radius-md) - 1px);
+}
+
+.card-body {
+  flex: 1 1 auto;
+  padding: var(--spacing-lg);
+}
+
+.card-footer {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--neutral-100);
+  border-top: 1px solid var(--neutral-300);
+  border-bottom-right-radius: calc(var(--border-radius-md) - 1px);
+  border-bottom-left-radius: calc(var(--border-radius-md) - 1px);
+}
+
+.card-title {
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--neutral-900);
+}
+
+.card-subtitle {
+  margin-top: calc(-1 * var(--spacing-sm));
+  margin-bottom: 0;
+  font-size: var(--font-size-base);
+  color: var(--neutral-700);
+}
+
+.card-text {
+  margin-top: 0;
+  margin-bottom: var(--spacing-md);
+}
+
+.card-text:last-child {
+  margin-bottom: 0;
+}
+
+.card-link {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.card-link:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.card-link + .card-link {
+  margin-left: var(--spacing-md);
+}
+
+/* Card with image */
+.card-img-top {
+  width: 100%;
+  border-top-left-radius: calc(var(--border-radius-md) - 1px);
+  border-top-right-radius: calc(var(--border-radius-md) - 1px);
+}
+
+.card-img-bottom {
+  width: 100%;
+  border-bottom-right-radius: calc(var(--border-radius-md) - 1px);
+  border-bottom-left-radius: calc(var(--border-radius-md) - 1px);
+}
+
+.card-img-overlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: var(--spacing-lg);
+  border-radius: calc(var(--border-radius-md) - 1px);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.7));
+}
+
+.card-img-overlay .card-title,
+.card-img-overlay .card-subtitle,
+.card-img-overlay .card-text {
+  color: var(--neutral-50);
+}
+
+/* Card Variants */
+.card-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.card-primary .card-header,
+.card-primary .card-footer {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-primary .card-title,
+.card-primary .card-subtitle,
+.card-primary .card-text {
+  color: var(--neutral-50);
+}
+
+.card-secondary {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+}
+
+.card-secondary .card-header,
+.card-secondary .card-footer {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-secondary .card-title,
+.card-secondary .card-subtitle,
+.card-secondary .card-text {
+  color: var(--neutral-50);
+}
+
+.card-success {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.card-success .card-header,
+.card-success .card-footer {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-success .card-title,
+.card-success .card-subtitle,
+.card-success .card-text {
+  color: var(--neutral-50);
+}
+
+.card-danger {
+  background-color: var(--danger-color);
+  border-color: var(--danger-color);
+}
+
+.card-danger .card-header,
+.card-danger .card-footer {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-danger .card-title,
+.card-danger .card-subtitle,
+.card-danger .card-text {
+  color: var(--neutral-50);
+}
+
+.card-warning {
+  background-color: var(--warning-color);
+  border-color: var(--warning-color);
+}
+
+.card-warning .card-header,
+.card-warning .card-footer {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-warning .card-title,
+.card-warning .card-subtitle,
+.card-warning .card-text {
+  color: var(--neutral-900);
+}
+
+.card-info {
+  background-color: var(--info-color);
+  border-color: var(--info-color);
+}
+
+.card-info .card-header,
+.card-info .card-footer {
+  background-color: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.card-info .card-title,
+.card-info .card-subtitle,
+.card-info .card-text {
+  color: var(--neutral-900);
+}
+
+/* Card Layouts */
+.card-deck {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--spacing-lg);
+}
+
+.card-group {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.card-group > .card {
+  flex: 1 0 0%;
+  margin-bottom: 0;
+}
+
+.card-group > .card:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.card-group > .card:not(:first-child) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767.98px) {
+  .card-group {
+    display: block;
+  }
+  
+  .card-group > .card {
+    margin-bottom: var(--spacing-md);
+  }
+  
+  .card-group > .card:not(:last-child) {
+    border-radius: var(--border-radius-md);
+  }
+  
+  .card-group > .card:not(:first-child) {
+    border-radius: var(--border-radius-md);
+  }
+}

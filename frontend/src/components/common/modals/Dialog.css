@@ -1,0 +1,162 @@
+/* Dialog Container */
+.dialog {
+  max-width: 450px;
+}
+
+/* Dialog Body */
+.dialog-body {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.5rem 0;
+}
+
+/* Dialog Icon Container */
+.dialog-icon-container {
+  flex-shrink: 0;
+  margin-right: 1rem;
+}
+
+/* Dialog Icon */
+.dialog-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.dialog-icon-info {
+  color: var(--info-color, #3b82f6);
+}
+
+.dialog-icon-success {
+  color: var(--success-color, #10b981);
+}
+
+.dialog-icon-warning {
+  color: var(--warning-color, #f59e0b);
+}
+
+.dialog-icon-error {
+  color: var(--danger-color, #ef4444);
+}
+
+.dialog-icon-confirm {
+  color: var(--primary-color, #2563eb);
+}
+
+/* Dialog Message */
+.dialog-message {
+  flex: 1;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-primary, #1f2937);
+}
+
+/* Dialog Types */
+.dialog-info .modal-header {
+  border-top: 4px solid var(--info-color, #3b82f6);
+}
+
+.dialog-success .modal-header {
+  border-top: 4px solid var(--success-color, #10b981);
+}
+
+.dialog-warning .modal-header {
+  border-top: 4px solid var(--warning-color, #f59e0b);
+}
+
+.dialog-error .modal-header {
+  border-top: 4px solid var(--danger-color, #ef4444);
+}
+
+.dialog-confirm .modal-header {
+  border-top: 4px solid var(--primary-color, #2563eb);
+}
+
+/* Dialog Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.button:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.button-primary {
+  background-color: var(--primary-color, #2563eb);
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: var(--primary-dark-color, #1d4ed8);
+}
+
+.button-secondary {
+  background-color: var(--secondary-color, #6b7280);
+  color: white;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background-color: var(--secondary-dark-color, #4b5563);
+}
+
+.button-success {
+  background-color: var(--success-color, #10b981);
+  color: white;
+}
+
+.button-success:hover:not(:disabled) {
+  background-color: var(--success-dark-color, #059669);
+}
+
+.button-danger {
+  background-color: var(--danger-color, #ef4444);
+  color: white;
+}
+
+.button-danger:hover:not(:disabled) {
+  background-color: var(--danger-dark-color, #dc2626);
+}
+
+.button-warning {
+  background-color: var(--warning-color, #f59e0b);
+  color: white;
+}
+
+.button-warning:hover:not(:disabled) {
+  background-color: var(--warning-dark-color, #d97706);
+}
+
+.button-outline {
+  background-color: transparent;
+  border-color: var(--border-color, #e0e0e0);
+  color: var(--text-primary, #1f2937);
+}
+
+.button-outline:hover:not(:disabled) {
+  background-color: var(--background-hover, #f3f4f6);
+}
+
+.button-text {
+  background-color: transparent;
+  color: var(--primary-color, #2563eb);
+  border: none;
+  padding: 0.5rem 0.75rem;
+}
+
+.button-text:hover:not(:disabled) {
+  background-color: rgba(37, 99, 235, 0.1);
+}
