@@ -84,24 +84,26 @@ else
     echo "Frontend dependencies already installed."
 fi
 
-# Copy the fixed server-dev.js file
+# No need to create a simplified server.js as we now use the consolidated server
 echo
-echo "Creating simplified server.js for development..."
-cp "$PROJECT_ROOT/common/server-dev-fixed.js" "$BACKEND_PATH/server-dev.js"
-echo "Simplified server.js created successfully."
+echo "Using consolidated server for development..."
 
 # Start the backend server
 echo
 echo "========================================================="
-echo "Starting Backend Server (Development Mode)..."
+echo "Starting Backend Server (Consolidated Mode)..."
 echo "========================================================="
 
 # Log the start time
 echo "Backend server started at $(date)" > "$BACKEND_LOG"
 echo "=========================================================" >> "$BACKEND_LOG"
 
+# Set environment variables for development mode
+export NODE_ENV=development
+export PORT=5000
+
 # Start backend in background
-(cd "$BACKEND_PATH" && node server-dev.js >> "$BACKEND_LOG" 2>&1) &
+(cd "$BACKEND_PATH" && node server.js >> "$BACKEND_LOG" 2>&1) &
 BACKEND_PID=$!
 
 # Give the backend a moment to start
@@ -117,8 +119,8 @@ echo "========================================================="
 echo "Frontend server started at $(date)" > "$FRONTEND_LOG"
 echo "=========================================================" >> "$FRONTEND_LOG"
 
-# Start frontend in background
-(cd "$FRONTEND_PATH" && npm start >> "$FRONTEND_LOG" 2>&1) &
+# Start frontend in background with PORT=3000 to avoid conflict with backend
+(cd "$FRONTEND_PATH" && PORT=3000 npm start >> "$FRONTEND_LOG" 2>&1) &
 FRONTEND_PID=$!
 
 # Display success message and instructions
@@ -127,11 +129,17 @@ echo "========================================================="
 echo "CourseFunnels servers are starting!"
 echo "========================================================="
 echo
-echo "Backend server (Development Mode) should be running at: http://localhost:5000"
+echo "Backend server (Consolidated) should be running at: http://localhost:5000"
 echo "Frontend server should be running at: http://localhost:3000"
 echo
 echo "Note: Your browser should automatically open to the frontend URL."
 echo "If not, you can manually navigate to http://localhost:3000"
+echo
+echo "The consolidated server includes:"
+echo "- Enhanced logging (check logs/combined.log and logs/error.log)"
+echo "- Improved error handling"
+echo "- Performance monitoring"
+echo "- Health endpoint at /api/health"
 echo
 echo "To stop the servers, press Ctrl+C"
 echo

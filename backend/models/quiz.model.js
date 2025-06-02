@@ -46,6 +46,33 @@ const quizSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  useQuestionBanks: {
+    type: Boolean,
+    default: false
+  },
+  questionBankSettings: {
+    randomSelectionEnabled: {
+      type: Boolean,
+      default: true
+    },
+    questionsPerBank: {
+      type: Number,
+      default: 5
+    },
+    selectionStrategy: {
+      type: String,
+      enum: ['random', 'difficulty_balanced', 'category_balanced'],
+      default: 'random'
+    },
+    uniquePerStudent: {
+      type: Boolean,
+      default: true
+    },
+    preventRepetition: {
+      type: Boolean,
+      default: true
+    }
+  },
   showCorrectAnswers: {
     type: Boolean,
     default: true
@@ -59,6 +86,33 @@ const quizSchema = new mongoose.Schema({
     enum: ['draft', 'ready', 'published', 'archived'],
     default: 'draft'
   },
+  questionBanks: [{
+    bankId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'QuestionBank'
+    },
+    questionsToSelect: {
+      type: Number,
+      default: 5,
+      min: 1
+    },
+    difficultyLevel: {
+      type: String,
+      enum: ['beginner', 'intermediate', 'advanced', 'any'],
+      default: 'any'
+    },
+    categories: [{
+      type: String
+    }],
+    tags: [{
+      type: String
+    }],
+    weight: {
+      type: Number,
+      default: 1,
+      min: 0
+    }
+  }],
   questions: [{
     questionType: {
       type: String,
@@ -190,6 +244,21 @@ const quizSchema = new mongoose.Schema({
     isRequired: {
       type: Boolean,
       default: true
+    },
+    // AI grading criteria for essay and short answer questions
+    aiGradingCriteria: {
+      keyPoints: [String],        // Key points that should be included
+      rubric: [{
+        criterion: String,        // Name of the criterion
+        description: String,      // Description of what to look for
+        weight: Number,           // Weight of this criterion (0-1)
+        maxScore: Number          // Maximum score for this criterion
+      }],
+      sampleAnswers: [{
+        text: String,             // Sample answer text
+        score: Number,            // Score for this sample
+        explanation: String       // Why this score was given
+      }]
     }
   }],
   certificate: {
@@ -229,6 +298,64 @@ const quizSchema = new mongoose.Schema({
     },
     logoUrl: {
       type: String
+    }
+  },
+  // AI Essay Grading Settings
+  aiGradingSettings: {
+    enabled: {
+      type: Boolean,
+      default: false
+    },
+    autoGradeEssays: {
+      type: Boolean,
+      default: false
+    },
+    autoAcceptGrades: {
+      type: Boolean,
+      default: false
+    },
+    confidenceThreshold: {
+      type: Number,
+      default: 0.8
+    },
+    notifyStudents: {
+      type: Boolean,
+      default: true
+    },
+    allowStudentAppeals: {
+      type: Boolean,
+      default: true
+    },
+    aiModel: {
+      type: String,
+      default: 'gpt-4'
+    }
+  },
+  // Proctoring settings
+  proctoringSettings: {
+    enabled: {
+      type: Boolean,
+      default: false
+    },
+    requireWebcam: {
+      type: Boolean,
+      default: false
+    },
+    requireScreenSharing: {
+      type: Boolean,
+      default: false
+    },
+    preventTabSwitching: {
+      type: Boolean,
+      default: false
+    },
+    recordSession: {
+      type: Boolean,
+      default: false
+    },
+    aiAssisted: {
+      type: Boolean,
+      default: false
     }
   },
   createdBy: {

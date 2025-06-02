@@ -141,7 +141,7 @@ const invoiceSchema = new Schema({
 
 // Create index for faster queries
 invoiceSchema.index({ user: 1, status: 1 });
-invoiceSchema.index({ invoiceNumber: 1 });
+// Removed duplicate invoiceNumber index (already indexed with unique: true in schema)
 invoiceSchema.index({ issueDate: -1 });
 invoiceSchema.index({ dueDate: 1, status: 1 });
 

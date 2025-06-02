@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const auditController = require('../controllers/audit.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -41,3 +41,4 @@ router.get('/stats', authenticate, authorize(PERMISSIONS.VIEW_AUDIT_LOGS), audit
 router.post('/', authenticate, auditController.createAuditLog);
 
 module.exports = router;
+

@@ -1,0 +1,99 @@
+.leaderboard .card {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+}
+
+.leaderboard .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.leaderboard-table {
+  margin-bottom: 0;
+}
+
+.leaderboard-table th {
+  font-weight: 600;
+  color: #495057;
+}
+
+.rank-cell {
+  text-align: center;
+}
+
+.rank {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #495057;
+}
+
+.medal-icon {
+  font-size: 1.2rem;
+}
+
+.text-bronze {
+  color: #cd7f32;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.user-name {
+  font-weight: 500;
+  color: #343a40;
+}
+
+.points-cell {
+  font-weight: 600;
+}
+
+.points {
+  display: flex;
+  align-items: center;
+  color: #28a745;
+}
+
+.current-user {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.current-user-position {
+  text-align: center;
+}
+
+@media (max-width: 576px) {
+  .user-avatar {
+    width: 25px;
+    height: 25px;
+    margin-right: 5px;
+  }
+  
+  .user-name {
+    font-size: 0.9rem;
+  }
+  
+  .rank {
+    width: 25px;
+    height: 25px;
+    font-size: 0.9rem;
+  }
+  
+  .medal-icon {
+    font-size: 1rem;
+  }
+}

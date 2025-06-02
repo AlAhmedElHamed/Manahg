@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const billingController = require('../controllers/billing.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -83,3 +83,4 @@ router.get('/receipts/:id', authenticate, billingController.getReceipt);
 router.get('/statistics', authenticate, billingController.getInvoiceStatistics);
 
 module.exports = router;
+

@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const contactController = require('../controllers/contact.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -118,3 +118,4 @@ router.get('/segments', authenticate, contactController.getSegments);
 router.post('/segments', authenticate, contactController.createSegment);
 
 module.exports = router;
+

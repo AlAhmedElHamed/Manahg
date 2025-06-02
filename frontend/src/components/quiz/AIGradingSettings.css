@@ -1,0 +1,87 @@
+.ai-grading-settings-card {
+  margin-bottom: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ai-enabled-badge {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.ai-grading-switch {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.ai-grading-options.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.ai-grading-section {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid #e9ecef;
+}
+
+.ai-grading-section h5 {
+  margin-bottom: 15px;
+  color: #495057;
+  font-weight: 600;
+}
+
+.ai-best-practices {
+  list-style: none;
+  padding-left: 0;
+}
+
+.ai-best-practices li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.ai-best-practices li:last-child {
+  border-bottom: none;
+}
+
+/* Custom switch styling */
+.form-switch .form-check-input {
+  width: 3rem;
+  height: 1.5rem;
+  margin-top: 0.1rem;
+}
+
+.form-switch .form-check-input:checked {
+  background-color: #198754;
+  border-color: #198754;
+}
+
+/* Info icon styling */
+.fa-info-circle {
+  cursor: pointer;
+}
+
+/* Alert styling in footer */
+.card-footer .alert {
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .card-footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .card-footer .d-flex {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .card-footer .alert {
+    width: 100%;
+  }
+}

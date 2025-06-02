@@ -300,9 +300,82 @@ textarea.form-control {
   gap: 10px;
 }
 
+/* Question Banks Tab */
+.question-banks-tab {
+  margin-top: 20px;
+}
+
+.question-banks-tab .tab-header {
+  margin-bottom: 24px;
+}
+
+.question-banks-tab .tab-description,
+.ai-grading-tab .tab-description {
+  color: #666;
+  margin-top: 8px;
+}
+
+/* AI Grading Tab Styles */
+.ai-grading-tab {
+  margin-bottom: 30px;
+}
+
+.ai-grading-tab .tab-header {
+  margin-bottom: 20px;
+}
+
+.ai-grading-tab .tab-header h2 {
+  margin-bottom: 10px;
+  color: #343a40;
+  font-weight: 600;
+}
+
+.ai-grading-tab .card {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.ai-grading-tab .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  padding: 15px 20px;
+}
+
+.ai-grading-tab .card-body {
+  padding: 20px;
+}
+
+.question-banks-container {
+  margin-top: 20px;
+}
+
+.question-bank-options {
+  padding: 16px;
+  background-color: #f9f9f9;
+  border-radius: 4px;
+  margin-top: 16px;
+}
+
+.question-banks-tab .card {
+  margin-bottom: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.question-banks-tab .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #eee;
+}
+
+.question-banks-tab .form-check-label i {
+  color: #6c757d;
+  cursor: help;
+}
+
 /* Certificate Tab */
 .certificate-tab {
-  max-width: 900px;
+  margin-top: 20px;
 }
 
 .certificate-header {

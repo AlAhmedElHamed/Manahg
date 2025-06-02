@@ -1,0 +1,41 @@
+.quiz-attempt-ai-grading {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.quiz-attempt-ai-grading .card {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+}
+
+.quiz-attempt-ai-grading .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  padding: 15px 20px;
+}
+
+.quiz-attempt-ai-grading .card-body {
+  padding: 20px;
+}
+
+.quiz-attempt-ai-grading .alert {
+  margin-bottom: 20px;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .quiz-attempt-ai-grading {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .quiz-attempt-ai-grading .card-header {
+    padding: 12px 15px;
+  }
+  
+  .quiz-attempt-ai-grading .card-body {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,80 @@
+.question-bank-selector {
+  margin-bottom: 24px;
+}
+
+.question-bank-selector .MuiCard-root {
+  height: 100%;
+}
+
+.question-bank-selector .selected-bank-item {
+  background-color: rgba(33, 150, 243, 0.05);
+  border-left: 3px solid #2196f3;
+  margin-bottom: 8px;
+  border-radius: 4px;
+}
+
+.question-bank-selector .available-bank-item {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.question-bank-selector .available-bank-item:last-child {
+  border-bottom: none;
+}
+
+.question-bank-selector .difficulty-easy {
+  background-color: #4caf50;
+  color: white;
+}
+
+.question-bank-selector .difficulty-medium {
+  background-color: #ff9800;
+  color: white;
+}
+
+.question-bank-selector .difficulty-hard {
+  background-color: #f44336;
+  color: white;
+}
+
+.question-bank-selector .difficulty-mixed {
+  background-color: #2196f3;
+  color: white;
+}
+
+.question-bank-selector .MuiChip-root {
+  margin-right: 8px;
+}
+
+.question-bank-selector .bank-settings-form {
+  padding: 16px;
+}
+
+.question-bank-selector .bank-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.question-bank-selector .bank-settings-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+.question-bank-selector .bank-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.question-bank-selector .bank-info-icon {
+  margin-right: 8px;
+  color: #757575;
+}
+
+.question-bank-selector .bank-question-count {
+  margin-left: auto;
+  font-weight: 500;
+  color: #2196f3;
+}

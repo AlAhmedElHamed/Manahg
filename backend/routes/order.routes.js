@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const orderController = require('../controllers/order.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -83,3 +83,4 @@ router.post('/:id/note', authenticate, orderController.addNote);
 router.get('/stats', authenticate, orderController.getOrderStats);
 
 module.exports = router;
+

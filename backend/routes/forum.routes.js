@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const forumController = require('../controllers/forum.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -83,3 +83,4 @@ router.get('/notifications', authenticate, forumController.getNotifications);
 router.put('/notifications/read', authenticate, forumController.markNotificationsAsRead);
 
 module.exports = router;
+

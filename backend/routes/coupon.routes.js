@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const couponController = require('../controllers/coupon.controller');
-const { authenticate } = require('../middleware/auth');
-const { authorize } = require('../middleware/authorize');
+const authenticate = require('../middleware/auth'); // Import directly, not destructured
+const { authorize } = require('../middleware/authorize'); // Import as part of an object
 const { PERMISSIONS } = require('../models/user.model');
 
 /**

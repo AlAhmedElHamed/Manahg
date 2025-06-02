@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const multer = require('multer');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const mediaController = require('../controllers/media.controller');
 const { processMediaFile, deleteMediaFile } = require('../services/media.service');
 const { Media } = require('../models/media.model');
@@ -155,3 +155,4 @@ router.post('/upload', authenticate, upload.single('media'), async (req, res) =>
 });
 
 module.exports = router;
+

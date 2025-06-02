@@ -1,9 +1,425 @@
-const QuizAttempt = require('../models/quizAttempt.model');
 const Quiz = require('../models/quiz.model');
+const QuizAttempt = require('../models/quizAttempt.model');
 const Course = require('../models/course.model');
+const QuestionBank = require('../models/questionBank.model');
 const Certificate = require('../models/certificate.model');
 const mongoose = require('mongoose');
 const { ObjectId } = mongoose.Types;
+
+/**
+ * Helper function to get randomized questions from question banks
+ * @param {Object} quiz - The quiz object
+ * @param {String} userId - The user ID
+ * @returns {Array} Array of questions for the attempt
+ */
+async function getRandomizedQuestionsFromBanks(quiz, userId) {
+  try {
+    // Array to hold selected questions
+    let selectedQuestions = [];
+    
+    // Process each question bank
+    for (const bankConfig of quiz.questionBanks) {
+      // Skip if bank is not properly configured
+      if (!bankConfig.bankId) continue;
+      
+      // Get the question bank
+      const questionBank = await QuestionBank.findById(bankConfig.bankId);
+      if (!questionBank || !questionBank.questions || questionBank.questions.length === 0) continue;
+      
+      // Filter questions based on difficulty if specified
+      let eligibleQuestions = questionBank.questions;
+      if (bankConfig.difficultyLevel && bankConfig.difficultyLevel !== 'any') {
+        // For now, we don't have difficulty on individual questions, so we'll use the bank's difficulty
+        if (questionBank.difficulty !== bankConfig.difficultyLevel && questionBank.difficulty !== 'mixed') {
+          continue;
+        }
+      }
+      
+      // Filter by categories if specified
+      if (bankConfig.categories && bankConfig.categories.length > 0) {
+        // This would require category on individual questions, which we don't have yet
+        // For now, we'll just use the bank's category
+        if (bankConfig.categories.indexOf(questionBank.category) === -1) {
+          continue;
+        }
+      }
+      
+      // Filter by tags if specified
+      if (bankConfig.tags && bankConfig.tags.length > 0 && questionBank.tags) {
+        // Check if there's at least one matching tag
+        const hasMatchingTag = questionBank.tags.some(tag => bankConfig.tags.includes(tag));
+        if (!hasMatchingTag) {
+          continue;
+        }
+      }
+      
+      // Determine how many questions to select
+      const numToSelect = Math.min(bankConfig.questionsToSelect, eligibleQuestions.length);
+      
+      // Check if we need to prevent repetition
+      if (quiz.questionBankSettings && quiz.questionBankSettings.preventRepetition) {
+        // Get previous attempts by this user for this quiz
+        const previousAttempts = await QuizAttempt.find({
+          quizId: quiz._id,
+          userId,
+          status: 'completed'
+        }).sort({ startTime: -1 }).limit(3); // Look at last 3 attempts
+        
+        if (previousAttempts.length > 0) {
+          // Get all question IDs from previous attempts
+          const previousQuestionIds = new Set();
+          previousAttempts.forEach(attempt => {
+            if (attempt.questions) {
+              attempt.questions.forEach(q => {
+                if (q._id) previousQuestionIds.add(q._id.toString());
+              });
+            }
+          });
+          
+          // Filter out questions that were in recent attempts
+          eligibleQuestions = eligibleQuestions.filter(q => 
+            !previousQuestionIds.has(q._id.toString())
+          );
+          
+          // If we've filtered out too many, add some back to meet minimum
+          if (eligibleQuestions.length < numToSelect && questionBank.questions.length >= numToSelect) {
+            // Sort by least recently used
+            const remainingQuestions = questionBank.questions.filter(q => 
+              !eligibleQuestions.some(eq => eq._id.toString() === q._id.toString())
+            );
+            
+            // Add questions until we have enough
+            while (eligibleQuestions.length < numToSelect && remainingQuestions.length > 0) {
+              eligibleQuestions.push(remainingQuestions.shift());
+            }
+          }
+        }
+      }
+      
+      // Select random questions
+      const bankQuestions = selectRandomQuestions(eligibleQuestions, numToSelect);
+      
+      // Add selected questions to the list
+      selectedQuestions = [...selectedQuestions, ...bankQuestions];
+    }
+    
+    // If we didn't get any questions from banks, use the quiz's regular questions
+    if (selectedQuestions.length === 0) {
+      return quiz.randomizeQuestions ? shuffleArray([...quiz.questions]) : quiz.questions;
+    }
+    
+    // Apply selection strategy if configured
+    if (quiz.questionBankSettings && quiz.questionBankSettings.selectionStrategy) {
+      switch (quiz.questionBankSettings.selectionStrategy) {
+        case 'difficulty_balanced':
+          // This would require difficulty on individual questions
+          // For now, we'll just shuffle
+          selectedQuestions = shuffleArray(selectedQuestions);
+          break;
+        case 'category_balanced':
+          // This would require category on individual questions
+          // For now, we'll just shuffle
+          selectedQuestions = shuffleArray(selectedQuestions);
+          break;
+        case 'random':
+        default:
+          selectedQuestions = shuffleArray(selectedQuestions);
+      }
+    } else {
+      // Default to random shuffle
+      selectedQuestions = shuffleArray(selectedQuestions);
+    }
+    
+    return selectedQuestions;
+  } catch (error) {
+    console.error('Error getting randomized questions from banks:', error);
+    // Fallback to quiz questions
+    return quiz.questions;
+  }
+}
+
+/**
+ * Helper function to select random questions from an array
+ * @param {Array} questions - Array of questions
+ * @param {Number} count - Number of questions to select
+ * @returns {Array} Array of selected questions
+ */
+function selectRandomQuestions(questions, count) {
+  // If we don't have enough questions, return all of them
+  if (questions.length <= count) return [...questions];
+  
+  // Create a copy of the questions array to avoid modifying the original
+  const questionsCopy = [...questions];
+  const selected = [];
+  
+  // Select random questions
+  for (let i = 0; i < count; i++) {
+    const randomIndex = Math.floor(Math.random() * questionsCopy.length);
+    selected.push(questionsCopy.splice(randomIndex, 1)[0]);
+  }
+  
+  return selected;
+}
+
+/**
+ * Helper function to shuffle an array using Fisher-Yates algorithm
+ * @param {Array} array - Array to shuffle
+ * @returns {Array} Shuffled array
+ */
+function shuffleArray(array) {
+  const shuffled = [...array];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return shuffled;
+}
+
+/**
+ * Helper function to issue a certificate when a student passes a quiz
+ * @param {Object} quiz - The quiz object
+ * @param {Object} attempt - The quiz attempt object
+ * @param {Object} user - The user object
+ * @returns {Object} The created certificate
+ */
+async function issueCertificate(quiz, attempt, user) {
+  try {
+    // Check if a certificate already exists for this user and quiz
+    const existingCertificate = await Certificate.findOne({
+      userId: user._id,
+      quizId: quiz._id,
+      courseId: quiz.courseId
+    });
+    
+    if (existingCertificate) {
+      // Update existing certificate
+      existingCertificate.attemptId = attempt._id;
+      existingCertificate.score = attempt.score;
+      existingCertificate.issueDate = new Date();
+      await existingCertificate.save();
+      return existingCertificate;
+    }
+    
+    // Create new certificate
+    const newCertificate = new Certificate({
+      userId: user._id,
+      quizId: quiz._id,
+      courseId: quiz.courseId,
+      attemptId: attempt._id,
+      score: attempt.score,
+      title: quiz.certificate.title || 'Certificate of Completion',
+      message: quiz.certificate.message || `This is to certify that ${user.firstName} ${user.lastName} has successfully completed the quiz ${quiz.title}`,
+      template: quiz.certificate.template || 'default',
+      issuerName: quiz.certificate.issuerName || '',
+      issuerTitle: quiz.certificate.issuerTitle || '',
+      issueDate: new Date(),
+      expiryDate: quiz.certificate.expiryDays ? new Date(Date.now() + quiz.certificate.expiryDays * 24 * 60 * 60 * 1000) : null,
+      verified: false
+    });
+    
+    await newCertificate.save();
+    return newCertificate;
+  } catch (error) {
+    console.error('Error issuing certificate:', error);
+    throw error;
+  }
+}
+
+/**
+ * Helper function to calculate quiz score
+ * @param {Object} attempt - The quiz attempt object
+ * @param {Object} quiz - The quiz object
+ * @returns {Object} Object containing score, totalPoints, and earnedPoints
+ */
+async function calculateQuizScore(attempt, quiz) {
+  let totalPoints = 0;
+  let earnedPoints = 0;
+  
+  // Get all answers from the attempt
+  const answers = attempt.answers || [];
+  
+  // Process each question in the quiz
+  for (const question of quiz.questions) {
+    // Add question points to total
+    const questionPoints = question.points || 1;
+    totalPoints += questionPoints;
+    
+    // Find the answer for this question
+    const answer = answers.find(a => a.questionId.toString() === question._id.toString());
+    
+    // If no answer was provided, skip to next question
+    if (!answer) continue;
+    
+    // Grade based on question type
+    switch (question.questionType) {
+      case 'multiple_choice':
+        // Check if all correct options are selected and no incorrect ones
+        const correctOptions = question.options
+          .filter(opt => opt.isCorrect)
+          .map(opt => opt._id.toString());
+        
+        const selectedOptions = answer.selectedOptions
+          .map(opt => opt.toString());
+        
+        // All correct options must be selected and no incorrect ones
+        if (
+          correctOptions.every(opt => selectedOptions.includes(opt)) &&
+          selectedOptions.every(opt => correctOptions.includes(opt))
+        ) {
+          earnedPoints += questionPoints;
+        }
+        break;
+        
+      case 'single_choice':
+      case 'true_false':
+        // Check if the selected option is correct
+        if (answer.selectedOptions && answer.selectedOptions.length === 1) {
+          const selectedOption = answer.selectedOptions[0].toString();
+          const correctOption = question.options.find(opt => opt.isCorrect);
+          
+          if (correctOption && selectedOption === correctOption._id.toString()) {
+            earnedPoints += questionPoints;
+          }
+        }
+        break;
+        
+      case 'short_answer':
+        // Check if the answer matches any of the correct answers (case insensitive)
+        if (answer.textAnswer && question.correctAnswers && question.correctAnswers.length > 0) {
+          const userAnswer = answer.textAnswer.toLowerCase().trim();
+          const correctAnswers = question.correctAnswers.map(ans => ans.toLowerCase().trim());
+          
+          if (correctAnswers.includes(userAnswer)) {
+            earnedPoints += questionPoints;
+          }
+        }
+        break;
+        
+      case 'matching':
+        // Check if all pairs are correctly matched
+        if (answer.matchingAnswers && answer.matchingAnswers.length > 0 && question.matchingPairs) {
+          let allCorrect = true;
+          
+          for (const pair of question.matchingPairs) {
+            const userMatch = answer.matchingAnswers.find(m => m.leftId.toString() === pair._id.toString());
+            
+            if (!userMatch || userMatch.rightId.toString() !== pair.rightId.toString()) {
+              allCorrect = false;
+              break;
+            }
+          }
+          
+          if (allCorrect) {
+            earnedPoints += questionPoints;
+          }
+        }
+        break;
+        
+      case 'fill_in_blanks':
+        // Check if all blanks are filled correctly
+        if (answer.blankAnswers && answer.blankAnswers.length > 0 && question.blanks) {
+          let allBlanksCorrect = true;
+          
+          for (const blank of question.blanks) {
+            const userBlankAnswer = answer.blankAnswers.find(b => b.position === blank.position);
+            
+            if (
+              !userBlankAnswer ||
+              !blank.acceptableAnswers.some(
+                ans => ans.toLowerCase().trim() === userBlankAnswer.answer.toLowerCase().trim()
+              )
+            ) {
+              allBlanksCorrect = false;
+              break;
+            }
+          }
+          
+          if (allBlanksCorrect) {
+            earnedPoints += questionPoints;
+          }
+        }
+        break;
+        
+      // For essay questions, they need manual grading
+      case 'essay':
+        // Skip automatic grading for essays
+        break;
+        
+      // For advanced question types
+      case 'drag_and_drop':
+      case 'hotspot':
+      case 'drawing':
+        // These would need specific grading logic based on implementation
+        // For now, we'll skip automatic grading for these types
+        break;
+    }
+  }
+  
+  // Calculate percentage score
+  const score = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0;
+  
+  return { score, totalPoints, earnedPoints };
+}
+
+/**
+ * Auto-submit a quiz attempt when time expires
+ */
+exports.autoSubmitQuizAttempt = async (req, res) => {
+  try {
+    const { attemptId } = req.params;
+    
+    // Find the attempt
+    const attempt = await QuizAttempt.findById(attemptId);
+    
+    if (!attempt) {
+      return res.status(404).json({ message: 'Quiz attempt not found' });
+    }
+    
+    // Verify user ownership
+    if (attempt.userId.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'You do not have permission to access this attempt' });
+    }
+    
+    // Check if attempt is already completed
+    if (attempt.status !== 'in_progress') {
+      return res.status(400).json({ message: 'This attempt is already completed' });
+    }
+    
+    // Get the quiz
+    const quiz = await Quiz.findById(attempt.quizId);
+    
+    if (!quiz) {
+      return res.status(404).json({ message: 'Quiz not found' });
+    }
+    
+    // Calculate score
+    const { score, totalPoints, earnedPoints } = await calculateQuizScore(attempt, quiz);
+    
+    // Update attempt
+    attempt.status = 'timed_out';
+    attempt.endTime = new Date();
+    attempt.score = score;
+    attempt.totalPoints = totalPoints;
+    attempt.earnedPoints = earnedPoints;
+    attempt.timeSpent = Math.floor((attempt.endTime - attempt.startTime) / 1000); // in seconds
+    
+    await attempt.save();
+    
+    // Check if student passed and issue certificate if applicable
+    if (score >= quiz.passingScore && quiz.certificate && quiz.certificate.enabled) {
+      await issueCertificate(quiz, attempt, req.user);
+    }
+    
+    return res.status(200).json({
+      message: 'Quiz auto-submitted successfully',
+      attempt
+    });
+    
+  } catch (error) {
+    console.error('Error auto-submitting quiz:', error);
+    return res.status(500).json({ message: 'Failed to auto-submit quiz', error: error.message });
+  }
+};
 
 /**
  * Start a new quiz attempt
@@ -49,6 +465,26 @@ exports.startQuizAttempt = async (req, res) => {
       return res.status(403).json({ message: 'You have reached the maximum number of attempts for this quiz' });
     }
     
+    // Determine questions for this attempt
+    let attemptQuestions = [];
+    let maxScore = 0;
+    
+    // Check if quiz uses question banks
+    if (quiz.useQuestionBanks && quiz.questionBanks && quiz.questionBanks.length > 0) {
+      // Get questions from question banks
+      attemptQuestions = await getRandomizedQuestionsFromBanks(quiz, req.user._id);
+      maxScore = attemptQuestions.reduce((total, question) => total + question.points, 0);
+    } else {
+      // Use regular questions
+      attemptQuestions = quiz.questions;
+      maxScore = quiz.questions.reduce((total, question) => total + question.points, 0);
+      
+      // Randomize questions if enabled
+      if (quiz.randomizeQuestions) {
+        attemptQuestions = shuffleArray([...attemptQuestions]);
+      }
+    }
+    
     // Create a new attempt
     const newAttempt = new QuizAttempt({
       quizId,
@@ -57,7 +493,8 @@ exports.startQuizAttempt = async (req, res) => {
       startTime: new Date(),
       status: 'in_progress',
       attemptNumber: previousAttempts.length + 1,
-      maxScore: quiz.questions.reduce((total, question) => total + question.points, 0)
+      maxScore,
+      questions: attemptQuestions
     });
     
     await newAttempt.save();

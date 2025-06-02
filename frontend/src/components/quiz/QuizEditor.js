@@ -2,6 +2,11 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './QuizEditor.css';
+import QuestionBankSelector from './QuestionBankSelector';
+import QuestionBankManager from './QuestionBankManager';
+import QuizAIGradingTab from './QuizAIGradingTab';
+import ProctoringSettings from './ProctoringSettings';
+import ProctoringSessions from './ProctoringSessions';
 
 const QuizEditor = () => {
   const { courseId, quizId } = useParams();
@@ -23,7 +28,13 @@ const QuizEditor = () => {
     allowRetake: true,
     maxAttempts: 3,
     randomizeQuestions: false,
-    showCorrectAnswers: true
+    showCorrectAnswers: true,
+    useQuestionBanks: false,
+    questionBankSettings: {
+      preventRepetition: true,
+      selectionStrategy: 'random'
+    },
+    questionBanks: []
   });
   const [questions, setQuestions] = useState([]);
   const [currentQuestion, setCurrentQuestion] = useState(null);
@@ -68,7 +79,13 @@ const QuizEditor = () => {
             allowRetake: quizData.allowRetake !== undefined ? quizData.allowRetake : true,
             maxAttempts: quizData.maxAttempts || 3,
             randomizeQuestions: quizData.randomizeQuestions || false,
-            showCorrectAnswers: quizData.showCorrectAnswers !== undefined ? quizData.showCorrectAnswers : true
+            showCorrectAnswers: quizData.showCorrectAnswers !== undefined ? quizData.showCorrectAnswers : true,
+            useQuestionBanks: quizData.useQuestionBanks || false,
+            questionBankSettings: quizData.questionBankSettings || {
+              preventRepetition: true,
+              selectionStrategy: 'random'
+            },
+            questionBanks: quizData.questionBanks || []
           });
           
           if (quizData.moduleId) {
@@ -102,13 +119,26 @@ const QuizEditor = () => {
     fetchData();
   }, [courseId, quizId]);
 
+  // Handle quiz settings changes
   const handleSettingsChange = (e) => {
     const { name, value, type, checked } = e.target;
     
-    setQuizSettings(prev => ({
-      ...prev,
-      [name]: type === 'checkbox' ? checked : value
-    }));
+    // Handle nested properties (e.g., questionBankSettings.preventRepetition)
+    if (name.includes('.')) {
+      const [parent, child] = name.split('.');
+      setQuizSettings(prev => ({
+        ...prev,
+        [parent]: {
+          ...prev[parent],
+          [child]: type === 'checkbox' ? checked : value
+        }
+      }));
+    } else {
+      setQuizSettings(prev => ({
+        ...prev,
+        [name]: type === 'checkbox' ? checked : value
+      }));
+    }
     
     if (name === 'moduleId' && value) {
       setSelectedModule(modules.find(m => m._id === value));
@@ -250,11 +280,32 @@ const QuizEditor = () => {
           <i className="fas fa-question-circle"></i> Questions
         </button>
         <button 
+          className={`tab-btn ${activeTab === 'question-banks' ? 'active' : ''}`}
+          onClick={() => setActiveTab('question-banks')}
+          disabled={!quizId}
+        >
+          <i className="fas fa-database"></i> Question Banks
+        </button>
+        <button 
           className={`tab-btn ${activeTab === 'certificate' ? 'active' : ''}`}
           onClick={() => setActiveTab('certificate')}
           disabled={!quizId}
         >
           <i className="fas fa-certificate"></i> Certificate
+        </button>
+        <button 
+          className={`tab-btn ${activeTab === 'ai-grading' ? 'active' : ''}`}
+          onClick={() => setActiveTab('ai-grading')}
+          disabled={!quizId}
+        >
+          <i className="fas fa-robot"></i> AI Grading
+        </button>
+        <button 
+          className={`tab-btn ${activeTab === 'proctoring' ? 'active' : ''}`}
+          onClick={() => setActiveTab('proctoring')}
+          disabled={!quizId}
+        >
+          <i className="fas fa-user-shield"></i> Proctoring
         </button>
       </div>
       
@@ -494,6 +545,195 @@ const QuizEditor = () => {
             )}
             
             {/* Question Editor will be implemented in a separate component */}
+          </div>
+        )}
+        
+        {/* Question Banks Tab */}
+        {activeTab === 'question-banks' && (
+          <div className="question-banks-tab">
+            <div className="tab-header">
+              <h2>Question Banks</h2>
+              <p className="tab-description">
+                Question banks allow you to create pools of questions that can be randomly selected for each quiz attempt.
+                This helps prevent cheating and provides a varied testing experience for students.
+              </p>
+            </div>
+            
+            <div className="question-banks-container">
+              <div className="row">
+                <div className="col-md-12 mb-4">
+                  <div className="card">
+                    <div className="card-header d-flex justify-content-between align-items-center">
+                      <h5 className="mb-0">Question Bank Settings</h5>
+                    </div>
+                    <div className="card-body">
+                      <div className="form-check form-switch mb-3">
+                        <input
+                          className="form-check-input"
+                          type="checkbox"
+                          id="useQuestionBanks"
+                          name="useQuestionBanks"
+                          checked={quizSettings.useQuestionBanks}
+                          onChange={handleSettingsChange}
+                        />
+                        <label className="form-check-label" htmlFor="useQuestionBanks">
+                          Use Question Banks
+                        </label>
+                      </div>
+                      
+                      {quizSettings.useQuestionBanks && (
+                        <div className="question-bank-options">
+                          <div className="form-check form-switch mb-3">
+                            <input
+                              className="form-check-input"
+                              type="checkbox"
+                              id="preventRepetition"
+                              name="questionBankSettings.preventRepetition"
+                              checked={quizSettings.questionBankSettings.preventRepetition}
+                              onChange={handleSettingsChange}
+                            />
+                            <label className="form-check-label" htmlFor="preventRepetition">
+                              Prevent Question Repetition
+                              <i className="fas fa-info-circle ms-2" title="When enabled, the system will try to avoid giving the same questions to a student across multiple attempts"></i>
+                            </label>
+                          </div>
+                          
+                          <div className="form-group mb-3">
+                            <label htmlFor="selectionStrategy">Selection Strategy</label>
+                            <select
+                              className="form-select"
+                              id="selectionStrategy"
+                              name="questionBankSettings.selectionStrategy"
+                              value={quizSettings.questionBankSettings.selectionStrategy}
+                              onChange={handleSettingsChange}
+                            >
+                              <option value="random">Random Selection</option>
+                              <option value="difficulty_balanced">Balanced by Difficulty</option>
+                              <option value="category_balanced">Balanced by Category</option>
+                            </select>
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {quizSettings.useQuestionBanks && (
+                <div className="row">
+                  <div className="col-md-12">
+                    <QuestionBankSelector
+                      courseId={courseId}
+                      quizId={quizId}
+                      value={quizSettings.questionBanks}
+                      onChange={(banks) => {
+                        setQuizSettings({
+                          ...quizSettings,
+                          questionBanks: banks
+                        });
+                        setSuccessMessage('Question banks updated. Remember to save your changes.');
+                        setTimeout(() => setSuccessMessage(''), 3000);
+                      }}
+                      disabled={loading}
+                    />
+                  </div>
+                </div>
+              )}
+              
+              <div className="row mt-4">
+                <div className="col-md-12">
+                  <div className="card">
+                    <div className="card-header">
+                      <h5 className="mb-0">Manage Question Banks</h5>
+                    </div>
+                    <div className="card-body">
+                      <p>
+                        Create and manage question banks that can be used across multiple quizzes in this course.
+                      </p>
+                      <QuestionBankManager
+                        courseId={courseId}
+                        onSelectQuestionBank={(bank) => {
+                          // Handle selecting a question bank if needed
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        
+        {/* AI Grading Tab */}
+        {activeTab === 'ai-grading' && (
+          <div className="ai-grading-tab">
+            <div className="tab-header">
+              <h2>AI Essay Grading</h2>
+              <p className="tab-description">
+                Configure AI-powered grading for essay and short answer questions. 
+                AI grading can help you save time and provide consistent feedback to students.
+              </p>
+            </div>
+            
+            {quiz && (
+              <QuizAIGradingTab
+                quiz={quiz}
+                onSave={(updatedQuiz) => {
+                  setQuiz(updatedQuiz);
+                  setSuccessMessage('AI grading settings saved successfully');
+                  setTimeout(() => setSuccessMessage(''), 3000);
+                }}
+              />
+            )}
+          </div>
+        )}
+        
+        {/* Proctoring Tab */}
+        {activeTab === 'proctoring' && (
+          <div className="proctoring-tab">
+            <div className="tab-header">
+              <h2>Proctoring & Anti-Cheating</h2>
+              <p className="tab-description">
+                Configure proctoring and anti-cheating settings for this quiz to ensure academic integrity.
+                Enable webcam monitoring, screen sharing, and browser lockdown features to prevent cheating.
+              </p>
+            </div>
+            
+            {quiz && quizId && (
+              <div className="proctoring-content">
+                <div className="row">
+                  <div className="col-md-12 mb-4">
+                    <div className="card">
+                      <div className="card-header">
+                        <h5 className="mb-0">Proctoring Settings</h5>
+                      </div>
+                      <div className="card-body">
+                        <ProctoringSettings 
+                          quizId={quizId} 
+                          onSave={() => {
+                            setSuccessMessage('Proctoring settings saved successfully');
+                            setTimeout(() => setSuccessMessage(''), 3000);
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="row">
+                  <div className="col-md-12">
+                    <div className="card">
+                      <div className="card-header">
+                        <h5 className="mb-0">Proctoring Sessions</h5>
+                      </div>
+                      <div className="card-body">
+                        <ProctoringSessions quizId={quizId} />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         )}
         

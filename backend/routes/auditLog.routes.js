@@ -1,11 +1,20 @@
 const express = require('express');
 const router = express.Router();
 const auditLogController = require('../controllers/auditLog.controller');
-const { authenticateJWT, isAdmin } = require('../middleware/auth.middleware');
+const authenticate = require('../middleware/auth'); // Use the standard auth middleware
+const { authorize } = require('../middleware/authorize'); // Use the standard authorize middleware
+const { PERMISSIONS } = require('../models/user.model');
 
 // All audit log routes require authentication and admin privileges
-router.use(authenticateJWT);
-router.use(isAdmin);
+router.use(authenticate);
+router.use((req, res, next) => {
+  // Check if user is admin
+  if (req.user && req.user.role === 'admin') {
+    next();
+  } else {
+    res.status(403).json({ message: 'Admin access required' });
+  }
+});
 
 // Get all audit logs with pagination and filtering
 router.get('/', auditLogController.getAllLogs);

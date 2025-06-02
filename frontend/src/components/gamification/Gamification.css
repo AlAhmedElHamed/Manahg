@@ -1,0 +1,443 @@
+/* Achievement List Styles */
+.achievement-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+}
+
+.achievement-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.achievement-card.new-achievement {
+  border-color: #ffc107;
+  box-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+
+.achievement-card.in-progress {
+  border-color: #17a2b8;
+}
+
+.achievement-card.available {
+  opacity: 0.8;
+}
+
+.achievement-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+  position: relative;
+}
+
+.achievement-icon i {
+  font-size: 2.5rem;
+}
+
+.achievement-badge-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.new-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: bold;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.achievement-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.achievement-category,
+.achievement-level {
+  font-size: 0.8rem;
+}
+
+.achievement-description {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.achievement-date {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-bottom: 5px;
+}
+
+.achievement-reward {
+  font-size: 0.9rem;
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.achievement-progress {
+  margin-top: 10px;
+}
+
+.achievement-detail-content {
+  text-align: center;
+}
+
+.achievement-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+}
+
+.achievement-detail-icon i {
+  font-size: 3rem;
+}
+
+.achievement-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+}
+
+.achievement-detail-description {
+  font-size: 1rem;
+  color: #495057;
+}
+
+.achievement-detail-earned {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #28a745;
+}
+
+.achievement-detail-progress {
+  margin-top: 15px;
+}
+
+.achievement-detail-requirements {
+  margin-top: 15px;
+}
+
+/* User Level Styles */
+.level-card {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.level-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.level-badge {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007bff, #6610f2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+}
+
+.level-number {
+  font-size: 2.5rem;
+}
+
+.level-progress-bar {
+  height: 10px;
+  border-radius: 5px;
+}
+
+.streak-card {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.streak-info {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.streak-current,
+.streak-longest {
+  text-align: center;
+}
+
+.streak-divider {
+  width: 1px;
+  height: 50px;
+  background-color: #dee2e6;
+}
+
+.streak-number {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #fd7e14;
+}
+
+.streak-label {
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+.xp-history-list,
+.level-history-list {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.xp-history-item,
+.level-history-item {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+}
+
+.xp-history-icon,
+.level-history-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.xp-history-icon i {
+  font-size: 1.2rem;
+  color: #6c757d;
+}
+
+.level-up-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007bff, #6610f2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.xp-history-content,
+.level-history-content {
+  flex: 1;
+}
+
+.xp-history-description,
+.level-history-title {
+  font-weight: 500;
+}
+
+.xp-history-amount,
+.level-history-xp {
+  margin-left: 15px;
+  flex-shrink: 0;
+}
+
+.level-rewards-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* Leaderboard Styles */
+.leaderboard-table th,
+.leaderboard-table td {
+  vertical-align: middle;
+}
+
+.leaderboard-rank {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin: 0 auto;
+}
+
+.rank-1 {
+  background-color: #ffd700;
+  color: #212529;
+}
+
+.rank-2 {
+  background-color: #c0c0c0;
+  color: #212529;
+}
+
+.rank-3 {
+  background-color: #cd7f32;
+  color: #fff;
+}
+
+.rank-other {
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+.leaderboard-user {
+  display: flex;
+  align-items: center;
+}
+
+.leaderboard-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+.leaderboard-avatar-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  margin-right: 10px;
+  background-color: #007bff;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.leaderboard-badges {
+  display: flex;
+  gap: 5px;
+}
+
+.leaderboard-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+}
+
+.leaderboard-level {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #007bff, #6610f2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 0.9rem;
+  margin: 0 auto;
+}
+
+.user-row {
+  background-color: rgba(0, 123, 255, 0.1);
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .level-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .level-badge {
+    margin-top: 15px;
+  }
+  
+  .streak-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .streak-divider {
+    width: 50px;
+    height: 1px;
+  }
+  
+  .xp-history-item,
+  .level-history-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .xp-history-icon,
+  .level-history-icon {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  
+  .xp-history-amount,
+  .level-history-xp {
+    margin-left: 0;
+    margin-top: 10px;
+  }
+  
+  .level-rewards-list {
+    justify-content: center;
+  }
+}

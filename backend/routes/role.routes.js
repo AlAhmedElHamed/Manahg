@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const roleController = require('../controllers/role.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -41,3 +41,4 @@ router.put('/:id', authenticate, authorize(PERMISSIONS.MANAGE_ROLES), roleContro
 router.delete('/:id', authenticate, authorize(PERMISSIONS.MANAGE_ROLES), roleController.deleteRole);
 
 module.exports = router;
+

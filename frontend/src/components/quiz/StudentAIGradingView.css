@@ -1,0 +1,154 @@
+.student-ai-grading-view {
+  margin-bottom: 30px;
+}
+
+.ai-grading-info {
+  margin-bottom: 20px;
+}
+
+.ai-icon {
+  font-size: 2rem;
+  margin-right: 15px;
+  color: #0d6efd;
+}
+
+.ai-graded-questions {
+  margin-top: 20px;
+}
+
+.question-card {
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.question-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.question-header {
+  margin-bottom: 15px;
+}
+
+.question-title {
+  font-weight: 600;
+  color: #212529;
+  flex: 1;
+  margin-right: 15px;
+}
+
+.question-score {
+  background-color: #f8f9fa;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.score-label {
+  font-weight: 600;
+  margin-right: 5px;
+}
+
+.score-value {
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+.question-content {
+  margin-bottom: 20px;
+}
+
+.answer-section,
+.feedback-section,
+.appeal-section {
+  margin-bottom: 15px;
+}
+
+.answer-section h6,
+.feedback-section h6,
+.appeal-section h6 {
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #495057;
+}
+
+.answer-text,
+.feedback-text {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  white-space: pre-wrap;
+}
+
+.appeal-status {
+  display: flex;
+  align-items: center;
+}
+
+.appeal-reason,
+.appeal-response {
+  white-space: pre-wrap;
+}
+
+.appeal-date {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.question-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Appeal Modal Styling */
+.appeal-form {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.question-summary {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+}
+
+.summary-item {
+  margin-bottom: 10px;
+}
+
+.summary-item:last-child {
+  margin-bottom: 0;
+}
+
+.summary-label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #495057;
+}
+
+.summary-value {
+  white-space: pre-wrap;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .question-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .question-score {
+    margin-top: 10px;
+  }
+  
+  .modal-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .modal-footer .btn {
+    width: 100%;
+  }
+}

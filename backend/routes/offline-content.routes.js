@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const offlineContentController = require('../controllers/offline-content.controller');
 const auth = require('../middleware/auth');
-const checkRole = require('../middleware/check-role');
+const { checkRole } = require('../middleware/check-role'); // Import the specific function
 
 /**
  * @route   POST /api/offline-content/request

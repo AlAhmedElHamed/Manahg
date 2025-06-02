@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import axios from 'axios';
 import './UniversalVideoPlayer.css';
+import logo from '../../logo.svg';
+import VideoAccessManager from '../../services/VideoAccessManager';
 
 /**
  * Universal Video Player Component
@@ -20,7 +22,10 @@ const UniversalVideoPlayer = ({
   showControls = true,
   width = '100%',
   height = '100%',
-  className = ''
+  className = '',
+  showBranding = true,
+  userId = null,
+  courseId = null
 }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -36,6 +41,8 @@ const UniversalVideoPlayer = ({
   const [notes, setNotes] = useState([]);
   const [showNoteInput, setShowNoteInput] = useState(false);
   const [currentNote, setCurrentNote] = useState('');
+  const [accessVerified, setAccessVerified] = useState(false);
+  const [secureEmbedUrl, setSecureEmbedUrl] = useState(null);
   
   const playerRef = useRef(null);
   const containerRef = useRef(null);
@@ -52,14 +59,23 @@ const UniversalVideoPlayer = ({
     
     setIsLoading(true);
     setError(null);
+    setAccessVerified(false);
+    setSecureEmbedUrl(null);
     
     // Clean up previous interval if it exists
     if (progressIntervalRef.current) {
       clearInterval(progressIntervalRef.current);
     }
     
-    // Initialize player based on provider
-    initializePlayer();
+    // Check if video has access control restrictions
+    if (videoData.accessControl && videoData.accessControl.restrictedTo && 
+        videoData.accessControl.restrictedTo.length > 0) {
+      // Verify access before initializing player
+      verifyVideoAccess();
+    } else {
+      // No access restrictions, initialize player directly
+      initializePlayer();
+    }
     
     // Load bookmarks and notes
     loadBookmarksAndNotes();
@@ -72,6 +88,55 @@ const UniversalVideoPlayer = ({
       destroyPlayer();
     };
   }, [videoData]);
+  
+  // Verify user access to video
+  const verifyVideoAccess = async () => {
+    try {
+      if (!userId) {
+        setError('Authentication required to access this video');
+        setIsLoading(false);
+        return;
+      }
+      
+      const hasAccess = await VideoAccessManager.verifyAccess(
+        videoData,
+        userId,
+        courseId
+      );
+      
+      if (hasAccess) {
+        setAccessVerified(true);
+        
+        // For YouTube private/unlisted videos, get secure embed URL
+        if (videoData.provider === 'youtube' && 
+            videoData.isPrivate || videoData.isUnlisted) {
+          try {
+            const embedUrl = await VideoAccessManager.getSecureYouTubeEmbedUrl(
+              videoData.videoId,
+              userId,
+              courseId
+            );
+            setSecureEmbedUrl(embedUrl);
+          } catch (err) {
+            console.error('Error getting secure embed URL:', err);
+            setError('Failed to get secure access to this video');
+            setIsLoading(false);
+            return;
+          }
+        }
+        
+        // Initialize player after access verification
+        initializePlayer();
+      } else {
+        setError('You do not have access to this video');
+        setIsLoading(false);
+      }
+    } catch (err) {
+      console.error('Error verifying video access:', err);
+      setError('Failed to verify video access');
+      setIsLoading(false);
+    }
+  };
   
   // Initialize the appropriate player based on provider
   const initializePlayer = () => {
@@ -87,9 +152,7 @@ const UniversalVideoPlayer = ({
           initializeYouTubePlayer();
           break;
         case 'vimeo':
-          // Placeholder for Vimeo implementation
-          setError('Vimeo player not yet implemented');
-          setIsLoading(false);
+          initializeVimeoPlayer();
           break;
         case 'wistia':
           // Placeholder for Wistia implementation
@@ -128,6 +191,23 @@ const UniversalVideoPlayer = ({
     }
   };
   
+  // Initialize Vimeo player
+  const initializeVimeoPlayer = () => {
+    // Check if Vimeo API is loaded
+    if (!window.Vimeo) {
+      // Load Vimeo API
+      const script = document.createElement('script');
+      script.src = 'https://player.vimeo.com/api/player.js';
+      script.async = true;
+      script.onload = () => {
+        createVimeoPlayer();
+      };
+      document.body.appendChild(script);
+    } else {
+      createVimeoPlayer();
+    }
+  };
+  
   // Create YouTube player instance
   const createYouTubePlayer = () => {
     if (!playerRef.current) return;
@@ -137,29 +217,158 @@ const UniversalVideoPlayer = ({
       destroyPlayer();
     }
     
-    // Create new player
-    playerInstanceRef.current = new window.YT.Player(playerRef.current, {
-      videoId: videoData.videoId,
+    // Create a container for the player
+    const playerContainer = document.createElement('div');
+    playerContainer.className = 'youtube-player-container';
+    playerRef.current.appendChild(playerContainer);
+    
+    // Check if we need to use secure embed for private/unlisted videos
+    if (secureEmbedUrl) {
+      // Create iframe for secure embed
+      const iframe = document.createElement('iframe');
+      iframe.src = secureEmbedUrl;
+      iframe.width = '100%';
+      iframe.height = '100%';
+      iframe.frameBorder = '0';
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      
+      playerContainer.appendChild(iframe);
+      playerInstanceRef.current = iframe;
+      
+      // Set loading to false since we can't track player state for secure embeds
+      setIsLoading(false);
+    } else {
+      // Create standard YouTube player for public videos
+      playerInstanceRef.current = new window.YT.Player(playerContainer, {
+        videoId: videoData.videoId,
+        width,
+        height,
+        playerVars: {
+          autoplay: autoPlay ? 1 : 0,
+          controls: showControls ? 1 : 0,
+          start: startTime,
+          rel: 0,
+          modestbranding: 1,
+          playsinline: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: onPlayerReady,
+          onStateChange: onYouTubeStateChange,
+          onError: (event) => {
+            console.error('YouTube player error:', event.data);
+            setError(`YouTube player error: ${event.data}`);
+          }
+        }
+      });
+    }
+    
+    // Add branding overlay if enabled
+    if (showBranding) {
+      addBrandingOverlay();
+    }
+  };
+  
+  // Create Vimeo player instance
+  const createVimeoPlayer = () => {
+    if (!playerRef.current) return;
+    
+    // Destroy existing player if it exists
+    if (playerInstanceRef.current) {
+      destroyPlayer();
+    }
+    
+    // Create a container for the player
+    const playerContainer = document.createElement('div');
+    playerContainer.className = 'vimeo-player-container';
+    playerRef.current.appendChild(playerContainer);
+    
+    // Create Vimeo player
+    playerInstanceRef.current = new window.Vimeo.Player(playerContainer, {
+      id: videoData.videoId,
+      url: videoData.videoUrl,
       width,
       height,
-      playerVars: {
-        autoplay: autoPlay ? 1 : 0,
-        controls: showControls ? 1 : 0,
-        start: startTime,
-        rel: 0,
-        modestbranding: 1,
-        playsinline: 1,
-        origin: window.location.origin
-      },
-      events: {
-        onReady: onPlayerReady,
-        onStateChange: onYouTubeStateChange,
-        onError: (event) => {
-          console.error('YouTube player error:', event.data);
-          setError(`YouTube player error: ${event.data}`);
-        }
+      autoplay: autoPlay,
+      loop: false,
+      muted: false,
+      background: false,
+      controls: showControls,
+      responsive: true,
+      dnt: true,
+      speed: true,
+      title: false,
+      byline: false,
+      portrait: false,
+      keyboard: true
+    });
+    
+    // Add event listeners
+    playerInstanceRef.current.on('loaded', () => {
+      playerInstanceRef.current.getDuration().then(duration => {
+        setPlayerState(prev => ({
+          ...prev,
+          duration
+        }));
+        setIsLoading(false);
+      });
+    });
+    
+    playerInstanceRef.current.on('play', () => {
+      setPlayerState(prev => ({ ...prev, isPlaying: true }));
+    });
+    
+    playerInstanceRef.current.on('pause', () => {
+      setPlayerState(prev => ({ ...prev, isPlaying: false }));
+    });
+    
+    playerInstanceRef.current.on('timeupdate', data => {
+      setPlayerState(prev => ({
+        ...prev,
+        currentTime: data.seconds
+      }));
+      
+      // Call progress callback
+      if (onProgress) {
+        onProgress({
+          currentTime: data.seconds,
+          duration: data.duration,
+          percent: (data.seconds / data.duration) * 100
+        });
       }
     });
+    
+    playerInstanceRef.current.on('ended', () => {
+      setPlayerState(prev => ({ ...prev, isPlaying: false }));
+      
+      // Call complete callback
+      if (onComplete) {
+        onComplete();
+      }
+    });
+    
+    playerInstanceRef.current.on('error', error => {
+      console.error('Vimeo player error:', error);
+      setError(`Vimeo player error: ${error.message || 'Unknown error'}`);
+    });
+    
+    // Start progress tracking interval
+    progressIntervalRef.current = setInterval(() => {
+      if (playerInstanceRef.current) {
+        playerInstanceRef.current.getCurrentTime().then(currentTime => {
+          setPlayerState(prev => ({
+            ...prev,
+            currentTime
+          }));
+        });
+      }
+    }, 1000);
+    
+    // Add branding overlay if enabled
+    if (showBranding) {
+      addBrandingOverlay();
+    }
   };
   
   // Initialize self-hosted video player
@@ -291,10 +500,75 @@ const UniversalVideoPlayer = ({
     }
   };
   
+  // Add branding overlay to the player
+  const addBrandingOverlay = () => {
+    if (!playerRef.current) return;
+    
+    // Remove existing branding if any
+    const existingBranding = playerRef.current.querySelector('.player-branding-overlay');
+    if (existingBranding) {
+      existingBranding.remove();
+    }
+    
+    // Create branding overlay
+    const brandingOverlay = document.createElement('div');
+    brandingOverlay.className = 'player-branding-overlay';
+    
+    // Create logo container
+    const logoContainer = document.createElement('div');
+    logoContainer.className = 'branding-logo';
+    
+    // Create logo image
+    const logoImg = document.createElement('img');
+    logoImg.src = logo;
+    logoImg.alt = 'CourseFunnels';
+    
+    // Create branding text
+    const brandingText = document.createElement('div');
+    brandingText.className = 'branding-text';
+    brandingText.textContent = 'CourseFunnels';
+    
+    // Assemble branding elements
+    logoContainer.appendChild(logoImg);
+    brandingOverlay.appendChild(logoContainer);
+    brandingOverlay.appendChild(brandingText);
+    
+    // Add branding overlay to player
+    playerRef.current.appendChild(brandingOverlay);
+    
+    // Add event listener to hide branding on player interaction
+    const hideTimeout = 3000; // 3 seconds
+    let hideTimer;
+    
+    const showBranding = () => {
+      brandingOverlay.style.opacity = '1';
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        brandingOverlay.style.opacity = '0';
+      }, hideTimeout);
+    };
+    
+    // Show branding initially
+    showBranding();
+    
+    // Show branding on mouse movement
+    playerRef.current.addEventListener('mousemove', showBranding);
+    
+    // Show branding on play/pause
+    if (videoData.provider === 'youtube') {
+      playerInstanceRef.current.addEventListener('onStateChange', showBranding);
+    } else if (videoData.provider === 'vimeo') {
+      playerInstanceRef.current.on('play', showBranding);
+      playerInstanceRef.current.on('pause', showBranding);
+    }
+  };
+
   // Destroy player instance
   const destroyPlayer = () => {
     if (playerInstanceRef.current) {
       if (videoData.provider === 'youtube' && typeof playerInstanceRef.current.destroy === 'function') {
+        playerInstanceRef.current.destroy();
+      } else if (videoData.provider === 'vimeo' && typeof playerInstanceRef.current.destroy === 'function') {
         playerInstanceRef.current.destroy();
       }
       
@@ -662,8 +936,18 @@ UniversalVideoPlayer.propTypes = {
   videoData: PropTypes.shape({
     provider: PropTypes.string.isRequired,
     videoId: PropTypes.string,
-    videoUrl: PropTypes.string.isRequired,
-    duration: PropTypes.number
+    videoUrl: PropTypes.string,
+    title: PropTypes.string,
+    description: PropTypes.string,
+    thumbnailUrl: PropTypes.string,
+    duration: PropTypes.number,
+    isPrivate: PropTypes.bool,
+    isUnlisted: PropTypes.bool,
+    accessControl: PropTypes.shape({
+      restrictedTo: PropTypes.array,
+      password: PropTypes.string,
+      expiresAt: PropTypes.string
+    })
   }).isRequired,
   onProgress: PropTypes.func,
   onComplete: PropTypes.func,
@@ -672,9 +956,12 @@ UniversalVideoPlayer.propTypes = {
   allowBookmarks: PropTypes.bool,
   allowNotes: PropTypes.bool,
   showControls: PropTypes.bool,
-  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  className: PropTypes.string
+  width: PropTypes.string,
+  height: PropTypes.string,
+  className: PropTypes.string,
+  showBranding: PropTypes.bool,
+  userId: PropTypes.string,
+  courseId: PropTypes.string
 };
 
 export default UniversalVideoPlayer;

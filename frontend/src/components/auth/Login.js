@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import api from '../../utils/api';
 import setAuthToken from '../../utils/setAuthToken';
 import mockAuth from '../../utils/mockAuth';
-import { UserIcon, EnvelopeIcon, LockIcon, GoogleIcon, EyeIcon, EyeSlashIcon } from '../common/icons';
+import { EnvelopeIcon, LockIcon, EyeIcon, EyeSlashIcon } from '../common/icons';
+import ThemeSwitcher from '../common/ThemeSwitcher';
 import './Login.css';
 
 const Login = () => {
@@ -114,123 +115,129 @@ const Login = () => {
     <div className="login-page">
       {/* Decorative elements */}
       <div className="decoration decoration-top-left">
-        <img src="https://picsum.photos/seed/tshirt/80/80" alt="T-shirt icon" style={{ width: '80px' }} />
+        <img src="https://picsum.photos/seed/tshirt/80/80" alt="T-shirt icon" />
       </div>
       <div className="decoration decoration-bottom-right">
-        <img src="https://picsum.photos/seed/product/200/150" alt="Product card" style={{ width: '200px' }} />
+        <img src="https://picsum.photos/seed/product/200/150" alt="Product card" />
       </div>
       <div className="decoration decoration-top-right">
-        <img src="https://picsum.photos/seed/headphones/80/80" alt="Headphones" style={{ width: '80px' }} />
+        <img src="https://picsum.photos/seed/headphones/80/80" alt="Headphones" />
+      </div>
+      <div className="decoration decoration-bottom-left">
+        <img src="https://picsum.photos/seed/shoes/200/150" alt="Shoes" />
       </div>
       
-      <div className="login-card">
-        <div className="login-logo">
-          <img src="https://picsum.photos/seed/lightfunnels/200/50" alt="LightFunnels" style={{ height: '40px' }} />
+      <div className="login-container">
+        <div className="login-card">
+          <div className="login-logo">
+            <img src="https://app.lightfunnels.com/assets/images/logo.svg" alt="LightFunnels" />
+          </div>
+          
+          <h1 className="login-title">Login to your account</h1>
+          <p className="login-subtitle">Please enter your login details to continue</p>
+          
+          {error && <div className="alert alert-danger">{error}</div>}
+          {resendSuccess && <div className="alert alert-success">Verification email sent successfully! Please check your inbox.</div>}
+          
+          {needsVerification ? (
+            <div className="verification-required">
+              <div className="alert alert-warning">
+                <p>Your email address has not been verified yet. Please check your inbox for the verification email.</p>
+                <p>Didn't receive the email?</p>
+                <button 
+                  onClick={handleResendVerification} 
+                  className="login-button"
+                  disabled={resendLoading}
+                >
+                  {resendLoading ? 'Sending...' : 'Resend Verification Email'}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit}>
+              <div className="form-group">
+                <label htmlFor="email">Email</label>
+                <div className="input-with-icon">
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={email}
+                    onChange={onChange}
+                    placeholder="Enter email"
+                    required
+                  />
+                </div>
+              </div>
+              
+              <div className="form-group">
+                <label htmlFor="password">Password</label>
+                <div className="input-with-icon">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    id="password"
+                    name="password"
+                    value={password}
+                    onChange={onChange}
+                    placeholder="Enter password"
+                    required
+                  />
+                  <button 
+                    type="button" 
+                    className="password-toggle" 
+                    onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
+                  </button>
+                </div>
+              </div>
+              
+              <Link to="/forgot-password" className="forgot-password">Forgot password?</Link>
+              
+              <button type="submit" className="login-button" disabled={loading}>
+                {loading ? 'Logging in...' : 'Login'}
+              </button>
+              
+              <div className="login-divider">
+                <span>Or login with</span>
+              </div>
+              
+              <button
+                type="button"
+                className="google-login-button"
+                onClick={() => handleSocialLogin('google')}
+              >
+                <img src="https://app.lightfunnels.com/assets/images/google.svg" alt="Google" />
+                Login with Google
+              </button>
+              
+              <div className="register-link">
+                Don't have an account yet? <Link to="/register">Sign up now</Link>
+              </div>
+            </form>
+          )}
         </div>
         
-        <h1 className="login-title">Login to your account</h1>
-        <p className="login-subtitle">Please enter your login details to continue</p>
-        
-        {error && <div className="alert alert-danger">{error}</div>}
-        {resendSuccess && <div className="alert alert-success">Verification email sent successfully! Please check your inbox.</div>}
-        
-        {needsVerification ? (
-          <div className="verification-required">
-            <div className="alert alert-warning">
-              <p>Your email address has not been verified yet. Please check your inbox for the verification email.</p>
-              <p>Didn't receive the email?</p>
-              <button 
-                onClick={handleResendVerification} 
-                className="login-button"
-                disabled={resendLoading}
-              >
-                {resendLoading ? 'Sending...' : 'Resend Verification Email'}
-              </button>
+        <div className="login-footer">
+          <div className="footer-left">
+            © LightFunnels LTD.
+          </div>
+          
+          <div className="footer-right">
+            <div className="language-selector">
+              <select>
+                <option value="en">English</option>
+                <option value="ar">العربية</option>
+              </select>
+            </div>
+            
+            <ThemeSwitcher variant="icon" className="login-theme-switcher" />
+            
+            <div className="privacy-policy">
+              <a href="/privacy-policy">Privacy policy</a>
             </div>
           </div>
-        ) : (
-          <form onSubmit={onSubmit}>
-            <div className="form-group">
-              <label htmlFor="email">Email</label>
-              <div className="input-with-icon">
-                <EnvelopeIcon className="input-icon" />
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={email}
-                  onChange={onChange}
-                  placeholder="Enter email"
-                  required
-                />
-              </div>
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="password">Password</label>
-              <div className="input-with-icon">
-                <LockIcon className="input-icon" />
-                <input
-                  type={showPassword ? "text" : "password"}
-                  id="password"
-                  name="password"
-                  value={password}
-                  onChange={onChange}
-                  placeholder="Enter password"
-                  required
-                />
-                <button 
-                  type="button" 
-                  className="password-toggle" 
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                >
-                  {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-                </button>
-              </div>
-            </div>
-            
-            <Link to="/forgot-password" className="forgot-password">Forgot password?</Link>
-            
-            <button type="submit" className="login-button" disabled={loading}>
-              {loading ? 'Logging in...' : 'Login'}
-            </button>
-            
-            <div className="social-login">
-              <p>Or login with</p>
-              <div className="social-buttons">
-                <button
-                  type="button"
-                  className="social-button google"
-                  onClick={() => handleSocialLogin('google')}
-                >
-                  <GoogleIcon className="social-icon" />
-                  Google
-                </button>
-              </div>
-            </div>
-            
-            <div className="register-link">
-              Don't have an account yet? <Link to="/register">Sign up now</Link>
-            </div>
-          </form>
-        )}
-      </div>
-      
-      <div className="login-footer">
-        <div className="copyright">
-          © CourseFunnels LTD. All rights reserved.
-        </div>
-        
-        <div className="language-selector">
-          <select>
-            <option value="en">English</option>
-            <option value="ar">العربية</option>
-          </select>
-        </div>
-        
-        <div className="privacy-policy">
-          <a href="/privacy-policy">Privacy policy</a>
         </div>
       </div>
     </div>

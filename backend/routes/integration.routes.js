@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const integrationController = require('../controllers/integration.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -90,3 +90,4 @@ router.put('/:id/webhooks/:webhookId', authenticate, integrationController.updat
 router.delete('/:id/webhooks/:webhookId', authenticate, integrationController.deleteWebhook);
 
 module.exports = router;
+

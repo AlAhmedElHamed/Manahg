@@ -1,0 +1,115 @@
+.user-points .points-summary {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+}
+
+.total-points {
+  text-align: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.total-points h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #007bff;
+  margin-bottom: 5px;
+}
+
+.total-points p {
+  font-size: 1rem;
+  color: #6c757d;
+  margin-bottom: 0;
+}
+
+.activity-points {
+  margin-top: 15px;
+}
+
+.activity-item {
+  margin-bottom: 15px;
+}
+
+.activity-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.activity-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  color: #007bff;
+}
+
+.activity-name {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.activity-value {
+  font-weight: 500;
+  color: #28a745;
+}
+
+.activity-progress {
+  height: 8px;
+}
+
+.activity-type {
+  display: flex;
+  align-items: center;
+  color: #495057;
+}
+
+.points-value {
+  font-weight: 500;
+  color: #28a745;
+}
+
+.course-points {
+  padding: 10px;
+}
+
+.course-item {
+  margin-bottom: 15px;
+}
+
+.course-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.course-name {
+  flex: 1;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.course-points-value {
+  font-weight: 500;
+  color: #28a745;
+}
+
+.course-progress {
+  height: 8px;
+}
+
+@media (max-width: 767px) {
+  .total-points {
+    margin-bottom: 20px;
+  }
+}

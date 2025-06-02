@@ -1,0 +1,138 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>CourseFunnels Test Report - 20250527-175206</title>
+      <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 1.6; color: #333; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1, h2, h3 { color: #2c3e50; }
+        .summary { display: flex; gap: 20px; margin-bottom: 30px; }
+        .summary-card { background: #f8f9fa; border-radius: 8px; padding: 15px; flex: 1; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .success { color: #28a745; }
+        .error { color: #dc3545; }
+        .warning { color: #ffc107; }
+        .info { color: #17a2b8; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f2f2f2; }
+        tr:hover { background-color: #f5f5f5; }
+        .failed { background-color: rgba(255, 0, 0, 0.1); }
+        .passed { background-color: rgba(0, 255, 0, 0.1); }
+        .badge { display: inline-block; padding: 3px 7px; border-radius: 4px; font-size: 12px; font-weight: bold; }
+        .badge-success { background: #d4edda; color: #155724; }
+        .badge-danger { background: #f8d7da; color: #721c24; }
+        .badge-warning { background: #fff3cd; color: #856404; }
+        .badge-info { background: #d1ecf1; color: #0c5460; }
+        .test-details { margin-top: 40px; }
+      </style>
+    </head>
+    <body>
+      <h1>CourseFunnels Test Report</h1>
+      <p>Run ID: 20250527-175206<br>
+      Timestamp: 5/27/2025, 5:52:06 PM<br>
+      Environment: development</p>
+      
+      <h2>Summary</h2>
+      <div class="summary">
+        <div class="summary-card">
+          <h3>Total Tests</h3>
+          <p>4</p>
+        </div>
+        <div class="summary-card">
+          <h3 class="success">Passed</h3>
+          <p>0</p>
+        </div>
+        <div class="summary-card">
+          <h3 class="error">Failed</h3>
+          <p>4</p>
+        </div>
+        <div class="summary-card">
+          <h3 class="warning">Skipped</h3>
+          <p>0</p>
+        </div>
+        <div class="summary-card">
+          <h3 class="info">Duration</h3>
+          <p>22.60s</p>
+        </div>
+      </div>
+      
+      <h2>Test Types</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Total</th>
+            <th>Passed</th>
+            <th>Failed</th>
+            <th>Skipped</th>
+            <th>Duration</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+              <tr class="failed">
+                <td>integration</td>
+                <td>4</td>
+                <td>0</td>
+                <td>4</td>
+                <td>0</td>
+                <td>22.60s</td>
+                <td><span class="badge badge-danger">Failed</span></td>
+              </tr>
+            
+        </tbody>
+      </table>
+      
+      <h2>Test Details</h2>
+      <div class="test-details">
+        
+            <h3>integration Tests</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Test</th>
+                  <th>Status</th>
+                  <th>Duration</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody>
+                
+                    <tr class="failed">
+                      <td>lti-integration.test.js</td>
+                      <td><span class="badge badge-danger">Failed</span></td>
+                      <td>13.80s</td>
+                      <td>Command failed: npx mocha --timeout 60000 --exit C:\Users\alahm\Desktop\coursefunnels\test\integration\lti-integration.test.js</td>
+                    </tr>
+                  
+                    <tr class="failed">
+                      <td>oauth-flow.test.js</td>
+                      <td><span class="badge badge-danger">Failed</span></td>
+                      <td>2.85s</td>
+                      <td>Command failed: npx mocha --timeout 60000 --exit C:\Users\alahm\Desktop\coursefunnels\test\integration\oauth-flow.test.js</td>
+                    </tr>
+                  
+                    <tr class="failed">
+                      <td>school-role-api.test.js</td>
+                      <td><span class="badge badge-danger">Failed</span></td>
+                      <td>2.94s</td>
+                      <td>Command failed: npx mocha --timeout 60000 --exit C:\Users\alahm\Desktop\coursefunnels\test\integration\school-role-api.test.js</td>
+                    </tr>
+                  
+                    <tr class="failed">
+                      <td>webhook-reliability.test.js</td>
+                      <td><span class="badge badge-danger">Failed</span></td>
+                      <td>3.00s</td>
+                      <td>Command failed: npx mocha --timeout 60000 --exit C:\Users\alahm\Desktop\coursefunnels\test\integration\webhook-reliability.test.js</td>
+                    </tr>
+                  
+              </tbody>
+            </table>
+          
+      </div>
+    </body>
+    </html>
+    

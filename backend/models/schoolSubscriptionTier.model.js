@@ -62,6 +62,56 @@ const schoolSubscriptionTierSchema = new mongoose.Schema({
       default: 5120 // 5GB
     }
   },
+  // API Rate Limits
+  apiLimits: {
+    requestsPerMinute: {
+      type: Number,
+      default: 60
+    },
+    requestsPerHour: {
+      type: Number,
+      default: 1000
+    },
+    requestsPerDay: {
+      type: Number,
+      default: 10000
+    },
+    concurrentRequests: {
+      type: Number,
+      default: 10
+    }
+  },
+  // Feature Quotas (monthly)
+  quotas: {
+    api: {
+      type: Number,
+      default: 10000
+    },
+    storage: {
+      type: Number, // in GB
+      default: 1
+    },
+    users: {
+      type: Number,
+      default: 50
+    },
+    courses: {
+      type: Number,
+      default: 10
+    },
+    aiContent: {
+      type: Number,
+      default: 100
+    },
+    videoStorage: {
+      type: Number, // in GB
+      default: 1
+    },
+    liveStudySessions: {
+      type: Number,
+      default: 10
+    }
+  },
   // Feature access
   featureAccess: {
     bulkEnrollment: {

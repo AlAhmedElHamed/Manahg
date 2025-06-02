@@ -1,0 +1,101 @@
+.proctoring-client {
+  position: relative;
+}
+
+.proctoring-status-container {
+  margin-bottom: 20px;
+}
+
+.proctoring-setup-card {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+}
+
+.setup-progress {
+  height: 8px;
+  border-radius: 4px;
+}
+
+.proctoring-error {
+  margin-bottom: 20px;
+}
+
+.proctoring-active {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px 15px;
+}
+
+.proctoring-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: #198754;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  background-color: #198754;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.webcam-container {
+  width: 120px;
+  height: 90px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #ced4da;
+}
+
+.webcam-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.proctoring-consent-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.proctoring-consent-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.proctoring-consent-list li:last-child {
+  border-bottom: none;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Responsive styles */
+@media (max-width: 576px) {
+  .proctoring-active {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+  
+  .webcam-container {
+    width: 100%;
+    height: 120px;
+  }
+}

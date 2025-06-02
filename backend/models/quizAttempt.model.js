@@ -102,11 +102,50 @@ const quizAttemptSchema = new mongoose.Schema({
       default: 0
     },
     gradedBy: {
+      type: String,
+      enum: ['instructor', 'auto', 'ai'],
+      default: 'instructor'
+    },
+    gradedById: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User'
     },
     gradingNotes: {
       type: String
+    },
+    // AI Grading fields
+    aiGrading: {
+      score: Number,
+      confidence: Number,
+      feedback: String,
+      gradedAt: Date,
+      status: {
+        type: String,
+        enum: ['pending', 'completed', 'rejected', 'accepted', 'modified'],
+        default: 'pending'
+      },
+      breakdown: [{
+        criterion: String,
+        score: Number,
+        feedback: String,
+        weight: Number
+      }]
+    },
+    // Student appeal
+    appeal: {
+      reason: String,
+      submittedAt: Date,
+      status: {
+        type: String,
+        enum: ['pending', 'approved', 'rejected'],
+        default: 'pending'
+      },
+      response: String,
+      respondedAt: Date,
+      reviewedBy: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+      }
     }
   }],
   score: {

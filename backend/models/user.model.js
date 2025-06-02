@@ -249,9 +249,86 @@ const userSchema = new mongoose.Schema({
       postalCode: { type: String },
       country: { type: String }
     },
-    taxId: {
-      type: String
+  },
+  
+  // Mobile app and notification settings
+  deviceSettings: {
+    pushNotifications: {
+      type: Boolean,
+      default: true
+    },
+    emailNotifications: {
+      type: Boolean,
+      default: true
+    },
+    darkMode: {
+      type: Boolean,
+      default: false
+    },
+    offlineAccess: {
+      type: Boolean,
+      default: true
+    },
+    language: {
+      type: String,
+      default: 'en'
     }
+  },
+  
+  // Registered devices for push notifications
+  devices: [{
+    deviceToken: {
+      type: String,
+      required: true
+    },
+    deviceType: {
+      type: String,
+      enum: ['ios', 'android', 'web'],
+      required: true
+    },
+    deviceName: {
+      type: String,
+      default: ''
+    },
+    registeredAt: {
+      type: Date,
+      default: Date.now
+    },
+    lastActive: {
+      type: Date,
+      default: Date.now
+    }
+  }],
+  
+  // Notification preferences
+  notificationPreferences: {
+    courseAnnouncements: {
+      type: Boolean,
+      default: true
+    },
+    courseReminders: {
+      type: Boolean,
+      default: true
+    },
+    newMessages: {
+      type: Boolean,
+      default: true
+    },
+    systemAnnouncements: {
+      type: Boolean,
+      default: true
+    },
+    marketingEmails: {
+      type: Boolean,
+      default: false
+    },
+    weeklyDigest: {
+      type: Boolean,
+      default: true
+    }
+  },
+  taxId: {
+    type: String
   },
   paymentMethods: [{
     type: {

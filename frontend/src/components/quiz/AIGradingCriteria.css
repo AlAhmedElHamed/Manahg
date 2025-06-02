@@ -1,0 +1,143 @@
+.ai-grading-criteria {
+  margin-bottom: 30px;
+}
+
+.criteria-section {
+  margin-bottom: 25px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.criteria-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.criteria-section h5 {
+  color: #495057;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* Key Points */
+.key-points-container {
+  margin-top: 15px;
+}
+
+.key-points-list {
+  margin-top: 15px;
+  min-height: 50px;
+}
+
+.key-point-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.key-point-item:hover {
+  background-color: #e9ecef;
+}
+
+.key-point-text {
+  flex: 1;
+}
+
+.key-point-remove {
+  color: #dc3545;
+  padding: 0 5px;
+}
+
+.key-point-remove:hover {
+  color: #bd2130;
+}
+
+/* Rubric Table */
+.rubric-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.description-cell {
+  max-height: 100px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+/* Sample Answers */
+.sample-answers-list {
+  margin-top: 15px;
+}
+
+.sample-card {
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.sample-card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sample-score {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #0d6efd;
+}
+
+.sample-text {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  border: 1px solid #e9ecef;
+  margin-bottom: 15px;
+}
+
+.sample-explanation {
+  color: #495057;
+}
+
+/* Modals */
+.modal-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .card-footer {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .card-footer .d-flex {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .card-footer .alert {
+    width: 100%;
+  }
+  
+  .rubric-table {
+    font-size: 0.85rem;
+  }
+  
+  .sample-card .card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .sample-card .card-header div:last-child {
+    align-self: flex-end;
+  }
+}

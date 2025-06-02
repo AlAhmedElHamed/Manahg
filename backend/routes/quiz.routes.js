@@ -3,7 +3,7 @@ const router = express.Router();
 const quizController = require('../controllers/quiz.controller');
 const quizAttemptController = require('../controllers/quizAttempt.controller');
 const certificateController = require('../controllers/certificate.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 
 // Quiz management routes
 router.post('/courses/:courseId/quizzes', authenticate, quizController.createQuiz);
@@ -47,3 +47,4 @@ router.put('/certificates/:certificateId/revoke', authenticate, certificateContr
 router.get('/certificates/:certificateId/download', authenticate, certificateController.downloadCertificate);
 
 module.exports = router;
+

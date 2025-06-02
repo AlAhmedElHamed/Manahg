@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { check } = require('express-validator');
 const auth = require('../middleware/auth');
-const roleCheck = require('../middleware/role-check');
+const { hasRole } = require('../middleware/role-check'); // Import the specific function
 const ContentDrippingController = require('../controllers/content-dripping.controller');
 
 /**
@@ -17,7 +17,7 @@ const ContentDrippingController = require('../controllers/content-dripping.contr
 router.get(
   '/courses/:courseId/schedule',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   ContentDrippingController.getSchedule
 );
 
@@ -27,7 +27,7 @@ router.get(
 router.post(
   '/courses/:courseId/schedule',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   [
     check('enabled', 'Enabled status is required').isBoolean(),
     check('defaultReleaseType', 'Default release type is required').isIn([
@@ -44,7 +44,7 @@ router.post(
 router.post(
   '/courses/:courseId/rules',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   [
     check('contentType', 'Content type is required').isIn(['module', 'lesson']),
     check('contentId', 'Content ID is required').isMongoId(),
@@ -61,7 +61,7 @@ router.post(
 router.put(
   '/courses/:courseId/rules/:ruleId',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   ContentDrippingController.updateRule
 );
 
@@ -71,7 +71,7 @@ router.put(
 router.delete(
   '/courses/:courseId/rules/:ruleId',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   ContentDrippingController.deleteRule
 );
 
@@ -99,7 +99,7 @@ router.get(
 router.post(
   '/courses/:courseId/release',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   [
     check('contentType', 'Content type is required').isIn(['module', 'lesson']),
     check('contentId', 'Content ID is required').isMongoId(),
@@ -116,7 +116,7 @@ router.post(
 router.post(
   '/courses/:courseId/process',
   auth,
-  roleCheck(['instructor', 'admin']),
+  hasRole(['instructor', 'admin']),
   ContentDrippingController.processCourseContentDripping
 );
 

@@ -1,0 +1,87 @@
+.student-peer-reviews h2 {
+  color: #343a40;
+  margin-bottom: 10px;
+}
+
+.review-stats .stats-card {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+  height: 100%;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  border: 1px solid #e9ecef;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #495057;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #6c757d;
+  text-transform: uppercase;
+}
+
+.rating-display {
+  display: flex;
+  align-items: center;
+}
+
+.rating-stars {
+  margin-right: 8px;
+}
+
+.rating-stars .fa-star {
+  color: #dee2e6;
+  font-size: 0.9rem;
+}
+
+.rating-stars .fa-star.active {
+  color: #ffc107;
+}
+
+.rating-value {
+  font-weight: 500;
+  color: #495057;
+}
+
+.course-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 15px;
+}
+
+.course-card {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e9ecef;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 767px) {
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .course-list {
+    grid-template-columns: 1fr;
+  }
+}

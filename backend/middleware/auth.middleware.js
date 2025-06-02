@@ -1,3 +1,13 @@
+/**
+ * Extended Authentication Middleware
+ * 
+ * This middleware extends the basic auth middleware with additional
+ * functionality for handling different authentication scenarios
+ * (e.g., API keys, session tokens, etc.)
+ * 
+ * Use this for routes that need special authentication handling.
+ */
+
 const jwt = require('jsonwebtoken');
 const User = require('../models/user.model');
 

@@ -80,15 +80,19 @@ import QuizPreview from './components/quiz/QuizPreview';
 import QuizTaker from './components/quiz/QuizTaker';
 import QuizResults from './components/quiz/QuizResults';
 import CertificateViewer from './components/quiz/CertificateViewer';
-import CertificateVerification from './components/quiz/CertificateVerification';
-
-// Progress Tracking Components
-import StudentProgress from './components/progress/StudentProgress';
+import CertificateVerification from './components/certificates/CertificateVerification';
+import AiEssayGradingSettings from './components/aiEssayGrading/AiEssayGradingSettings';
+import AiEssayGradingReview from './components/aiEssayGrading/AiEssayGradingReview';
+import CertificateMarketplace from './components/certificates/CertificateMarketplace';
+import CertificateMarketplaceDetail from './components/certificates/CertificateMarketplaceDetail';
 import CourseProgress from './components/progress/CourseProgress';
 import CourseProgressStats from './components/progress/CourseProgressStats';
 import LearningPathVisualizer from './components/progress/LearningPathVisualizer';
 import AchievementDisplay from './components/progress/AchievementDisplay';
 import ProgressReport from './components/progress/ProgressReport';
+
+// Progress Tracking Components
+import StudentProgress from './components/progress/StudentProgress';
 
 // Media Components
 import MediaLibraryPage from './pages/MediaLibraryPage';

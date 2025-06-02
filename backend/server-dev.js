@@ -1,3 +1,13 @@
+/**
+ * CourseFunnels Development Server
+ * 
+ * This server variant is specifically for development environments.
+ * It includes additional logging, hot reloading, and development-specific
+ * middleware not used in production.
+ * 
+ * Use this file during local development only.
+ */
+
 // Development server for CourseFunnels 
 const express = require('express'); 
 const app = express(); 

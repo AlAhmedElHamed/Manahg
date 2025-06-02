@@ -9,6 +9,7 @@ import {
   FaBuilding,
   FaCog,
   FaLightbulb,
+  FaDownload,
   FaMobileAlt,
   FaMoneyBillWave,
   FaPlus,

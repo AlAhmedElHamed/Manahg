@@ -1,0 +1,377 @@
+/* AI Content Generator Styles */
+.advanced-options {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.generated-content {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.generated-content p {
+  margin-bottom: 1rem;
+}
+
+.generated-content h1, 
+.generated-content h2, 
+.generated-content h3, 
+.generated-content h4, 
+.generated-content h5, 
+.generated-content h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.generated-content ul, 
+.generated-content ol {
+  margin-bottom: 1rem;
+  padding-left: 1.5rem;
+}
+
+.generated-content code {
+  background-color: #f8f9fa;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.generated-content blockquote {
+  border-left: 4px solid #dee2e6;
+  padding-left: 1rem;
+  margin-left: 0;
+  color: #6c757d;
+}
+
+.generated-content table {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-collapse: collapse;
+}
+
+.generated-content table th,
+.generated-content table td {
+  padding: 0.5rem;
+  border: 1px solid #dee2e6;
+}
+
+.generated-content table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+/* AI Content Library Styles */
+.content-library-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  height: 100%;
+}
+
+.content-library-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.content-type-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.content-preview {
+  max-height: 100px;
+  overflow: hidden;
+  position: relative;
+}
+
+.content-preview::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40px;
+  background: linear-gradient(transparent, white);
+}
+
+.content-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.content-meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.content-meta i {
+  margin-right: 5px;
+}
+
+.content-meta-item {
+  margin-right: 15px;
+}
+
+.content-rating {
+  display: flex;
+  align-items: center;
+}
+
+.rating-star {
+  color: #ffc107;
+  cursor: pointer;
+  margin-right: 2px;
+}
+
+.rating-star.inactive {
+  color: #e2e2e2;
+}
+
+/* Analytics Dashboard Styles */
+.analytics-card {
+  border-radius: 8px;
+  overflow: hidden;
+  height: 100%;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.analytics-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.analytics-value {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.analytics-label {
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.analytics-change {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.analytics-change.positive {
+  color: #28a745;
+}
+
+.analytics-change.negative {
+  color: #dc3545;
+}
+
+.analytics-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+}
+
+.analytics-icon i {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.analytics-chart-container {
+  height: 300px;
+  margin-bottom: 20px;
+}
+
+.analytics-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.analytics-filter-item {
+  background-color: #f8f9fa;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.analytics-filter-item:hover {
+  background-color: #e9ecef;
+}
+
+.analytics-filter-item.active {
+  background-color: #007bff;
+  color: white;
+}
+
+/* Feedback Analysis Styles */
+.feedback-card {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+/* Feedback Templates Styles */
+.template-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.template-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.template-preview {
+  max-height: 80px;
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 15px;
+  color: #6c757d;
+  font-style: italic;
+}
+
+.template-preview::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background: linear-gradient(transparent, white);
+}
+
+.template-preview-code {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  white-space: pre-wrap;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.variable-row {
+  background-color: #f8f9fa;
+  transition: background-color 0.2s;
+}
+
+.variable-row:hover {
+  background-color: #e9ecef;
+}
+
+.generated-feedback {
+  font-family: 'Roboto', sans-serif;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.feedback-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.feedback-content {
+  padding: 15px;
+}
+
+.feedback-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 10px;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.feedback-rating {
+  display: flex;
+  align-items: center;
+}
+
+.feedback-sentiment {
+  display: flex;
+  align-items: center;
+}
+
+.sentiment-positive {
+  color: #28a745;
+}
+
+.sentiment-neutral {
+  color: #6c757d;
+}
+
+.sentiment-negative {
+  color: #dc3545;
+}
+
+.feedback-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.feedback-tag {
+  background-color: #f8f9fa;
+  padding: 3px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+}
+
+.feedback-response {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #dee2e6;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .analytics-value {
+    font-size: 2rem;
+  }
+  
+  .analytics-icon {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .analytics-icon i {
+    font-size: 1.2rem;
+  }
+  
+  .analytics-filters {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .content-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .content-meta {
+    flex-wrap: wrap;
+  }
+}

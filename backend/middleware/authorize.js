@@ -1,15 +1,37 @@
+/**
+ * Authorization Middleware
+ * 
+ * This middleware handles permission checking AFTER authentication.
+ * It verifies that an authenticated user has the required permissions
+ * to access a specific resource or perform an action.
+ * 
+ * Used in conjunction with auth.js for routes that need permission checks.
+ */
+
 const User = require('../models/user.model');
 
 /**
- * Middleware to check if a user has a specific permission
- * @param {string} permission - The permission to check for
+ * Middleware to check if a user has a specific permission or any of the permissions in an array
+ * @param {string|string[]} permission - The permission(s) to check for
  * @returns {function} - Express middleware function
  */
 const authorize = (permission) => {
+  console.log(`Authorize middleware called with permission: ${permission}`);
+  
+  // Handle both string and array permissions
+  if (typeof permission !== 'string' && !Array.isArray(permission)) {
+    console.error(`Invalid permission type: ${typeof permission}. Permission value:`, permission);
+    // Return a middleware that sends an error response but follows Express middleware signature
+    return (req, res, next) => {
+      res.status(500).json({ message: 'Server configuration error: Invalid permission type' });
+    };
+  }
+  
   return async (req, res, next) => {
     try {
       // Skip check if no permission is required
       if (!permission) {
+        console.log('No permission required, skipping check');
         return next();
       }
 
@@ -20,14 +42,31 @@ const authorize = (permission) => {
       const user = await User.findById(userId);
       
       if (!user) {
+        console.log(`User ${userId} not found`);
         return res.status(404).json({ message: 'User not found' });
       }
       
-      // Check if user has the required permission
+      // Handle array of permissions
+      if (Array.isArray(permission)) {
+        // Check if user has any of the permissions in the array
+        const hasAnyPermission = permission.some(perm => user.hasPermission(perm));
+        
+        if (!hasAnyPermission) {
+          console.log(`User ${userId} does not have any of the permissions: ${permission.join(', ')}`);
+          return res.status(403).json({ message: 'Insufficient permissions' });
+        }
+        
+        console.log(`User ${userId} has at least one of the permissions: ${permission.join(', ')}, proceeding`);
+        return next();
+      }
+      
+      // Handle single permission (string)
       if (!user.hasPermission(permission)) {
+        console.log(`User ${userId} does not have permission ${permission}`);
         return res.status(403).json({ message: 'Insufficient permissions' });
       }
       
+      console.log(`User ${userId} has permission ${permission}, proceeding`);
       next();
     } catch (error) {
       console.error('Authorization error:', error);

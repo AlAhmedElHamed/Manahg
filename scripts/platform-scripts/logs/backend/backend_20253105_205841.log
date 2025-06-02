@@ -1,0 +1,9 @@
+compression not installed, skipping response compression
+[32minfo[39m: Running in DEVELOPMENT mode {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.275Z"}
+[32minfo[39m: Passport configuration loaded (OAuth strategies disabled for development) {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.318Z"}
+[32minfo[39m: Passport configuration loaded but not a function {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.319Z"}
+[32minfo[39m: Found 92 route files to load... {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.358Z"}
+[32minfo[39m: Route loading complete: 0 loaded, 92 skipped {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.375Z"}
+[32minfo[39m: Server running on port 5000 in development mode {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.380Z"}
+[32minfo[39m: MongoDB connected successfully {"service":"coursefunnels-backend","timestamp":"2025-05-31T17:58:43.402Z"}
+^C

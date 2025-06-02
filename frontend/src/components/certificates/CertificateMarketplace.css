@@ -1,0 +1,77 @@
+.certificate-marketplace h1 {
+  color: #343a40;
+  margin-bottom: 30px;
+}
+
+.filter-card {
+  position: sticky;
+  top: 20px;
+}
+
+.filter-card .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.stat-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.stat-item:last-child {
+  border-bottom: none;
+}
+
+.stat-label {
+  font-weight: 500;
+}
+
+.stat-value {
+  font-weight: 600;
+  color: #007bff;
+}
+
+.popular-tags h6 {
+  margin-bottom: 10px;
+}
+
+.tag-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tag-badge:hover {
+  background-color: #e9ecef;
+}
+
+.pagination {
+  justify-content: center;
+}
+
+.nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  color: #007bff;
+}
+
+@media (max-width: 991px) {
+  .filter-card {
+    position: static;
+    margin-bottom: 20px;
+  }
+}

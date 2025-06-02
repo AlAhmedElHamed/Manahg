@@ -1,0 +1,178 @@
+.certificate-marketplace-detail .certificate-detail-card {
+  border: 1px solid #e9ecef;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.certificate-marketplace-detail .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.certificate-badges .badge {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+.price-badge {
+  background-color: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 5px;
+  padding: 8px 15px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.price-label {
+  font-weight: 500;
+  margin-right: 10px;
+}
+
+.price-value {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.certificate-info {
+  margin-bottom: 20px;
+}
+
+.info-item {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.info-label {
+  font-weight: 500;
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.info-value {
+  flex-grow: 1;
+}
+
+.certificate-image-container {
+  border: 1px solid #e9ecef;
+  border-radius: 5px;
+  overflow: hidden;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+}
+
+.certificate-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.certificate-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+}
+
+.certificate-placeholder i {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.description {
+  margin-top: 20px;
+}
+
+.certificate-tags {
+  margin-top: 20px;
+}
+
+.tag-badge {
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tag-badge:hover {
+  background-color: #e9ecef !important;
+}
+
+.verification-card {
+  margin-top: 10px;
+}
+
+.verification-item {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.verification-label {
+  font-weight: 500;
+  width: 140px;
+  flex-shrink: 0;
+}
+
+.verification-value {
+  flex-grow: 1;
+  word-break: break-all;
+}
+
+.verification-value.hash {
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+
+.transfer-history-item {
+  padding: 15px;
+}
+
+.transfer-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.transfer-users {
+  display: flex;
+  align-items: center;
+}
+
+.from-user, .to-user {
+  font-weight: 500;
+}
+
+.transfer-price {
+  text-align: right;
+}
+
+.transfer-date {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 767px) {
+  .info-item {
+    flex-direction: column;
+  }
+  
+  .info-label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  
+  .verification-item {
+    flex-direction: column;
+  }
+  
+  .verification-label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  
+  .certificate-image-container {
+    margin-top: 20px;
+  }
+}

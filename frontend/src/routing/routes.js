@@ -76,7 +76,53 @@ import OfflineContentPage from '../pages/OfflineContentPage';
 import ContentImportExportPage from '../pages/ContentImportExportPage';
 
 // Certificate Components
-import CertificateVerification from '../components/quiz/CertificateVerification';
+import CertificateVerification from '../components/certificates/CertificateVerification';
+import CertificateMarketplace from '../components/certificates/CertificateMarketplace';
+import CertificateMarketplaceDetail from '../components/certificates/CertificateMarketplaceDetail';
+import UserCertificateManagement from '../components/certificates/UserCertificateManagement';
+import BatchCertificateGenerator from '../components/certificates/BatchCertificateGenerator';
+
+// Discussion Forum Components
+import DiscussionForum from '../components/discussions/DiscussionForum';
+import DiscussionDetail from '../components/discussions/DiscussionDetail';
+
+// Peer Review Components
+import PeerReviewAssignment from '../components/peerReviews/PeerReviewAssignment';
+
+// Office Hours Components
+import OfficeHoursManagement from '../components/instructor/OfficeHoursManagement';
+import OfficeHoursBooking from '../components/student/OfficeHoursBooking';
+import MyBookings from '../components/student/MyBookings';
+import CourseStaffManagement from '../components/instructor/CourseStaffManagement';
+import MyStaffAssignments from '../components/instructor/MyStaffAssignments';
+import PeerReviewForm from '../components/peerReviews/PeerReviewForm';
+import StudentPeerReviews from '../components/peerReviews/StudentPeerReviews';
+
+// Gamification Components
+import UserBadges from '../components/gamification/UserBadges';
+import UserPoints from '../components/gamification/UserPoints';
+import Leaderboard from '../components/gamification/Leaderboard';
+
+// Study Group Components
+import StudyGroupList from '../components/studyGroups/StudyGroupList';
+import StudyGroupDetail from '../components/studyGroups/StudyGroupDetail';
+import StudyGroupDiscussionDetail from '../components/studyGroups/DiscussionDetail';
+import LiveSessionList from '../components/studyGroups/LiveSessionList';
+import LiveSessionRoom from '../components/studyGroups/LiveSessionRoom';
+
+// Portfolio Components
+import PortfolioManager from '../components/portfolio/PortfolioManager';
+import PublicPortfolio from '../components/portfolio/PublicPortfolio';
+
+// Gamification Components
+import AchievementList from '../components/gamification/AchievementList';
+import UserLevel from '../components/gamification/UserLevel';
+
+// Instructor Tools Components
+import AIContentGenerator from '../components/instructor/AIContentGenerator';
+import AIContentLibrary from '../components/instructor/AIContentLibrary';
+import FeedbackTemplates from '../components/instructor/FeedbackTemplates';
+import PersonalizedFeedbackGenerator from '../components/instructor/PersonalizedFeedbackGenerator';
 
 // Note: Layout components are already imported above
 
@@ -133,6 +179,14 @@ const routes = [
   {
     path: '/certificates/verify',
     element: <CertificateVerification />
+  },
+  {
+    path: '/marketplace',
+    element: <CertificateMarketplace />
+  },
+  {
+    path: '/marketplace/certificates/:certificateId',
+    element: <CertificateMarketplaceDetail />
   },
   
   // Role-based redirect
@@ -281,6 +335,34 @@ const routes = [
         element: <InstructorDashboard />
       },
       {
+        path: 'ai-assistant',
+        element: <AIContentGenerator />
+      },
+      {
+        path: 'ai-content-library',
+        element: <AIContentLibrary />
+      },
+      {
+        path: 'feedback-templates',
+        element: <FeedbackTemplates />
+      },
+      {
+        path: 'personalized-feedback',
+        element: <PersonalizedFeedbackGenerator />
+      },
+      {
+        path: 'office-hours',
+        element: <OfficeHoursManagement />
+      },
+      {
+        path: 'staff-assignments',
+        element: <MyStaffAssignments />
+      },
+      {
+        path: 'courses/:courseId/staff',
+        element: <CourseStaffManagement />
+      },
+      {
         path: 'courses',
         element: <CoursePublishing />
       },
@@ -329,6 +411,114 @@ const routes = [
         element: <ContentDripSchedulerPage />
       },
       {
+        path: 'courses/:courseId/batch-certificates',
+        element: <BatchCertificateGenerator />
+      },
+      {
+        path: 'courses/:courseId/discussions',
+        element: <DiscussionForum />
+      },
+      {
+        path: 'courses/:courseId/discussions/:discussionId',
+        element: <DiscussionDetail />
+      },
+      {
+        path: 'courses/:courseId/assignments/:assignmentId/peer-reviews',
+        element: <StudentPeerReviews />
+      },
+      {
+        path: 'courses/:courseId/assignments/:assignmentId/peer-reviews/assign',
+        element: <PeerReviewAssignment />
+      },
+      {
+        path: 'courses/:courseId/assignments/:assignmentId/peer-reviews/:reviewId',
+        element: <PeerReviewForm />
+      },
+      {
+        path: 'courses/:courseId/peer-reviews',
+        element: <StudentPeerReviews />
+      },
+      {
+        path: 'my-peer-reviews',
+        element: <StudentPeerReviews />
+      },
+      {
+        path: 'my-badges',
+        element: <UserBadges />
+      },
+      {
+        path: 'my-points',
+        element: <UserPoints />
+      },
+      {
+        path: 'gamification/leaderboard',
+        element: <Leaderboard />
+      },
+      {
+        path: 'courses/:courseId/study-groups',
+        element: <StudyGroupList />
+      },
+      {
+        path: 'study-groups/:groupId',
+        element: <StudyGroupDetail />
+      },
+      {
+        path: 'discussions/:discussionId',
+        element: <DiscussionDetail />
+      },
+      {
+        path: 'office-hours',
+        element: <OfficeHoursBooking />
+      },
+      {
+        path: 'office-hours/course/:courseId',
+        element: <OfficeHoursBooking />
+      },
+      {
+        path: 'my-bookings',
+        element: <MyBookings />
+      },
+      {
+        path: 'courses/:courseId/live-sessions',
+        element: <LiveSessionList />
+      },
+      {
+        path: 'study-groups/:groupId/live-sessions',
+        element: <LiveSessionList />
+      },
+      {
+        path: 'live-sessions/:sessionId',
+        element: <LiveSessionRoom />
+      },
+      {
+        path: 'my-portfolio',
+        element: <PortfolioManager />
+      },
+      {
+        path: 'portfolio/:identifier',
+        element: <PublicPortfolio />
+      },
+      {
+        path: 'achievements',
+        element: <AchievementList />
+      },
+      {
+        path: 'my-progress',
+        element: <UserLevel />
+      },
+      {
+        path: 'courses/:courseId/leaderboard',
+        element: <Leaderboard />
+      },
+      {
+        path: 'profile/:userId/badges',
+        element: <UserBadges />
+      },
+      {
+        path: 'profile/:userId/points',
+        element: <UserPoints />
+      },
+      {
         path: '*',
         element: <Navigate to="/instructor/dashboard" replace />
       }
@@ -347,6 +537,10 @@ const routes = [
       {
         path: 'dashboard',
         element: <StudentDashboard />
+      },
+      {
+        path: 'certificates',
+        element: <UserCertificateManagement />
       },
       {
         path: 'offline-content',

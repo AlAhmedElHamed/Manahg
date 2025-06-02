@@ -1,8 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const subscriptionController = require('../controllers/subscription.controller');
-const { authenticate } = require('../middleware/auth');
-const { authorize } = require('../middleware/authorize');
+const authenticate = require('../middleware/auth'); // Import directly, not destructured
+const { authorize } = require('../middleware/authorize') // Import as part of an object; // Import directly, not destructured
 const { PERMISSIONS } = require('../models/user.model');
 
 /**
@@ -48,3 +48,4 @@ router.put('/change', authenticate, subscriptionController.changeSubscriptionTie
 router.get('/feature/:featureName', authenticate, subscriptionController.checkFeatureAccess);
 
 module.exports = router;
+

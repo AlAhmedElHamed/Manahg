@@ -1,0 +1,129 @@
+.discussion-list {
+  padding-bottom: 20px;
+}
+
+.discussion-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+.discussion-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.pinned-card {
+  border-left: 4px solid #ffc107;
+  background-color: #fffdf7;
+}
+
+.discussion-title {
+  cursor: pointer;
+  color: #007bff;
+  transition: color 0.2s;
+}
+
+.discussion-title:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+.discussion-excerpt {
+  color: #555;
+  margin-bottom: 15px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.discussion-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+}
+
+.discussion-tags {
+  margin-top: 10px;
+}
+
+.filter-section .card {
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.discussion-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pagination-controls {
+  margin-top: 20px;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+}
+
+.remove-tag {
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.remove-tag:hover {
+  opacity: 0.7;
+}
+
+.nav-tabs .nav-link {
+  color: #495057;
+  border: none;
+  padding: 0.75rem 1rem;
+  transition: all 0.2s;
+}
+
+.nav-tabs .nav-link.active {
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+  background-color: transparent;
+}
+
+.nav-tabs .nav-link:hover:not(.active) {
+  color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+@media (max-width: 768px) {
+  .d-flex.justify-content-between.align-items-center {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 15px;
+  }
+  
+  .d-flex.justify-content-between.align-items-start {
+    flex-direction: column;
+  }
+  
+  .discussion-actions {
+    margin-top: 15px;
+    width: 100%;
+  }
+  
+  .discussion-meta {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

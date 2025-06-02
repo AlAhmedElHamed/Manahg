@@ -67,6 +67,23 @@ const certificateSchema = new mongoose.Schema({
   verificationUrl: {
     type: String
   },
+  blockchainVerified: {
+    type: Boolean,
+    default: false
+  },
+  blockchainData: {
+    transactionId: String,
+    blockNumber: Number,
+    timestamp: Date,
+    network: {
+      type: String,
+      enum: ['ethereum', 'polygon', 'binance', 'solana', 'custom'],
+      default: 'ethereum'
+    },
+    contractAddress: String,
+    tokenId: String,
+    ipfsHash: String
+  },
   metadata: {
     type: Object
   },
@@ -74,6 +91,58 @@ const certificateSchema = new mongoose.Schema({
     type: String,
     enum: ['active', 'revoked', 'expired'],
     default: 'active'
+  },
+  marketplace: {
+    listed: {
+      type: Boolean,
+      default: false
+    },
+    price: {
+      type: Number,
+      min: 0
+    },
+    currency: {
+      type: String,
+      enum: ['USD', 'EUR', 'GBP', 'ETH', 'MATIC', 'BNB'],
+      default: 'USD'
+    },
+    listedDate: Date,
+    transferable: {
+      type: Boolean,
+      default: true
+    },
+    visibility: {
+      type: String,
+      enum: ['public', 'private', 'unlisted'],
+      default: 'public'
+    },
+    tags: [String],
+    description: String,
+    salesCount: {
+      type: Number,
+      default: 0
+    },
+    viewCount: {
+      type: Number,
+      default: 0
+    },
+    transferHistory: [{
+      fromUserId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+      },
+      toUserId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User'
+      },
+      price: Number,
+      currency: String,
+      transactionId: String,
+      date: {
+        type: Date,
+        default: Date.now
+      }
+    }]
   },
   createdAt: {
     type: Date,

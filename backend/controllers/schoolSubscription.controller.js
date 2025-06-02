@@ -2,6 +2,7 @@ const SchoolSubscription = require('../models/schoolSubscription.model');
 const SchoolSubscriptionTier = require('../models/schoolSubscriptionTier.model');
 const School = require('../models/school.model');
 const { errorHandler } = require('../utils/errorHandler');
+const schoolEventService = require('../services/schoolEvent.service');
 
 /**
  * Get all subscription tiers
@@ -209,6 +210,10 @@ exports.createOrUpdateSubscription = async (req, res) => {
     
     // Check if school already has a subscription
     if (school.subscription) {
+      // Get the existing subscription and tier for event tracking
+      const existingSubscription = await SchoolSubscription.findById(school.subscription);
+      const oldTier = await SchoolSubscriptionTier.findById(existingSubscription.tier);
+      
       // Update existing subscription
       const subscription = await SchoolSubscription.findByIdAndUpdate(
         school.subscription,
@@ -231,6 +236,20 @@ exports.createOrUpdateSubscription = async (req, res) => {
         },
         { new: true }
       );
+      
+      // Trigger appropriate webhook event based on tier change
+      if (existingSubscription.tier.toString() !== tierId) {
+        if (oldTier.monthlyPrice < tier.monthlyPrice) {
+          // Tier upgrade
+          await schoolEventService.subscriptionUpgraded(school, subscription, oldTier, tier);
+        } else if (oldTier.monthlyPrice > tier.monthlyPrice) {
+          // Tier downgrade
+          await schoolEventService.subscriptionDowngraded(school, subscription, oldTier, tier);
+        }
+      }
+      
+      // Always trigger the general subscription changed event
+      await schoolEventService.schoolSubscriptionChanged(school, existingSubscription, subscription);
       
       return res.status(200).json({
         message: 'School subscription updated successfully',
@@ -263,6 +282,9 @@ exports.createOrUpdateSubscription = async (req, res) => {
       school.subscription = subscription._id;
       await school.save();
       
+      // Trigger subscription created webhook event
+      await schoolEventService.subscriptionCreated(school, subscription);
+      
       return res.status(201).json({
         message: 'School subscription created successfully',
         subscription
@@ -291,14 +313,23 @@ exports.cancelSubscription = async (req, res) => {
       return res.status(404).json({ message: 'School has no active subscription' });
     }
     
+    // Get the existing subscription for event tracking
+    const existingSubscription = await SchoolSubscription.findById(school.subscription);
+    
+    const { reason } = req.body;
+    
     const subscription = await SchoolSubscription.findByIdAndUpdate(
       school.subscription,
       {
         status: 'canceled',
-        autoRenew: false
+        autoRenew: false,
+        cancelReason: reason || 'User requested cancellation'
       },
       { new: true }
     );
+    
+    // Trigger subscription cancelled webhook event
+    await schoolEventService.subscriptionCancelled(school, subscription, reason || 'User requested cancellation');
     
     return res.status(200).json({
       message: 'School subscription canceled successfully',

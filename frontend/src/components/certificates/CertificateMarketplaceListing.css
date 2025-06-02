@@ -1,0 +1,76 @@
+.certificate-marketplace-listing {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 20px;
+  border: 1px solid #e9ecef;
+}
+
+.certificate-marketplace-listing:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.certificate-marketplace-listing .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.certificate-marketplace-listing .card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+}
+
+.certificate-info {
+  margin-bottom: 15px;
+}
+
+.certificate-info p {
+  margin-bottom: 8px;
+}
+
+.certificate-info .description {
+  margin-top: 10px;
+}
+
+.price-container {
+  padding: 10px;
+  background-color: #f8f9fa;
+  border-radius: 5px;
+  display: inline-block;
+}
+
+.price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #28a745;
+}
+
+.tags {
+  margin-top: 10px;
+}
+
+.tags .badge {
+  padding: 5px 10px;
+  margin-right: 5px;
+  margin-bottom: 5px;
+  border: 1px solid #dee2e6;
+}
+
+.listing-badges .badge {
+  margin-left: 5px;
+}
+
+.action-buttons {
+  margin-top: 15px;
+}
+
+@media (max-width: 767px) {
+  .certificate-marketplace-listing .card-body .col-md-4 {
+    text-align: left !important;
+    margin-top: 15px;
+  }
+  
+  .price-container {
+    display: block;
+    text-align: center;
+  }
+}

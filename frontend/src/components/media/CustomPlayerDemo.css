@@ -1,0 +1,102 @@
+.custom-player-demo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: var(--font-family-base, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif);
+}
+
+.custom-player-demo h1 {
+  color: var(--color-primary, #2563eb);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.provider-selector {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.provider-button {
+  padding: 10px 20px;
+  border: 1px solid var(--color-border, #e2e8f0);
+  background-color: var(--color-surface, #ffffff);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.provider-button:hover {
+  background-color: var(--color-background-hover, #f1f5f9);
+}
+
+.provider-button.active {
+  background-color: var(--color-primary, #2563eb);
+  color: var(--color-primary-contrast, #ffffff);
+  border-color: var(--color-primary, #2563eb);
+}
+
+.player-container {
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  position: relative;
+  margin-bottom: 30px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg, 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05));
+}
+
+.player-info {
+  background-color: var(--color-surface-alt, #f8fafc);
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 20px;
+}
+
+.player-info h2 {
+  color: var(--color-heading, #0f172a);
+  margin-top: 0;
+}
+
+.player-info p {
+  color: var(--color-text-secondary, #64748b);
+  margin-bottom: 20px;
+}
+
+.feature-list {
+  background-color: var(--color-surface, #ffffff);
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-light, #f1f5f9);
+}
+
+.feature-list h3 {
+  color: var(--color-primary, #2563eb);
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.feature-list ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.feature-list li {
+  margin-bottom: 8px;
+  color: var(--color-text, #1e293b);
+}
+
+@media (max-width: 768px) {
+  .custom-player-demo {
+    padding: 15px;
+  }
+  
+  .provider-button {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+}

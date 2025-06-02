@@ -4,6 +4,7 @@ const SchoolSubscriptionTier = require('../models/schoolSubscriptionTier.model')
 const User = require('../models/user.model');
 const Course = require('../models/course.model');
 const { errorHandler } = require('../utils/errorHandler');
+const schoolEventService = require('../services/schoolEvent.service');
 
 /**
  * Create a new school
@@ -82,6 +83,9 @@ exports.createSchool = async (req, res) => {
     
     primaryAdmin.permissions = [...new Set([...primaryAdmin.permissions, ...schoolAdminPermissions])];
     await primaryAdmin.save();
+    
+    // Trigger school created webhook event
+    await schoolEventService.schoolCreated(school);
     
     return res.status(201).json({ 
       message: 'School created successfully',
@@ -182,14 +186,32 @@ exports.updateSchool = async (req, res) => {
     delete updateData.stats;
     delete updateData.createdAt;
     
+    // Get the school before update to track changes
+    const oldSchool = await School.findById(id);
+    if (!oldSchool) {
+      return res.status(404).json({ message: 'School not found' });
+    }
+    
     const school = await School.findByIdAndUpdate(
       id,
       { ...updateData, updatedAt: Date.now() },
       { new: true, runValidators: true }
     );
     
-    if (!school) {
-      return res.status(404).json({ message: 'School not found' });
+    // Track what fields were changed
+    const changes = {};
+    Object.keys(updateData).forEach(key => {
+      if (JSON.stringify(oldSchool[key]) !== JSON.stringify(school[key])) {
+        changes[key] = {
+          from: oldSchool[key],
+          to: school[key]
+        };
+      }
+    });
+    
+    // Trigger school updated webhook event if there were changes
+    if (Object.keys(changes).length > 0) {
+      await schoolEventService.schoolUpdated(school, changes);
     }
     
     return res.status(200).json({ 
@@ -459,6 +481,9 @@ exports.addTeacherToSchool = async (req, res) => {
       { $inc: { 'stats.totalTeachers': 1 } }
     );
     
+    // Trigger teacher added webhook event
+    await schoolEventService.teacherAdded(school, user);
+    
     return res.status(200).json({ 
       message: 'Teacher added to school successfully',
       user: {
@@ -516,7 +541,119 @@ exports.removeTeacherFromSchool = async (req, res) => {
       { $inc: { 'stats.totalTeachers': -1 } }
     );
     
+    // Trigger teacher removed webhook event
+    await schoolEventService.teacherRemoved(school, user);
+    
     return res.status(200).json({ message: 'Teacher removed from school successfully' });
+  } catch (error) {
+    return errorHandler(error, res);
+  }
+};
+
+/**
+ * Update teacher role in school
+ * @route PUT /api/schools/:id/teachers/:userId/role
+ * @access Private (Admin, School Admin)
+ */
+exports.updateTeacherRole = async (req, res) => {
+  try {
+    const { id, userId } = req.params;
+    const { role } = req.body;
+    
+    // Validate role
+    const validRoles = ['teacher', 'lead_teacher', 'department_head', 'curriculum_developer'];
+    if (!validRoles.includes(role)) {
+      return res.status(400).json({ message: 'Invalid role specified' });
+    }
+    
+    const school = await School.findById(id);
+    if (!school) {
+      return res.status(404).json({ message: 'School not found' });
+    }
+    
+    const teacher = await User.findById(userId);
+    if (!teacher) {
+      return res.status(404).json({ message: 'Teacher not found' });
+    }
+    
+    // Check if user is associated with this school
+    if (!teacher.school || teacher.school.toString() !== id) {
+      return res.status(400).json({ message: 'Teacher is not associated with this school' });
+    }
+    
+    // Store old role for event tracking
+    const oldRole = teacher.schoolRole;
+    
+    // Update teacher role
+    teacher.schoolRole = role;
+    await teacher.save();
+    
+    // Trigger teacher role changed webhook event
+    await schoolEventService.teacherRoleChanged(school, teacher, oldRole, role);
+    
+    return res.status(200).json({
+      message: 'Teacher role updated successfully',
+      teacher: {
+        _id: teacher._id,
+        name: `${teacher.firstName} ${teacher.lastName}`,
+        email: teacher.email,
+        role: teacher.schoolRole
+      }
+    });
+  } catch (error) {
+    return errorHandler(error, res);
+  }
+};
+
+/**
+ * Update teacher permissions in school
+ * @route PUT /api/schools/:id/teachers/:userId/permissions
+ * @access Private (Admin, School Admin)
+ */
+exports.updateTeacherPermissions = async (req, res) => {
+  try {
+    const { id, userId } = req.params;
+    const { permissions } = req.body;
+    
+    // Validate permissions
+    if (!Array.isArray(permissions)) {
+      return res.status(400).json({ message: 'Permissions must be an array' });
+    }
+    
+    const school = await School.findById(id);
+    if (!school) {
+      return res.status(404).json({ message: 'School not found' });
+    }
+    
+    const teacher = await User.findById(userId);
+    if (!teacher) {
+      return res.status(404).json({ message: 'Teacher not found' });
+    }
+    
+    // Check if user is associated with this school
+    if (!teacher.school || teacher.school.toString() !== id) {
+      return res.status(400).json({ message: 'Teacher is not associated with this school' });
+    }
+    
+    // Store old permissions for event tracking
+    const oldPermissions = [...teacher.permissions];
+    
+    // Update teacher permissions
+    teacher.permissions = permissions;
+    await teacher.save();
+    
+    // Trigger teacher permissions updated webhook event
+    await schoolEventService.teacherPermissionsUpdated(school, teacher, oldPermissions, permissions);
+    
+    return res.status(200).json({
+      message: 'Teacher permissions updated successfully',
+      teacher: {
+        _id: teacher._id,
+        name: `${teacher.firstName} ${teacher.lastName}`,
+        email: teacher.email,
+        permissions: teacher.permissions
+      }
+    });
   } catch (error) {
     return errorHandler(error, res);
   }

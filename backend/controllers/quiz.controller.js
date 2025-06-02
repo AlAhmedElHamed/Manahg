@@ -211,7 +211,21 @@ exports.updateQuiz = async (req, res) => {
     // Update quiz fields
     Object.keys(updateData).forEach(key => {
       if (key !== '_id' && key !== 'createdBy' && key !== 'courseId') {
-        quiz[key] = updateData[key];
+        // Handle nested objects like questionBankSettings
+        if (key === 'questionBankSettings' && updateData[key]) {
+          quiz.questionBankSettings = {
+            ...quiz.questionBankSettings || {},
+            ...updateData[key]
+          };
+        } 
+        // Handle question banks array
+        else if (key === 'questionBanks' && Array.isArray(updateData[key])) {
+          quiz.questionBanks = updateData[key];
+        }
+        // Handle other fields
+        else {
+          quiz[key] = updateData[key];
+        }
       }
     });
     

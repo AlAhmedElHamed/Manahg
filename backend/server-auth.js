@@ -1,3 +1,13 @@
+/**
+ * CourseFunnels Authentication Server
+ * 
+ * This specialized server handles authentication-related endpoints only.
+ * It can be used for dedicated authentication services or for testing
+ * authentication flows in isolation.
+ * 
+ * This is not used in the main production environment.
+ */
+
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');

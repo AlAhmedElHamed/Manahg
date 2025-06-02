@@ -1,0 +1,1718 @@
+
+> frontend@0.1.0 start
+> react-scripts start
+
+(node:24244) [DEP_WEBPACK_DEV_SERVER_ON_AFTER_SETUP_MIDDLEWARE] DeprecationWarning: 'onAfterSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+(node:24244) [DEP_WEBPACK_DEV_SERVER_ON_BEFORE_SETUP_MIDDLEWARE] DeprecationWarning: 'onBeforeSetupMiddleware' option is deprecated. Please use the 'setupMiddlewares' option.
+Starting the development server...
+
+Failed to compile.
+
+Module not found: Error: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\courses\DripRuleForm.js
+  Line 51:6:  React Hook useEffect has a missing dependency: 'formData'. Either include it or remove the dependency array. You can also do a functional update 'setFormData(f => ...)' if you only need 'formData' in the 'setFormData' call  react-hooks/exhaustive-deps
+
+src\components\discussions\DiscussionDetail.js
+  Line 8:18:  'formatDistanceToNow' is defined but never used  no-unused-vars
+
+src\components\discussions\DiscussionForum.js
+  Line 4:21:  'Badge' is defined but never used              no-unused-vars
+  Line 21:9:  'navigate' is assigned a value but never used  no-unused-vars
+
+src\components\discussions\DiscussionList.js
+  Line 7:10:  'format' is defined but never used  no-unused-vars
+
+src\components\gamification\AchievementList.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\Leaderboard.js
+  Line 79:9:  'getCurrentUserPosition' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserBadges.js
+  Line 18:11:  'courseId' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserLevel.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentGenerator.js
+  Line 4:30:   'Badge' is defined but never used                 no-unused-vars
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentLibrary.js
+  Line 5:21:    'Dropdown' is defined but never used                                                                                    no-unused-vars
+  Line 13:11:   'currentUser' is assigned a value but never used                                                                        no-unused-vars
+  Line 50:6:    React Hook useEffect has a missing dependency: 'fetchContentLibrary'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  Line 284:13:  'response' is assigned a value but never used                                                                           no-unused-vars
+
+src\components\instructor\CourseStaffManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\FeedbackTemplates.js
+  Line 11:11:  'currentUser' is assigned a value but never used                                                                   no-unused-vars
+  Line 42:6:   React Hook useEffect has a missing dependency: 'fetchTemplates'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\OfficeHoursManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\PersonalizedFeedbackGenerator.js
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\officeHours\ScheduleList.js
+  Line 2:48:   'Form' is defined but never used                no-unused-vars
+  Line 3:10:   'format' is defined but never used              no-unused-vars
+  Line 34:31:  'startDate' is assigned a value but never used  no-unused-vars
+  Line 34:42:  'endDate' is assigned a value but never used    no-unused-vars
+
+src\components\media\UniversalVideoPlayer.js
+  Line 3:8:     'axios' is defined but never used                                                                                                                                                         no-unused-vars
+  Line 44:10:   'accessVerified' is assigned a value but never used                                                                                                                                       no-unused-vars
+  Line 90:6:    React Hook useEffect has missing dependencies: 'destroyPlayer', 'initializePlayer', 'loadBookmarksAndNotes', and 'verifyVideoAccess'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 111:46:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+  Line 112:33:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+
+src\components\offline\OfflineContentManager.js
+  Line 2:73:  'Form' is defined but never used                           no-unused-vars
+  Line 3:62:  'FaCheck' is defined but never used                        no-unused-vars
+  Line 66:9:  'handleRequestContent' is assigned a value but never used  no-unused-vars
+
+src\components\peerReviews\PeerReviewAssignment.js
+  Line 17:11:  'courseId' is assigned a value but never used                                                                            no-unused-vars
+  Line 18:11:  'currentUser' is assigned a value but never used                                                                         no-unused-vars
+  Line 69:6:   React Hook useEffect has a missing dependency: 'fetchExistingReviews'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\PeerReviewForm.js
+  Line 18:11:  'currentUser' is assigned a value but never used                                                              no-unused-vars
+  Line 88:6:   React Hook useEffect has a missing dependency: 'startTime'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\StudentPeerReviews.js
+  Line 19:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\portfolio\PortfolioManager.js
+  Line 18:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\school\analytics\CoursePopularity.js
+  Line 5:24:  'LineChart' is defined but never used  no-unused-vars
+  Line 5:35:  'Line' is defined but never used       no-unused-vars
+
+src\components\school\analytics\EngagementAnalytics.js
+  Line 7:63:  'FaMobileAlt' is defined but never used  no-unused-vars
+
+src\components\school\analytics\SchoolAnalytics.js
+  Line 3:10:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\analytics\TeacherPerformance.js
+  Line 9:7:  'COLORS' is assigned a value but never used  no-unused-vars
+
+src\components\school\courses\CourseApproval.js
+  Line 4:20:  'FaFilter' is defined but never used  no-unused-vars
+
+src\components\school\courses\CourseDetail.js
+  Line 12:3:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\settings\NotificationPreferences.js
+  Line 3:55:  'FaMobile' is defined but never used  no-unused-vars
+
+src\components\school\students\StudentDetail.js
+  Line 27:10:  'completedCourses' is assigned a value but never used  no-unused-vars
+
+src\components\school\students\StudentEnrollment.js
+  Line 21:9:  The 'categories' array makes the dependencies of useEffect Hook (at line 55) change on every render. To fix this, wrap the initialization of 'categories' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+src\components\school\students\StudentManagement.js
+  Line 3:69:  'FaUserGraduate' is defined but never used  no-unused-vars
+
+src\components\school\subscription\SubscriptionManagement.js
+  Line 4:12:  'FaCheck' is defined but never used       no-unused-vars
+  Line 4:21:  'FaTimes' is defined but never used       no-unused-vars
+  Line 4:30:  'FaInfoCircle' is defined but never used  no-unused-vars
+  Line 5:3:   'FaHistory' is defined but never used     no-unused-vars
+
+src\components\school\teachers\TeacherInvite.js
+  Line 14:23:   'setDepartments' is assigned a value but never used                                                                                                                                                                                                                                                                                                                no-unused-vars
+  Line 206:19:  The href attribute requires a valid value to be accessible. Provide a valid, navigable address as the href value. If you cannot provide a valid href, but still need the element to resemble a link, use a button and change it with appropriate styles. Learn more: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/HEAD/docs/rules/anchor-is-valid.md  jsx-a11y/anchor-is-valid
+
+src\components\student\OfficeHoursBooking.js
+  Line 43:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\DiscussionDetail.js
+  Line 5:3:   'Row' is defined but never used       no-unused-vars
+  Line 5:8:   'Col' is defined but never used       no-unused-vars
+  Line 5:24:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\DiscussionList.js
+  Line 5:3:   'Dropdown' is defined but never used   no-unused-vars
+  Line 5:20:  'ListGroup' is defined but never used  no-unused-vars
+
+src\components\studyGroups\LiveSessionList.js
+  Line 4:16:  'InputGroup' is defined but never used  no-unused-vars
+  Line 5:10:  'ListGroup' is defined but never used   no-unused-vars
+
+src\components\studyGroups\LiveSessionRoom.js
+  Line 24:9:   'remoteVideosRef' is assigned a value but never used                                                                                                  no-unused-vars
+  Line 123:6:  React Hook useEffect has missing dependencies: 'leaveSession', 'localStream', and 'screenStream'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\ResourceList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\StudyGroupList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\pages\ContentImportExportPage.js
+  Line 3:55:  'Button' is defined but never used  no-unused-vars
+
+src\pages\OfflineContentPage.js
+  Line 3:37:  'Button' is defined but never used  no-unused-vars
+
+src\routing\routes.js
+  Line 40:8:   'SaaSAdminDashboard' is defined but never used          no-unused-vars
+  Line 109:8:  'StudyGroupDiscussionDetail' is defined but never used  no-unused-vars
+
+src\services\VideoAccessManager.js
+  Line 137:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\content-import-export.service.js
+  Line 121:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\offline-content.service.js
+  Line 631:29:  Function declared in a loop contains unsafe references to variable(s) 'completed', 'completed'  no-loop-func
+  Line 728:1:   Assign instance to a variable before exporting as module default                                import/no-anonymous-default-export
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m87:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m88:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingSettings' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m89:0-84[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingReview' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/certificates/BatchCertificateGenerator.js[39m[22m [1m[32m9:0-36[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-csv' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\certificates'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentExportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentImportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/courses/ContentDripScheduler.js[39m[22m [1m[32m8:0-39[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-toastify' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\courses'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m6:0-284[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m7:0-114[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m6:0-327[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m7:0-118[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m10:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m11:0-55[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd-html5-backend' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m12:0-55[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd-touch-backend' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentDripSchedulerPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentImportExportPage.js[39m[22m [1m[32m6:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/OfflineContentPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/routing/routes.js[39m[22m [1m[32m82:0-89[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\routing'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/sign.js[39m[22m [1m[32m16:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/verify.js[39m[22m [1m[32m13:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m2:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m4:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m3:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m4:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m7:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m7:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\instructor\FeedbackTemplates.js
+  Line 457:70:  'studentName' is not defined  no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m31 errors[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+Module not found: Error: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\courses\DripRuleForm.js
+  Line 51:6:  React Hook useEffect has a missing dependency: 'formData'. Either include it or remove the dependency array. You can also do a functional update 'setFormData(f => ...)' if you only need 'formData' in the 'setFormData' call  react-hooks/exhaustive-deps
+
+src\components\discussions\DiscussionDetail.js
+  Line 8:18:  'formatDistanceToNow' is defined but never used  no-unused-vars
+
+src\components\discussions\DiscussionForum.js
+  Line 4:21:  'Badge' is defined but never used              no-unused-vars
+  Line 21:9:  'navigate' is assigned a value but never used  no-unused-vars
+
+src\components\discussions\DiscussionList.js
+  Line 7:10:  'format' is defined but never used  no-unused-vars
+
+src\components\gamification\AchievementList.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\Leaderboard.js
+  Line 79:9:  'getCurrentUserPosition' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserBadges.js
+  Line 18:11:  'courseId' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserLevel.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentGenerator.js
+  Line 4:30:   'Badge' is defined but never used                 no-unused-vars
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentLibrary.js
+  Line 5:21:    'Dropdown' is defined but never used                                                                                    no-unused-vars
+  Line 13:11:   'currentUser' is assigned a value but never used                                                                        no-unused-vars
+  Line 50:6:    React Hook useEffect has a missing dependency: 'fetchContentLibrary'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  Line 284:13:  'response' is assigned a value but never used                                                                           no-unused-vars
+
+src\components\instructor\CourseStaffManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\FeedbackTemplates.js
+  Line 11:11:  'currentUser' is assigned a value but never used                                                                   no-unused-vars
+  Line 42:6:   React Hook useEffect has a missing dependency: 'fetchTemplates'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\OfficeHoursManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\PersonalizedFeedbackGenerator.js
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\officeHours\ScheduleList.js
+  Line 2:48:   'Form' is defined but never used                no-unused-vars
+  Line 3:10:   'format' is defined but never used              no-unused-vars
+  Line 34:31:  'startDate' is assigned a value but never used  no-unused-vars
+  Line 34:42:  'endDate' is assigned a value but never used    no-unused-vars
+
+src\components\media\UniversalVideoPlayer.js
+  Line 3:8:     'axios' is defined but never used                                                                                                                                                         no-unused-vars
+  Line 44:10:   'accessVerified' is assigned a value but never used                                                                                                                                       no-unused-vars
+  Line 90:6:    React Hook useEffect has missing dependencies: 'destroyPlayer', 'initializePlayer', 'loadBookmarksAndNotes', and 'verifyVideoAccess'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 111:46:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+  Line 112:33:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+
+src\components\offline\OfflineContentManager.js
+  Line 2:73:  'Form' is defined but never used                           no-unused-vars
+  Line 3:62:  'FaCheck' is defined but never used                        no-unused-vars
+  Line 66:9:  'handleRequestContent' is assigned a value but never used  no-unused-vars
+
+src\components\peerReviews\PeerReviewAssignment.js
+  Line 17:11:  'courseId' is assigned a value but never used                                                                            no-unused-vars
+  Line 18:11:  'currentUser' is assigned a value but never used                                                                         no-unused-vars
+  Line 69:6:   React Hook useEffect has a missing dependency: 'fetchExistingReviews'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\PeerReviewForm.js
+  Line 18:11:  'currentUser' is assigned a value but never used                                                              no-unused-vars
+  Line 88:6:   React Hook useEffect has a missing dependency: 'startTime'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\StudentPeerReviews.js
+  Line 19:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\portfolio\PortfolioManager.js
+  Line 18:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\school\analytics\CoursePopularity.js
+  Line 5:24:  'LineChart' is defined but never used  no-unused-vars
+  Line 5:35:  'Line' is defined but never used       no-unused-vars
+
+src\components\school\analytics\EngagementAnalytics.js
+  Line 7:63:  'FaMobileAlt' is defined but never used  no-unused-vars
+
+src\components\school\analytics\SchoolAnalytics.js
+  Line 3:10:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\analytics\TeacherPerformance.js
+  Line 9:7:  'COLORS' is assigned a value but never used  no-unused-vars
+
+src\components\school\courses\CourseApproval.js
+  Line 4:20:  'FaFilter' is defined but never used  no-unused-vars
+
+src\components\school\courses\CourseDetail.js
+  Line 12:3:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\settings\NotificationPreferences.js
+  Line 3:55:  'FaMobile' is defined but never used  no-unused-vars
+
+src\components\school\students\StudentDetail.js
+  Line 27:10:  'completedCourses' is assigned a value but never used  no-unused-vars
+
+src\components\school\students\StudentEnrollment.js
+  Line 21:9:  The 'categories' array makes the dependencies of useEffect Hook (at line 55) change on every render. To fix this, wrap the initialization of 'categories' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+src\components\school\students\StudentManagement.js
+  Line 3:69:  'FaUserGraduate' is defined but never used  no-unused-vars
+
+src\components\school\subscription\SubscriptionManagement.js
+  Line 4:12:  'FaCheck' is defined but never used       no-unused-vars
+  Line 4:21:  'FaTimes' is defined but never used       no-unused-vars
+  Line 4:30:  'FaInfoCircle' is defined but never used  no-unused-vars
+  Line 5:3:   'FaHistory' is defined but never used     no-unused-vars
+
+src\components\school\teachers\TeacherInvite.js
+  Line 14:23:   'setDepartments' is assigned a value but never used                                                                                                                                                                                                                                                                                                                no-unused-vars
+  Line 206:19:  The href attribute requires a valid value to be accessible. Provide a valid, navigable address as the href value. If you cannot provide a valid href, but still need the element to resemble a link, use a button and change it with appropriate styles. Learn more: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/HEAD/docs/rules/anchor-is-valid.md  jsx-a11y/anchor-is-valid
+
+src\components\student\OfficeHoursBooking.js
+  Line 43:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\DiscussionDetail.js
+  Line 5:3:   'Row' is defined but never used       no-unused-vars
+  Line 5:8:   'Col' is defined but never used       no-unused-vars
+  Line 5:24:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\DiscussionList.js
+  Line 5:3:   'Dropdown' is defined but never used   no-unused-vars
+  Line 5:20:  'ListGroup' is defined but never used  no-unused-vars
+
+src\components\studyGroups\LiveSessionList.js
+  Line 4:16:  'InputGroup' is defined but never used  no-unused-vars
+  Line 5:10:  'ListGroup' is defined but never used   no-unused-vars
+
+src\components\studyGroups\LiveSessionRoom.js
+  Line 24:9:   'remoteVideosRef' is assigned a value but never used                                                                                                  no-unused-vars
+  Line 123:6:  React Hook useEffect has missing dependencies: 'leaveSession', 'localStream', and 'screenStream'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\ResourceList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\StudyGroupList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\pages\ContentImportExportPage.js
+  Line 3:55:  'Button' is defined but never used  no-unused-vars
+
+src\pages\OfflineContentPage.js
+  Line 3:37:  'Button' is defined but never used  no-unused-vars
+
+src\routing\routes.js
+  Line 40:8:   'SaaSAdminDashboard' is defined but never used          no-unused-vars
+  Line 109:8:  'StudyGroupDiscussionDetail' is defined but never used  no-unused-vars
+
+src\services\VideoAccessManager.js
+  Line 137:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\content-import-export.service.js
+  Line 121:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\offline-content.service.js
+  Line 631:29:  Function declared in a loop contains unsafe references to variable(s) 'completed', 'completed'  no-loop-func
+  Line 728:1:   Assign instance to a variable before exporting as module default                                import/no-anonymous-default-export
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m87:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m88:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingSettings' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m89:0-84[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingReview' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/certificates/BatchCertificateGenerator.js[39m[22m [1m[32m9:0-36[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-csv' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\certificates'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentExportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentImportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/courses/ContentDripScheduler.js[39m[22m [1m[32m8:0-39[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-toastify' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\courses'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m6:0-284[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m7:0-114[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m6:0-327[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m7:0-118[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m10:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m11:0-55[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd-html5-backend' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m12:0-55[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd-touch-backend' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentDripSchedulerPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentImportExportPage.js[39m[22m [1m[32m6:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/OfflineContentPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/routing/routes.js[39m[22m [1m[32m82:0-89[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\routing'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/sign.js[39m[22m [1m[32m16:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/verify.js[39m[22m [1m[32m13:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m2:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m4:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m3:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m4:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m7:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m7:11-26[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'util' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "util": require.resolve("util/") }'
+	- install 'util'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "util": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\instructor\FeedbackTemplates.js
+  Line 457:70:  'studentName' is not defined  no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m31 errors[39m[22m and [1m[33m1 warning[39m[22m
+Failed to compile.
+
+Module not found: Error: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'
+[1mLOG from webpack.FileSystemInfo[39m[22m
+<w> [1m[33mManaged item C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid isn't a directory or doesn't contain a package.json (see snapshot.managedPaths option)[39m[22m
++ 13 hidden lines
+
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\courses\DripRuleForm.js
+  Line 51:6:  React Hook useEffect has a missing dependency: 'formData'. Either include it or remove the dependency array. You can also do a functional update 'setFormData(f => ...)' if you only need 'formData' in the 'setFormData' call  react-hooks/exhaustive-deps
+
+src\components\discussions\DiscussionDetail.js
+  Line 8:18:  'formatDistanceToNow' is defined but never used  no-unused-vars
+
+src\components\discussions\DiscussionForum.js
+  Line 4:21:  'Badge' is defined but never used              no-unused-vars
+  Line 21:9:  'navigate' is assigned a value but never used  no-unused-vars
+
+src\components\discussions\DiscussionList.js
+  Line 7:10:  'format' is defined but never used  no-unused-vars
+
+src\components\gamification\AchievementList.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\Leaderboard.js
+  Line 79:9:  'getCurrentUserPosition' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserBadges.js
+  Line 18:11:  'courseId' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserLevel.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentGenerator.js
+  Line 4:30:   'Badge' is defined but never used                 no-unused-vars
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentLibrary.js
+  Line 5:21:    'Dropdown' is defined but never used                                                                                    no-unused-vars
+  Line 13:11:   'currentUser' is assigned a value but never used                                                                        no-unused-vars
+  Line 50:6:    React Hook useEffect has a missing dependency: 'fetchContentLibrary'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  Line 284:13:  'response' is assigned a value but never used                                                                           no-unused-vars
+
+src\components\instructor\CourseStaffManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\FeedbackTemplates.js
+  Line 11:11:  'currentUser' is assigned a value but never used                                                                   no-unused-vars
+  Line 42:6:   React Hook useEffect has a missing dependency: 'fetchTemplates'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\OfficeHoursManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\PersonalizedFeedbackGenerator.js
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\officeHours\ScheduleList.js
+  Line 2:48:   'Form' is defined but never used                no-unused-vars
+  Line 3:10:   'format' is defined but never used              no-unused-vars
+  Line 34:31:  'startDate' is assigned a value but never used  no-unused-vars
+  Line 34:42:  'endDate' is assigned a value but never used    no-unused-vars
+
+src\components\media\UniversalVideoPlayer.js
+  Line 3:8:     'axios' is defined but never used                                                                                                                                                         no-unused-vars
+  Line 44:10:   'accessVerified' is assigned a value but never used                                                                                                                                       no-unused-vars
+  Line 90:6:    React Hook useEffect has missing dependencies: 'destroyPlayer', 'initializePlayer', 'loadBookmarksAndNotes', and 'verifyVideoAccess'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 111:46:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+  Line 112:33:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+
+src\components\offline\OfflineContentManager.js
+  Line 2:73:  'Form' is defined but never used                           no-unused-vars
+  Line 3:62:  'FaCheck' is defined but never used                        no-unused-vars
+  Line 66:9:  'handleRequestContent' is assigned a value but never used  no-unused-vars
+
+src\components\peerReviews\PeerReviewAssignment.js
+  Line 17:11:  'courseId' is assigned a value but never used                                                                            no-unused-vars
+  Line 18:11:  'currentUser' is assigned a value but never used                                                                         no-unused-vars
+  Line 69:6:   React Hook useEffect has a missing dependency: 'fetchExistingReviews'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\PeerReviewForm.js
+  Line 18:11:  'currentUser' is assigned a value but never used                                                              no-unused-vars
+  Line 88:6:   React Hook useEffect has a missing dependency: 'startTime'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\StudentPeerReviews.js
+  Line 19:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\portfolio\PortfolioManager.js
+  Line 18:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\school\analytics\CoursePopularity.js
+  Line 5:24:  'LineChart' is defined but never used  no-unused-vars
+  Line 5:35:  'Line' is defined but never used       no-unused-vars
+
+src\components\school\analytics\EngagementAnalytics.js
+  Line 7:63:  'FaMobileAlt' is defined but never used  no-unused-vars
+
+src\components\school\analytics\SchoolAnalytics.js
+  Line 3:10:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\analytics\TeacherPerformance.js
+  Line 9:7:  'COLORS' is assigned a value but never used  no-unused-vars
+
+src\components\school\courses\CourseApproval.js
+  Line 4:20:  'FaFilter' is defined but never used  no-unused-vars
+
+src\components\school\courses\CourseDetail.js
+  Line 12:3:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\settings\NotificationPreferences.js
+  Line 3:55:  'FaMobile' is defined but never used  no-unused-vars
+
+src\components\school\students\StudentDetail.js
+  Line 27:10:  'completedCourses' is assigned a value but never used  no-unused-vars
+
+src\components\school\students\StudentEnrollment.js
+  Line 21:9:  The 'categories' array makes the dependencies of useEffect Hook (at line 55) change on every render. To fix this, wrap the initialization of 'categories' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+src\components\school\students\StudentManagement.js
+  Line 3:69:  'FaUserGraduate' is defined but never used  no-unused-vars
+
+src\components\school\subscription\SubscriptionManagement.js
+  Line 4:12:  'FaCheck' is defined but never used       no-unused-vars
+  Line 4:21:  'FaTimes' is defined but never used       no-unused-vars
+  Line 4:30:  'FaInfoCircle' is defined but never used  no-unused-vars
+  Line 5:3:   'FaHistory' is defined but never used     no-unused-vars
+
+src\components\school\teachers\TeacherInvite.js
+  Line 14:23:   'setDepartments' is assigned a value but never used                                                                                                                                                                                                                                                                                                                no-unused-vars
+  Line 206:19:  The href attribute requires a valid value to be accessible. Provide a valid, navigable address as the href value. If you cannot provide a valid href, but still need the element to resemble a link, use a button and change it with appropriate styles. Learn more: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/HEAD/docs/rules/anchor-is-valid.md  jsx-a11y/anchor-is-valid
+
+src\components\student\OfficeHoursBooking.js
+  Line 43:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\DiscussionDetail.js
+  Line 5:3:   'Row' is defined but never used       no-unused-vars
+  Line 5:8:   'Col' is defined but never used       no-unused-vars
+  Line 5:24:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\DiscussionList.js
+  Line 5:3:   'Dropdown' is defined but never used   no-unused-vars
+  Line 5:20:  'ListGroup' is defined but never used  no-unused-vars
+
+src\components\studyGroups\LiveSessionList.js
+  Line 4:16:  'InputGroup' is defined but never used  no-unused-vars
+  Line 5:10:  'ListGroup' is defined but never used   no-unused-vars
+
+src\components\studyGroups\LiveSessionRoom.js
+  Line 24:9:   'remoteVideosRef' is assigned a value but never used                                                                                                  no-unused-vars
+  Line 123:6:  React Hook useEffect has missing dependencies: 'leaveSession', 'localStream', and 'screenStream'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\ResourceList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\StudyGroupList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\pages\ContentImportExportPage.js
+  Line 3:55:  'Button' is defined but never used  no-unused-vars
+
+src\pages\OfflineContentPage.js
+  Line 3:37:  'Button' is defined but never used  no-unused-vars
+
+src\routing\routes.js
+  Line 40:8:   'SaaSAdminDashboard' is defined but never used          no-unused-vars
+  Line 109:8:  'StudyGroupDiscussionDetail' is defined but never used  no-unused-vars
+
+src\services\VideoAccessManager.js
+  Line 137:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\content-import-export.service.js
+  Line 121:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\offline-content.service.js
+  Line 631:29:  Function declared in a loop contains unsafe references to variable(s) 'completed', 'completed'  no-loop-func
+  Line 728:1:   Assign instance to a variable before exporting as module default                                import/no-anonymous-default-export
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m87:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m88:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingSettings' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m89:0-84[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingReview' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/certificates/BatchCertificateGenerator.js[39m[22m [1m[32m9:0-36[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-csv' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\certificates'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentExportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentImportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/courses/ContentDripScheduler.js[39m[22m [1m[32m8:0-39[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-toastify' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\courses'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m6:0-284[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m7:0-114[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m6:0-327[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m7:0-118[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m10:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m11:0-55[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd-html5-backend' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestion.js[39m[22m [1m[32m12:0-55[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-dnd-touch-backend' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz\advanced'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestionEditor.js[39m[22m [1m[32m48:18-24[39m[22m
+[1mexport 'v4' (imported as 'uuidv4') was [1m[31mnot found[39m[22m[1m in 'uuid' (possible exports: [1m[32mNIL, parse[39m[22m[1m)[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/DragAndDropQuestionEditor.js[39m[22m [1m[32m76:18-24[39m[22m
+[1mexport 'v4' (imported as 'uuidv4') was [1m[31mnot found[39m[22m[1m in 'uuid' (possible exports: [1m[32mNIL, parse[39m[22m[1m)[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/advanced/HotspotQuestionEditor.js[39m[22m [1m[32m67:18-24[39m[22m
+[1mexport 'v4' (imported as 'uuidv4') was [1m[31mnot found[39m[22m[1m in 'uuid' (possible exports: [1m[32mNIL, parse[39m[22m[1m)[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentDripSchedulerPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentImportExportPage.js[39m[22m [1m[32m6:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/OfflineContentPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/routing/routes.js[39m[22m [1m[32m82:0-89[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\routing'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m1:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './v1.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m2:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './v3.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m3:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './v4.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m4:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './v5.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m6:0-50[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './version.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m7:0-52[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './validate.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/index.js[39m[22m [1m[32m8:0-54[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './stringify.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./node_modules/uuid/dist/esm-browser/parse.js[39m[22m [1m[32m1:0-37[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './validate.js' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\node_modules\uuid\dist\esm-browser'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/sign.js[39m[22m [1m[32m16:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/verify.js[39m[22m [1m[32m13:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m2:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m3:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\instructor\FeedbackTemplates.js
+  Line 457:70:  'studentName' is not defined  no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m38 errors[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+Module not found: Error: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\courses\DripRuleForm.js
+  Line 51:6:  React Hook useEffect has a missing dependency: 'formData'. Either include it or remove the dependency array. You can also do a functional update 'setFormData(f => ...)' if you only need 'formData' in the 'setFormData' call  react-hooks/exhaustive-deps
+
+src\components\discussions\DiscussionDetail.js
+  Line 8:18:  'formatDistanceToNow' is defined but never used  no-unused-vars
+
+src\components\discussions\DiscussionForum.js
+  Line 4:21:  'Badge' is defined but never used              no-unused-vars
+  Line 21:9:  'navigate' is assigned a value but never used  no-unused-vars
+
+src\components\discussions\DiscussionList.js
+  Line 7:10:  'format' is defined but never used  no-unused-vars
+
+src\components\gamification\AchievementList.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\Leaderboard.js
+  Line 79:9:  'getCurrentUserPosition' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserBadges.js
+  Line 18:11:  'courseId' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserLevel.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentGenerator.js
+  Line 4:30:   'Badge' is defined but never used                 no-unused-vars
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentLibrary.js
+  Line 5:21:    'Dropdown' is defined but never used                                                                                    no-unused-vars
+  Line 13:11:   'currentUser' is assigned a value but never used                                                                        no-unused-vars
+  Line 50:6:    React Hook useEffect has a missing dependency: 'fetchContentLibrary'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  Line 284:13:  'response' is assigned a value but never used                                                                           no-unused-vars
+
+src\components\instructor\CourseStaffManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\FeedbackTemplates.js
+  Line 11:11:  'currentUser' is assigned a value but never used                                                                   no-unused-vars
+  Line 42:6:   React Hook useEffect has a missing dependency: 'fetchTemplates'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\OfficeHoursManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\PersonalizedFeedbackGenerator.js
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\officeHours\ScheduleList.js
+  Line 2:48:   'Form' is defined but never used                no-unused-vars
+  Line 3:10:   'format' is defined but never used              no-unused-vars
+  Line 34:31:  'startDate' is assigned a value but never used  no-unused-vars
+  Line 34:42:  'endDate' is assigned a value but never used    no-unused-vars
+
+src\components\media\UniversalVideoPlayer.js
+  Line 3:8:     'axios' is defined but never used                                                                                                                                                         no-unused-vars
+  Line 44:10:   'accessVerified' is assigned a value but never used                                                                                                                                       no-unused-vars
+  Line 90:6:    React Hook useEffect has missing dependencies: 'destroyPlayer', 'initializePlayer', 'loadBookmarksAndNotes', and 'verifyVideoAccess'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 111:46:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+  Line 112:33:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+
+src\components\offline\OfflineContentManager.js
+  Line 2:73:  'Form' is defined but never used                           no-unused-vars
+  Line 3:62:  'FaCheck' is defined but never used                        no-unused-vars
+  Line 66:9:  'handleRequestContent' is assigned a value but never used  no-unused-vars
+
+src\components\peerReviews\PeerReviewAssignment.js
+  Line 17:11:  'courseId' is assigned a value but never used                                                                            no-unused-vars
+  Line 18:11:  'currentUser' is assigned a value but never used                                                                         no-unused-vars
+  Line 69:6:   React Hook useEffect has a missing dependency: 'fetchExistingReviews'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\PeerReviewForm.js
+  Line 18:11:  'currentUser' is assigned a value but never used                                                              no-unused-vars
+  Line 88:6:   React Hook useEffect has a missing dependency: 'startTime'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\StudentPeerReviews.js
+  Line 19:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\portfolio\PortfolioManager.js
+  Line 18:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\school\analytics\CoursePopularity.js
+  Line 5:24:  'LineChart' is defined but never used  no-unused-vars
+  Line 5:35:  'Line' is defined but never used       no-unused-vars
+
+src\components\school\analytics\EngagementAnalytics.js
+  Line 7:63:  'FaMobileAlt' is defined but never used  no-unused-vars
+
+src\components\school\analytics\SchoolAnalytics.js
+  Line 3:10:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\analytics\TeacherPerformance.js
+  Line 9:7:  'COLORS' is assigned a value but never used  no-unused-vars
+
+src\components\school\courses\CourseApproval.js
+  Line 4:20:  'FaFilter' is defined but never used  no-unused-vars
+
+src\components\school\courses\CourseDetail.js
+  Line 12:3:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\settings\NotificationPreferences.js
+  Line 3:55:  'FaMobile' is defined but never used  no-unused-vars
+
+src\components\school\students\StudentDetail.js
+  Line 27:10:  'completedCourses' is assigned a value but never used  no-unused-vars
+
+src\components\school\students\StudentEnrollment.js
+  Line 21:9:  The 'categories' array makes the dependencies of useEffect Hook (at line 55) change on every render. To fix this, wrap the initialization of 'categories' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+src\components\school\students\StudentManagement.js
+  Line 3:69:  'FaUserGraduate' is defined but never used  no-unused-vars
+
+src\components\school\subscription\SubscriptionManagement.js
+  Line 4:12:  'FaCheck' is defined but never used       no-unused-vars
+  Line 4:21:  'FaTimes' is defined but never used       no-unused-vars
+  Line 4:30:  'FaInfoCircle' is defined but never used  no-unused-vars
+  Line 5:3:   'FaHistory' is defined but never used     no-unused-vars
+
+src\components\school\teachers\TeacherInvite.js
+  Line 14:23:   'setDepartments' is assigned a value but never used                                                                                                                                                                                                                                                                                                                no-unused-vars
+  Line 206:19:  The href attribute requires a valid value to be accessible. Provide a valid, navigable address as the href value. If you cannot provide a valid href, but still need the element to resemble a link, use a button and change it with appropriate styles. Learn more: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/HEAD/docs/rules/anchor-is-valid.md  jsx-a11y/anchor-is-valid
+
+src\components\student\OfficeHoursBooking.js
+  Line 43:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\DiscussionDetail.js
+  Line 5:3:   'Row' is defined but never used       no-unused-vars
+  Line 5:8:   'Col' is defined but never used       no-unused-vars
+  Line 5:24:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\DiscussionList.js
+  Line 5:3:   'Dropdown' is defined but never used   no-unused-vars
+  Line 5:20:  'ListGroup' is defined but never used  no-unused-vars
+
+src\components\studyGroups\LiveSessionList.js
+  Line 4:16:  'InputGroup' is defined but never used  no-unused-vars
+  Line 5:10:  'ListGroup' is defined but never used   no-unused-vars
+
+src\components\studyGroups\LiveSessionRoom.js
+  Line 24:9:   'remoteVideosRef' is assigned a value but never used                                                                                                  no-unused-vars
+  Line 123:6:  React Hook useEffect has missing dependencies: 'leaveSession', 'localStream', and 'screenStream'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\ResourceList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\StudyGroupList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\index.js
+  Line 1:17:  'useCallback' is defined but never used  no-unused-vars
+
+src\pages\ContentImportExportPage.js
+  Line 3:55:  'Button' is defined but never used  no-unused-vars
+
+src\pages\OfflineContentPage.js
+  Line 3:37:  'Button' is defined but never used  no-unused-vars
+
+src\routing\routes.js
+  Line 40:8:   'SaaSAdminDashboard' is defined but never used          no-unused-vars
+  Line 109:8:  'StudyGroupDiscussionDetail' is defined but never used  no-unused-vars
+
+src\services\VideoAccessManager.js
+  Line 137:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\content-import-export.service.js
+  Line 121:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\offline-content.service.js
+  Line 631:29:  Function declared in a loop contains unsafe references to variable(s) 'completed', 'completed'  no-loop-func
+  Line 728:1:   Assign instance to a variable before exporting as module default                                import/no-anonymous-default-export
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m87:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m88:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingSettings' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m89:0-84[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingReview' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/certificates/BatchCertificateGenerator.js[39m[22m [1m[32m9:0-36[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-csv' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\certificates'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentExportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentImportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/courses/ContentDripScheduler.js[39m[22m [1m[32m8:0-39[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-toastify' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\courses'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m6:0-284[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m7:0-114[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m6:0-327[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m7:0-118[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentDripSchedulerPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentImportExportPage.js[39m[22m [1m[32m6:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/OfflineContentPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/routing/routes.js[39m[22m [1m[32m82:0-89[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\routing'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/sign.js[39m[22m [1m[32m16:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/verify.js[39m[22m [1m[32m13:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m2:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m3:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\instructor\FeedbackTemplates.js
+  Line 457:70:  'studentName' is not defined  no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m24 errors[39m[22m and [1m[33m1 warning[39m[22m
+Compiling...
+Failed to compile.
+
+Module not found: Error: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'
+[1m[33mWARNING[39m[22m in [1m[eslint] 
+src\components\courses\DripRuleForm.js
+  Line 51:6:  React Hook useEffect has a missing dependency: 'formData'. Either include it or remove the dependency array. You can also do a functional update 'setFormData(f => ...)' if you only need 'formData' in the 'setFormData' call  react-hooks/exhaustive-deps
+
+src\components\discussions\DiscussionDetail.js
+  Line 8:18:  'formatDistanceToNow' is defined but never used  no-unused-vars
+
+src\components\discussions\DiscussionForum.js
+  Line 4:21:  'Badge' is defined but never used              no-unused-vars
+  Line 21:9:  'navigate' is assigned a value but never used  no-unused-vars
+
+src\components\discussions\DiscussionList.js
+  Line 7:10:  'format' is defined but never used  no-unused-vars
+
+src\components\gamification\AchievementList.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\Leaderboard.js
+  Line 79:9:  'getCurrentUserPosition' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserBadges.js
+  Line 18:11:  'courseId' is assigned a value but never used  no-unused-vars
+
+src\components\gamification\UserLevel.js
+  Line 16:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentGenerator.js
+  Line 4:30:   'Badge' is defined but never used                 no-unused-vars
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\AIContentLibrary.js
+  Line 5:21:    'Dropdown' is defined but never used                                                                                    no-unused-vars
+  Line 13:11:   'currentUser' is assigned a value but never used                                                                        no-unused-vars
+  Line 50:6:    React Hook useEffect has a missing dependency: 'fetchContentLibrary'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+  Line 284:13:  'response' is assigned a value but never used                                                                           no-unused-vars
+
+src\components\instructor\CourseStaffManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\FeedbackTemplates.js
+  Line 11:11:  'currentUser' is assigned a value but never used                                                                   no-unused-vars
+  Line 42:6:   React Hook useEffect has a missing dependency: 'fetchTemplates'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\OfficeHoursManagement.js
+  Line 2:21:  'Row' is defined but never used                                                                               no-unused-vars
+  Line 2:26:  'Col' is defined but never used                                                                               no-unused-vars
+  Line 30:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\instructor\PersonalizedFeedbackGenerator.js
+  Line 11:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\instructor\officeHours\ScheduleList.js
+  Line 2:48:   'Form' is defined but never used                no-unused-vars
+  Line 3:10:   'format' is defined but never used              no-unused-vars
+  Line 34:31:  'startDate' is assigned a value but never used  no-unused-vars
+  Line 34:42:  'endDate' is assigned a value but never used    no-unused-vars
+
+src\components\media\UniversalVideoPlayer.js
+  Line 3:8:     'axios' is defined but never used                                                                                                                                                         no-unused-vars
+  Line 44:10:   'accessVerified' is assigned a value but never used                                                                                                                                       no-unused-vars
+  Line 90:6:    React Hook useEffect has missing dependencies: 'destroyPlayer', 'initializePlayer', 'loadBookmarksAndNotes', and 'verifyVideoAccess'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+  Line 111:46:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+  Line 112:33:  [1m[31mUnexpected[39m[22m[1m mix of '&&' and '||'. Use parentheses to clarify the intended order of operations                                                                                              no-mixed-operators
+
+src\components\offline\OfflineContentManager.js
+  Line 2:73:  'Form' is defined but never used                           no-unused-vars
+  Line 3:62:  'FaCheck' is defined but never used                        no-unused-vars
+  Line 66:9:  'handleRequestContent' is assigned a value but never used  no-unused-vars
+
+src\components\peerReviews\PeerReviewAssignment.js
+  Line 17:11:  'courseId' is assigned a value but never used                                                                            no-unused-vars
+  Line 18:11:  'currentUser' is assigned a value but never used                                                                         no-unused-vars
+  Line 69:6:   React Hook useEffect has a missing dependency: 'fetchExistingReviews'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\PeerReviewForm.js
+  Line 18:11:  'currentUser' is assigned a value but never used                                                              no-unused-vars
+  Line 88:6:   React Hook useEffect has a missing dependency: 'startTime'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\peerReviews\StudentPeerReviews.js
+  Line 19:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\portfolio\PortfolioManager.js
+  Line 18:11:  'currentUser' is assigned a value but never used  no-unused-vars
+
+src\components\school\analytics\CoursePopularity.js
+  Line 5:24:  'LineChart' is defined but never used  no-unused-vars
+  Line 5:35:  'Line' is defined but never used       no-unused-vars
+
+src\components\school\analytics\EngagementAnalytics.js
+  Line 7:63:  'FaMobileAlt' is defined but never used  no-unused-vars
+
+src\components\school\analytics\SchoolAnalytics.js
+  Line 3:10:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\analytics\TeacherPerformance.js
+  Line 9:7:  'COLORS' is assigned a value but never used  no-unused-vars
+
+src\components\school\courses\CourseApproval.js
+  Line 4:20:  'FaFilter' is defined but never used  no-unused-vars
+
+src\components\school\courses\CourseDetail.js
+  Line 12:3:  'FaChartLine' is defined but never used  no-unused-vars
+
+src\components\school\settings\NotificationPreferences.js
+  Line 3:55:  'FaMobile' is defined but never used  no-unused-vars
+
+src\components\school\students\StudentDetail.js
+  Line 27:10:  'completedCourses' is assigned a value but never used  no-unused-vars
+
+src\components\school\students\StudentEnrollment.js
+  Line 21:9:  The 'categories' array makes the dependencies of useEffect Hook (at line 55) change on every render. To fix this, wrap the initialization of 'categories' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+src\components\school\students\StudentManagement.js
+  Line 3:69:  'FaUserGraduate' is defined but never used  no-unused-vars
+
+src\components\school\subscription\SubscriptionManagement.js
+  Line 4:12:  'FaCheck' is defined but never used       no-unused-vars
+  Line 4:21:  'FaTimes' is defined but never used       no-unused-vars
+  Line 4:30:  'FaInfoCircle' is defined but never used  no-unused-vars
+  Line 5:3:   'FaHistory' is defined but never used     no-unused-vars
+
+src\components\school\teachers\TeacherInvite.js
+  Line 14:23:   'setDepartments' is assigned a value but never used                                                                                                                                                                                                                                                                                                                no-unused-vars
+  Line 206:19:  The href attribute requires a valid value to be accessible. Provide a valid, navigable address as the href value. If you cannot provide a valid href, but still need the element to resemble a link, use a button and change it with appropriate styles. Learn more: https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/blob/HEAD/docs/rules/anchor-is-valid.md  jsx-a11y/anchor-is-valid
+
+src\components\student\OfficeHoursBooking.js
+  Line 43:6:  React Hook useEffect has a missing dependency: 'fetchData'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\DiscussionDetail.js
+  Line 5:3:   'Row' is defined but never used       no-unused-vars
+  Line 5:8:   'Col' is defined but never used       no-unused-vars
+  Line 5:24:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\DiscussionList.js
+  Line 5:3:   'Dropdown' is defined but never used   no-unused-vars
+  Line 5:20:  'ListGroup' is defined but never used  no-unused-vars
+
+src\components\studyGroups\LiveSessionList.js
+  Line 4:16:  'InputGroup' is defined but never used  no-unused-vars
+  Line 5:10:  'ListGroup' is defined but never used   no-unused-vars
+
+src\components\studyGroups\LiveSessionRoom.js
+  Line 24:9:   'remoteVideosRef' is assigned a value but never used                                                                                                  no-unused-vars
+  Line 123:6:  React Hook useEffect has missing dependencies: 'leaveSession', 'localStream', and 'screenStream'. Either include them or remove the dependency array  react-hooks/exhaustive-deps
+
+src\components\studyGroups\ResourceList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\components\studyGroups\StudyGroupList.js
+  Line 4:28:  'Dropdown' is defined but never used  no-unused-vars
+
+src\index.js
+  Line 1:17:  'useCallback' is defined but never used  no-unused-vars
+
+src\pages\ContentImportExportPage.js
+  Line 3:55:  'Button' is defined but never used  no-unused-vars
+
+src\pages\OfflineContentPage.js
+  Line 3:37:  'Button' is defined but never used  no-unused-vars
+
+src\routing\routes.js
+  Line 40:8:   'SaaSAdminDashboard' is defined but never used          no-unused-vars
+  Line 109:8:  'StudyGroupDiscussionDetail' is defined but never used  no-unused-vars
+
+src\services\VideoAccessManager.js
+  Line 137:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\content-import-export.service.js
+  Line 121:1:  Assign instance to a variable before exporting as module default  import/no-anonymous-default-export
+
+src\services\offline-content.service.js
+  Line 631:29:  Function declared in a loop contains unsafe references to variable(s) 'completed', 'completed'  no-loop-func
+  Line 728:1:   Assign instance to a variable before exporting as module default                                import/no-anonymous-default-export
+
+[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m87:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m88:0-88[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingSettings' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/App.js[39m[22m [1m[32m89:0-84[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve './components/aiEssayGrading/AiEssayGradingReview' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/certificates/BatchCertificateGenerator.js[39m[22m [1m[32m9:0-36[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-csv' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\certificates'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentExportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/content/ContentImportForm.js[39m[22m [1m[32m9:0-58[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../../services/course.service' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\content'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/courses/ContentDripScheduler.js[39m[22m [1m[32m8:0-39[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-toastify' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\courses'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m6:0-284[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m7:0-114[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankManager.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m6:0-327[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/core' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m7:0-118[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '@material-ui/icons' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/components/quiz/QuestionBankSelector.js[39m[22m [1m[32m9:0-40[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'notistack' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\components\quiz'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentDripSchedulerPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/ContentImportExportPage.js[39m[22m [1m[32m6:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/pages/OfflineContentPage.js[39m[22m [1m[32m5:0-44[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'react-helmet-async' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\pages'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m./src/routing/routes.js[39m[22m [1m[32m82:0-89[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve '../components/certificates/CertificateVerification' in 'C:\Users\alahm\Desktop\coursefunnels\frontend\src\routing'[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/sign.js[39m[22m [1m[32m16:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jsonwebtoken/verify.js[39m[22m [1m[32m13:4-21[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jsonwebtoken'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jwa/index.js[39m[22m [1m[32m2:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'crypto' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jwa'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "crypto": require.resolve("crypto-browserify") }'
+	- install 'crypto-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "crypto": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/data-stream.js[39m[22m [1m[32m3:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/sign-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m../node_modules/jws/lib/verify-stream.js[39m[22m [1m[32m5:13-30[39m[22m
+[1mModule [1m[31mnot found[39m[22m[1m: [1m[31mError[39m[22m[1m: Can't resolve 'stream' in 'C:\Users\alahm\Desktop\coursefunnels\node_modules\jws\lib'
+
+[1m[31mBREAKING CHANGE[39m[22m[1m: webpack < 5 used to include polyfills for node.js core modules by default.
+This is no longer the case. Verify if you need this module and configure a polyfill for it.
+
+If you want to include a polyfill, you need to:
+	- add a fallback 'resolve.fallback: { "stream": require.resolve("stream-browserify") }'
+	- install 'stream-browserify'
+If you don't want to include a polyfill, you can use an empty module like this:
+	resolve.fallback: { "stream": false }[39m[22m
+
+[1m[31mERROR[39m[22m in [1m[eslint] 
+src\components\instructor\FeedbackTemplates.js
+  Line 457:70:  'studentName' is not defined  no-undef
+
+Search for the keywords to learn more about each [1m[31merror[39m[22m[1m.[39m[22m
+
+webpack compiled with [1m[31m24 errors[39m[22m and [1m[33m1 warning[39m[22m

@@ -97,40 +97,25 @@ if not exist "%FRONTEND_PATH%\node_modules" (
     echo Frontend dependencies already installed.
 )
 
-REM Create a simplified server.js for development
+REM No need to create a simplified server.js as we now use the consolidated server
 echo.
-echo Creating simplified server.js for development...
-
-REM Always delete the existing server-dev.js file to avoid corruption issues
-if exist "%BACKEND_PATH%\server-dev.js" (
-    del "%BACKEND_PATH%\server-dev.js"
-    echo Removed existing server-dev.js file.
-)
-
-REM Create the server-dev.js file directly with proper syntax
-echo // Development server for CourseFunnels > "%BACKEND_PATH%\server-dev.js"
-echo const express = require('express'); >> "%BACKEND_PATH%\server-dev.js"
-echo const app = express(); >> "%BACKEND_PATH%\server-dev.js"
-echo const PORT = process.env.PORT ^|^| 5000; >> "%BACKEND_PATH%\server-dev.js"
-echo app.use(express.json()); >> "%BACKEND_PATH%\server-dev.js"
-echo app.get('/', (req, res) ^=^> { >> "%BACKEND_PATH%\server-dev.js"
-echo   res.send('CourseFunnels API is running Fine, FUCK OFF NOW'); >> "%BACKEND_PATH%\server-dev.js"
-echo }); >> "%BACKEND_PATH%\server-dev.js"
-echo app.listen(PORT, () ^=^> console.log(`Server running on port ${PORT}`)); >> "%BACKEND_PATH%\server-dev.js"
-echo echo Server-dev.js created successfully
-echo Simplified server.js created or verified successfully.
+echo Using consolidated server for development...
 
 REM Start the backend server
 echo.
 echo =========================================================
-echo Starting Backend Server (Development Mode)...
+echo Starting Backend Server (Consolidated Mode)...
 echo =========================================================
 
 REM Log the start time
 echo Backend server started at %date% %time% > "%BACKEND_LOG%"
 echo ========================================================= >> "%BACKEND_LOG%"
 
-start "CourseFunnels Backend (Dev)" cmd /c "cd /d "%BACKEND_PATH%" && node server-dev.js > "%BACKEND_LOG%" 2>&1"
+REM Set environment variables for development mode
+set "NODE_ENV=development"
+set "PORT=5000"
+
+start "CourseFunnels Backend" cmd /c "cd /d "%BACKEND_PATH%" && node server.js > "%BACKEND_LOG%" 2>&1"
 
 REM Give the backend a moment to start
 timeout /t 3 /nobreak > nul
@@ -145,7 +130,8 @@ REM Log the start time
 echo Frontend server started at %date% %time% > "%FRONTEND_LOG%"
 echo ========================================================= >> "%FRONTEND_LOG%"
 
-start "CourseFunnels Frontend" cmd /c "cd /d "%FRONTEND_PATH%" && npm start > "%FRONTEND_LOG%" 2>&1"
+REM Set PORT=3000 for frontend to avoid conflict with backend
+start "CourseFunnels Frontend" cmd /c "cd /d "%FRONTEND_PATH%" && set "PORT=3000" && npm start > "%FRONTEND_LOG%" 2>&1"
 
 REM Display success message and instructions
 color 0A
@@ -154,13 +140,19 @@ echo =========================================================
 echo CourseFunnels servers are starting!
 echo =========================================================
 echo.
-echo Backend server (Development Mode) should be running at: http://localhost:5000
+echo Backend server (Consolidated) should be running at: http://localhost:5000
 echo Frontend server should be running at: http://localhost:3000
 echo.
 echo Note: Your browser should automatically open to the frontend URL.
 echo If not, you can manually navigate to http://localhost:3000
 echo.
-echo To stop the servers, close the command prompt windows or press Ctrl+C in each window.
+echo The consolidated server includes:
+echo - Enhanced logging (check logs/combined.log and logs/error.log)
+echo - Improved error handling
+echo - Performance monitoring
+echo - Health endpoint at /api/health
+echo.
+echo To stop the servers, close this window or press Ctrl+C
 echo.
 echo Log files are being written to:
 echo Backend: %BACKEND_LOG%

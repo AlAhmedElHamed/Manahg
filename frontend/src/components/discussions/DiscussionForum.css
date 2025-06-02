@@ -1,0 +1,58 @@
+.discussion-forum h1 {
+  color: #343a40;
+  margin-bottom: 10px;
+}
+
+.discussion-forum h5.text-muted {
+  font-weight: 400;
+}
+
+.filter-card {
+  position: sticky;
+  top: 20px;
+}
+
+.filter-card .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.sort-options {
+  padding-left: 10px;
+}
+
+.sort-options .form-check {
+  margin-bottom: 8px;
+}
+
+.course-info {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e9ecef;
+}
+
+.course-description {
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.instructor-info {
+  color: #6c757d;
+}
+
+.nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.nav-tabs .nav-link.active {
+  font-weight: 600;
+  color: #007bff;
+}
+
+@media (max-width: 991px) {
+  .filter-card {
+    position: static;
+    margin-bottom: 20px;
+  }
+}

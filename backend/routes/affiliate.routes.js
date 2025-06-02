@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const affiliateController = require('../controllers/affiliate.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -69,3 +69,4 @@ router.get('/:id/commissions', authenticate, affiliateController.getCommissions)
 router.post('/track/:code', affiliateController.trackClick);
 
 module.exports = router;
+

@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const contentImportExportController = require('../controllers/content-import-export.controller');
 const auth = require('../middleware/auth.middleware');
-const authorize = require('../middleware/authorize');
+const { authorize } = require('../middleware/authorize') // Import as part of an object;
 
 /**
  * Content Import/Export Routes
@@ -55,3 +55,4 @@ router.delete(
 );
 
 module.exports = router;
+

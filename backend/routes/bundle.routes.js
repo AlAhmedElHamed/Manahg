@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const bundleController = require('../controllers/bundle.controller');
-const { authenticate } = require('../middleware/auth');
+const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
@@ -83,3 +83,4 @@ router.put('/:id/pricing', authenticate, bundleController.updateBundlePricing);
 router.put('/:id/status', authenticate, bundleController.updateBundleStatus);
 
 module.exports = router;
+
