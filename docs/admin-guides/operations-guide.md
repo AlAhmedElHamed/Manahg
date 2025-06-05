@@ -38,7 +38,7 @@ For systems serving more than 10,000 active users:
 2. **Configuration**:
    ```bash
    # Clone the repository
-   git clone https://github.com/coursefunnels/platform.git
+   git clone https://github.com/AlAhmedElHamed/coursefunnels.git
    cd platform
    
    # Copy and edit environment files
@@ -780,7 +780,7 @@ EMAIL_FROM=noreply@yourdomain.com
    # See Database Recovery section
    
    # 3. Deploy application code
-   git clone https://github.com/coursefunnels/platform.git
+   git clone https://github.com/AlAhmedElHamed/coursefunnels.git
    cd platform
    # Continue with deployment steps
    

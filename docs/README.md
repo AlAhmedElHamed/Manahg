@@ -1,24 +1,43 @@
 # CourseFunnels Documentation
 
-This directory contains comprehensive documentation for the CourseFunnels platform, covering API reference, component library, architecture design, database schema, and user/operations guides.
+This directory contains comprehensive documentation for the CourseFunnels platform, covering everything from user guides to technical specifications for developers.
 
 ## Documentation Structure
 
 ```
 docs/
-├── api/                    # API documentation
-│   └── openapi.yaml        # OpenAPI/Swagger specification
-├── components/             # Component documentation
-│   └── component-library.md# React component library documentation
-├── architecture/           # Architecture documentation
-│   └── system-architecture.md# System architecture overview
-├── database/               # Database documentation
-│   └── database-schema.md  # MongoDB schema documentation
-├── guides/                 # User and operation guides
-│   ├── user-guide.md       # End-user documentation
-│   ├── operations-guide.md # Deployment and operations guide
-│   ├── contextual-help-system.md # Contextual help implementation
-│   ├── interactive-onboarding.md # Interactive onboarding guides
+├── getting-started/               # Onboarding documentation
+│   ├── installation.md            # Setup instructions
+│   ├── quick-start.md             # First steps for new users
+│   └── faq.md                     # Frequently asked questions
+├── user-guides/                   # End-user focused documentation
+│   ├── platform-overview.md       # High-level platform description
+│   ├── account-management.md      # Account management guide
+│   ├── getting-started.md         # User onboarding guide
+│   └── [feature-specific guides]  # Individual feature documentation
+├── admin-guides/                  # Admin/operator focused documentation
+│   ├── operations-guide.md        # Day-to-day operations
+│   └── [admin-specific guides]    # Administration documentation
+├── developer-docs/                # Developer-focused documentation
+│   ├── architecture/              # System architecture documentation
+│   │   ├── frontend.md            # Frontend architecture
+│   │   └── [architecture docs]    # Other architecture documentation
+│   ├── api/                       # API documentation
+│   │   ├── endpoints/             # Individual endpoint documentation
+│   │   └── openapi.yaml           # OpenAPI specification
+│   ├── database/                  # Database documentation
+│   └── integrations/              # Third-party integration docs
+│       ├── lti-integration.md     # LTI integration guide
+│       └── ai-integration.md      # AI integration documentation
+├── design/                        # Design documentation
+│   ├── ui-components/             # UI component documentation
+│   └── design-tokens.md           # Design tokens and variables
+├── deployment/                    # Deployment documentation
+│   └── deployment-guide.md        # Deployment instructions
+└── project/                       # Project management documentation
+    ├── requirements.md            # Product requirements
+    ├── tasks.md                   # Project tasks
+    └── release-notes/             # Version release notes
 │   ├── searchable-knowledge-base.md # Knowledge base implementation
 │   └── video-tutorials.md  # Video tutorial system documentation
 └── README.md               # This file
@@ -103,4 +122,4 @@ The following documentation improvements are planned:
 For questions or suggestions about this documentation:
 
 - **Documentation Team**: docs@coursefunnels.com
-- **GitHub Issues**: Submit documentation issues [here](https://github.com/coursefunnels/platform/issues/new?labels=documentation)
+- **GitHub Issues**: Submit documentation issues [here](https://github.com/AlAhmedElHamed/coursefunnels/issues/new?labels=documentation)

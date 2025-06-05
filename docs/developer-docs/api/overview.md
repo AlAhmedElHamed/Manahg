@@ -110,9 +110,9 @@ The CourseFunnels API is organized into the following categories:
 
 We provide official client libraries for easy integration:
 
-- [JavaScript/Node.js](https://github.com/coursefunnels/coursefunnels-js)
-- [Python](https://github.com/coursefunnels/coursefunnels-python)
-- [PHP](https://github.com/coursefunnels/coursefunnels-php)
+- [JavaScript/Node.js](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/sdk/js)
+- [Python](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/sdk/python)
+- [PHP](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/sdk/php)
 
 ## API Explorer
 
