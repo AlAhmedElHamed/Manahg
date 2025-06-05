@@ -1,0 +1,882 @@
+openapi: 3.0.3
+info:
+  title: CourseFunnels API
+  description: |
+    API documentation for the CourseFunnels platform.
+    This API provides access to all the functionality needed to build, manage, and run 
+    online courses, funnels, and sales pipelines for educational content.
+  version: 1.0.0
+  contact:
+    name: CourseFunnels Support
+    url: https://coursefunnels.com/support
+    email: api@coursefunnels.com
+servers:
+  - url: https://api.coursefunnels.com/v1
+    description: Production server
+  - url: https://staging-api.coursefunnels.com/v1
+    description: Staging server
+  - url: http://localhost:3001/api/v1
+    description: Local development server
+
+tags:
+  - name: Authentication
+    description: User authentication operations
+  - name: Users
+    description: User management operations
+  - name: Courses
+    description: Course management operations
+  - name: Lessons
+    description: Lesson and module management
+  - name: Funnels
+    description: Sales funnel operations
+  - name: Templates
+    description: Page template operations
+  - name: Media
+    description: Media management operations
+  - name: Payments
+    description: Payment and subscription operations
+  - name: Analytics
+    description: Analytics and reporting operations
+  - name: Affiliates
+    description: Affiliate program management
+
+paths:
+  /auth/login:
+    post:
+      tags:
+        - Authentication
+      summary: User login
+      description: Authenticate a user and return a JWT token
+      operationId: loginUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+                - password
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                password:
+                  type: string
+                  format: password
+                  example: password123
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                    example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+                  user:
+                    $ref: '#/components/schemas/User'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Too many attempts
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/register:
+    post:
+      tags:
+        - Authentication
+      summary: User registration
+      description: Register a new user account
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - name
+                - email
+                - password
+              properties:
+                name:
+                  type: string
+                  example: John Doe
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+                password:
+                  type: string
+                  format: password
+                  example: password123
+                role:
+                  type: string
+                  enum: [instructor, student]
+                  default: student
+                  example: instructor
+      responses:
+        '201':
+          description: User registered successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Registration successful. Please verify your email.
+                  user:
+                    $ref: '#/components/schemas/User'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Email already exists
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/verify-email/{token}:
+    get:
+      tags:
+        - Authentication
+      summary: Verify email
+      description: Verify user email with the provided token
+      operationId: verifyEmail
+      parameters:
+        - name: token
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Email verified successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Email verified successfully
+        '400':
+          description: Invalid or expired token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /auth/forgot-password:
+    post:
+      tags:
+        - Authentication
+      summary: Forgot password
+      description: Request a password reset link
+      operationId: forgotPassword
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - email
+              properties:
+                email:
+                  type: string
+                  format: email
+                  example: user@example.com
+      responses:
+        '200':
+          description: Password reset email sent
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Password reset instructions sent to your email
+        '404':
+          description: Email not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /courses:
+    get:
+      tags:
+        - Courses
+      summary: List courses
+      description: Get a list of courses with pagination
+      operationId: getCourses
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, published, archived]
+        - name: search
+          in: query
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of courses
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  courses:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Course'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - Courses
+      summary: Create course
+      description: Create a new course
+      operationId: createCourse
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '201':
+          description: Course created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Course created successfully
+                  course:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /courses/{courseId}:
+    get:
+      tags:
+        - Courses
+      summary: Get course
+      description: Get a course by ID
+      operationId: getCourse
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Course details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Course'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    put:
+      tags:
+        - Courses
+      summary: Update course
+      description: Update a course by ID
+      operationId: updateCourse
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CourseInput'
+      responses:
+        '200':
+          description: Course updated successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Course updated successfully
+                  course:
+                    $ref: '#/components/schemas/Course'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags:
+        - Courses
+      summary: Delete course
+      description: Delete a course by ID
+      operationId: deleteCourse
+      parameters:
+        - name: courseId
+          in: path
+          required: true
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Course deleted successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Course deleted successfully
+        '404':
+          description: Course not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /funnels:
+    get:
+      tags:
+        - Funnels
+      summary: List funnels
+      description: Get a list of funnels with pagination
+      operationId: getFunnels
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [draft, active, paused, archived]
+        - name: search
+          in: query
+          schema:
+            type: string
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: List of funnels
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  funnels:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Funnel'
+                  pagination:
+                    $ref: '#/components/schemas/Pagination'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      tags:
+        - Funnels
+      summary: Create funnel
+      description: Create a new funnel
+      operationId: createFunnel
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FunnelInput'
+      responses:
+        '201':
+          description: Funnel created successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: Funnel created successfully
+                  funnel:
+                    $ref: '#/components/schemas/Funnel'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        name:
+          type: string
+          example: John Doe
+        email:
+          type: string
+          format: email
+          example: john@example.com
+        role:
+          type: string
+          enum: [admin, instructor, student, affiliate]
+          example: instructor
+        isEmailVerified:
+          type: boolean
+          example: true
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Course:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        title:
+          type: string
+          example: Complete JavaScript Course
+        slug:
+          type: string
+          example: complete-javascript-course
+        description:
+          type: string
+          example: Learn JavaScript from scratch to advanced concepts
+        shortDescription:
+          type: string
+          example: Master JavaScript with this comprehensive course
+        price:
+          type: number
+          format: float
+          example: 99.99
+        salePrice:
+          type: number
+          format: float
+          example: 49.99
+        status:
+          type: string
+          enum: [draft, published, archived]
+          example: published
+        thumbnail:
+          type: string
+          format: uri
+          example: https://example.com/images/course-thumbnail.jpg
+        previewVideo:
+          type: string
+          format: uri
+          example: https://example.com/videos/course-preview.mp4
+        instructorId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Module'
+        totalLessons:
+          type: integer
+          example: 48
+        totalDuration:
+          type: integer
+          example: 1440
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    CourseInput:
+      type: object
+      required:
+        - title
+        - description
+        - price
+      properties:
+        title:
+          type: string
+          example: Complete JavaScript Course
+        description:
+          type: string
+          example: Learn JavaScript from scratch to advanced concepts
+        shortDescription:
+          type: string
+          example: Master JavaScript with this comprehensive course
+        price:
+          type: number
+          format: float
+          example: 99.99
+        salePrice:
+          type: number
+          format: float
+          example: 49.99
+        status:
+          type: string
+          enum: [draft, published, archived]
+          default: draft
+          example: draft
+        thumbnail:
+          type: string
+          format: uri
+          example: https://example.com/images/course-thumbnail.jpg
+        previewVideo:
+          type: string
+          format: uri
+          example: https://example.com/videos/course-preview.mp4
+
+    Module:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        title:
+          type: string
+          example: JavaScript Basics
+        description:
+          type: string
+          example: Learn the fundamentals of JavaScript
+        order:
+          type: integer
+          example: 1
+        lessons:
+          type: array
+          items:
+            $ref: '#/components/schemas/Lesson'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Lesson:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        title:
+          type: string
+          example: Variables and Data Types
+        description:
+          type: string
+          example: Learn about different data types in JavaScript
+        order:
+          type: integer
+          example: 1
+        type:
+          type: string
+          enum: [video, text, quiz]
+          example: video
+        content:
+          type: string
+          example: <p>In this lesson, we'll learn about variables...</p>
+        videoUrl:
+          type: string
+          format: uri
+          example: https://example.com/videos/variables.mp4
+        duration:
+          type: integer
+          example: 15
+        isPreview:
+          type: boolean
+          example: false
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    Funnel:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        name:
+          type: string
+          example: Course Launch Funnel
+        description:
+          type: string
+          example: Funnel for launching our new JavaScript course
+        status:
+          type: string
+          enum: [draft, active, paused, archived]
+          example: active
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/FunnelStep'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    FunnelInput:
+      type: object
+      required:
+        - name
+      properties:
+        name:
+          type: string
+          example: Course Launch Funnel
+        description:
+          type: string
+          example: Funnel for launching our new JavaScript course
+        status:
+          type: string
+          enum: [draft, active, paused, archived]
+          default: draft
+          example: draft
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/FunnelStepInput'
+
+    FunnelStep:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        name:
+          type: string
+          example: Landing Page
+        type:
+          type: string
+          enum: [page, email, delay, condition]
+          example: page
+        order:
+          type: integer
+          example: 1
+        pageId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        emailTemplateId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        delayDuration:
+          type: integer
+          example: 86400
+        conditions:
+          type: array
+          items:
+            $ref: '#/components/schemas/FunnelCondition'
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+
+    FunnelStepInput:
+      type: object
+      required:
+        - name
+        - type
+      properties:
+        name:
+          type: string
+          example: Landing Page
+        type:
+          type: string
+          enum: [page, email, delay, condition]
+          example: page
+        order:
+          type: integer
+          example: 1
+        pageId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        emailTemplateId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        delayDuration:
+          type: integer
+          example: 86400
+        conditions:
+          type: array
+          items:
+            $ref: '#/components/schemas/FunnelConditionInput'
+
+    FunnelCondition:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+        field:
+          type: string
+          example: user.email
+        operator:
+          type: string
+          enum: [equals, notEquals, contains, notContains, greaterThan, lessThan]
+          example: contains
+        value:
+          type: string
+          example: gmail.com
+        nextStepId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+
+    FunnelConditionInput:
+      type: object
+      required:
+        - field
+        - operator
+        - value
+      properties:
+        field:
+          type: string
+          example: user.email
+        operator:
+          type: string
+          enum: [equals, notEquals, contains, notContains, greaterThan, lessThan]
+          example: contains
+        value:
+          type: string
+          example: gmail.com
+        nextStepId:
+          type: string
+          example: 60d21b4667d0d8992e610c85
+
+    Pagination:
+      type: object
+      properties:
+        totalItems:
+          type: integer
+          example: 100
+        totalPages:
+          type: integer
+          example: 10
+        currentPage:
+          type: integer
+          example: 1
+        limit:
+          type: integer
+          example: 10
+
+    Error:
+      type: object
+      properties:
+        message:
+          type: string
+          example: An error occurred
+        code:
+          type: string
+          example: INVALID_INPUT
