@@ -9,10 +9,6 @@ const OFFLINE_PROGRESS_STORE_NAME = 'offline-progress';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/static/js/main.chunk.js',
-  '/static/js/vendors~main.chunk.js',
-  '/static/js/bundle.js',
-  '/static/css/main.chunk.css',
   '/manifest.json',
   '/favicon.ico',
   '/logo192.png',
@@ -28,10 +24,31 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('[Service Worker] Precaching App Shell');
-        return cache.addAll(STATIC_ASSETS);
+        // Use a more resilient approach to cache files
+        return Promise.all(
+          STATIC_ASSETS.map(url => {
+            return fetch(url)
+              .then(response => {
+                if (!response.ok) {
+                  throw new Error(`Failed to fetch ${url}`);
+                }
+                return cache.put(url, response);
+              })
+              .catch(error => {
+                console.warn(`[Service Worker] Failed to cache ${url}: ${error.message}`);
+                // Continue despite the error
+                return Promise.resolve();
+              });
+          })
+        );
       })
       .then(() => {
         console.log('[Service Worker] Successfully installed');
+        return self.skipWaiting();
+      })
+      .catch(error => {
+        console.error('[Service Worker] Installation failed:', error);
+        // Continue with installation even if some assets failed to cache
         return self.skipWaiting();
       })
   );

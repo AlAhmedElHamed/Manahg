@@ -1,5 +1,5 @@
 import axios from 'axios';
-import jwt from 'jsonwebtoken';
+// Using browser-compatible approach for JWT instead of Node.js jsonwebtoken
 
 /**
  * VideoAccessManager
@@ -118,7 +118,10 @@ class VideoAccessManager {
     try {
       // In a real implementation, we would verify the token signature
       // using a secret key shared with the backend
-      const decoded = jwt.decode(token);
+      // Browser-compatible JWT decoding (base64url decode)
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const decoded = JSON.parse(window.atob(base64));
       
       // Check if token is expired
       if (decoded.exp && decoded.exp < Date.now() / 1000) {

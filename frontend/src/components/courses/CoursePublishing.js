@@ -16,6 +16,12 @@ const CoursePublishing = () => {
 
   
 const fetchCourseData = useCallback(async () => {
+    if (!courseId) {
+      setLoading(false);
+      setError('No course ID provided');
+      return;
+    }
+    
     try {
       // Fetch course details
       const courseResponse = await axios.get(`/api/courses/${courseId}`);
@@ -26,11 +32,13 @@ const fetchCourseData = useCallback(async () => {
       setCompletionStatus(completionResponse.data);
     } catch (err) {
       setError('Failed to load course data');
+    } finally {
+      setLoading(false);
     }
-  }, [courseId]);// Fetch course data and completion status
+  }, [courseId]);
+  
+  // Fetch course data and completion status
   useEffect(() => {
-    
-
     fetchCourseData();
   }, [courseId, fetchCourseData]);
 
