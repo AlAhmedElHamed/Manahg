@@ -1,9 +1,19 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect } from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import './localization/i18n'; // Import i18n configuration
+
+// Unregister service workers to prevent refresh loops
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(registrations => {
+    registrations.forEach(registration => {
+      console.log('Unregistering service worker to fix refresh loop issue');
+      registration.unregister();
+    });
+  });
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

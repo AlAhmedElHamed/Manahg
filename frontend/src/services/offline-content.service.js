@@ -80,14 +80,30 @@ class OfflineContentService {
    * Register service worker
    */
   async registerServiceWorker() {
+    console.log('Service Worker registration temporarily disabled to prevent refresh loops');
+    // Temporarily disabled to fix infinite refresh loop
+    return;
+    
+    /* Original implementation - disabled until refresh loop is fixed
     if ('serviceWorker' in navigator) {
       try {
-        const registration = await navigator.serviceWorker.register('/service-worker.js');
+        // Check if the service worker is already registered to prevent duplicate registrations
+        const existingRegistration = await navigator.serviceWorker.getRegistration();
+        if (existingRegistration && existingRegistration.active) {
+          console.log('Service Worker already registered, skipping registration');
+          return; // Skip registration if already active
+        }
+        
+        const registration = await navigator.serviceWorker.register('/service-worker.js', {
+          // Set updateViaCache to none to prevent problematic caching behavior
+          updateViaCache: 'none'
+        });
         console.log('Service Worker registered with scope:', registration.scope);
       } catch (error) {
         console.error('Service Worker registration failed:', error);
       }
     }
+    */
   }
 
   /**
