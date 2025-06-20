@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import './TabsComponent.css';
 
 const TabsComponent = ({ tabs, defaultActiveTab, onTabChange }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState(defaultActiveTab || (tabs.length > 0 ? tabs[0].id : ''));
 
   useEffect(() => {
@@ -35,3 +35,4 @@ const TabsComponent = ({ tabs, defaultActiveTab, onTabChange }) => {
 };
 
 export default TabsComponent;
+

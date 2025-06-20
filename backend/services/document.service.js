@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { promisify } = require('util');
 const { v4: uuidv4 } = require('uuid');
+ 
+
 
 // Promisify fs functions
 const mkdir = promisify(fs.mkdir);
@@ -9,28 +11,7 @@ const unlink = promisify(fs.unlink);
 const exists = promisify(fs.exists);
 
 // Document storage configuration
-const DOCUMENTS_DIR = path.join(__dirname, '../uploads/documents');
-const ALLOWED_MIME_TYPES = [
-  // PDF
-  'application/pdf',
-  // Word documents
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  // Excel documents
-  'application/vnd.ms-excel',
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-  // PowerPoint documents
-  'application/vnd.ms-powerpoint',
-  'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-  // Text files
-  'text/plain',
-  // CSV files
-  'text/csv',
-  // Zip files
-  'application/zip',
-  'application/x-zip-compressed',
-  // Images
-  'image/jpeg',
+conconst ALLOWED_MIME_TYPES = mockData.document_service_ALLOWED_MIME_TYPES; 'image/jpeg',
   'image/png',
   'image/gif',
   'image/svg+xml'

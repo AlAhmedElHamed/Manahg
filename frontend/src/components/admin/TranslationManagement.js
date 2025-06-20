@@ -4,10 +4,12 @@ import useTranslationManager from '../../localization/useTranslationManager';
 import TranslationStats from './TranslationStats';
 import TranslationEditor from './TranslationEditor';
 import TranslationImportExport from './TranslationImportExport';
+import AdminService from '../../services/admin.service';
 import './TranslationManagement.css';
 
+
 const TranslationManagement = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('admin');
   const translationManager = useTranslationManager();
   
   const [activeTab, setActiveTab] = useState('overview');
@@ -16,28 +18,45 @@ const TranslationManagement = () => {
   const [languages, setLanguages] = useState([]);
   const [namespaces, setNamespaces] = useState([]);
   const [stats, setStats] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   
   // Initialize data
-  useEffect(() => {
-    const availableLanguages = translationManager.getLanguages();
-    setLanguages(availableLanguages);
-    
-    const availableNamespaces = translationManager.getNamespaces();
-    setNamespaces(availableNamespaces);
-    
-    if (availableNamespaces.length > 0) {
-      setSelectedNamespace(availableNamespaces[0]);
+  const fetchTranslationData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      // Fetch translations data from API
+      const response = await AdminService.getTranslations();
+      
+      // Set languages and namespaces
+      setLanguages(response.languages || []);
+      setNamespaces(response.namespaces || []);
+      
+      if (response.namespaces && response.namespaces.length > 0) {
+        setSelectedNamespace(response.namespaces[0]);
+      }
+      
+      // Set translation stats
+      setStats(response.stats || []);
+      
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching translation data:', err);
+      setError('Failed to load translation data. Please try again.');
+      setLoading(false);
     }
-    
-    const translationStats = translationManager.getAllTranslationStats();
-    setStats(translationStats);
-  }, [translationManager]);
+  }, []);
   
-  // Tabs configuration
+  useEffect(() => {
+    fetchTranslationData();
+  }, []); // Empty dependency array as we only want this to run once
+  
   const tabs = [
-    { id: 'overview', label: t('admin.translationOverview') },
-    { id: 'editor', label: t('admin.translationEditor') },
-    { id: 'import-export', label: t('admin.importExport') }
+    { id: 'overview', label: t('admin.translationManagement.tabs.overview') },
+    { id: 'editor', label: t('admin.translationManagement.tabs.editor') },
+    { id: 'import-export', label: t('admin.translationManagement.tabs.importExport') }
   ];
   
   // Handle language change
@@ -52,6 +71,30 @@ const TranslationManagement = () => {
   
   // Render tab content
   const renderTabContent = () => {
+    if (loading) {
+      return (
+        <div className="d-flex justify-content-center align-items-center p-5">
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+        </div>
+      );
+    }
+    
+    if (error) {
+      return (
+        <div className="alert alert-danger" role="alert">
+          {error}
+          <button 
+            className="btn btn-sm btn-outline-danger ms-3" 
+            onClick={fetchTranslationData}
+          >
+            Retry
+          </button>
+        </div>
+      );
+    }
+    
     switch (activeTab) {
       case 'overview':
         return (
@@ -80,16 +123,16 @@ const TranslationManagement = () => {
           />
         );
       default:
-        return <div className="empty-state">{t('admin.selectTab')}</div>;
+        return <div className="empty-state">{t('admin.translationManagement.selectTab')}</div>;
     }
   };
   
   return (
     <div className="translation-management">
       <div className="management-header">
-        <h1>{t('admin.translationManagement')}</h1>
+        <h1>{t('admin.translationManagement.title')}</h1>
         <p className="header-description">
-          {t('admin.translationManagementDescription')}
+          {t('admin.translationManagement.description')}
         </p>
       </div>
       
@@ -113,3 +156,4 @@ const TranslationManagement = () => {
 };
 
 export default TranslationManagement;
+

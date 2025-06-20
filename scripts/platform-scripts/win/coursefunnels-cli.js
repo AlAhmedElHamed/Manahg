@@ -43,9 +43,9 @@ const colors = {
 };
 
 // Project paths
-const PROJECT_ROOT = path.dirname(__dirname);
-const BACKEND_PATH = path.join(PROJECT_ROOT, 'coursefunnels', 'backend');
-const FRONTEND_PATH = path.join(PROJECT_ROOT, 'coursefunnels', 'frontend');
+const PROJECT_ROOT = path.resolve(path.join(__dirname, '..', '..', '..'));
+const BACKEND_PATH = path.join(PROJECT_ROOT, 'backend');
+const FRONTEND_PATH = path.join(PROJECT_ROOT, 'frontend');
 const TEST_PATH = path.join(PROJECT_ROOT, 'test');
 
 // Check if required directories exist
@@ -129,7 +129,7 @@ function startCourseFunnels() {
   
   // Run the batch file
   console.log(`\n${colors.cyan}Starting CourseFunnels using batch file...${colors.reset}`);
-  const batchPath = path.join(PROJECT_ROOT, 'win', 'start-coursefunnels.bat');
+  const batchPath = path.join(PROJECT_ROOT, 'scripts', 'platform-scripts', 'win', 'start-coursefunnels.bat');
   
   try {
     // Check if batch file exists
@@ -168,17 +168,21 @@ function startBackend() {
     return;
   }
   
-  // Create server-dev.js with security enhancements
-  console.log(`\n${colors.cyan}Creating server-dev.js with security enhancements...${colors.reset}`);
-  fs.copyFileSync(path.join(PROJECT_ROOT, 'common', 'server-dev-fixed.js'), path.join(BACKEND_PATH, 'server-dev.js'));
-  console.log(`${colors.green}Server file created successfully.${colors.reset}`);
+  // Check if server.js exists
+  console.log(`\n${colors.cyan}Checking server.js configuration...${colors.reset}`);
+  if (fs.existsSync(path.join(BACKEND_PATH, 'server.js'))) {
+    console.log(`${colors.green}Server file exists and will be used.${colors.reset}`);
+  } else {
+    console.error(`${colors.red}ERROR: server.js not found in backend directory.${colors.reset}`);
+    return false;
+  }
   
   // Start backend server
   console.log(`\n${colors.cyan}Starting Backend server...${colors.reset}`);
   
   try {
     // Create a new command prompt window to run the backend server
-    execSync(`start "CourseFunnels Backend" cmd /c "cd /d "${BACKEND_PATH}" && node server-dev.js && pause"`, { stdio: 'inherit' });
+    execSync(`start "CourseFunnels Backend" cmd /c "cd /d "${BACKEND_PATH}" && node server.js && pause"`, { stdio: 'inherit' });
     
     console.log(`\n${colors.green}Backend server has been started in a new window.${colors.reset}`);
     console.log(`${colors.cyan}Backend: http://localhost:5000${colors.reset}`);
@@ -360,6 +364,10 @@ function checkProjectStructure() {
     issues++;
   } else {
     console.log(`${colors.green}✓ Backend directory found${colors.reset}`);
+    
+    // Install additional backend dependencies
+    console.log('Installing additional backend dependencies...');
+    execSync(`npm install archiver axios bcryptjs cors csv-parser csv-writer dotenv ethers exceljs express express-rate-limit express-session express-validator extract-zip fluent-ffmpeg google-auth-library handlebars helmet jsonwebtoken jwk-to-pem moment-timezone mongoose morgan multer node-cache nodemailer passport passport-facebook passport-google-oauth20 pdfkit pg qrcode rate-limit-redis saml2-js sharp slugify speakeasy uuid winston --save`, { cwd: BACKEND_PATH, stdio: 'inherit' });
     
     // Check for essential backend files
     const backendFiles = ['package.json', 'server.js'];

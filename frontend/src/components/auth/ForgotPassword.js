@@ -1,8 +1,12 @@
 import React, {useState, useCallback} from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AuthFooter from './AuthFooter';
 
 const ForgotPassword = () => {
+  const { t, i18n } = useTranslation('auth');
+  
   const [email, setEmail] = useState('');
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
@@ -21,7 +25,7 @@ const ForgotPassword = () => {
     
     // Validate email
     if (!email) {
-      return setError('Email is required');
+      return setError(t('emailRequired'));
     }
     
     try {
@@ -41,7 +45,7 @@ const ForgotPassword = () => {
       setEmail('');
       
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to send reset link');
+      setError(err.response?.data?.message || t('failedToSendResetLink'));
     } finally {
       setLoading(false);
     }
@@ -49,44 +53,48 @@ const ForgotPassword = () => {
 
   return (
     <div className="forgot-password-container">
-      <h2>Reset Your Password</h2>
+      <h2>{t('resetPassword')}</h2>
       
       {error && <div className="alert alert-danger">{error}</div>}
       {success && (
         <div className="alert alert-success">
-          Password reset link has been sent to your email address.
+          {t('resetLinkSent')}
         </div>
       )}
       
       <p className="instructions">
-        Enter your email address below and we'll send you a link to reset your password.
+        {t('resetInstructions')}
       </p>
       
       <form onSubmit={onSubmit}>
         <div className="form-group">
-          <label htmlFor="email">Email Address</label>
+          <label htmlFor="email">{t('emailAddress')}</label>
           <input
             type="email"
             id="email"
             name="email"
             value={email}
             onChange={onChange}
-            placeholder="Enter your email"
+            placeholder={t('enterEmail')}
             required
           />
         </div>
         
         <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? 'Sending...' : 'Send Reset Link'}
+          {loading ? t('sending') : t('sendResetLink')}
         </button>
       </form>
       
-      <p className="mt-3">
-        Remember your password? <Link to="/login">Back to Login</Link>
-      </p>
-      <p className="mt-2">
-        Can't access your email? <Link to="/recover-account">Try other recovery options</Link>
-      </p>
+      <div className="forgot-password-links">
+        <p className="mt-3">
+          {t('rememberPassword')} <Link to="/login">{t('backToLogin')}</Link>
+        </p>
+        <p className="mt-2">
+          {t('cantAccessEmail')} <Link to="/recover-account">{t('tryOtherRecoveryOptions')}</Link>
+        </p>
+      </div>
+      
+      <AuthFooter />
     </div>
   );
 };

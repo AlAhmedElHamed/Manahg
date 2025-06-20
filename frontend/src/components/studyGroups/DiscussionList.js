@@ -242,10 +242,7 @@ const DiscussionList = ({ studyGroupId, isModerator }) => {
   
   // Get filtered pinned discussions
   const getFilteredPinnedDiscussions = () => {
-    if (!searchTerm && !filterTag) {
-      return pinnedDiscussions;
-    }
-    
+    // Initialize filtered discussions
     let filtered = [...pinnedDiscussions];
     
     // Apply search filter
@@ -266,20 +263,27 @@ const DiscussionList = ({ studyGroupId, isModerator }) => {
     return filtered;
   };
   
-  if (loading && discussions.length === 0) {
-    return (
-      <div className="text-center my-5">
-        <Spinner animation="border" variant="primary" />
-        <p className="mt-3">Loading discussions...</p>
-      </div>
-    );
-  }
+  // Show loading spinner when loading discussions
+  const renderLoading = () => {
+    if (loading && discussions.length === 0) {
+      return (
+        <div className="text-center my-5">
+          <Spinner animation="border" variant="primary" />
+          <p className="mt-3">Loading discussions...</p>
+        </div>
+      );
+    }
+    return null;
+  };
   
   const filteredDiscussions = getFilteredDiscussions();
   const filteredPinnedDiscussions = getFilteredPinnedDiscussions();
   const allTags = getAllTags();
   
-  return (
+  // Return the component JSX
+  return loading && discussions.length === 0 ? (
+    renderLoading()
+  ) : (
     <div className="discussion-list">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h4 className="mb-0">Discussions</h4>

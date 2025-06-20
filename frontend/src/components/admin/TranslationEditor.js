@@ -12,7 +12,7 @@ const TranslationEditor = ({
   onLanguageChange,
   onNamespaceChange
 }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('admin');
   const translationManager = useTranslationManager();
   
   const [translations, setTranslations] = useState({});
@@ -341,3 +341,4 @@ TranslationEditor.propTypes = {
 };
 
 export default TranslationEditor;
+

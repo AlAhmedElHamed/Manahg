@@ -11,34 +11,7 @@ const IconGuide = () => {
   const iconComponents = Object.entries(Icons).filter(([name]) => name !== 'default');
   
   // Group icons by category
-  const categories = {
-    'User Interface': [
-      'UserIcon', 'HomeIcon', 'DashboardIcon', 'SettingsIcon', 'LogoutIcon', 
-      'SearchIcon', 'BellIcon', 'CogIcon'
-    ],
-    'Actions': [
-      'PlusIcon', 'MinusIcon', 'CheckIcon', 'TimesIcon', 'EditIcon', 
-      'SaveIcon', 'TrashIcon', 'DownloadIcon', 'UploadIcon', 'CopyIcon'
-    ],
-    'Navigation': [
-      'ChevronDownIcon', 'ChevronUpIcon', 'ChevronLeftIcon', 'ChevronRightIcon',
-      'ArrowLeftIcon', 'ArrowRightIcon', 'ArrowUpIcon', 'ArrowDownIcon',
-      'LinkIcon', 'ExternalLinkIcon'
-    ],
-    'Feedback': [
-      'InfoCircleIcon', 'QuestionCircleIcon', 'ExclamationCircleIcon'
-    ],
-    'Data & Content': [
-      'CalendarIcon', 'ClockIcon', 'ChartIcon', 'FunnelIcon', 'CourseIcon'
-    ],
-    'E-commerce': [
-      'DollarIcon', 'CreditCardIcon'
-    ],
-    'Miscellaneous': [
-      'LockIcon', 'EnvelopeIcon', 'GoogleIcon', 'FacebookIcon', 'TwitterIcon',
-      'GlobeIcon', 'LanguageIcon', 'EyeIcon', 'EyeSlashIcon', 'MoonIcon', 'SunIcon'
-    ]
-  };
+  const categories = mockData.IconGuide_categories;
 
   // Find which category an icon belongs to
   const getIconCategory = (iconName) => {
@@ -73,6 +46,8 @@ const IconGuide = () => {
         <div className="icon-usage-example">
           <h3>Basic Usage</h3>
           <pre>{`import { UserIcon } from 'components/common/icons';
+ 
+
 
 // In your component:
 <UserIcon />`}</pre>

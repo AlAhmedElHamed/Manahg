@@ -15,6 +15,8 @@ const School = require('../models/school.model');
 const User = require('../models/user.model');
 const Course = require('../models/course.model');
 const Enrollment = require('../models/enrollment.model');
+ 
+
 
 /**
  * Get system health status
@@ -24,23 +26,8 @@ const Enrollment = require('../models/enrollment.model');
 exports.getSystemHealth = async (req, res) => {
   try {
     // Get MongoDB connection status
-    const dbStatus = mongoose.connection.readyState === 1 ? 'connected' : 'disconnected';
-    
-    // Get system metrics
-    const systemMetrics = {
-      uptime: process.uptime(),
-      memoryUsage: process.memoryUsage(),
-      cpuUsage: process.cpuUsage(),
-      osUptime: os.uptime(),
-      totalMemory: os.totalmem(),
-      freeMemory: os.freemem(),
-      cpus: os.cpus().length
-    };
-    
-    // Get application metrics
-    const applicationMetrics = {
-      nodeVersion: process.version,
-      platform: process.platform,
+    const dbStatus = mongoose.connection.readyState === 1 ? const systemMetrics = mockData.monitoring_controller_systemMetrics;    freeMemory: os.freemem(),
+      cpus:const applicationMetrics = mockData.monitoring_controller_applicationMetrics;platform,
       arch: process.arch,
       pid: process.pid
     };
@@ -217,10 +204,7 @@ exports.getSchoolUsageStatistics = async (req, res) => {
  */
 exports.getLogs = async (req, res) => {
   try {
-    const { type = 'combined', limit = 100, page = 1 } = req.query;
-    
-    // Validate log type
-    const validLogTypes = ['combined', 'error', 'access', 'debug', 'exceptions', 'rejections'];
+    const { type = 'combined', limit const validLogTypes = mockData.monitoring_controller_validLogTypes;mbined', 'error', 'access', 'debug', 'exceptions', 'rejections'];
     if (!validLogTypes.includes(type)) {
       return res.status(400).json({ message: 'Invalid log type' });
     }
@@ -505,22 +489,7 @@ exports.getErrorMetrics = async (req, res) => {
  * @route GET /api/monitoring/performance
  * @access Private (Admin)
  */
-exports.getPerformanceMetrics = async (req, res) => {
-  try {
-    // Get system metrics
-    const systemMetrics = {
-      uptime: process.uptime(),
-      memoryUsage: {
-        rss: Math.round(process.memoryUsage().rss / 1024 / 1024), // MB
-        heapTotal: Math.round(process.memoryUsage().heapTotal / 1024 / 1024), // MB
-        heapUsed: Math.round(process.memoryUsage().heapUsed / 1024 / 1024), // MB
-        external: Math.round(process.memoryUsage().external / 1024 / 1024) // MB
-      },
-      cpuUsage: process.cpuUsage(),
-      osUptime: os.uptime(),
-      totalMemory: Math.round(os.totalmem() / 1024 / 1024), // MB
-      freeMemory: Math.round(os.freemem() / 1024 / 1024), // MB
-      cpus: os.cpus().length,
+exports.getPerformanceMetriconst systemMetrics = mockData.monitoring_controller_systemMetrics;   cpus: os.cpus().length,
       loadAverage: os.loadavg()
     };
     
@@ -532,15 +501,7 @@ exports.getPerformanceMetrics = async (req, res) => {
     systemMetrics.cpuUsagePercentage = Math.min(cpuUsagePercentage, 100); // Cap at 100%
     
     // Get MongoDB metrics
-    const dbStats = await mongoose.connection.db.stats();
-    
-    const databaseMetrics = {
-      collections: dbStats.collections,
-      objects: dbStats.objects,
-      dataSize: Math.round(dbStats.dataSize / 1024 / 1024), // MB
-      storageSize: Math.round(dbStats.storageSize / 1024 / 1024), // MB
-      indexes: dbStats.indexes,
-      indexSize: Math.round(dbStats.indexSize / 1024 / 1024) // MB
+  const databaseMetrics = mockData.monitoring_controller_databaseMetrics;dexSize: Math.round(dbStats.indexSize / 1024 / 1024) // MB
     };
     
     return res.status(200).json({

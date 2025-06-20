@@ -1,0 +1,18 @@
+{
+    "instructor.dashboard": "لوحة تحكم المدرس",
+    "instructor.welcomeInstructor": "مرحبًا بك في لوحة تحكم المدرس",
+    "instructor.totalStudents": "إجمالي الطلاب",
+    "instructor.totalCourses": "إجمالي الدورات",
+    "instructor.totalRevenue": "إجمالي الإيرادات",
+    "instructor.avgRating": "متوسط التقييم",
+    "instructor.yourCourses": "دوراتك التدريبية",
+    "instructor.createNewCourse": "إنشاء دورة جديدة",
+    "instructor.students": "الطلاب",
+    "instructor.edit": "تعديل",
+    "instructor.analytics": "التحليلات",
+    "instructor.quickActions": "إجراءات سريعة",
+    "instructor.createCourse": "إنشاء دورة",
+    "instructor.createCourseDesc": "ابدأ في بناء دورة جديدة لطلابك",
+    "instructor.viewAnalytics": "عرض التحليلات",
+    "instructor.viewAnalyticsDesc": "تحقق من أدائك ومشاركة الطلاب"
+}

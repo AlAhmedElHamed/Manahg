@@ -3,27 +3,15 @@ const path = require('path');
 const { promisify } = require('util');
 const { v4: uuidv4 } = require('uuid');
 const mongoose = require('mongoose');
+ 
+
 
 // Promisify fs functions
 const mkdir = promisify(fs.mkdir);
 const unlink = promisify(fs.unlink);
 const exists = promisify(fs.exists);
 
-// Media storage configuration
-const MEDIA_DIR = path.join(__dirname, '../uploads/media');
-const ALLOWED_IMAGE_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/gif',
-  'image/svg+xml',
-  'image/webp'
-];
-const ALLOWED_VIDEO_TYPES = [
-  'video/mp4',
-  'video/webm',
-  'video/ogg'
-];
-const ALLOWED_AUDIO_TYPES = [
+// Media storage configuraconst ALLOWED_IMAGE_TYPES = mockData.media_service_ALLOWED_IMAGE_TYPES; const ALLOWED_VIDEO_TYPES = mockData.media_service_ALLOWED_VIDEO_TYPES;Dconst ALLOWED_AUDIO_TYPES = mockData.media_service_ALLOWED_AUDIO_TYPES;[
   'audio/mpeg',
   'audio/ogg',
   'audio/wav',

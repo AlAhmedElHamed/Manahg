@@ -1,5 +1,6 @@
 import axios from 'axios';
 
+
 /**
  * Service for managing offline content access and synchronization
  */
@@ -403,6 +404,8 @@ class OfflineContentService {
           this.updateOfflineContentStatus({
             id: offlineContentId,
             downloadProgress: percentCompleted
+          }).catch(err => {
+            console.error('Error updating download progress:', err);
           });
         }
       });
@@ -419,7 +422,6 @@ class OfflineContentService {
       };
       
       await this.updateOfflineContentStatus(updatedStatus);
-      
       return updatedStatus;
     } catch (error) {
       console.error('Error downloading offline content:', error);

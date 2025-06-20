@@ -1,97 +1,105 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getEmailProviders, testEmailProvider, deleteEmailProvider } from '../../../services/schoolService';
 import './EmailProviders.css';
 
 const EmailProviders = () => {
+  const { t } = useTranslation('email');
   const [providers, setProviders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
 
-  
-
-const handleTestConnection = useCallback(async (providerId) => { {
+  const handleTestConnection = useCallback(async (providerId) => {
     try {
-      const provider = providers.find(p => p._id === providerId);
+      const provider = providers.find(p => p.id === providerId);
       if (!provider) return;
 
       provider.testing = true;
       setProviders([...providers]);
 
-      const response = await axios.post(`/api/email-marketing/providers/${providerId}/test`);
+      const testResult = await testEmailProvider(providerId);
       
       const updatedProviders = providers.map(p => {
-        if (p._id === providerId) {
-          return { ...p, isVerified: response.data.isVerified, testing: false }, []);\n\nconst fetchProviders = useCallback(async () => { {
-    try {
-      setLoading(true);
-      const response = await axios.get('/api/email-marketing/providers');
-      setProviders(response.data);
-      setError('');
-    } catch (err) {
-      console.error('Error fetching email providers:', err);
-      setError('Failed to load email service providers. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  }, []);\n\n  useEffect(() => {
-    fetchProviders();
-  }, []);
-
-  
-
-  
+        if (p.id === providerId) {
+          return { ...p, isVerified: testResult.isVerified, testing: false };
         }
         return p;
       });
       
       setProviders(updatedProviders);
       
-      if (response.data.isVerified) {
-        alert(`Connection to ${provider.providerName} is successful!`);
+      if (testResult.isVerified) {
+        setSuccessMessage(t('providerConnectionSuccess', 'Connection to {{provider}} is successful!', { provider: provider.name }));
       } else {
-        alert(`Connection to ${provider.providerName} failed. Please check your credentials.`);
+        setError(t('providerConnectionFailed', 'Connection to {{provider}} failed. Please check your credentials.', { provider: provider.name }));
       }
+
+      // Clear messages after 5 seconds
+      setTimeout(() => {
+        setSuccessMessage('');
+        setError('');
+      }, 5000);
     } catch (err) {
       console.error('Error testing provider connection:', err);
       
       const updatedProviders = providers.map(p => {
-        if (p._id === providerId) {
+        if (p.id === providerId) {
           return { ...p, testing: false };
         }
         return p;
       });
       
       setProviders(updatedProviders);
-      
-      alert('Failed to test connection. Please try again.');
+      setError(t('providerTestError', 'Failed to test connection. Please try again.'));
     }
-  };
+  }, [providers, t]);
+
+  const fetchProviders = useCallback(async () => {
+    try {
+      setLoading(true);
+      const providersData = await getEmailProviders();
+      setProviders(providersData || []);
+      setError('');
+    } catch (err) {
+      console.error('Error fetching email providers:', err);
+      setError(t('providersLoadError', 'Failed to load email service providers. Please try again.'));
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
+
+  useEffect(() => {
+    fetchProviders();
+  }, [fetchProviders]);
 
   const handleDeleteProvider = async (providerId) => {
-    if (!window.confirm('Are you sure you want to delete this email service provider connection?')) {
+    if (!window.confirm(t('confirmDeleteProvider', 'Are you sure you want to delete this email service provider connection?'))) {
       return;
     }
     
     try {
-      await axios.delete(`/api/email-marketing/providers/${providerId}`);
+      await deleteEmailProvider(providerId);
       
-      const updatedProviders = providers.filter(p => p._id !== providerId);
+      const updatedProviders = providers.filter(p => p.id !== providerId);
       setProviders(updatedProviders);
       
-      alert('Email service provider connection deleted successfully.');
+      setSuccessMessage(t('providerDeleteSuccess', 'Email service provider connection deleted successfully.'));
+      
+      // Clear success message after 5 seconds
+      setTimeout(() => {
+        setSuccessMessage('');
+      }, 5000);
     } catch (err) {
       console.error('Error deleting provider:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        alert(err.response.data.message);
-      } else {
-        alert('Failed to delete provider. Please try again.');
-      }
+      setError(t('providerDeleteError', 'Failed to delete provider. Please try again.'));
     }
   };
 
   const getProviderIcon = (providerName) => {
+    if (!providerName) return 'fa-at';
+    
     switch (providerName.toLowerCase()) {
       case 'mailchimp':
         return 'fa-envelope';
@@ -144,6 +152,18 @@ const handleTestConnection = useCallback(async (providerId) => { {
       {error && (
         <div className="alert alert-danger">
           <i className="fas fa-exclamation-circle"></i> {error}
+          <button className="close-btn" onClick={() => setError('')}>
+            <i className="fas fa-times"></i>
+          </button>
+        </div>
+      )}
+      
+      {successMessage && (
+        <div className="alert alert-success">
+          <i className="fas fa-check-circle"></i> {successMessage}
+          <button className="close-btn" onClick={() => setSuccessMessage('')}>
+            <i className="fas fa-times"></i>
+          </button>
         </div>
       )}
 
@@ -161,13 +181,13 @@ const handleTestConnection = useCallback(async (providerId) => { {
       ) : (
         <div className="providers-grid">
           {providers.map(provider => (
-            <div key={provider._id} className={`provider-card ${provider.isActive ? '' : 'inactive'}`}>
+            <div key={provider.id} className={`provider-card ${provider.isActive ? '' : 'inactive'}`}>
               <div className="provider-header">
                 <div className="provider-icon">
-                  <i className={`fas ${getProviderIcon(provider.providerName)}`}></i>
+                  <i className={`fas ${getProviderIcon(provider.name)}`}></i>
                 </div>
                 <div className="provider-title">
-                  <h3>{provider.providerName}</h3>
+                  <h3>{provider.name}</h3>
                   <span className={`provider-status ${getProviderStatusClass(provider)}`}>
                     {getProviderStatusText(provider)}
                   </span>
@@ -194,7 +214,7 @@ const handleTestConnection = useCallback(async (providerId) => { {
               <div className="provider-actions">
                 <button 
                   className="btn btn-outline-primary"
-                  onClick={() => handleTestConnection(provider._id)}
+                  onClick={() => handleTestConnection(provider.id)}
                   disabled={provider.testing}
                 >
                   {provider.testing ? (
@@ -205,15 +225,15 @@ const handleTestConnection = useCallback(async (providerId) => { {
                 </button>
                 
                 <Link 
-                  to={`/email-marketing/providers/${provider._id}/edit`} 
+                  to={`/email-marketing/providers/${provider.id}/edit`} 
                   className="btn btn-outline-secondary"
                 >
-                  <i className="fas fa-cog"></i> Settings
+                  <i className="fas fa-edit"></i> {t('edit', 'Edit')}
                 </Link>
                 
                 <button 
                   className="btn btn-outline-danger"
-                  onClick={() => handleDeleteProvider(provider._id)}
+                  onClick={() => handleDeleteProvider(provider.id)}
                 >
                   <i className="fas fa-trash-alt"></i> Delete
                 </button>

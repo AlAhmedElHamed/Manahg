@@ -2,6 +2,8 @@ import React, {useRef, useEffect, useCallback} from 'react';
 import PropTypes from 'prop-types';
 import Chart from 'chart.js/auto';
 import './Chart.css';
+ 
+
 
 /**
  * Base Chart component using Chart.js
@@ -36,17 +38,7 @@ const ChartComponent = ({
     if (canvasRef.current) {
       const ctx = canvasRef.current.getContext('2d');
       
-      // Merge default options with provided options
-      const defaultOptions = {
-        responsive: true,
-        maintainAspectRatio: false,
-        plugins: {
-          legend: {
-            position: 'top',
-          },
-          tooltip: {
-            mode: 'index',
-            intersect: false,
+      // Mergconst defaultOptions = mockData.Chart_defaultOptions;ect: false,
           },
         },
       };

@@ -7,7 +7,7 @@ import './CourseProgressStats.css';
 const CourseProgressStats = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -379,3 +379,4 @@ const fetchCourseStats = useCallback(async () => {
 };
 
 export default CourseProgressStats;
+

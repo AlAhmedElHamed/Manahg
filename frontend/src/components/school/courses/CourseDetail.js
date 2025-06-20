@@ -17,23 +17,33 @@ import {
   FaTimes,
   FaEllipsisV
 } from 'react-icons/fa';
-import { getMockCourseById } from '../../../utils/mockDataIntegration';
+import { getCourseById, approveCourse, rejectCourse } from '../../../services/schoolService';
 
 const CourseDetail = () => {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [course, setCourse] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
   const [isLoading, setIsLoading] = useState(true);
   const [approvalStatus, setApprovalStatus] = useState('pending'); // pending, approved, rejected
+  const [error, setError] = useState(null);
+  const [actionInProgress, setActionInProgress] = useState(false);
 
   useEffect(() => {
     // Fetch course data
     const fetchCourseData = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call
-        const courseData = getMockCourseById(parseInt(id));
+        // Fetch course data from API
+        const courseData = await getCourseById(id);
+        
+        if (!courseData) {
+          setError('Course not found');
+          setIsLoading(false);
+          return;
+        }
+        
         setCourse(courseData);
         
         // Set approval status based on course status
@@ -46,6 +56,7 @@ const CourseDetail = () => {
         }
       } catch (error) {
         console.error('Error fetching course data:', error);
+        setError('Failed to load course data. Please try again later.');
       } finally {
         setIsLoading(false);
       }
@@ -55,23 +66,37 @@ const CourseDetail = () => {
   }, [id]);
 
   // Handle course approval
-  const handleApprove = () => {
-    setApprovalStatus('approved');
-    // In a real application, this would be an API call to update the course status
-    setCourse(prev => ({
-      ...prev,
-      status: 'active'
-    }));
+  const handleApprove = async () => {
+    setActionInProgress(true);
+    try {
+      // Call API to approve course
+      const updatedCourse = await approveCourse(id);
+      setApprovalStatus('approved');
+      // Update course with data from API response
+      setCourse(updatedCourse);
+    } catch (error) {
+      console.error('Error approving course:', error);
+      setError('Failed to approve course. Please try again later.');
+    } finally {
+      setActionInProgress(false);
+    }
   };
 
   // Handle course rejection
-  const handleReject = () => {
-    setApprovalStatus('rejected');
-    // In a real application, this would be an API call to update the course status
-    setCourse(prev => ({
-      ...prev,
-      status: 'rejected'
-    }));
+  const handleReject = async (reason = 'Does not meet requirements') => {
+    setActionInProgress(true);
+    try {
+      // Call API to reject course
+      const updatedCourse = await rejectCourse(id, reason);
+      setApprovalStatus('rejected');
+      // Update course with data from API response
+      setCourse(updatedCourse);
+    } catch (error) {
+      console.error('Error rejecting course:', error);
+      setError('Failed to reject course. Please try again later.');
+    } finally {
+      setActionInProgress(false);
+    }
   };
 
   if (isLoading) {
@@ -79,6 +104,19 @@ const CourseDetail = () => {
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <Link to="/school/courses" className="back-link">
+          <FaArrowLeft />
+          <span>{t('common.backToCourses', 'Back to Courses')}</span>
+        </Link>
       </div>
     );
   }
@@ -569,38 +607,6 @@ const CourseDetail = () => {
   );
 };
 
-// Helper functions for generating random data
-function getRandomName() {
-  const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda'];
-  const lastNames = ['Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis', 'Miller', 'Wilson'];
-  
-  return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
-}
 
-function getRandomEmail() {
-  const name = getRandomName().toLowerCase().replace(' ', '.') + Math.floor(Math.random() * 100);
-  const domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com'];
-  return `${name}@${domains[Math.floor(Math.random() * domains.length)]}`;
-}
-
-function getRandomDate(recent = false) {
-  const start = recent ? new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) : new Date(2023, 0, 1);
-  const end = new Date();
-  
-  const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
-function getRandomReview() {
-  const reviews = [
-    "This course exceeded my expectations. The instructor explains complex concepts in a way that's easy to understand.",
-    "Great content and well-structured lessons. I learned a lot and can apply these skills immediately.",
-    "Very informative and practical. The hands-on projects really helped solidify my understanding.",
-    "Excellent course! The instructor is knowledgeable and engaging. I highly recommend it.",
-    "This course provided exactly what I needed to advance my skills. The materials are comprehensive and up-to-date."
-  ];
-  
-  return reviews[Math.floor(Math.random() * reviews.length)];
-}
 
 export default CourseDetail;

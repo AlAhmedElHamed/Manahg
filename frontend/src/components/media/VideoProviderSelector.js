@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import PropTypes from 'prop-types';
+import { Spinner, Alert } from 'react-bootstrap';
+import MediaService from '../../services/media.service';
 import './VideoProviderSelector.css';
+ 
+
 
 /**
  * Video Provider Selector Component
@@ -27,20 +30,20 @@ const VideoProviderSelector = ({
         setLoading(true);
         setError(null);
         
-        // In a real implementation, this would be an API call
-        // For now, we'll simulate the response based on subscription tier
-        const response = await simulateProviderFetch(subscriptionTier);
-        setAvailableProviders(response.providers);
+        // Fetch providers from the API based on subscription tier
+        const response = await MediaService.getVideoProviders(subscriptionTier);
+        setAvailableProviders(response.providers || []);
         
         // If current provider is not available for this tier, select the first available
-        if (!response.providers.find(p => p.id === currentProvider)) {
-          setSelectedProvider(response.providers[0]?.id || 'youtube');
+        if (!response.providers?.find(p => p.id === currentProvider)) {
+          setSelectedProvider(response.providers?.[0]?.id || 'youtube');
         }
-        
-        setLoading(false);
       } catch (err) {
         console.error('Error fetching available providers:', err);
-        setError('Failed to load video providers');
+        setError('Failed to load video providers. Please try again.');
+        // Use default providers as fallback
+        setAvailableProviders(getDefaultProviders(subscriptionTier));
+      } finally {
         setLoading(false);
       }
     };
@@ -48,25 +51,16 @@ const VideoProviderSelector = ({
     fetchProviders();
   }, [subscriptionTier, currentProvider]);
 
-  // Simulate API call to fetch providers
-  const simulateProviderFetch = async (tier) => {
-    // Simulate network delay
-    await new Promise(resolve => setTimeout(resolve, 500));
-    
-    // Define providers based on tier
+  // Default providers in case API fails
+  const getDefaultProviders = (tier) => {
+    // Default providers for basic tier
     const providers = [
       {
-        id: 'youtube',
-        name: 'YouTube',
-        icon: '🎬',
-        description: 'Free video hosting with basic analytics',
-        availableTiers: ['basic', 'professional', 'enterprise'],
-        features: [
-          { name: 'Video Embedding', available: true },
-          { name: 'Basic Analytics', available: true },
-          { name: 'Playlist Support', available: true },
-          { name: 'Custom Branding', available: false },
-          { name: 'Advanced Privacy', available: false }
+        name: 'Free',
+        providers: [
+          { id: 'youtube', name: 'YouTube', available: true },
+          { id: 'dailymotion', name: 'Dailymotion', available: true },
+          { id: 'vimeo', name: 'Vimeo Basic', available: false }
         ]
       }
     ];
@@ -132,37 +126,53 @@ const VideoProviderSelector = ({
   };
 
   // Handle provider selection
-  const handleProviderSelect = (providerId) => {
+  const handleProviderSelect = async (providerId) => {
     setSelectedProvider(providerId);
     
-    if (onProviderSelect) {
+    try {
+      // Update the provider selection via API
+      await MediaService.updateVideoProvider(providerId);
+      onProviderSelect(providerId);
+    } catch (err) {
+      console.error('Error updating video provider:', err);
+      // Still update the UI even if the API call fails
       onProviderSelect(providerId);
     }
   };
 
-  // Render loading state
+  // Show loading spinner while fetching data
   if (loading) {
     return (
-      <div className="video-provider-selector loading">
-        <div className="spinner"></div>
-        <p>Loading available video providers...</p>
+      <div className="video-provider-selector d-flex justify-content-center align-items-center p-4">
+        <Spinner animation="border" role="status">
+          <span className="visually-hidden">Loading video providers...</span>
+        </Spinner>
       </div>
     );
   }
 
-  // Render error state
-  if (error) {
+  // Show error message if there was an error
+  if (error && !availableProviders.length) {
     return (
-      <div className="video-provider-selector error">
-        <p className="error-message">{error}</p>
-        <button onClick={() => window.location.reload()}>Retry</button>
+      <div className="video-provider-selector">
+        <Alert variant="danger" className="m-3">
+          {error}
+          <div className="mt-2">
+            <button 
+              className="btn btn-sm btn-outline-danger"
+              onClick={() => window.location.reload()}
+            >
+              Retry
+            </button>
+          </div>
+        </Alert>
       </div>
     );
   }
 
   return (
     <div className="video-provider-selector">
-      <h3 className="selector-title">Select Video Provider</h3>
+      <h3>Select Video Provider</h3>
       
       <div className="provider-cards">
         {availableProviders.map(provider => (

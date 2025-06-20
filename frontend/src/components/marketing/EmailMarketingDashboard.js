@@ -1,10 +1,12 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getEmailMarketingDashboardData, getEmailProviders, getEmailCampaigns, getEmailTemplates } from '../../../services/schoolService';
 import './EmailMarketingDashboard.css';
 
 const EmailMarketingDashboard = () => {
   const location = useLocation();
+  const { t } = useTranslation('email');
   const [providers, setProviders] = useState([]);
   const [campaigns, setCampaigns] = useState([]);
   const [templates, setTemplates] = useState([]);
@@ -26,31 +28,45 @@ const EmailMarketingDashboard = () => {
     }
   }, [location]);
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      // Fetch providers
-      const providersResponse = await axios.get('/api/email-marketing/providers');
-      setProviders(providersResponse.data);
-      
-      // For now, we'll use placeholder data for campaigns and templates
-      // In a real implementation, you would fetch these from the API
-      setCampaigns([]);
-      setTemplates([]);
+      // Option 1: Fetch all data in a single API call
+      try {
+        const dashboardData = await getEmailMarketingDashboardData();
+        setProviders(dashboardData.providers || []);
+        setCampaigns(dashboardData.campaigns || []);
+        setTemplates(dashboardData.templates || []);
+      } catch (dashboardError) {
+        console.error('Error fetching dashboard data, falling back to individual calls:', dashboardError);
+        
+        // Option 2: Fallback to individual API calls if the dashboard endpoint fails
+        const [providersData, campaignsData, templatesData] = await Promise.all([
+          getEmailProviders(),
+          getEmailCampaigns(),
+          getEmailTemplates()
+        ]);
+        
+        setProviders(providersData || []);
+        setCampaigns(campaignsData || []);
+        setTemplates(templatesData || []);
+      }
       
       setError('');
     } catch (err) {
       console.error('Error fetching email marketing data:', err);
-      setError('Failed to load email marketing data. Please try again.');
+      setError(t('dashboardLoadError', 'Failed to load email marketing data. Please try again.'));
     } finally {
       setLoading(false);
     }
-  };
+  }, [t]);
+  
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
+
+
 
   if (loading) {
     return (
@@ -58,7 +74,7 @@ const EmailMarketingDashboard = () => {
         <div className="spinner">
           <i className="fas fa-spinner fa-spin"></i>
         </div>
-        <p>Loading email marketing dashboard...</p>
+        <p>{t('loadingDashboard', 'Loading email marketing dashboard...')}</p>
       </div>
     );
   }
@@ -67,8 +83,8 @@ const EmailMarketingDashboard = () => {
     <div className="email-marketing-dashboard">
       <div className="dashboard-header">
         <div className="header-content">
-          <h1>Email Marketing</h1>
-          <p>Manage your email marketing campaigns, templates, and provider connections.</p>
+          <h1>{t('emailMarketing', 'Email Marketing')}</h1>
+          <p>{t('emailMarketingDescription', 'Manage your email marketing campaigns, templates, and provider connections.')}</p>
         </div>
       </div>
       
@@ -97,7 +113,7 @@ const EmailMarketingDashboard = () => {
           </div>
           <div className="stat-content">
             <div className="stat-value">{providers.length}</div>
-            <div className="stat-label">Connected Providers</div>
+            <div className="stat-label">{t('connectedProviders', 'Connected Providers')}</div>
           </div>
           <Link to="/email-marketing/providers" className="stat-link">
             <i className="fas fa-arrow-right"></i>
@@ -110,7 +126,7 @@ const EmailMarketingDashboard = () => {
           </div>
           <div className="stat-content">
             <div className="stat-value">{campaigns.length}</div>
-            <div className="stat-label">Campaigns</div>
+            <div className="stat-label">{t('campaigns', 'Campaigns')}</div>
           </div>
           <Link to="/email-marketing/campaigns" className="stat-link">
             <i className="fas fa-arrow-right"></i>
@@ -123,7 +139,7 @@ const EmailMarketingDashboard = () => {
           </div>
           <div className="stat-content">
             <div className="stat-value">{templates.length}</div>
-            <div className="stat-label">Email Templates</div>
+            <div className="stat-label">{t('emailTemplates', 'Email Templates')}</div>
           </div>
           <Link to="/email-marketing/templates" className="stat-link">
             <i className="fas fa-arrow-right"></i>
@@ -134,30 +150,30 @@ const EmailMarketingDashboard = () => {
       <div className="dashboard-sections">
         <div className="dashboard-section">
           <div className="section-header">
-            <h2>Email Service Providers</h2>
+            <h2>{t('emailServiceProviders', 'Email Service Providers')}</h2>
             <Link to="/email-marketing/providers" className="btn btn-outline-primary">
-              Manage Providers
+              {t('manageProviders', 'Manage Providers')}
             </Link>
           </div>
           
           {providers.length === 0 ? (
             <div className="empty-section">
-              <p>No email service providers connected yet.</p>
+              <p>{t('noProvidersConnected', 'No email service providers connected yet.')}</p>
               <Link to="/email-marketing/providers/connect" className="btn btn-primary">
-                <i className="fas fa-plus"></i> Connect Provider
+                <i className="fas fa-plus"></i> {t('connectProvider', 'Connect Provider')}
               </Link>
             </div>
           ) : (
             <div className="providers-preview">
               {providers.slice(0, 3).map(provider => (
-                <div key={provider._id} className="provider-card-small">
+                <div key={provider.id} className="provider-card-small">
                   <div className="provider-icon">
-                    <i className={`fas ${getProviderIcon(provider.providerName)}`}></i>
+                    <i className={`fas ${getProviderIcon(provider.name)}`}></i>
                   </div>
                   <div className="provider-info">
-                    <h3>{provider.providerName}</h3>
+                    <h3>{provider.name}</h3>
                     <span className={`status-badge ${provider.isVerified ? 'verified' : 'unverified'}`}>
-                      {provider.isVerified ? 'Verified' : 'Not Verified'}
+                      {provider.isVerified ? t('verified', 'Verified') : t('notVerified', 'Not Verified')}
                     </span>
                   </div>
                 </div>
@@ -165,7 +181,7 @@ const EmailMarketingDashboard = () => {
               
               {providers.length > 3 && (
                 <div className="more-indicator">
-                  <span>+{providers.length - 3} more</span>
+                  <span>{t('moreProviders', '+{{count}} more', { count: providers.length - 3 })}</span>
                 </div>
               )}
             </div>
@@ -174,7 +190,7 @@ const EmailMarketingDashboard = () => {
         
         <div className="dashboard-section">
           <div className="section-header">
-            <h2>Quick Actions</h2>
+            <h2>{t('quickActions', 'Quick Actions')}</h2>
           </div>
           
           <div className="quick-actions">
@@ -182,28 +198,28 @@ const EmailMarketingDashboard = () => {
               <div className="action-icon">
                 <i className="fas fa-plug"></i>
               </div>
-              <div className="action-text">Connect Provider</div>
+              <div className="action-text">{t('connectProvider', 'Connect Provider')}</div>
             </Link>
             
             <Link to="/email-marketing/campaigns/create" className="action-card">
               <div className="action-icon">
                 <i className="fas fa-paper-plane"></i>
               </div>
-              <div className="action-text">Create Campaign</div>
+              <div className="action-text">{t('createCampaign', 'Create Campaign')}</div>
             </Link>
             
             <Link to="/email-marketing/templates/create" className="action-card">
               <div className="action-icon">
                 <i className="fas fa-file-alt"></i>
               </div>
-              <div className="action-text">Create Template</div>
+              <div className="action-text">{t('createTemplate', 'Create Template')}</div>
             </Link>
             
             <Link to="/email-marketing/subscribers" className="action-card">
               <div className="action-icon">
                 <i className="fas fa-users"></i>
               </div>
-              <div className="action-text">Manage Subscribers</div>
+              <div className="action-text">{t('manageSubscribers', 'Manage Subscribers')}</div>
             </Link>
           </div>
         </div>
@@ -211,17 +227,17 @@ const EmailMarketingDashboard = () => {
       
       <div className="dashboard-section">
         <div className="section-header">
-          <h2>Getting Started</h2>
+          <h2>{t('gettingStarted', 'Getting Started')}</h2>
         </div>
         
         <div className="getting-started">
           <div className="step-card">
             <div className="step-number">1</div>
             <div className="step-content">
-              <h3>Connect Email Provider</h3>
-              <p>Start by connecting your email service provider like Mailchimp, SendGrid, or others.</p>
+              <h3>{t('connectEmailProvider', 'Connect Email Provider')}</h3>
+              <p>{t('connectProviderDescription', 'Start by connecting your email service provider like Mailchimp, SendGrid, or others.')}</p>
               <Link to="/email-marketing/providers/connect" className="btn btn-outline-primary">
-                Connect Provider
+                {t('connectProvider', 'Connect Provider')}
               </Link>
             </div>
           </div>
@@ -229,10 +245,10 @@ const EmailMarketingDashboard = () => {
           <div className="step-card">
             <div className="step-number">2</div>
             <div className="step-content">
-              <h3>Create Email Templates</h3>
-              <p>Design reusable email templates for your marketing campaigns.</p>
+              <h3>{t('createEmailTemplates', 'Create Email Templates')}</h3>
+              <p>{t('createTemplatesDescription', 'Design reusable email templates for your marketing campaigns.')}</p>
               <Link to="/email-marketing/templates/create" className="btn btn-outline-primary">
-                Create Template
+                {t('createTemplate', 'Create Template')}
               </Link>
             </div>
           </div>
@@ -240,10 +256,10 @@ const EmailMarketingDashboard = () => {
           <div className="step-card">
             <div className="step-number">3</div>
             <div className="step-content">
-              <h3>Launch Campaigns</h3>
-              <p>Create and schedule email campaigns to engage with your audience.</p>
+              <h3>{t('launchCampaigns', 'Launch Campaigns')}</h3>
+              <p>{t('launchCampaignsDescription', 'Create and schedule email campaigns to engage with your audience.')}</p>
               <Link to="/email-marketing/campaigns/create" className="btn btn-outline-primary">
-                Create Campaign
+                {t('createCampaign', 'Create Campaign')}
               </Link>
             </div>
           </div>
@@ -255,6 +271,8 @@ const EmailMarketingDashboard = () => {
 
 // Helper function to get provider icon
 const getProviderIcon = (providerName) => {
+  if (!providerName) return 'fa-at';
+  
   switch (providerName.toLowerCase()) {
     case 'mailchimp':
       return 'fa-envelope';

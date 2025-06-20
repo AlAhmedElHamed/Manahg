@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './CourseAccess.css';
+ 
+
 
 const CourseAccess = ({ studentId }) => {
   const [courses, setCourses] = useState([]);
@@ -11,128 +13,17 @@ const CourseAccess = ({ studentId }) => {
   const [loading, setLoading] = useState(true);
   
   
-const fetchCourseData = useCallback(async () => { {
+const fetchCourseData = useCallback(async () => {
       try {
-        setLoading(true);
-        
-        // Mock courses data
-        const mockCourses = [
-          {
-            id: 1,
-            title: 'Introduction to Web Development',
-            instructor: 'Sarah Johnson',
-            thumbnail: '/assets/images/courses/web-dev.jpg',
-            progress: 75,
-            category: 'development',
-            tags: ['html', 'css', 'javascript'],
-            enrolled: '2025-03-15'
-          },
-          {
-            id: 2,
-            title: 'Advanced JavaScript Concepts',
-            instructor: 'Michael Chen',
-            thumbnail: '/assets/images/courses/js-advanced.jpg',
-            progress: 30,
-            category: 'development',
-            tags: ['javascript', 'es6', 'frameworks'],
-            enrolled: '2025-04-10'
-          },
-          {
-            id: 3,
-            title: 'UI/UX Design Fundamentals',
-            instructor: 'Emily Rodriguez',
-            thumbnail: '/assets/images/courses/uiux.jpg',
-            progress: 90,
-            category: 'design',
-            tags: ['ui', 'ux', 'figma'],
-            enrolled: '2025-02-28'
-          },
-          {
-            id: 4,
-            title: 'Digital Marketing Masterclass',
-            instructor: 'David Wilson',
-            thumbnail: '/assets/images/courses/marketing.jpg',
-            progress: 45,
-            category: 'marketing',
-            tags: ['seo', 'social media', 'analytics'],
-            enrolled: '2025-05-01'
-          },
-          {
-            id: 5,
-            title: 'Data Science Essentials',
-            instructor: 'Priya Patel',
-            thumbnail: '/assets/images/courses/data-science.jpg',
-            progress: 15,
-            category: 'data',
-            tags: ['python', 'statistics', 'machine learning'],
-            enrolled: '2025-05-10'
+        setLoading(true);const mockCourses = mockData.CourseAccess_mockCourses;  enrolled: '2025-05-10'
           }
         ];
         
-        // Mock recently viewed content
-        const mockRecentlyViewed = [
-          {
-            id: 101,
-            title: 'CSS Grid Layout System',
-            courseId: 1,
-            courseName: 'Introduction to Web Development',
-            type: 'lesson',
-            lastViewed: '2025-05-22T10:30:00',
-            duration: '15 min'
-          },
-          {
-            id: 102,
-            title: 'JavaScript Promises and Async/Await',
-            courseId: 2,
-            courseName: 'Advanced JavaScript Concepts',
-            type: 'video',
-            lastViewed: '2025-05-21T16:45:00',
-            duration: '22 min'
-          },
-          {
-            id: 103,
-            title: 'User Research Methods',
-            courseId: 3,
-            courseName: 'UI/UX Design Fundamentals',
-            type: 'quiz',
-            lastViewed: '2025-05-20T14:15:00',
-            duration: '10 min'
+ const mockRecentlyViewed = mockData.CourseAccess_mockRecentlyViewed;      duration: '10 min'
           }
         ];
         
-        // Mock downloadable materials
-        const mockDownloadableMaterials = [
-          {
-            id: 201,
-            title: 'HTML5 Cheat Sheet',
-            courseId: 1,
-            courseName: 'Introduction to Web Development',
-            type: 'pdf',
-            size: '2.4 MB'
-          },
-          {
-            id: 202,
-            title: 'JavaScript ES6 Reference Guide',
-            courseId: 2,
-            courseName: 'Advanced JavaScript Concepts',
-            type: 'pdf',
-            size: '3.1 MB'
-          },
-          {
-            id: 203,
-            title: 'UI Design Components Library',
-            courseId: 3,
-            courseName: 'UI/UX Design Fundamentals',
-            type: 'sketch',
-            size: '8.7 MB'
-          },
-          {
-            id: 204,
-            title: 'Marketing Campaign Templates',
-            courseId: 4,
-            courseName: 'Digital Marketing Masterclass',
-            type: 'zip',
-            size: '15.2 MB'
+const mockDownloadableMaterials = mockData.CourseAccess_mockDownloadableMaterials;         size: '15.2 MB'
           }
         ];
         
@@ -144,7 +35,9 @@ const fetchCourseData = useCallback(async () => { {
         console.error('Error fetching course data:', error);
         setLoading(false);
       }
-    }, []);\n\nconst { t } = useTranslation();
+    }, []);
+
+const { t } = useTranslation('courses');
 
   useEffect(() => {
     

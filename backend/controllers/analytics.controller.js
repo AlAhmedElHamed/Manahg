@@ -1,85 +1,6 @@
 const { AnalyticsEvent, AggregatedAnalytics, CustomReport } = require('../models/analytics.model');
 const mongoose = require('mongoose');
-
-/**
- * Controller for analytics functionality
- */
-const analyticsController = {
-  /**
-   * Track an analytics event
-   */
-  async trackEvent(req, res) {
-    try {
-      const eventData = req.body;
-      
-      // Add user ID if authenticated
-      if (req.user) {
-        eventData.user = req.user.id;
-      }
-      
-      // Create the event
-      const event = new AnalyticsEvent(eventData);
-      await event.save();
-      
-      res.status(201).json({ success: true, eventId: event._id });
-    } catch (error) {
-      console.error('Error tracking event:', error);
-      res.status(500).json({ message: 'Error tracking event', error: error.message });
-    }
-  },
-
-  /**
-   * Get dashboard statistics
-   */
-  async getDashboardStats(req, res) {
-    try {
-      const { timeRange = '30d', compareWith } = req.query;
-      
-      // Parse time range
-      const endDate = new Date();
-      let startDate = new Date();
-      
-      switch (timeRange) {
-        case '7d':
-          startDate.setDate(startDate.getDate() - 7);
-          break;
-        case '30d':
-          startDate.setDate(startDate.getDate() - 30);
-          break;
-        case '90d':
-          startDate.setDate(startDate.getDate() - 90);
-          break;
-        case '1y':
-          startDate.setFullYear(startDate.getFullYear() - 1);
-          break;
-        default:
-          startDate.setDate(startDate.getDate() - 30);
-      }
-      
-      // For comparison period
-      let compareStartDate, compareEndDate;
-      if (compareWith) {
-        compareEndDate = new Date(startDate);
-        compareStartDate = new Date(startDate);
-        
-        const diff = endDate.getTime() - startDate.getTime();
-        compareStartDate.setTime(compareStartDate.getTime() - diff);
-      }
-      
-      // Get key metrics
-      const metrics = await this._getKeyMetrics(startDate, endDate);
-      
-      // Get comparison metrics if requested
-      let comparisonMetrics = null;
-      if (compareWith) {
-        comparisonMetrics = await this._getKeyMetrics(compareStartDate, compareEndDate);
-      }
-      
-      // Calculate changes
-      const stats = {
-        currentPeriod: metrics,
-        previousPeriod: comparisonMetrics,
-        changes: comparisonMetrics ? this._calculateChanges(metrics, comparisonMetrics) : null,
+const { mockData } = require('../frontend/src/utils/mocconst analyticsController = mockData.analytics_controller_analyticsController;(metrics, comparisonMetrics) : null,
         timeRange
       };
       
@@ -201,12 +122,7 @@ const analyticsController = {
   /**
    * Helper method to generate mock sales data
    */
-  _generateSalesData(startDate, endDate, interval, category) {
-    const data = {
-      summary: {
-        totalRevenue: 0,
-        totalSales: 0,
-        averageOrderValue: 0,
+  _const data = mockData.analytics_controller_data;Value: 0,
         refunds: 0
       },
       series: []
@@ -308,13 +224,7 @@ const analyticsController = {
   /**
    * Helper method to generate mock engagement data
    */
-  _generateEngagementData(startDate, endDate, interval, courseId) {
-    const data = {
-      summary: {
-        totalActiveUsers: 0,
-        totalCompletions: 0,
-        averageTimeSpent: 0,
-        totalLessonsCompleted: 0
+  _generconst data = mockData.analytics_controller_data;     totalLessonsCompleted: 0
       },
       series: []
     };
@@ -379,43 +289,7 @@ const analyticsController = {
     try {
       const { funnelId } = req.query;
       
-      // In a real implementation, query the database for funnel data
-      // For now, return mock data
-      
-      const funnelData = {
-        id: funnelId || 'all',
-        name: funnelId ? 'Sample Funnel' : 'All Funnels',
-        stages: [
-          {
-            name: 'Visit',
-            count: 5000,
-            conversionRate: 100
-          },
-          {
-            name: 'View Product',
-            count: 3500,
-            conversionRate: 70
-          },
-          {
-            name: 'Add to Cart',
-            count: 1800,
-            conversionRate: 51.4
-          },
-          {
-            name: 'Checkout',
-            count: 1200,
-            conversionRate: 66.7
-          },
-          {
-            name: 'Purchase',
-            count: 950,
-            conversionRate: 79.2
-          }
-        ],
-        summary: {
-          totalVisits: 5000,
-          totalConversions: 950,
-          overallConversionRate: 19,
+      // In a real implementation, query the database foconst funnelData = mockData.analytics_controller_funnelData;te: 19,
           averageOrderValue: 127.50
         }
       };
@@ -434,60 +308,7 @@ const analyticsController = {
     try {
       const { timeRange = '30d' } = req.query;
       
-      // In a real implementation, query the database for course performance
-      // For now, return mock data
-      
-      const courseData = {
-        summary: {
-          totalCourses: 12,
-          totalEnrollments: 2450,
-          totalRevenue: 98750.50,
-          completionRate: 68.5
-        },
-        courses: [
-          {
-            id: 'course1',
-            name: 'Advanced Web Development',
-            enrollments: 450,
-            revenue: 22500,
-            completionRate: 72.5,
-            rating: 4.8,
-            reviews: 125
-          },
-          {
-            id: 'course2',
-            name: 'UI/UX Design Fundamentals',
-            enrollments: 380,
-            revenue: 15200,
-            completionRate: 65.2,
-            rating: 4.6,
-            reviews: 98
-          },
-          {
-            id: 'course3',
-            name: 'Mobile App Development',
-            enrollments: 320,
-            revenue: 19200,
-            completionRate: 70.1,
-            rating: 4.7,
-            reviews: 87
-          },
-          {
-            id: 'course4',
-            name: 'Data Science Essentials',
-            enrollments: 290,
-            revenue: 17400,
-            completionRate: 62.8,
-            rating: 4.5,
-            reviews: 76
-          },
-          {
-            id: 'course5',
-            name: 'Digital Marketing Mastery',
-            enrollments: 410,
-            revenue: 16400,
-            completionRate: 75.3,
-            rating: 4.9,
+      // In a real implementation, query the database for coursconst courseData = mockData.analytics_controller_courseData; 4.9,
             reviews: 112
           }
         ]
@@ -514,43 +335,7 @@ const analyticsController = {
         limit
       } = req.body;
       
-      // In a real implementation, this would build a complex query
-      // For now, return mock data
-      
-      const reportData = {
-        metadata: {
-          generatedAt: new Date(),
-          timeRange,
-          metrics,
-          dimensions,
-          filters
-        },
-        data: [
-          {
-            dimension: 'Course',
-            value: 'Advanced Web Development',
-            metrics: {
-              enrollments: 450,
-              revenue: 22500,
-              completionRate: 72.5
-            }
-          },
-          {
-            dimension: 'Course',
-            value: 'UI/UX Design Fundamentals',
-            metrics: {
-              enrollments: 380,
-              revenue: 15200,
-              completionRate: 65.2
-            }
-          },
-          {
-            dimension: 'Course',
-            value: 'Mobile App Development',
-            metrics: {
-              enrollments: 320,
-              revenue: 19200,
-              completionRate: 70.1
+      // In a real implementation, this would build a const reportData = mockData.analytics_controller_reportData;letionRate: 70.1
             }
           }
         ]
@@ -587,34 +372,7 @@ const analyticsController = {
         
         res.setHeader('Content-Type', 'text/csv');
         res.setHeader('Content-Disposition', `attachment; filename="analytics_export_${Date.now()}.csv"`);
-        return res.send(csvData);
-      }
-      
-      // Default to JSON
-      const jsonData = {
-        metadata: {
-          exportedAt: new Date(),
-          dataType,
-          timeRange,
-          filters
-        },
-        data: [
-          {
-            date: '2025-05-01',
-            revenue: 1250,
-            enrollments: 25,
-            completions: 18
-          },
-          {
-            date: '2025-05-02',
-            revenue: 980,
-            enrollments: 19,
-            completions: 12
-          },
-          {
-            date: '2025-05-03',
-            revenue: 1450,
-            enrollments: 29,
+        return res.const jsonData = mockData.analytics_controller_jsonData;9,
             completions: 21
           }
         ]

@@ -1,10 +1,12 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import { getEmailTemplates, deleteEmailTemplate, duplicateEmailTemplate } from '../../services/schoolService';
 import './EmailTemplates.css';
 
 const EmailTemplates = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation('email');
   const [templates, setTemplates] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -14,20 +16,18 @@ const EmailTemplates = () => {
   const [sortBy, setSortBy] = useState('updatedAt');
   const [sortOrder, setSortOrder] = useState('desc');
 
-  
-
-const handleDeleteTemplate = useCallback(async (templateId) => { {
-    if (!window.confirm('Are you sure you want to delete this template? This action cannot be undone.')) {
+  const handleDeleteTemplate = useCallback(async (templateId) => {
+    if (!window.confirm(t('confirmDeleteTemplate', 'Are you sure you want to delete this template? This action cannot be undone.'))) {
       return;
     }
 
     try {
-      await axios.delete(`/api/email-marketing/templates/${templateId}`);
+      await deleteEmailTemplate(templateId);
       
       // Update the templates list
-      setTemplates(templates.filter(template => template._id !== templateId));
+      setTemplates(templates.filter(template => template.id !== templateId));
       
-      setSuccessMessage('Template deleted successfully.');
+      setSuccessMessage(t('templateDeleteSuccess', 'Template deleted successfully.'));
       
       // Clear success message after 5 seconds
       setTimeout(() => {
@@ -35,41 +35,38 @@ const handleDeleteTemplate = useCallback(async (templateId) => { {
       }, 5000);
     } catch (err) {
       console.error('Error deleting template:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to delete template. Please try again.');
-      }
+      setError(t('templateDeleteError', 'Failed to delete template. Please try again.'));
     }
-  }, []);\n\nconst fetchTemplates = useCallback(async () => { {
+  }, [templates, t]);
+
+  const fetchTemplates = useCallback(async () => {
     try {
       setLoading(true);
-      const response = await axios.get('/api/email-marketing/templates');
-      setTemplates(response.data);
+      const templatesData = await getEmailTemplates();
+      setTemplates(templatesData || []);
       setError('');
     } catch (err) {
       console.error('Error fetching email templates:', err);
-      setError('Failed to load email templates. Please try again.');
+      setError(t('templateLoadError', 'Failed to load email templates. Please try again.'));
     } finally {
       setLoading(false);
     }
-  }, []);\n\n  useEffect(() => {
+  }, [t]);
+
+  useEffect(() => {
     fetchTemplates();
   }, []);
 
   
 
-  
-
   const handleDuplicateTemplate = async (templateId) => {
     try {
-      const response = await axios.post(`/api/email-marketing/templates/${templateId}/duplicate`);
+      const duplicatedTemplate = await duplicateEmailTemplate(templateId);
       
       // Add the new template to the list
-      setTemplates([...templates, response.data]);
+      setTemplates([...templates, duplicatedTemplate]);
       
-      setSuccessMessage('Template duplicated successfully.');
+      setSuccessMessage(t('templateDuplicateSuccess', 'Template duplicated successfully.'));
       
       // Clear success message after 5 seconds
       setTimeout(() => {
@@ -77,12 +74,7 @@ const handleDeleteTemplate = useCallback(async (templateId) => { {
       }, 5000);
     } catch (err) {
       console.error('Error duplicating template:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to duplicate template. Please try again.');
-      }
+      setError(t('templateDuplicateError', 'Failed to duplicate template. Please try again.'));
     }
   };
 

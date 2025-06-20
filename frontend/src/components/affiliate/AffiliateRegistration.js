@@ -6,7 +6,7 @@ import './AffiliateRegistration.css';
  * Component for handling affiliate program registration
  */
 const AffiliateRegistration = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [formData, setFormData] = useState({
     website: '',
     socialMedia: '',
@@ -315,3 +315,4 @@ const AffiliateRegistration = () => {
 };
 
 export default AffiliateRegistration;
+

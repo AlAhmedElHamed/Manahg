@@ -1,11 +1,15 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import EditorService from '../../services/editor.service';
 import ElementPanel from './ElementPanel';
 import EditorCanvas from './EditorCanvas';
 import PropertyPanel from './PropertyPanel';
 import StyleEditor from './StyleEditor';
+import { Alert, Spinner } from 'react-bootstrap';
 import './PageEditor.css';
+ 
+
 
 const PageEditor = () => {
   const { id } = useParams();
@@ -24,11 +28,15 @@ const PageEditor = () => {
   const fetchLandingPage = useCallback(async () => {
     try {
       setLoading(true);
+      // Get the landing page data
       const response = await axios.get(`/api/landing-pages/${id}`);
       setLandingPage(response.data);
       
-      if (response.data.elements && Array.isArray(response.data.elements)) {
-        setElements(response.data.elements);
+      // Get page elements using EditorService
+      const pageElements = await EditorService.getPageElements(id);
+      
+      if (pageElements && Array.isArray(pageElements) && pageElements.length > 0) {
+        setElements(pageElements);
       } else {
         // Default elements if none exist
         setElements([
@@ -55,25 +63,55 @@ const PageEditor = () => {
       setError(err.response?.data?.message || 'Failed to load landing page');
       setLoading(false);
     }
-  }, [id, pageId]);
+  }, [id]);
   
   useEffect(() => {
     fetchLandingPage();
   }, [fetchLandingPage]);
 
-  const handleAddElement = (elementType) => {
-    const newElement = createNewElement(elementType);
-    setElements([...elements, newElement]);
-    setSelectedElement(newElement);
+  const handleAddElement = async (elementType) => {
+    try {
+      // Create element locally first for immediate UI feedback
+      const newElement = createNewElement(elementType);
+      setElements([...elements, newElement]);
+      setSelectedElement(newElement);
+      
+      // Then send to API
+      if (pageId) {
+        const savedElement = await EditorService.addElement(pageId, elementType, {
+          x: newElement.x,
+          y: newElement.y,
+          width: newElement.width,
+          height: newElement.height,
+          style: newElement.style,
+          content: newElement.content
+        });
+        
+        // Update with server-generated ID and any other properties
+        setElements(prevElements => 
+          prevElements.map(el => 
+            el.id === newElement.id ? { ...el, id: savedElement.id } : el
+          )
+        );
+        
+        // Update selected element if it was the one we just added
+        if (selectedElement && selectedElement.id === newElement.id) {
+          setSelectedElement({ ...selectedElement, id: savedElement.id });
+        }
+      }
+    } catch (err) {
+      console.error('Error adding element:', err);
+      setError('Failed to add element. Please try again.');
+    }
   };
 
   const createNewElement = (type) => {
-    const id = `${type}-${Date.now()}`;
+    // Default element properties without mock data
     const defaultElement = {
-      id,
-      type,
-      x: 100,
-      y: 100,
+      id: `element-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      type: type,
+      x: 50,
+      y: elements.length * 50, // Position new elements below existing ones
       width: 200,
       height: 100,
       style: {}

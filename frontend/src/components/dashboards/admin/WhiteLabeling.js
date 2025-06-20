@@ -21,9 +21,11 @@ import {
   FaLink
 } from 'react-icons/fa';
 import './WhiteLabeling.css';
+ 
+
 
 const WhiteLabeling = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('theme');
   const [activeEmailTemplate, setActiveEmailTemplate] = useState('welcome');
   const [loading, setLoading] = useState(true);
@@ -120,10 +122,7 @@ const fetchSettings = useCallback(async () => { {
   // Handle logo upload
   const handleLogoUpload = (e, type) => {
     const file = e.target.files[0];
-    if (!file) return;
-    
-    // Check file type
-    const validTypes = ['image/jpeg', 'image/png', 'image/svg+xml'];
+    if (!ficonst validTypes = mockData.WhiteLabeling_validTypes;= ['image/jpeg', 'image/png', 'image/svg+xml'];
     if (!validTypes.includes(file.type)) {
       toast.error(t('admin.whiteLabeling.invalidFileType'));
       return;
@@ -829,15 +828,7 @@ const fetchSettings = useCallback(async () => { {
       if (file.type.startsWith('image/')) type = 'image';
       else if (file.type === 'application/pdf') type = 'pdf';
       else if (file.type.startsWith('video/')) type = 'video';
-      else if (file.type.startsWith('audio/')) type = 'audio';
-      
-      // Create new asset
-      const newAsset = {
-        id: Date.now(),
-        name: file.name,
-        type,
-        size: (file.size / (1024 * 1024)).toFixed(1) + ' MB',
-        uploaded: new Date().toISOString().split('T')[0],
+      else if (file.type.startsWith('audio/')) type = 'audconst newAsset = mockData.WhiteLabeling_newAsset;ng().split('T')[0],
         url: '#'
       };
       
@@ -1078,3 +1069,4 @@ const fetchSettings = useCallback(async () => { {
 };
 
 export default WhiteLabeling;
+

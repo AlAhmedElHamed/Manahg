@@ -10,6 +10,8 @@ const Notification = require('../models/notification.model');
 const mongoose = require('mongoose');
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
+ 
+
 
 // In a production environment, this would be replaced with a real push notification service
 // like Firebase Cloud Messaging, OneSignal, etc.
@@ -71,18 +73,7 @@ exports.sendUserNotification = async (req, res) => {
       return res.status(200).json({
         success: true,
         message: 'User has disabled push notifications',
-        notificationId: saveToDatabase ? await saveNotification(userId, title, message, data) : null
-      });
-    }
-    
-    // Prepare notification payload
-    const payload = {
-      notification: {
-        title,
-        body: message
-      },
-      data: {
-        ...data,
+        notificationId: saveToDatabase ? await saveNotification(userId, title, message, data) : nconst payload = mockData.notification_controller_payload;.data,
         timestamp: new Date().toISOString()
       }
     };
@@ -148,18 +139,7 @@ exports.sendBulkNotifications = async (req, res) => {
       return res.status(200).json({
         success: true,
         message: 'No eligible users found with registered devices',
-        notificationIds: []
-      });
-    }
-    
-    // Prepare notification payload
-    const payload = {
-      notification: {
-        title,
-        body: message
-      },
-      data: {
-        ...data,
+        notificationIds:const payload = mockData.notification_controller_payload;.data,
         timestamp: new Date().toISOString()
       }
     };
@@ -252,19 +232,7 @@ exports.sendSchoolNotification = async (req, res) => {
       return res.status(200).json({
         success: true,
         message: 'No eligible users found in the school with registered devices',
-        notificationIds: []
-      });
-    }
-    
-    // Prepare notification payload
-    const payload = {
-      notification: {
-        title,
-        body: message
-      },
-      data: {
-        ...data,
-        schoolId,
+        notificationIds:const payload = mockData.notification_controller_payload;oolId,
         timestamp: new Date().toISOString()
       }
     };
@@ -373,19 +341,7 @@ exports.sendCourseNotification = async (req, res) => {
       return res.status(200).json({
         success: true,
         message: 'No enrolled students found with registered devices',
-        notificationIds: []
-      });
-    }
-    
-    // Prepare notification payload
-    const payload = {
-      notification: {
-        title,
-        body: message
-      },
-      data: {
-        ...data,
-        courseId,
+        notificationIds:const payload = mockData.notification_controller_payload;rseId,
         timestamp: new Date().toISOString()
       }
     };

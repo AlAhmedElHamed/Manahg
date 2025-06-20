@@ -11,15 +11,17 @@ import ReactFlow, {
   Panel
 } from 'reactflow';
 import 'reactflow/dist/style.css';
-import { FaPlus, FaMinus, FaTrash, FaSave, FaArrowLeft, FaEdit, FaEye, FaCog } from 'react-icons/fa';
-import { useTranslation } from '../../hooks/useTranslation';
-import { useLanguage } from '../../context/LanguageContext';
+// Font Awesome icons removed - unused imports
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../contexts/LanguageContext';
 import './FunnelFlowEditor.css';
 
 // Custom node components
 import LandingPageNode from './nodes/LandingPageNode';
 import ConditionNode from './nodes/ConditionNode';
 import ActionNode from './nodes/ActionNode';
+ 
+
 
 // Node types for ReactFlow
 const nodeTypes = {
@@ -37,7 +39,7 @@ const FunnelFlowEditor = () => {
   const [availablePages, setAvailablePages] = useState([]);
   const [error, setError] = useState(null);
   const reactFlowWrapper = useRef(null);
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   
   // ReactFlow state
@@ -49,7 +51,7 @@ const FunnelFlowEditor = () => {
   const [showSidebar, setShowSidebar] = useState(true);
 
   
-const fetchData = useCallback(async () => { {
+const fetchData = useCallback(async () => {
       try {
         setLoading(true);
         
@@ -72,10 +74,7 @@ const fetchData = useCallback(async () => { {
         setError(err.response?.data?.message || 'Failed to load funnel data');
         setLoading(false);
       }
-    };
-    
-    fetchData();
-  }, []);
+    }, [funnel]);
 
   useEffect(() => {
     const fetchFunnelData = async () => {
@@ -124,8 +123,6 @@ const fetchData = useCallback(async () => { {
   }, [id]);
 
   useEffect(() => {
-    
-
     fetchData();
   }, [funnel, fetchData]);
 
@@ -223,7 +220,7 @@ const fetchData = useCallback(async () => { {
     // Get all landing page nodes
     const pageNodes = nodes.filter(node => node.type === 'landingPage');
     
-    // Process each page node
+    // Process each page
     pageNodes.forEach(pageNode => {
       const page = {
         pageId: pageNode.id,
@@ -242,21 +239,20 @@ const fetchData = useCallback(async () => { {
         // If target is a condition node
         if (targetNode && targetNode.type === 'condition') {
           // Find condition's true path
-          const trueEdge = edges.find(e => 
+          const trueEdge = edges.find(e =>
             e.source === targetNode.id && e.sourceHandle === 'true'
           );
           
           // Find condition's false path
-          const falseEdge = edges.find(e => 
+          const falseEdge = edges.find(e =>
             e.source === targetNode.id && e.sourceHandle === 'false'
           );
           
-          // Create condition object
           const condition = {
-            id: targetNode.id,
-            type: targetNode.data.conditionType,
-            value: targetNode.data.value,
-            targetPageId: trueEdge ? trueEdge.target : ''
+            type: targetNode.data.conditionType || 'default',
+            value: targetNode.data.value || '',
+            truePath: trueEdge ? trueEdge.target : '',
+            falsePath: falseEdge ? falseEdge.target : ''
           };
           
           // Add condition to page
@@ -351,22 +347,20 @@ const fetchData = useCallback(async () => { {
       // Find the page data
       const pageData = availablePages.find(page => page._id === pageId);
       
-      if (!pageData) return;
-
       const newNode = {
         id: pageId,
         type: 'landingPage',
         position,
         data: {
-          label: pageData.title,
-          slug: pageData.slug,
-          thumbnail: pageData.thumbnail,
+          label: pageData?.title || 'Untitled Page',
+          slug: pageData?.slug,
+          thumbnail: pageData?.thumbnail,
           stats: {
-            views: pageData.analytics?.views || 0,
-            conversionRate: pageData.analytics?.conversionRate || '0%'
+            views: pageData?.analytics?.views || 0,
+            conversionRate: pageData?.analytics?.conversionRate || '0%'
           },
           onEdit: () => navigate(`/landing-pages/${pageId}/visual-editor`),
-          onPreview: () => window.open(`/p/${pageData.slug}`, '_blank'),
+          onPreview: () => window.open(`/p/${pageData?.slug}`, '_blank'),
           onDelete: () => handleRemoveNode(pageId)
         },
       };
@@ -387,7 +381,6 @@ const fetchData = useCallback(async () => { {
       y: sourceNode.position.y + 150
     };
     
-    // Add condition node
     const newNode = {
       id: conditionId,
       type: 'condition',
@@ -423,7 +416,6 @@ const fetchData = useCallback(async () => { {
       y: sourceNode.position.y + 150
     };
     
-    // Add action node
     const newNode = {
       id: actionId,
       type: 'action',
@@ -903,3 +895,4 @@ const fetchData = useCallback(async () => { {
 };
 
 export default FunnelFlowEditor;
+

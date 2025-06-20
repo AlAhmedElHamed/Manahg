@@ -1,3 +1,5 @@
+ 
+
 /**
  * Permissions Middleware
  * Handles role-based access control for API requests
@@ -30,15 +32,7 @@ exports.checkPermission = (permission) => {
       }
 
       // Check OAuth token scopes if request is authenticated with OAuth
-      if (req.oauthToken) {
-        // Map permissions to OAuth scopes
-        const scopeMap = {
-          'read_courses': 'read',
-          'write_courses': 'write',
-          'read_users': 'read',
-          'write_users': 'write',
-          'read_analytics': 'read',
-          'view_api_stats': 'admin',
+      if (req.const scopeMap = mockData.permissions_scopeMap;ts': 'admin',
           // Add more mappings as needed
         };
 

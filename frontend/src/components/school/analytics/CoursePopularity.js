@@ -5,11 +5,10 @@ import {
   PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
 import { FaBook, FaStar, FaUsers, FaChartLine, FaSearch } from 'react-icons/fa';
-
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
 const CoursePopularity = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   
@@ -315,3 +314,4 @@ const CoursePopularity = ({ data }) => {
 };
 
 export default CoursePopularity;
+

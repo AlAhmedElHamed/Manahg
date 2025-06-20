@@ -1,28 +1,44 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link, useNavigate } from 'react-router-dom';
 import { FaArrowLeft, FaPlus, FaUpload, FaTimes } from 'react-icons/fa';
+import { inviteTeachers, processTeacherInviteCsv, getDepartments } from '../../../services/schoolService';
+
 
 const TeacherInvite = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('users');
   const navigate = useNavigate();
   
   // Form state
   const [inviteMethod, setInviteMethod] = useState('email');
   const [emails, setEmails] = useState(['']);
   const [csvFile, setCsvFile] = useState(null);
-  const [departments, setDepartments] = useState([
-    { id: 1, name: 'Web Development' },
-    { id: 2, name: 'Digital Marketing' },
-    { id: 3, name: 'Graphic Design' },
-    { id: 4, name: 'Business' },
-    { id: 5, name: 'Photography' }
-  ]);
+  const [departments, setDepartments] = useState([]);
+  // const [isLoadingDepartments, setIsLoadingDepartments] = useState(false); // Unused variable
   const [selectedDepartment, setSelectedDepartment] = useState('');
   const [customMessage, setCustomMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState({});
   const [successMessage, setSuccessMessage] = useState('');
+  
+  // Fetch departments on component mount
+  useEffect(() => {
+    const fetchDepartments = async () => {
+      // setIsLoadingDepartments(true); // Calls to unused state setter
+      try {
+        const departmentsData = await getDepartments();
+        if (Array.isArray(departmentsData)) {
+          setDepartments(departmentsData);
+        }
+      } catch (error) {
+        console.error('Error fetching departments:', error);
+      } finally {
+        // setIsLoadingDepartments(false); // Calls to unused state setter
+      }
+    };
+    
+    fetchDepartments();
+  }, []);
 
   // Handle adding a new email input field
   const handleAddEmail = () => {
@@ -53,54 +69,73 @@ const TeacherInvite = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validate form
     const newErrors = {};
     
     if (inviteMethod === 'email') {
       // Validate emails
       const validEmails = emails.filter(email => email.trim() !== '');
+      
       if (validEmails.length === 0) {
-        newErrors.emails = t('validation.enterAtLeastOneEmail', 'Please enter at least one email address');
+        newErrors.emails = 'Please enter at least one email address';
       } else {
-        // Check if all emails are valid
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        const invalidEmails = validEmails.filter(email => !emailRegex.test(email));
+        // Check email format
+        const invalidEmails = validEmails.filter(email => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email));
+        
         if (invalidEmails.length > 0) {
-          newErrors.emails = t('validation.invalidEmails', 'Some email addresses are invalid');
+          newErrors.emails = `Invalid email format: ${invalidEmails.join(', ')}`;
         }
       }
     } else if (inviteMethod === 'csv' && !csvFile) {
-      newErrors.file = t('validation.selectCsvFile', 'Please select a CSV file');
+      newErrors.csv = 'Please upload a CSV file';
     }
     
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
+    setErrors(newErrors);
     
-    // Clear previous errors
-    setErrors({});
-    setIsSubmitting(true);
-    
-    try {
-      // In a real application, this would be an API call to send invitations
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API call
+    if (Object.keys(newErrors).length === 0) {
+      setIsSubmitting(true);
       
-      setSuccessMessage(
-        inviteMethod === 'email' 
-          ? t('school.teacherInvitationsSent', 'Teacher invitations sent successfully!') 
-          : t('school.csvProcessingStarted', 'CSV file uploaded. Processing started!')
-      );
-      
-      // Reset form after success
-      setTimeout(() => {
-        navigate('/school/teachers');
-      }, 2000);
-    } catch (error) {
-      console.error('Error sending invitations:', error);
-      setErrors({ submit: t('common.errorOccurred', 'An error occurred. Please try again.') });
-    } finally {
-      setIsSubmitting(false);
+      try {
+        if (inviteMethod === 'email') {
+          // Send email invitations
+          const validEmails = emails.filter(email => email.trim() !== '');
+          
+          // Using await but not storing response
+          await inviteTeachers({
+            emails: validEmails,
+            departmentId: selectedDepartment || undefined,
+            customMessage: customMessage || undefined
+          });
+          
+          setSuccessMessage(`Invitation sent to ${validEmails.length} teachers`);
+        } else {
+          // Process CSV file
+          const formData = new FormData();
+          formData.append('file', csvFile);
+          
+          if (selectedDepartment) {
+            formData.append('departmentId', selectedDepartment);
+          }
+          
+          if (customMessage) {
+            formData.append('customMessage', customMessage);
+          }
+          
+          const response = await processTeacherInviteCsv(formData);
+          
+          setSuccessMessage(`CSV processed successfully. ${response.successful || 0} invitations sent.`);
+        }
+        
+        // Reset form
+        setEmails(['']);
+        setCsvFile(null);
+        setSelectedDepartment('');
+        setCustomMessage('');
+      } catch (error) {
+        console.error('Error inviting teachers:', error);
+        setErrors({ submit: error.message || 'Failed to send invitations. Please try again.' });
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -203,7 +238,7 @@ const TeacherInvite = () => {
                 {errors.file && <div className="error-message">{errors.file}</div>}
                 <div className="csv-template">
                   <p>{t('school.csvTemplateInfo', 'Download our CSV template to ensure correct formatting:')}</p>
-                  <a href="#" className="template-link">
+                  <a href="/templates/teacher-invite-template.csv" download className="template-link">
                     {t('school.downloadTemplate', 'Download Template')}
                   </a>
                 </div>

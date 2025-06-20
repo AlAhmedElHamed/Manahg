@@ -1,11 +1,19 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import { useTranslation } from 'react-i18next';
+import { 
+  getEmailTemplateById, 
+  createEmailTemplate, 
+  updateEmailTemplate, 
+  getEmailProviders,
+  sendTestEmail
+} from '../../services/schoolService';
 import './EmailTemplateEditor.css';
 
 const EmailTemplateEditor = () => {
   const { templateId } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation(['email', 'common']);
   const isEditing = !!templateId;
   
   const [loading, setLoading] = useState(isEditing);
@@ -26,18 +34,18 @@ const EmailTemplateEditor = () => {
   });
   
   const [editorView, setEditorView] = useState('design'); 
-const fetchProviders = useCallback(async () => { {
+const fetchProviders = useCallback(async () => {
     try {
       setLoadingProviders(true);
-      const response = await axios.get('/api/email-marketing/providers');
-      setProviders(response.data);
+      const providersData = await getEmailProviders();
+      setProviders(providersData || []);
     } catch (err) {
       console.error('Error fetching providers:', err);
-      setError('Failed to load email providers. Some features may be limited.');
+      setError(t('email:providersLoadError', 'Failed to load email providers. Some features may be limited.'));
     } finally {
       setLoadingProviders(false);
     }
-  }, []);// 'design', 'code', or 'preview'
+  }, [t]);// 'design', 'code', or 'preview'
   
   useEffect(() => {
     fetchProviders();
@@ -52,28 +60,23 @@ const fetchProviders = useCallback(async () => { {
   const fetchTemplate = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`/api/email-marketing/templates/${templateId}`);
+      const template = await getEmailTemplateById(templateId);
       
       setFormData({
-        name: response.data.name,
-        subject: response.data.subject,
-        description: response.data.description || '',
-        type: response.data.type,
-        content: response.data.content,
-        previewText: response.data.previewText || '',
-        providerId: response.data.providerId || '',
-        isActive: response.data.isActive
+        name: template.name || '',
+        subject: template.subject || '',
+        description: template.description || '',
+        type: template.type || 'custom',
+        content: template.content || '',
+        previewText: template.previewText || '',
+        providerId: template.providerId || '',
+        isActive: template.isActive !== false
       });
       
       setError('');
     } catch (err) {
       console.error('Error fetching template:', err);
-      
-      if (err.response && err.response.status === 404) {
-        setError('Email template not found.');
-      } else {
-        setError('Failed to load template details. Please try again.');
-      }
+      setError(t('email:templateLoadError', 'Failed to load template details. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -96,17 +99,17 @@ const fetchProviders = useCallback(async () => { {
   
   const validateForm = () => {
     if (!formData.name.trim()) {
-      setError('Template name is required.');
+      setError(t('email:templateNameRequired', 'Template name is required.'));
       return false;
     }
     
     if (!formData.subject.trim()) {
-      setError('Email subject is required.');
+      setError(t('email:subjectRequired', 'Email subject is required.'));
       return false;
     }
     
     if (!formData.content.trim()) {
-      setError('Email content cannot be empty.');
+      setError(t('email:contentRequired', 'Template content cannot be empty.'));
       return false;
     }
     
@@ -124,26 +127,30 @@ const fetchProviders = useCallback(async () => { {
       setSaving(true);
       setError('');
       
+      let savedTemplate;
+      
       if (isEditing) {
-        await axios.put(`/api/email-marketing/templates/${templateId}`, formData);
-        navigate(`/email-marketing/templates/${templateId}`, { 
-          state: { success: true, message: 'Template updated successfully!' } 
+        savedTemplate = await updateEmailTemplate(templateId, formData);
+        navigate('/email-marketing/templates', { 
+          state: { 
+            success: true, 
+            message: t('email:templateUpdateSuccess', 'Template updated successfully!') 
+          } 
         });
       } else {
-        const response = await axios.post('/api/email-marketing/templates', formData);
-        navigate(`/email-marketing/templates/${response.data._id}`, { 
-          state: { success: true, message: 'Template created successfully!' } 
+        savedTemplate = await createEmailTemplate(formData);
+        navigate('/email-marketing/templates', { 
+          state: { 
+            success: true, 
+            message: t('email:templateCreateSuccess', 'Template created successfully!') 
+          } 
         });
       }
     } catch (err) {
       console.error('Error saving template:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError(`Failed to ${isEditing ? 'update' : 'create'} template. Please try again.`);
-      }
-      
+      setError(t('email:templateSaveError', 'Failed to {{action}} template. Please try again.', {
+        action: isEditing ? t('common:update', 'update') : t('common:create', 'create')
+      }));
       setSaving(false);
     }
   };
@@ -298,8 +305,8 @@ const fetchProviders = useCallback(async () => { {
     <div className="email-template-editor">
       <div className="editor-header">
         <div className="header-content">
-          <h1>{isEditing ? 'Edit Email Template' : 'Create Email Template'}</h1>
-          <p>{isEditing ? 'Update your email template details and content.' : 'Design a new email template for your marketing campaigns.'}</p>
+          <h1>{isEditing ? t('email:editTemplate', 'Edit Email Template') : t('email:createTemplate', 'Create Email Template')}</h1>
+          <p>{isEditing ? t('email:updateTemplateDesc', 'Update your email template details and content.') : t('email:newTemplateDesc', 'Design a new email template for your marketing campaigns.')}</p>
         </div>
         <div className="header-actions">
           <button 

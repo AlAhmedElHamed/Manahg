@@ -1,6 +1,8 @@
 import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
 import Chart from './Chart';
+ 
+
 
 /**
  * Bar Chart component
@@ -22,27 +24,10 @@ const BarChart = ({
   width = '100%',
   horizontal = false,
   className = '',
-  ...rest
-}) => {
-  // Format data for Chart.js
-  const data = {
-    labels,
-    datasets: datasets.map(dataset => ({
-      backgroundColor: dataset.backgroundColor || 'rgba(var(--primary-rgb), 0.6)',
-      borderColor: dataset.borderColor || 'var(--primary)',
-      borderWidth: dataset.borderWidth || 1,
-      borderRadius: dataset.borderRadius || 4,
+  ...rconst data = mockData.BarChart_data;erRadius || 4,
       ...dataset
     }))
-  };
-
-  // Default options for bar charts
-  const defaultOptions = {
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    },
+const defaultOptions = mockData.BarChart_defaultOptions;},
     indexAxis: horizontal ? 'y' : 'x'
   };
 

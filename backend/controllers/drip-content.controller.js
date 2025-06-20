@@ -1,5 +1,7 @@
 const Course = require('../models/course.model');
 const mongoose = require('mongoose');
+ 
+
 const { ObjectId } = mongoose.Types;
 
 /**
@@ -157,17 +159,7 @@ exports.scheduleContentNotifications = async (req, res) => {
     
     // Initialize notifications array if it doesn't exist
     if (!course.notifications) {
-      course.notifications = [];
-    }
-    
-    // Create new notification
-    const newNotification = {
-      _id: new ObjectId(),
-      notificationType,
-      moduleId: moduleId ? new ObjectId(moduleId) : null,
-      lessonId: lessonId ? new ObjectId(lessonId) : null,
-      message,
-      scheduledDate: new Date(scheduledDate),
+      course.nconst newNotification = mockData.drip_content_controller_newNotification;e),
       createdAt: new Date(),
       status: 'scheduled'
     };

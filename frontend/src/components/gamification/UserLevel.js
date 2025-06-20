@@ -6,6 +6,8 @@ import {
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './Gamification.css';
+ 
+
 
 /**
  * UserLevel Component
@@ -129,17 +131,14 @@ const UserLevel = () => {
   // Get XP source icon
   const getXpSourceIcon = (source) => {
     const sourceMap = {
-      'course_completion': 'graduation-cap',
-      'lesson_completion': 'book',
-      'quiz_completion': 'clipboard-check',
-      'assignment_completion': 'tasks',
-      'discussion_participation': 'comments',
-      'streak_bonus': 'fire',
-      'achievement_earned': 'trophy',
-      'challenge_completed': 'flag',
-      'study_group': 'users',
-      'live_session': 'video',
-      'admin_award': 'award',
+      'course_completion': 'mortarboard',
+      'quiz': 'pencil',
+      'assignment': 'file-text',
+      'discussion': 'chat',
+      'login_streak': 'calendar-check',
+      'achievement': 'trophy',
+      'challenge': 'lightning',
+      'pin_award': 'award',
       'other': 'star'
     };
     

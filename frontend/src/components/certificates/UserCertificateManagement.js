@@ -1,481 +1,317 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Container, Row, Col, Card, Tabs, Tab, 
-  Button, Alert, Spinner, Modal, Form
-} from 'react-bootstrap';
-import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import { useAuth } from '../../contexts/AuthContext';
-import CertificateMarketplaceListing from './CertificateMarketplaceListing';
+import { useTranslation } from 'react-i18next';
+import { Container, Row, Col, Card, Button, Table, Badge, Modal, Form, Alert } from 'react-bootstrap';
+import { FaDownload, FaShare, FaEye, FaEllipsisV } from 'react-icons/fa';
 import './UserCertificateManagement.css';
 
-/**
- * User Certificate Management Component
- * 
- * Allows users to manage their certificates and marketplace listings
- */
 const UserCertificateManagement = () => {
-  const navigate = useNavigate();
-  const { currentUser } = useAuth();
-  
-  // State for certificates
-  const [ownedCertificates, setOwnedCertificates] = useState([]);
-  const [listedCertificates, setListedCertificates] = useState([]);
-  const [purchaseHistory, setPurchaseHistory] = useState([]);
-  const [salesHistory, setSalesHistory] = useState([]);
-  
-  // Loading and error states
+  const { t } = useTranslation('courses');
+  const [certificates, setCertificates] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-  
-  // Modal states
-  const [showListModal, setShowListModal] = useState(false);
+  const [error, setError] = useState(null);
+  const [showShareModal, setShowShareModal] = useState(false);
   const [selectedCertificate, setSelectedCertificate] = useState(null);
-  const [listingData, setListingData] = useState({
-    price: '',
-    currency: 'USD',
-    transferable: true,
-    visibility: 'public',
-    tags: '',
-    description: ''
-  });
-  const [processingAction, setProcessingAction] = useState(false);
-  const [actionError, setActionError] = useState('');
-  const [actionSuccess, setActionSuccess] = useState('');
-  
-  // Load user certificates
+  const [shareEmail, setShareEmail] = useState('');
+  const [shareMessage, setShareMessage] = useState('');
+  const [shareSuccess, setShareSuccess] = useState(false);
+
+  // Fetch user certificates
   useEffect(() => {
-    const fetchUserCertificates = async () => {
+    const fetchCertificates = async () => {
       try {
         setLoading(true);
-        setError('');
+        // In a real implementation, this would be an API call
+        // const response = await certificateService.getUserCertificates();
         
-        // Fetch owned certificates
-        const ownedResponse = await axios.get('/api/certificates/user');
-        setOwnedCertificates(ownedResponse.data.filter(cert => !cert.marketplace?.isListed));
+        // Mock data for demonstration
+        const mockCertificates = [
+          {
+            id: '1',
+            courseId: '101',
+            courseName: 'Advanced Web Development',
+            issueDate: '2025-05-15T10:30:00',
+            expiryDate: '2028-05-15T10:30:00',
+            status: 'active',
+            certificateUrl: '/certificates/sample1.pdf',
+            completionDate: '2025-05-10T14:20:00',
+            grade: 'A',
+            instructor: 'Dr. Jane Smith'
+          },
+          {
+            id: '2',
+            courseId: '102',
+            courseName: 'Machine Learning Fundamentals',
+            issueDate: '2025-04-20T09:15:00',
+            expiryDate: '2028-04-20T09:15:00',
+            status: 'active',
+            certificateUrl: '/certificates/sample2.pdf',
+            completionDate: '2025-04-18T16:45:00',
+            grade: 'A-',
+            instructor: 'Prof. Michael Johnson'
+          },
+          {
+            id: '3',
+            courseId: '103',
+            courseName: 'UI/UX Design Principles',
+            issueDate: '2025-03-05T11:20:00',
+            expiryDate: '2028-03-05T11:20:00',
+            status: 'active',
+            certificateUrl: '/certificates/sample3.pdf',
+            completionDate: '2025-03-01T10:30:00',
+            grade: 'B+',
+            instructor: 'Sarah Williams'
+          }
+        ];
         
-        // Fetch listed certificates
-        const listedResponse = await axios.get('/api/marketplace/user');
-        setListedCertificates(listedResponse.data);
-        
-        // Fetch purchase history
-        const purchaseResponse = await axios.get('/api/certificates/user/purchases');
-        setPurchaseHistory(purchaseResponse.data);
-        
-        // Fetch sales history
-        const salesResponse = await axios.get('/api/certificates/user/sales');
-        setSalesHistory(salesResponse.data);
-        
+        setCertificates(mockCertificates);
         setLoading(false);
       } catch (err) {
-        console.error('Error fetching user certificates:', err);
-        setError(err.response?.data?.message || 'Failed to fetch user certificates');
+        console.error('Error fetching certificates:', err);
+        setError('Failed to load certificates. Please try again later.');
         setLoading(false);
       }
     };
-    
-    if (currentUser) {
-      fetchUserCertificates();
-    }
-  }, [currentUser]);
-  
-  // Handle listing form changes
-  const handleListingChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setListingData({
-      ...listingData,
-      [name]: type === 'checkbox' ? checked : value
-    });
+
+    fetchCertificates();
+  }, []);
+
+  // Handle certificate download
+  const handleDownload = (certificate) => {
+    // In a real implementation, this would trigger a download
+    console.log(`Downloading certificate: ${certificate.id}`);
+    window.open(certificate.certificateUrl, '_blank');
   };
-  
-  // Handle list certificate
-  const handleListCertificate = (certificate) => {
+
+  // Handle certificate preview
+  const handlePreview = (certificate) => {
+    // In a real implementation, this would open a preview modal or page
+    console.log(`Previewing certificate: ${certificate.id}`);
+    window.open(certificate.certificateUrl, '_blank');
+  };
+
+  // Handle certificate sharing
+  const handleShare = (certificate) => {
     setSelectedCertificate(certificate);
-    setListingData({
-      price: '',
-      currency: 'USD',
-      transferable: true,
-      visibility: 'public',
-      tags: '',
-      description: ''
-    });
-    setShowListModal(true);
+    setShareEmail('');
+    setShareMessage('');
+    setShareSuccess(false);
+    setShowShareModal(true);
   };
-  
-  // Handle submit listing
-  const handleSubmitListing = async (e) => {
+
+  // Submit share form
+  const handleShareSubmit = (e) => {
     e.preventDefault();
     
-    try {
-      setProcessingAction(true);
-      setActionError('');
-      
-      // Parse tags
-      const parsedTags = listingData.tags
-        .split(',')
-        .map(tag => tag.trim())
-        .filter(tag => tag);
-      
-      // Create listing data
-      const listingPayload = {
-        price: parseFloat(listingData.price),
-        currency: listingData.currency,
-        transferable: listingData.transferable,
-        visibility: listingData.visibility,
-        tags: parsedTags,
-        description: listingData.description
-      };
-      
-      // Submit listing
-      await axios.post(`/api/certificates/${selectedCertificate.certificateId}/marketplace/list`, listingPayload);
-      
-      setProcessingAction(false);
-      setShowListModal(false);
-      setActionSuccess('Certificate listed successfully on the marketplace!');
-      
-      // Refresh certificates
-      const ownedResponse = await axios.get('/api/certificates/user');
-      setOwnedCertificates(ownedResponse.data.filter(cert => !cert.marketplace?.isListed));
-      
-      const listedResponse = await axios.get('/api/marketplace/user');
-      setListedCertificates(listedResponse.data);
-    } catch (err) {
-      console.error('Error listing certificate:', err);
-      setActionError(err.response?.data?.message || 'Failed to list certificate');
-      setProcessingAction(false);
+    // In a real implementation, this would send the certificate to the specified email
+    console.log(`Sharing certificate ${selectedCertificate.id} with ${shareEmail}`);
+    console.log(`Message: ${shareMessage}`);
+    
+    // Simulate successful sharing
+    setTimeout(() => {
+      setShareSuccess(true);
+      // Close modal after success message is shown
+      setTimeout(() => {
+        setShowShareModal(false);
+      }, 2000);
+    }, 1000);
+  };
+
+  // Format date for display
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString(undefined, { 
+      year: 'numeric', 
+      month: 'long', 
+      day: 'numeric' 
+    });
+  };
+
+  // Get status badge variant
+  const getStatusBadgeVariant = (status) => {
+    switch (status) {
+      case 'active':
+        return 'success';
+      case 'expired':
+        return 'danger';
+      case 'pending':
+        return 'warning';
+      default:
+        return 'secondary';
     }
   };
-  
-  // Handle certificate update
-  const handleCertificateUpdate = async () => {
-    try {
-      // Refresh certificates
-      const ownedResponse = await axios.get('/api/certificates/user');
-      setOwnedCertificates(ownedResponse.data.filter(cert => !cert.marketplace?.isListed));
-      
-      const listedResponse = await axios.get('/api/marketplace/user');
-      setListedCertificates(listedResponse.data);
-    } catch (err) {
-      console.error('Error refreshing certificates:', err);
-    }
-  };
-  
+
   if (loading) {
     return (
-      <Container className="text-center py-5">
-        <Spinner animation="border" role="status">
+      <Container className="my-5 text-center">
+        <div className="spinner-border text-primary" role="status">
           <span className="visually-hidden">Loading...</span>
-        </Spinner>
-        <p className="mt-3">Loading your certificates...</p>
+        </div>
+        <p className="mt-3">Loading certificates...</p>
       </Container>
     );
   }
-  
+
+  if (error) {
+    return (
+      <Container className="my-5">
+        <Alert variant="danger">{error}</Alert>
+      </Container>
+    );
+  }
+
   return (
-    <Container className="user-certificate-management py-4">
-      <h1 className="text-center mb-4">My Certificates</h1>
+    <Container className="user-certificate-management my-5">
+      <h1 className="mb-4">{t('certificates.myTitle')}</h1>
       
-      {actionSuccess && (
-        <Alert variant="success" dismissible onClose={() => setActionSuccess('')}>
-          {actionSuccess}
-        </Alert>
-      )}
-      
-      {error && (
-        <Alert variant="danger">
-          {error}
-        </Alert>
-      )}
-      
-      <Tabs defaultActiveKey="owned" className="mb-4">
-        <Tab eventKey="owned" title="My Certificates">
-          <Card>
-            <Card.Body>
-              <div className="d-flex justify-content-between align-items-center mb-3">
-                <h5 className="mb-0">Owned Certificates</h5>
-                <Button 
-                  variant="outline-primary"
-                  onClick={() => navigate('/marketplace')}
-                >
-                  Browse Marketplace
-                </Button>
-              </div>
-              
-              {ownedCertificates.length === 0 ? (
-                <Alert variant="info">
-                  You don't have any certificates yet. Complete courses to earn certificates!
-                </Alert>
-              ) : (
-                <>
-                  <Row>
-                    {ownedCertificates.map(certificate => (
-                      <Col md={6} key={certificate._id} className="mb-4">
-                        <Card className="h-100">
-                          <Card.Header>
-                            <h5 className="mb-0">{certificate.title}</h5>
-                          </Card.Header>
-                          <Card.Body>
-                            <p><strong>Course:</strong> {certificate.courseId?.title || 'N/A'}</p>
-                            <p><strong>Issued On:</strong> {new Date(certificate.issueDate).toLocaleDateString()}</p>
-                            {certificate.expirationDate && (
-                              <p>
-                                <strong>Expires On:</strong> {new Date(certificate.expirationDate).toLocaleDateString()}
-                              </p>
-                            )}
-                          </Card.Body>
-                          <Card.Footer>
-                            <div className="d-flex justify-content-between">
-                              <Button 
-                                variant="outline-secondary" 
-                                size="sm"
-                                onClick={() => navigate(`/certificates/${certificate.certificateId}`)}
-                              >
-                                View Certificate
-                              </Button>
-                              <Button 
-                                variant="primary" 
-                                size="sm"
-                                onClick={() => handleListCertificate(certificate)}
-                              >
-                                List on Marketplace
-                              </Button>
-                            </div>
-                          </Card.Footer>
-                        </Card>
-                      </Col>
-                    ))}
-                  </Row>
-                </>
-              )}
-            </Card.Body>
-          </Card>
-        </Tab>
-        
-        <Tab eventKey="listed" title="My Listings">
-          <Card>
-            <Card.Body>
-              <h5 className="mb-3">Your Marketplace Listings</h5>
-              
-              {listedCertificates.length === 0 ? (
-                <Alert variant="info">
-                  You don't have any certificates listed on the marketplace.
-                </Alert>
-              ) : (
-                <>
-                  {listedCertificates.map(certificate => (
-                    <CertificateMarketplaceListing 
-                      key={certificate._id} 
-                      certificate={certificate}
-                      isOwner={true}
-                      onUpdate={handleCertificateUpdate}
-                    />
+      <Card className="mb-4">
+        <Card.Header as="h5">{t('certificates.yourCertificates')}</Card.Header>
+        <Card.Body>
+          {certificates.length === 0 ? (
+            <div className="text-center py-5">
+              <p className="mb-4">{t('certificates.noCertificates')}</p>
+              <Button variant="primary" href="/courses">{t('certificates.exploreCourses')}</Button>
+            </div>
+          ) : (
+            <div className="table-responsive">
+              <Table striped hover>
+                <thead>
+                  <tr>
+                    <th>{t('certificates.courseName')}</th>
+                    <th>{t('certificates.issueDate')}</th>
+                    <th>{t('certificates.expiryDate')}</th>
+                    <th>{t('certificates.status')}</th>
+                    <th>{t('certificates.actions')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {certificates.map(certificate => (
+                    <tr key={certificate.id}>
+                      <td>{certificate.courseName}</td>
+                      <td>{formatDate(certificate.issueDate)}</td>
+                      <td>{formatDate(certificate.expiryDate)}</td>
+                      <td>
+                        <Badge bg={getStatusBadgeVariant(certificate.status)}>
+                          {t(`certificates.status.${certificate.status}`)}
+                        </Badge>
+                      </td>
+                      <td>
+                        <div className="d-flex gap-2">
+                          <Button 
+                            variant="outline-primary" 
+                            size="sm"
+                            onClick={() => handleDownload(certificate)}
+                            title={t('certificates.download')}
+                          >
+                            <FaDownload />
+                          </Button>
+                          <Button 
+                            variant="outline-secondary" 
+                            size="sm"
+                            onClick={() => handlePreview(certificate)}
+                            title={t('certificates.preview')}
+                          >
+                            <FaEye />
+                          </Button>
+                          <Button 
+                            variant="outline-success" 
+                            size="sm"
+                            onClick={() => handleShare(certificate)}
+                            title={t('certificates.share')}
+                          >
+                            <FaShare />
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
                   ))}
-                </>
-              )}
-            </Card.Body>
-          </Card>
-        </Tab>
-        
-        <Tab eventKey="purchases" title="Purchase History">
+                </tbody>
+              </Table>
+            </div>
+          )}
+        </Card.Body>
+      </Card>
+
+      <Row className="mt-5">
+        <Col md={6}>
           <Card>
+            <Card.Header as="h5">{t('certificates.aboutCertificates')}</Card.Header>
             <Card.Body>
-              <h5 className="mb-3">Your Certificate Purchases</h5>
-              
-              {purchaseHistory.length === 0 ? (
-                <Alert variant="info">
-                  You haven't purchased any certificates yet.
-                </Alert>
-              ) : (
-                <div className="transaction-history">
-                  {purchaseHistory.map((transaction, index) => (
-                    <div key={index} className="transaction-item">
-                      <div className="transaction-header">
-                        <h6>{transaction.certificate.title}</h6>
-                        <span className="transaction-date">
-                          {new Date(transaction.date).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <div className="transaction-details">
-                        <p><strong>Seller:</strong> {transaction.fromUserName}</p>
-                        <p><strong>Price:</strong> {transaction.currency} {transaction.price.toFixed(2)}</p>
-                        <Button 
-                          variant="outline-primary" 
-                          size="sm"
-                          onClick={() => navigate(`/certificates/${transaction.certificate.certificateId}`)}
-                        >
-                          View Certificate
-                        </Button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <p>{t('certificates.aboutText')}</p>
+              <ul>
+                <li>{t('certificates.validityInfo')}</li>
+                <li>{t('certificates.sharingInfo')}</li>
+                <li>{t('certificates.verificationInfo')}</li>
+              </ul>
             </Card.Body>
           </Card>
-        </Tab>
-        
-        <Tab eventKey="sales" title="Sales History">
+        </Col>
+        <Col md={6}>
           <Card>
+            <Card.Header as="h5">{t('certificates.faq')}</Card.Header>
             <Card.Body>
-              <h5 className="mb-3">Your Certificate Sales</h5>
+              <h6>{t('certificates.faq1')}</h6>
+              <p>{t('certificates.faq1Answer')}</p>
               
-              {salesHistory.length === 0 ? (
-                <Alert variant="info">
-                  You haven't sold any certificates yet.
-                </Alert>
-              ) : (
-                <div className="transaction-history">
-                  {salesHistory.map((transaction, index) => (
-                    <div key={index} className="transaction-item">
-                      <div className="transaction-header">
-                        <h6>{transaction.certificate.title}</h6>
-                        <span className="transaction-date">
-                          {new Date(transaction.date).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <div className="transaction-details">
-                        <p><strong>Buyer:</strong> {transaction.toUserName}</p>
-                        <p><strong>Price:</strong> {transaction.currency} {transaction.price.toFixed(2)}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
+              <h6>{t('certificates.faq2')}</h6>
+              <p>{t('certificates.faq2Answer')}</p>
+              
+              <h6>{t('certificates.faq3')}</h6>
+              <p>{t('certificates.faq3Answer')}</p>
             </Card.Body>
           </Card>
-        </Tab>
-      </Tabs>
-      
-      {/* List Certificate Modal */}
-      <Modal show={showListModal} onHide={() => setShowListModal(false)} size="lg">
+        </Col>
+      </Row>
+
+      {/* Share Certificate Modal */}
+      <Modal show={showShareModal} onHide={() => setShowShareModal(false)}>
         <Modal.Header closeButton>
-          <Modal.Title>List Certificate on Marketplace</Modal.Title>
+          <Modal.Title>{t('certificates.shareCertificate')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          {actionError && <Alert variant="danger">{actionError}</Alert>}
-          
-          {selectedCertificate && (
-            <Form onSubmit={handleSubmitListing}>
-              <div className="selected-certificate mb-4">
-                <h5>{selectedCertificate.title}</h5>
-                <p className="mb-1">
-                  <strong>Course:</strong> {selectedCertificate.courseId?.title || 'N/A'}
-                </p>
-                <p className="mb-1">
-                  <strong>Issued On:</strong> {new Date(selectedCertificate.issueDate).toLocaleDateString()}
-                </p>
-                {selectedCertificate.expirationDate && (
-                  <p className="mb-0">
-                    <strong>Expires On:</strong> {new Date(selectedCertificate.expirationDate).toLocaleDateString()}
-                  </p>
-                )}
-              </div>
-              
-              <Row>
-                <Col md={6}>
-                  <Form.Group className="mb-3">
-                    <Form.Label>Price *</Form.Label>
-                    <Form.Control
-                      type="number"
-                      name="price"
-                      value={listingData.price}
-                      onChange={handleListingChange}
-                      min="0"
-                      step="0.01"
-                      required
-                      placeholder="Enter price"
-                    />
-                  </Form.Group>
-                </Col>
-                
-                <Col md={6}>
-                  <Form.Group className="mb-3">
-                    <Form.Label>Currency *</Form.Label>
-                    <Form.Select
-                      name="currency"
-                      value={listingData.currency}
-                      onChange={handleListingChange}
-                      required
-                    >
-                      <option value="USD">USD</option>
-                      <option value="EUR">EUR</option>
-                      <option value="GBP">GBP</option>
-                      <option value="ETH">ETH</option>
-                      <option value="MATIC">MATIC</option>
-                      <option value="BNB">BNB</option>
-                    </Form.Select>
-                  </Form.Group>
-                </Col>
-              </Row>
-              
+          {shareSuccess ? (
+            <Alert variant="success">
+              {t('certificates.shareSuccess')}
+            </Alert>
+          ) : (
+            <Form onSubmit={handleShareSubmit}>
               <Form.Group className="mb-3">
-                <Form.Check
-                  type="checkbox"
-                  label="Transferable (can be resold by buyer)"
-                  name="transferable"
-                  checked={listingData.transferable}
-                  onChange={handleListingChange}
-                />
-              </Form.Group>
-              
-              <Form.Group className="mb-3">
-                <Form.Label>Visibility *</Form.Label>
-                <Form.Select
-                  name="visibility"
-                  value={listingData.visibility}
-                  onChange={handleListingChange}
+                <Form.Label>{t('certificates.recipientEmail')}</Form.Label>
+                <Form.Control 
+                  type="email" 
+                  value={shareEmail}
+                  onChange={(e) => setShareEmail(e.target.value)}
                   required
-                >
-                  <option value="public">Public (visible to everyone)</option>
-                  <option value="private">Private (visible only to specific users)</option>
-                  <option value="unlisted">Unlisted (accessible via direct link)</option>
-                </Form.Select>
-              </Form.Group>
-              
-              <Form.Group className="mb-3">
-                <Form.Label>Tags (comma-separated)</Form.Label>
-                <Form.Control
-                  type="text"
-                  name="tags"
-                  value={listingData.tags}
-                  onChange={handleListingChange}
-                  placeholder="e.g., programming, web development, beginner"
+                  placeholder="email@example.com"
                 />
-                <Form.Text className="text-muted">
-                  Adding relevant tags helps buyers find your certificate.
-                </Form.Text>
               </Form.Group>
               
               <Form.Group className="mb-3">
-                <Form.Label>Description</Form.Label>
-                <Form.Control
-                  as="textarea"
-                  name="description"
-                  value={listingData.description}
-                  onChange={handleListingChange}
+                <Form.Label>{t('certificates.message')} ({t('common.optional')})</Form.Label>
+                <Form.Control 
+                  as="textarea" 
                   rows={3}
-                  placeholder="Describe what this certificate represents and why it's valuable"
+                  value={shareMessage}
+                  onChange={(e) => setShareMessage(e.target.value)}
+                  placeholder={t('certificates.messagePlaceholder')}
                 />
               </Form.Group>
               
-              <Alert variant="info">
-                <i className="fas fa-info-circle me-2"></i>
-                By listing this certificate, you agree to the marketplace terms and conditions.
-              </Alert>
+              {selectedCertificate && (
+                <div className="mb-3">
+                  <p className="mb-1"><strong>{t('certificates.sharing')}:</strong></p>
+                  <p className="mb-0">{selectedCertificate.courseName}</p>
+                  <small className="text-muted">
+                    {t('certificates.issuedOn')}: {formatDate(selectedCertificate.issueDate)}
+                  </small>
+                </div>
+              )}
               
               <div className="d-flex justify-content-end">
-                <Button variant="secondary" className="me-2" onClick={() => setShowListModal(false)} disabled={processingAction}>
-                  Cancel
+                <Button variant="secondary" className="me-2" onClick={() => setShowShareModal(false)}>
+                  {t('common.cancel')}
                 </Button>
-                <Button variant="primary" type="submit" disabled={processingAction}>
-                  {processingAction ? (
-                    <>
-                      <Spinner as="span" animation="border" size="sm" className="me-2" />
-                      Processing...
-                    </>
-                  ) : (
-                    'List Certificate'
-                  )}
+                <Button variant="primary" type="submit">
+                  {t('certificates.send')}
                 </Button>
               </div>
             </Form>

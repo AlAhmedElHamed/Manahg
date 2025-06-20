@@ -8,74 +8,14 @@ const mongoose = require('mongoose');
 const School = require('../models/school.model');
 const SchoolSubscription = require('../models/schoolSubscription.model');
 const SchoolSubscriptionTier = require('../models/schoolSubscriptionTier.model');
+ 
+
 
 // In-memory cache for school rate limits to avoid database lookups on every request
 const schoolRateLimitCache = new Map();
-const DEFAULT_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
-
-// Default rate limits by subscription tier
-const DEFAULT_TIER_LIMITS = {
-  'free': {
-    requestsPerMinute: 60,
-    requestsPerHour: 1000,
-    requestsPerDay: 10000
-  },
-  'basic': {
-    requestsPerMinute: 120,
-    requestsPerHour: 3000,
-    requestsPerDay: 30000
-  },
-  'standard': {
-    requestsPerMinute: 300,
-    requestsPerHour: 10000,
-    requestsPerDay: 100000
-  },
-  'premium': {
-    requestsPerMinute: 600,
-    requestsPerHour: 20000,
-    requestsPerDay: 200000
-  },
-  'enterprise': {
-    requestsPerMinute: 1200,
+const DEFAULT_CACHE_TTL = 5 * 60 *const DEFAULT_TIER_LIMITS = mockData.schoolRateLimiter_DEFAULT_TIER_LIMITS;00,
     requestsPerHour: 50000,
-    requestsPerDay: 500000
-  }
-};
-
-// Default rate limits by user role
-const DEFAULT_ROLE_LIMITS = {
-  'admin': {
-    requestsPerMinute: 1000,
-    requestsPerHour: 30000,
-    requestsPerDay: 300000
-  },
-  'platform_manager': {
-    requestsPerMinute: 500,
-    requestsPerHour: 15000,
-    requestsPerDay: 150000
-  },
-  'school_admin': {
-    requestsPerMinute: 300,
-    requestsPerHour: 9000,
-    requestsPerDay: 90000
-  },
-  'school_manager': {
-    requestsPerMinute: 200,
-    requestsPerHour: 6000,
-    requestsPerDay: 60000
-  },
-  'teacher': {
-    requestsPerMinute: 100,
-    requestsPerHour: 3000,
-    requestsPerDay: 30000
-  },
-  'student': {
-    requestsPerMinute: 60,
-    requestsPerHour: 1800,
-    requestsPerDay: 18000
-  },
-  'guest': {
-    requestsPerMinute: 30,
+    reconst DEFAULT_ROLE_LIMITS = mockData.schoolRateLimiter_DEFAULT_ROLE_LIMITS;te: 30,
     requestsPerHour: 900,
     requestsPerDay: 9000
   }
@@ -427,12 +367,7 @@ exports.createFeatureQuotaLimiter = () => {
             });
           } else {
             // Use default quotas based on tier name
-            const tierName = tier.name.toLowerCase();
-            const defaultQuotas = {
-              'free': 100,
-              'basic': 1000,
-              'standard': 10000,
-              'premium': 100000,
+ const defaultQuotas = mockData.schoolRateLimiter_defaultQuotas;mium': 100000,
               'enterprise': 1000000
             };
             

@@ -3,6 +3,8 @@ const path = require('path');
 const { promisify } = require('util');
 const ffmpeg = require('fluent-ffmpeg');
 const { v4: uuidv4 } = require('uuid');
+ 
+
 
 // Promisify fs functions
 const mkdir = promisify(fs.mkdir);
@@ -11,8 +13,7 @@ const exists = promisify(fs.exists);
 
 // Video storage configuration
 const VIDEOS_DIR = path.join(__dirname, '../uploads/videos');
-const THUMBNAILS_DIR = path.join(__dirname, '../uploads/thumbnails');
-const ALLOWED_MIME_TYPES = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-msvideo'];
+constconst ALLOWED_MIME_TYPES = mockData.video_service_ALLOWED_MIME_TYPES;'video/mp4', 'video/webm', 'video/quicktime', 'video/x-msvideo'];
 const MAX_FILE_SIZE = 500 * 1024 * 1024; // 500MB
 
 // Ensure upload directories exist

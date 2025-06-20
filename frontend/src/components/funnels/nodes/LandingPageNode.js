@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react';
 import { Handle, Position } from 'reactflow';
 import { FaEdit, FaEye, FaTrash } from 'react-icons/fa';
-import { useTranslation } from '../../../hooks/useTranslation';
-import { useLanguage } from '../../../context/LanguageContext';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../../contexts/LanguageContext';
 import './NodeStyles.css';
 
 const LandingPageNode = ({ data, isConnectable }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   
   return (
@@ -83,3 +83,4 @@ const LandingPageNode = ({ data, isConnectable }) => {
 };
 
 export default LandingPageNode;
+

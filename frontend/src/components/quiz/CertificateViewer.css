@@ -164,7 +164,7 @@
   text-transform: uppercase;
   letter-spacing: 2px;
   margin-bottom: 10px;
-  font-family: 'Times New Roman', Times, serif;
+  font-family: var(--font-family-primary);
 }
 
 .certificate-body {
@@ -191,7 +191,7 @@
   font-weight: bold;
   color: #343a40;
   margin-bottom: 20px;
-  font-family: 'Brush Script MT', cursive;
+  font-family: var(--font-family-primary);
 }
 
 .completion-text {

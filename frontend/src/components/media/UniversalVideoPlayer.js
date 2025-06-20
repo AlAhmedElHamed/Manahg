@@ -4,6 +4,8 @@ import axios from 'axios';
 import './UniversalVideoPlayer.css';
 import logo from '../../logo.svg';
 import VideoAccessManager from '../../services/VideoAccessManager';
+ 
+
 
 /**
  * Universal Video Player Component
@@ -622,12 +624,20 @@ const UniversalVideoPlayer = ({
   const addBookmark = () => {
     if (!allowBookmarks) return;
     
+    // Format the current time as MM:SS
+    const formatTimeToLabel = (seconds) => {
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+      return `${minutes.toString().padStart(2, '0')}:${remainingSeconds.toString().padStart(2, '0')}`;
+    };
+    
     const newBookmark = {
       id: Date.now(),
       time: playerState.currentTime,
-      label: formatTime(playerState.currentTime)
+      label: formatTimeToLabel(playerState.currentTime)
     };
     
+    // Update bookmarks with the new one
     const updatedBookmarks = [...bookmarks, newBookmark];
     setBookmarks(updatedBookmarks);
     saveBookmarks(updatedBookmarks);
@@ -642,13 +652,13 @@ const UniversalVideoPlayer = ({
   
   // Add note at current time
   const addNote = () => {
-    if (!allowNotes || !currentNote.trim()) return;
+    if (!currentNote.trim()) return;
     
     const newNote = {
       id: Date.now(),
       time: playerState.currentTime,
       text: currentNote,
-      timestamp: formatTime(playerState.currentTime)
+      timestamp: formattedTime
     };
     
     const updatedNotes = [...notes, newNote];

@@ -1,12 +1,12 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import { getEmailCampaigns, deleteEmailCampaign, duplicateEmailCampaign, getEmailProviders, sendEmailCampaign } from '../../../services/schoolService';
 import './EmailCampaigns.css';
 
 const EmailCampaigns = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('email');
   const [campaigns, setCampaigns] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -17,20 +17,18 @@ const EmailCampaigns = () => {
   const [sortOrder, setSortOrder] = useState('desc');
   const [providers, setProviders] = useState([]);
 
-  
-
-const handleDeleteCampaign = useCallback(async (campaignId) => { {
-    if (!window.confirm('Are you sure you want to delete this campaign? This action cannot be undone.')) {
+  const handleDeleteCampaign = useCallback(async (campaignId) => {
+    if (!window.confirm(t('confirmDeleteCampaign', 'Are you sure you want to delete this campaign? This action cannot be undone.'))) {
       return;
     }
 
     try {
-      await axios.delete(`/api/email-marketing/campaigns/${campaignId}`);
+      await deleteEmailCampaign(campaignId);
       
       // Update the campaigns list
-      setCampaigns(campaigns.filter(campaign => campaign._id !== campaignId));
+      setCampaigns(campaigns.filter(campaign => campaign.id !== campaignId));
       
-      setSuccessMessage('Campaign deleted successfully.');
+      setSuccessMessage(t('campaignDeleteSuccess', 'Campaign deleted successfully.'));
       
       // Clear success message after 5 seconds
       setTimeout(() => {
@@ -38,33 +36,32 @@ const handleDeleteCampaign = useCallback(async (campaignId) => { {
       }, 5000);
     } catch (err) {
       console.error('Error deleting campaign:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to delete campaign. Please try again.');
-      }
+      setError(t('campaignDeleteError', 'Failed to delete campaign. Please try again.'));
     }
-  }, []);\n\nconst fetchData = useCallback(async () => { {
+  }, [campaigns, t]);
+  
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
       // Fetch campaigns
-      const campaignsResponse = await axios.get('/api/email-marketing/campaigns');
-      setCampaigns(campaignsResponse.data);
+      const campaignsData = await getEmailCampaigns();
+      setCampaigns(campaignsData || []);
       
       // Fetch providers for filtering
-      const providersResponse = await axios.get('/api/email-marketing/providers');
-      setProviders(providersResponse.data);
+      const providersData = await getEmailProviders();
+      setProviders(providersData || []);
       
       setError('');
     } catch (err) {
       console.error('Error fetching email campaigns:', err);
-      setError('Failed to load email campaigns. Please try again.');
+      setError(t('campaignLoadError', 'Failed to load email campaigns. Please try again.'));
     } finally {
       setLoading(false);
     }
-  }, []);\n\n  useEffect(() => {
+  }, [t]);
+  
+  useEffect(() => {
     fetchData();
   }, []);
 
@@ -74,12 +71,12 @@ const handleDeleteCampaign = useCallback(async (campaignId) => { {
 
   const handleDuplicateCampaign = async (campaignId) => {
     try {
-      const response = await axios.post(`/api/email-marketing/campaigns/${campaignId}/duplicate`);
+      const duplicatedCampaign = await duplicateEmailCampaign(campaignId);
       
       // Add the new campaign to the list
-      setCampaigns([...campaigns, response.data]);
+      setCampaigns([...campaigns, duplicatedCampaign]);
       
-      setSuccessMessage('Campaign duplicated successfully.');
+      setSuccessMessage(t('campaignDuplicateSuccess', 'Campaign duplicated successfully.'));
       
       // Clear success message after 5 seconds
       setTimeout(() => {
@@ -87,29 +84,25 @@ const handleDeleteCampaign = useCallback(async (campaignId) => { {
       }, 5000);
     } catch (err) {
       console.error('Error duplicating campaign:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to duplicate campaign. Please try again.');
-      }
+      setError(t('campaignDuplicateError', 'Failed to duplicate campaign. Please try again.'));
     }
   };
 
   const handleSendNow = async (campaignId) => {
-    if (!window.confirm('Are you sure you want to send this campaign now? This action cannot be undone.')) {
+    if (!window.confirm(t('confirmSendCampaign', 'Are you sure you want to send this campaign now? This action cannot be undone.'))) {
       return;
     }
 
     try {
-      const response = await axios.post(`/api/email-marketing/campaigns/${campaignId}/send`);
+      // Add sendEmailCampaign method to schoolService.js if needed
+      const updatedCampaign = await sendEmailCampaign(campaignId);
       
       // Update the campaign in the list
       setCampaigns(campaigns.map(campaign => 
-        campaign._id === campaignId ? response.data : campaign
+        campaign.id === campaignId ? updatedCampaign : campaign
       ));
       
-      setSuccessMessage('Campaign sent successfully.');
+      setSuccessMessage(t('campaignSendSuccess', 'Campaign sent successfully.'));
       
       // Clear success message after 5 seconds
       setTimeout(() => {
@@ -117,12 +110,7 @@ const handleDeleteCampaign = useCallback(async (campaignId) => { {
       }, 5000);
     } catch (err) {
       console.error('Error sending campaign:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to send campaign. Please try again.');
-      }
+      setError(t('campaignSendError', 'Failed to send campaign. Please try again.'));
     }
   };
 
@@ -226,8 +214,8 @@ const handleDeleteCampaign = useCallback(async (campaignId) => { {
   };
 
   const getProviderName = (providerId) => {
-    const provider = providers.find(p => p._id === providerId);
-    return provider ? provider.providerName : 'Unknown';
+    const provider = providers.find(p => p.id === providerId);
+    return provider ? provider.name : t('unknownProvider', 'Unknown');
   };
 
   if (loading) {
@@ -487,3 +475,4 @@ const handleDeleteCampaign = useCallback(async (campaignId) => { {
 };
 
 export default EmailCampaigns;
+

@@ -1,12 +1,15 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+import AffiliateService from '../../services/affiliate.service';
 import './TrackingLinkGenerator.css';
+ 
+
 
 /**
  * Component for generating and managing affiliate tracking links
  */
 const TrackingLinkGenerator = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [isLoading, setIsLoading] = useState(true);
   const [links, setLinks] = useState([]);
   const [showAddForm, setShowAddForm] = useState(false);
@@ -25,147 +28,81 @@ const TrackingLinkGenerator = () => {
   const [popularProducts, setPopularProducts] = useState([]);
   const [showQRCode, setShowQRCode] = useState(null);
   
-  const generateLink = useCallback(() => {
-    if (!newLink.destinationUrl) {
-      alert(t('affiliate.destinationUrlRequired'));
-      return;
+  const generateLink = useCallback(async () => {
+    try {
+      if (!newLink.destinationUrl) {
+        alert(t('affiliate.destinationUrlRequired'));
+        return;
+      }
+      
+      setIsLoading(true);
+      
+      // Create the full URL
+      let destinationUrl = newLink.destinationUrl;
+      
+      // Ensure the destination URL starts with a forward slash if it's a relative path
+      if (!destinationUrl.startsWith('http') && !destinationUrl.startsWith('/')) {
+        destinationUrl = '/' + destinationUrl;
+      }
+      
+      // If it's an absolute URL, use it as is, otherwise prepend the base URL
+      const baseDestination = destinationUrl.startsWith('http') 
+        ? destinationUrl 
+        : `${baseUrl}${destinationUrl}`;
+      
+      // Add the affiliate code and campaign (if provided)
+      let fullUrl = `${baseDestination}${baseDestination.includes('?') ? '&' : '?'}ref=${affiliateCode}`;
+      
+      if (newLink.campaign) {
+        fullUrl += `&campaign=${newLink.campaign}`;
+      }
+      
+      // Prepare data for API call
+      const linkData = {
+        destinationUrl: newLink.destinationUrl,
+        fullUrl: fullUrl,
+        campaign: newLink.campaign,
+        description: newLink.description
+      };
+      
+      // Create tracking link via API
+      const response = await AffiliateService.createTrackingLink(linkData);
+      
+      // Add the new link to the links array
+      setLinks(prevLinks => [response.link, ...prevLinks]);
+      
+      // Reset the form
+      setNewLink({
+        destinationUrl: '',
+        campaign: '',
+        description: ''
+      });
+      
+      // Hide the form
+      setShowAddForm(false);
+    } catch (error) {
+      console.error('Error creating tracking link:', error);
+      alert(t('affiliate.errorCreatingLink'));
+    } finally {
+      setIsLoading(false);
     }
-    
-    // Create the full URL
-    let destinationUrl = newLink.destinationUrl;
-    
-    // Ensure the destination URL starts with a forward slash if it's a relative path
-    if (!destinationUrl.startsWith('http') && !destinationUrl.startsWith('/')) {
-      destinationUrl = '/' + destinationUrl;
-    }
-    
-    // If it's an absolute URL, use it as is, otherwise prepend the base URL
-    const baseDestination = destinationUrl.startsWith('http') 
-      ? destinationUrl 
-      : `${baseUrl}${destinationUrl}`;
-    
-    // Add the affiliate code and campaign (if provided)
-    let fullUrl = `${baseDestination}${baseDestination.includes('?') ? '&' : '?'}ref=${affiliateCode}`;
-    
-    if (newLink.campaign) {
-      fullUrl += `&campaign=${newLink.campaign}`;
-    }
-    
-    // Create a new link object
-    const newLinkObj = {
-      id: `link${Date.now()}`,
-      destinationUrl: destinationUrl,
-      fullUrl: fullUrl,
-      campaign: newLink.campaign || '',
-      description: newLink.description || '',
-      clicks: 0,
-      conversions: 0,
-      revenue: 0,
-      createdAt: new Date().toISOString(),
-      lastClicked: null
-    };
-    
-    // Add the new link to the links array
-    setLinks(prevLinks => [newLinkObj, ...prevLinks]);
-    
-    // Reset the form
-    setNewLink({
-      destinationUrl: '',
-      campaign: '',
-      description: ''
-    });
-    
-    // Hide the form
-    setShowAddForm(false);
   }, [newLink, baseUrl, affiliateCode, t]);
 
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     try {
-      // In a real application, this would be an API call to fetch tracking links
-      // For now, we'll use mock data
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Fetch affiliate profile data (includes baseUrl and affiliateCode)
+      const profileResponse = await AffiliateService.getAffiliateProfile();
+      setBaseUrl(profileResponse.baseUrl || '');
+      setAffiliateCode(profileResponse.affiliateCode || '');
       
-      // Mock affiliate data
-      setBaseUrl('https://courses.example.com');
-      setAffiliateCode('AF123XYZ');
+      // Fetch tracking links
+      const linksResponse = await AffiliateService.getTrackingLinks();
+      setLinks(linksResponse.links || []);
       
-      // Mock tracking links
-      const mockLinks = [
-        {
-          id: 'link1',
-          destinationUrl: '/courses/javascript-masterclass',
-          fullUrl: 'https://courses.example.com/courses/javascript-masterclass?ref=AF123XYZ',
-          campaign: 'summer_promo',
-          description: 'JavaScript Masterclass promotion',
-          clicks: 145,
-          conversions: 12,
-          revenue: 1440,
-          createdAt: '2025-04-15T10:30:00Z',
-          lastClicked: '2025-05-09T14:22:00Z'
-        },
-        {
-          id: 'link2',
-          destinationUrl: '/courses/react-advanced',
-          fullUrl: 'https://courses.example.com/courses/react-advanced?ref=AF123XYZ',
-          campaign: 'blog_post',
-          description: 'React Advanced course link for blog',
-          clicks: 78,
-          conversions: 5,
-          revenue: 495,
-          createdAt: '2025-04-20T15:45:00Z',
-          lastClicked: '2025-05-08T09:15:00Z'
-        },
-        {
-          id: 'link3',
-          destinationUrl: '/bundles/frontend-developer',
-          fullUrl: 'https://courses.example.com/bundles/frontend-developer?ref=AF123XYZ&campaign=youtube',
-          campaign: 'youtube',
-          description: 'Frontend Developer Bundle for YouTube channel',
-          clicks: 210,
-          conversions: 18,
-          revenue: 2340,
-          createdAt: '2025-04-10T08:20:00Z',
-          lastClicked: '2025-05-10T11:30:00Z'
-        },
-        {
-          id: 'link4',
-          destinationUrl: '/',
-          fullUrl: 'https://courses.example.com/?ref=AF123XYZ&campaign=newsletter',
-          campaign: 'newsletter',
-          description: 'Homepage link for monthly newsletter',
-          clicks: 95,
-          conversions: 7,
-          revenue: 630,
-          createdAt: '2025-04-25T12:10:00Z',
-          lastClicked: '2025-05-07T16:45:00Z'
-        },
-        {
-          id: 'link5',
-          destinationUrl: '/courses/python-data-science',
-          fullUrl: 'https://courses.example.com/courses/python-data-science?ref=AF123XYZ&campaign=social',
-          campaign: 'social',
-          description: 'Python Data Science course for social media',
-          clicks: 120,
-          conversions: 9,
-          revenue: 1080,
-          createdAt: '2025-04-18T09:50:00Z',
-          lastClicked: '2025-05-09T10:20:00Z'
-        }
-      ];
-      
-      setLinks(mockLinks);
-      
-      // Mock popular products
-      const mockPopularProducts = [
-        { id: 'prod1', name: 'JavaScript Masterclass', url: '/courses/javascript-masterclass', conversionRate: '8.3%' },
-        { id: 'prod2', name: 'React Advanced', url: '/courses/react-advanced', conversionRate: '6.4%' },
-        { id: 'prod3', name: 'Python Data Science', url: '/courses/python-data-science', conversionRate: '7.5%' },
-        { id: 'prod4', name: 'Frontend Developer Bundle', url: '/bundles/frontend-developer', conversionRate: '8.6%' },
-        { id: 'prod5', name: 'UX Design Fundamentals', url: '/courses/ux-design-fundamentals', conversionRate: '5.9%' }
-      ];
-      
-      setPopularProducts(mockPopularProducts);
+      // Fetch popular products
+      const productsResponse = await AffiliateService.getPopularProducts();
+      setPopularProducts(productsResponse.products || []);
     } catch (error) {
       console.error('Error fetching tracking links:', error);
     } finally {
@@ -196,9 +133,18 @@ const TrackingLinkGenerator = () => {
   };
   
   // Handle link deletion
-  const handleDeleteLink = (id) => {
+  const handleDeleteLink = async (id) => {
     if (window.confirm(t('affiliate.confirmDeleteLink'))) {
-      setLinks(prevLinks => prevLinks.filter(link => link.id !== id));
+      try {
+        setIsLoading(true);
+        await AffiliateService.deleteTrackingLink(id);
+        setLinks(prevLinks => prevLinks.filter(link => link.id !== id));
+      } catch (error) {
+        console.error('Error deleting tracking link:', error);
+        alert(t('affiliate.errorDeletingLink'));
+      } finally {
+        setIsLoading(false);
+      }
     }
   };
   
@@ -223,13 +169,27 @@ const TrackingLinkGenerator = () => {
   };
   
   // Handle bulk delete
-  const handleBulkDelete = () => {
+  const handleBulkDelete = async () => {
     if (selectedLinks.length === 0) return;
     
     if (window.confirm(t('affiliate.confirmBulkDeleteLinks', { count: selectedLinks.length }))) {
-      setLinks(prevLinks => prevLinks.filter(link => !selectedLinks.includes(link.id)));
-      setSelectedLinks([]);
-      setBulkActionOpen(false);
+      try {
+        setIsLoading(true);
+        
+        // Delete each selected link one by one
+        const deletePromises = selectedLinks.map(id => AffiliateService.deleteTrackingLink(id));
+        await Promise.all(deletePromises);
+        
+        // Update local state
+        setLinks(prevLinks => prevLinks.filter(link => !selectedLinks.includes(link.id)));
+        setSelectedLinks([]);
+        setBulkActionOpen(false);
+      } catch (error) {
+        console.error('Error deleting tracking links:', error);
+        alert(t('affiliate.errorDeletingLinks'));
+      } finally {
+        setIsLoading(false);
+      }
     }
   };
   

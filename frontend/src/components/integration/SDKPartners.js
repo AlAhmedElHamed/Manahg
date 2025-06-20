@@ -25,44 +25,7 @@ const copyToClipboard = useCallback((code, id) => { {
   
   
   // SDK data
-  const sdks = [
-    {
-      id: 'javascript',
-      name: 'JavaScript',
-      icon: <FaJs />,
-      version: '2.3.1',
-      lastUpdated: '2025-05-10',
-      githubUrl: 'https://github.com/coursefunnels/sdk-js',
-      docsUrl: 'https://docs.coursefunnels.com/sdk/javascript',
-      installCommand: 'npm install @coursefunnels/sdk',
-      description: 'The official JavaScript SDK for CourseFunnels API. Works in both Node.js and browser environments.',
-      features: [
-        'Complete API coverage',
-        'TypeScript support',
-        'Promise-based interface',
-        'Automatic authentication handling',
-        'Rate limiting protection',
-        'Webhook signature verification'
-      ],
-      examples: [
-        {
-          title: 'Installation',
-          code: `# Using npm\nnpm install @coursefunnels/sdk\n\n# Using yarn\nyarn add @coursefunnels/sdk`,
-          language: 'bash'
-        },
-        {
-          title: 'Basic Usage',
-          code: `import { CourseFunnels } from '@coursefunnels/sdk';\n\nconst cf = new CourseFunnels({\n  apiKey: 'YOUR_API_KEY'\n});\n\n// Get all courses\nasync function getCourses() {\n  try {\n    const courses = await cf.courses.list();\n    console.log(courses);\n  } catch (error) {\n    console.error(error);\n  }\n}`,
-          language: 'javascript'
-        },
-        {
-          title: 'Create a Course',
-          code: `import { CourseFunnels } from '@coursefunnels/sdk';\n\nconst cf = new CourseFunnels({\n  apiKey: 'YOUR_API_KEY'\n});\n\nasync function createCourse() {\n  try {\n    const course = await cf.courses.create({\n      title: 'My New Course',\n      description: 'This is a course created via the SDK',\n      price: 99.99,\n      published: false\n    });\n    console.log(course);\n  } catch (error) {\n    console.error(error);\n  }\n}`,
-          language: 'javascript'
-        },
-        {
-          title: 'Verify Webhook Signature',
-          code: `import { CourseFunnels } from '@coursefunnels/sdk';\n\nconst cf = new CourseFunnels({\n  apiKey: 'YOUR_API_KEY',\n  webhookSecret: 'YOUR_WEBHOOK_SECRET'\n});\n\n// In your webhook handler\nfunction handleWebhook(req, res) {\n  const signature = req.headers['x-coursefunnels-signature'];\n  const payload = req.body;\n  \n  if (cf.webhooks.verifySignature(payload, signature)) {\n    // Process the webhook\n    console.log('Webhook verified:', payload);\n    res.status(200).send('Webhook received');\n  } else {\n    console.error('Invalid webhook signature');\n    res.status(401).send('Invalid signature');\n  }\n}`,
+  const sdks = mockData.SDKPartners_sdks;\n  const payload = req.body;\n  \n  if (cf.webhooks.verifySignature(payload, signature)) {\n    // Process the webhook\n    console.log('Webhook verified:', payload);\n    res.status(200).send('Webhook received');\n  } else {\n    console.error('Invalid webhook signature');\n    res.status(401).send('Invalid signature');\n  }\n}`,
           language: 'javascript'
         }
       ]
@@ -181,6 +144,8 @@ const copyToClipboard = useCallback((code, id) => { {
         {
           title: 'Create a Course',
           code: `import com.coursefunnels.CourseFunnelsClient;\nimport com.coursefunnels.model.Course;\nimport com.coursefunnels.request.CourseCreateRequest;\n\npublic class Example {\n    public static void main(String[] args) {\n        // Initialize the client\n        CourseFunnelsClient client = new CourseFunnelsClient.Builder()\n            .apiKey("YOUR_API_KEY")\n            .build();\n            \n        // Create a new course\n        CourseCreateRequest request = new CourseCreateRequest.Builder()\n            .title("My New Course")\n            .description("This is a course created via the SDK")\n            .price(99.99)\n            .published(false)\n            .build();\n            \n        Course course = client.courses().create(request);\n        \n        System.out.println("Created course with ID: " + course.getId());\n    }\n}`,
+ 
+
           language: 'java'
         }
       ]

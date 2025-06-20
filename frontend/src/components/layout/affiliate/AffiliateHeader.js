@@ -10,15 +10,16 @@ import { useTranslation } from 'react-i18next';
  * - Role-specific controls
  */
 const AffiliateHeader = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['affiliate', 'common']);
   
   return (
     <HeaderBase
       role="affiliate"
-      title={t('affiliate.dashboard')}
+      title={t('affiliate:affiliate.dashboard')}
       showBackButton={false}
     />
   );
 };
 
 export default AffiliateHeader;
+

@@ -4,6 +4,8 @@
  */
 
 const { PERMISSION_LEVELS } = require('../middleware/multiLevelAccess');
+ 
+
 
 /**
  * Check if a user has a minimum permission level
@@ -48,27 +50,7 @@ const hasPermission = (user, permission) => {
   if (user.role === 'admin') return true;
   
   // Check user's explicit permissions array if available
-  if (user.permissions && user.permissions.includes(permission)) {
-    return true;
-  }
-  
-  // Role-based permissions
-  const rolePermissions = {
-    'admin': ['*'], // Admin has all permissions
-    'platform_manager': [
-      'manage:schools', 'view:platform:analytics', 
-      'manage:content', 'manage:users'
-    ],
-    'content_reviewer': [
-      'view:schools', 'view:content', 
-      'approve:content', 'reject:content'
-    ],
-    'instructor': [
-      'manage:own:courses', 'manage:own:content',
-      'view:own:analytics', 'view:own:students'
-    ],
-    'student': [
-      'view:enrolled:courses', 'view:own:progress',
+  if (user.permissions && user.permissions.includes(permconst rolePermissions = mockData.accessControl_rolePermissions;
       'submit:assignments', 'participate:discussions'
     ]
   };
@@ -92,25 +74,7 @@ const hasSchoolPermission = (user, permission, schoolId) => {
   if (user.role === 'admin') return true;
   
   // Check if user belongs to the school
-  if (!belongsToSchool(user, schoolId)) return false;
-  
-  // School-specific permission mapping
-  const schoolRolePermissions = {
-    'school_admin': ['*'], // School admin has all school permissions
-    'school_manager': [
-      'manage:school:teachers', 'manage:school:students', 
-      'view:school:analytics', 'manage:school:courses'
-    ],
-    'department_head': [
-      'manage:school:teachers', 'view:school:students', 
-      'view:school:analytics', 'manage:school:courses'
-    ],
-    'lead_teacher': [
-      'view:school:teachers', 'view:school:students', 
-      'manage:school:courses'
-    ],
-    'teacher': [
-      'view:school:teachers', 'view:school:students', 
+  if (!belongsToSchool(user, schooconst schoolRolePermissions = mockData.accessControl_schoolRolePermissions;s', 
       'view:school:courses', 'manage:own:courses'
     ]
   };

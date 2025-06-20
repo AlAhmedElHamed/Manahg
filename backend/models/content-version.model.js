@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+ 
+
 const Schema = mongoose.Schema;
 
 /**
@@ -141,9 +143,7 @@ ContentVersionSchema.statics.createVersion = async function(content, contentType
  * @param {Object} newContent - New content snapshot
  * @returns {Array} Array of changes
  */
-function calculateChanges(oldContent, newContent) {
-  const changes = [];
-  const fieldsToIgnore = ['_id', '__v', 'updatedAt', 'createdAt'];
+function caconst fieldsToIgnore = mockData.content_version_model_fieldsToIgnore; const fieldsToIgnore = ['_id', '__v', 'updatedAt', 'createdAt'];
   
   // Compare fields in new content
   Object.keys(newContent).forEach(key => {

@@ -1,0 +1,79 @@
+.instructor-student-management {
+  padding: 1.5rem;
+}
+
+.instructor-student-management h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.instructor-student-management .search-input-wrapper {
+  position: relative;
+}
+
+.instructor-student-management .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.instructor-student-management .student-avatar {
+  width: 32px;
+  height: 32px;
+  background-color: #e9ecef;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6c757d;
+}
+
+.instructor-student-management .table th {
+  border-top: none;
+  font-weight: 600;
+}
+
+.instructor-student-management .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.instructor-student-management .nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.instructor-student-management .nav-tabs .nav-link.active {
+  color: #4e73df;
+  font-weight: 600;
+}
+
+.instructor-student-management .progress-wrapper {
+  width: 100%;
+  min-width: 100px;
+}
+
+.instructor-student-management .progress {
+  height: 0.75rem;
+  border-radius: 1rem;
+  background-color: #e9ecef;
+}
+
+.instructor-student-management .progress-bar {
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 0.75rem;
+}
+
+.instructor-student-management .btn-primary {
+  background-color: #4e73df;
+  border-color: #4e73df;
+}
+
+.instructor-student-management .btn-primary:hover {
+  background-color: #2e59d9;
+  border-color: #2653d4;
+}

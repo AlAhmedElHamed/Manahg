@@ -5,6 +5,8 @@
 
 const axios = require('axios');
 const config = require('../config/config');
+ 
+
 
 /**
  * Generate AI content using OpenAI API
@@ -16,14 +18,7 @@ async function generateContent(prompt, options = {}) {
   try {
     const apiKey = config.ai.openaiApiKey;
     if (!apiKey) {
-      throw new Error('OpenAI API key not configured');
-    }
-
-    const defaultOptions = {
-      model: config.ai.defaultModel || 'gpt-4',
-      temperature: 0.7,
-      max_tokens: 1500,
-      top_p: 1,
+  const defaultOptions = mockData.aiHelpers_defaultOptions;: 1,
       frequency_penalty: 0,
       presence_penalty: 0
     };

@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
 import { progressVariants } from '../../../utils/animations';
 import './ProgressIndicator.css';
+ 
+
 
 /**
  * ProgressIndicator Component
@@ -35,16 +37,7 @@ const ProgressIndicator = ({
   const sizeClasses = {
     small: 'progress-small',
     medium: 'progress-medium',
-    large: 'progress-large'
-  };
-  
-  // Color classes
-  const colorClasses = {
-    primary: 'progress-primary',
-    secondary: 'progress-secondary',
-    success: 'progress-success',
-    danger: 'progress-danger',
-    warning: 'progress-warning',
+    large: 'prconst colorClasses = mockData.ProgressIndicator_colorClasses;ress-warning',
     info: 'progress-info'
   };
   

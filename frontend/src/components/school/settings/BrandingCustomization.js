@@ -1,20 +1,53 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaUpload, FaEdit, FaSave, FaTimes, FaCode } from 'react-icons/fa';
+import { FaUpload, FaEdit, FaSave, FaTimes, FaCode, FaSpinner, FaExclamationTriangle } from 'react-icons/fa';
+import { updateSchoolBranding, getSchoolSettings } from '../../../services/schoolService';
 
-const BrandingCustomization = ({ data }) => {
-  const { t } = useTranslation();
+
+const BrandingCustomization = () => {
+  const { t } = useTranslation('courses');
   const [isEditing, setIsEditing] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [formData, setFormData] = useState({
-    primaryColor: data.primaryColor,
-    secondaryColor: data.secondaryColor,
-    fontFamily: data.fontFamily,
-    logo: data.logo,
-    favicon: data.favicon,
-    customCss: data.customCss
+    primaryColor: '#3f51b5',
+    secondaryColor: '#f50057',
+    fontFamily: 'Open Sans',
+    logo: '',
+    favicon: '',
+    customCss: ''
   });
   const [successMessage, setSuccessMessage] = useState('');
   const [showCssEditor, setShowCssEditor] = useState(false);
+  const [error, setError] = useState('');
+  
+  // Fetch school branding data when component mounts
+  useEffect(() => {
+    fetchBrandingData();
+  }, []);
+  
+  const fetchBrandingData = async () => {
+    setIsLoading(true);
+    setError('');
+    
+    try {
+      const settingsData = await getSchoolSettings();
+      if (settingsData && settingsData.branding) {
+        setFormData({
+          primaryColor: settingsData.branding.primaryColor || '#3f51b5',
+          secondaryColor: settingsData.branding.secondaryColor || '#f50057',
+          fontFamily: settingsData.branding.fontFamily || 'Open Sans',
+          logo: settingsData.branding.logo || '',
+          favicon: settingsData.branding.favicon || '',
+          customCss: settingsData.branding.customCss || ''
+        });
+      }
+    } catch (err) {
+      console.error('Error fetching branding data:', err);
+      setError(t('error.fetchingBranding', 'Failed to load branding settings. Please try again.'));
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -24,85 +57,107 @@ const BrandingCustomization = ({ data }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In a real application, this would be an API call to update the branding
-    console.log('Updated branding data:', formData);
+    setIsSubmitting(true);
+    setError('');
     
-    // Show success message
-    setSuccessMessage(t('school.brandingUpdateSuccess', 'Branding updated successfully!'));
-    setTimeout(() => {
-      setSuccessMessage('');
-    }, 3000);
-    
-    setIsEditing(false);
-    setShowCssEditor(false);
-  };
-
-  const handleCancel = () => {
-    // Reset form data to original values
-    setFormData({
-      primaryColor: data.primaryColor,
-      secondaryColor: data.secondaryColor,
-      fontFamily: data.fontFamily,
-      logo: data.logo,
-      favicon: data.favicon,
-      customCss: data.customCss
-    });
-    setIsEditing(false);
-    setShowCssEditor(false);
-  };
-
-  const handleImageUpload = (e, imageType) => {
-    const file = e.target.files[0];
-    if (file) {
-      // In a real application, this would upload the file to a server
-      // For now, we'll just create a local URL
-      const imageUrl = URL.createObjectURL(file);
-      setFormData({
-        ...formData,
-        [imageType]: imageUrl
-      });
+    try {
+      // Call the API to update branding
+      await updateSchoolBranding(formData);
+      
+      // Show success message
+      setSuccessMessage(t('school.brandingUpdateSuccess'));
+      setTimeout(() => {
+        setSuccessMessage('');
+      }, 3000);
+      
+      setIsEditing(false);
+      setShowCssEditor(false);
+    } catch (error) {
+      console.error('Error updating branding:', error);
+      setError(error.message || t('error.updatingBranding'));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  const fontOptions = [
-    'Roboto', 'Open Sans', 'Lato', 'Montserrat', 'Poppins', 
-    'Source Sans Pro', 'Raleway', 'Nunito', 'Merriweather', 'Playfair Display'
-  ];
+  const handleCancel = () => {
+    // Reset form data by re-fetching the branding data
+    fetchBrandingData();
+    setIsEditing(false);
+    setShowCssEditor(false);
+  };
+
+  const fontOptions = ['Open Sans', 'Lato', 'Merriweather', 'Playfair Display'];
 
   return (
     <div className="branding-customization">
       <div className="settings-header">
         <h2>{t('school.brandingCustomization', 'Branding Customization')}</h2>
-        {!isEditing ? (
+        {!isLoading && !isEditing && (
           <button 
             className="edit-button"
             onClick={() => setIsEditing(true)}
           >
             <FaEdit /> {t('common.edit', 'Edit')}
           </button>
-        ) : (
+        )}
+        {!isLoading && isEditing && (
           <div className="button-group">
             <button 
-              className="cancel-button"
-              onClick={handleCancel}
-            >
-              <FaTimes /> {t('common.cancel', 'Cancel')}
-            </button>
-            <button 
-              className="save-button"
+              type="submit" 
+              className="btn btn-primary" 
+              disabled={isSubmitting || isLoading}
               onClick={handleSubmit}
             >
-              <FaSave /> {t('common.save', 'Save')}
+              {isSubmitting ? (
+                <>
+                  <FaSpinner className="icon-spin" /> {t('saving', 'Saving...')}
+                </>
+              ) : (
+                <>
+                  <FaSave /> {t('common.save', 'Save')}
+                </>
+              )}
+            </button>
+            <button 
+              type="button" 
+              className="btn btn-secondary" 
+              onClick={handleCancel} 
+              disabled={isSubmitting || isLoading}
+            >
+              <FaTimes /> {t('common.cancel', 'Cancel')}
             </button>
           </div>
         )}
       </div>
 
+      {/* Loading state */}
+      {isLoading && (
+        <div className="loading-state">
+          <FaSpinner className="spinner" />
+          <p>{t('common.loading', 'Loading branding settings...')}</p>
+        </div>
+      )}
+      
+      {/* Success message */}
       {successMessage && (
         <div className="success-message">
           {successMessage}
+        </div>
+      )}
+      
+      {/* Error state */}
+      {error && (
+        <div className="error-message">
+          <FaExclamationTriangle className="icon" />
+          <p>{error}</p>
+          <button onClick={fetchBrandingData} className="retry-button">
+            {t('common.retry', 'Retry')}
+          </button>
         </div>
       )}
 

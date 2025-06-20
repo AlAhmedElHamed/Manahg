@@ -2,9 +2,11 @@ import React, {useState, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import useFormatting from '../../localization/useFormatting';
 import './FormatSettings.css';
+ 
+
 
 const FormatSettings = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { 
     formatCurrency, 
     formatDate, 
@@ -20,23 +22,18 @@ const FormatSettings = () => {
   const [number, setNumber] = useState(9876.54);
   const today = new Date();
   
-  // Currency format examples
+  // Sample currency examples for demonstration
   const currencyExamples = [
-    { amount: 0, label: t('settings.zero') },
-    { amount: 1, label: t('settings.one') },
-    { amount: 10.5, label: t('settings.tenFifty') },
-    { amount: 1000, label: t('settings.thousand') },
-    { amount: 1234.56, label: t('settings.thousandDecimals') },
-    { amount: 1000000, label: t('settings.million') }
+    { label: t('settings.smallAmount'), amount: 12.50 },
+    { label: t('settings.mediumAmount'), amount: 1234.56 },
+    { label: t('settings.largeAmount'), amount: 9876543.21 }
   ];
   
-  // Date format examples
+  // Sample date examples for demonstration
   const dateExamples = [
-    { format: 'default', label: t('settings.defaultDateFormat') },
-    { format: 'short', label: t('settings.shortDateFormat') },
-    { format: 'long', label: t('settings.longDateFormat') },
-    { format: 'time', label: t('settings.timeFormat') },
-    { format: 'dateTime', label: t('settings.dateTimeFormat') }
+    { label: t('settings.today'), date: today },
+    { label: t('settings.lastMonth'), date: new Date(today.getFullYear(), today.getMonth() - 1, today.getDate()) },
+    { label: t('settings.nextYear'), date: new Date(today.getFullYear() + 1, today.getMonth(), today.getDate()) }
   ];
   
   return (
@@ -204,3 +201,4 @@ const FormatSettings = () => {
 };
 
 export default FormatSettings;
+

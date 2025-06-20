@@ -43,9 +43,8 @@ import {
 } from 'recharts';
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
-
-// Colors for charts
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8', '#82ca9d', '#ffc658', '#8dd1e1', '#a4de6c', '#d0ed57'];
+// Define chart colors for visualization
+const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82ca9d', '#ffc658', '#8dd1e1', '#a4de6c', '#d0ed57'];
 
 const CrossSchoolComparison = () => {
   const { currentUser } = useAuth();

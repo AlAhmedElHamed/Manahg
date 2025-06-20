@@ -10,7 +10,7 @@ import './AffiliateProgram.css';
  * Handles switching between registration and dashboard views
  */
 const AffiliateProgram = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const location = useLocation();
   const [isLoading, setIsLoading] = useState(true);
   const [isAffiliate, setIsAffiliate] = useState(false);
@@ -103,3 +103,4 @@ const checkAffiliateStatus = useCallback(async () => {
 };
 
 export default AffiliateProgram;
+

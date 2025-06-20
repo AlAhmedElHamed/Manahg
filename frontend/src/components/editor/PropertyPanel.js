@@ -1,5 +1,9 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useCallback, useEffect} from 'react';
+import EditorService from '../../services/editor.service';
+import { Spinner, Alert } from 'react-bootstrap';
 import './PropertyPanel.css';
+ 
+
 
 const PropertyPanel = ({ element, onUpdateElement }) => {
   const [activeTab, setActiveTab] = useState('content');
@@ -76,19 +80,17 @@ const PropertyPanel = ({ element, onUpdateElement }) => {
   };
   
   // Add new form field
-  const addFormField = () => {
-    if (type === 'form') {
-      const newField = {
-        id: `field-${Date.now()}`,
-        type: 'text',
-        label: 'New Field',
-        placeholder: 'Enter value',
-        required: false
-      };
-      
-      const updatedFields = [...(settings?.fields || []), newField];
-      handleSettingsChange('fields', updatedFields);
-    }
+  const addFormField = async () => {
+    // Create a new field with default values
+    const newField = {
+      id: `field-${Date.now()}`,
+      type: 'text',
+      label: 'New Field',
+      placeholder: 'Enter value'
+    };
+    
+    const updatedFields = [...(settings?.fields || []), newField];
+    handleSettingsChange('fields', updatedFields);
   };
   
   // Remove form field

@@ -10,7 +10,10 @@ import {
   FaDesktop,
   FaWifi
 } from 'react-icons/fa';
+import apiClient from '../../services/apiClient';
 import './BandwidthOptimization.css';
+ 
+
 
 const BandwidthOptimization = ({ organizationId }) => {
   const [config, setConfig] = useState(null);
@@ -23,81 +26,7 @@ const BandwidthOptimization = ({ organizationId }) => {
 const fetchConfig = useCallback(async () => { {
       try {
         // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 600));
-        
-        // Mock data
-        const mockConfig = {
-          enabled: true,
-          adaptiveBitrate: true,
-          imageCompression: {
-            enabled: true,
-            quality: 80,
-            format: 'webp',
-            lazyLoading: true
-          },
-          videoOptimization: {
-            enabled: true,
-            preloadStrategy: 'metadata',
-            bufferSize: 30,
-            adaptiveQuality: true
-          },
-          caching: {
-            enabled: true,
-            ttl: 86400, // 24 hours
-            prefetching: true
-          },
-          contentPrioritization: {
-            enabled: true,
-            criticalCss: true,
-            asyncJsLoading: true,
-            resourceHints: true
-          },
-          connectionOptimization: {
-            detectSlowConnections: true,
-            lowBandwidthThreshold: 1.5, // Mbps
-            reducedDataMode: true
-          },
-          compressionSettings: {
-            textCompression: true,
-            brotliEnabled: true,
-            gzipEnabled: true
-          }
-        }, []);// Fetch configuration
-  useEffect(() => {
-    let isMounted = true;
-    
-    
-        
-        const mockStats = {
-          dataSaved: {
-            total: 1250, // GB
-            lastMonth: 125, // GB
-            trend: '+12%'
-          },
-          averageLoadTime: {
-            before: 3.2, // seconds
-            after: 1.8, // seconds
-            improvement: '44%'
-          },
-          bandwidthUsage: {
-            monthly: [
-              { month: 'Jan', withOptimization: 850, withoutOptimization: 1450 },
-              { month: 'Feb', withOptimization: 920, withoutOptimization: 1580 },
-              { month: 'Mar', withOptimization: 880, withoutOptimization: 1520 },
-              { month: 'Apr', withOptimization: 950, withoutOptimization: 1620 },
-              { month: 'May', withOptimization: 990, withoutOptimization: 1700 }
-            ]
-          },
-          deviceBreakdown: {
-            mobile: 62,
-            desktop: 28,
-            tablet: 10
-          },
-          connectionTypes: {
-            '4g': 45,
-            '3g': 25,
-            'wifi': 28,
-            'other': 2
+        await new Promise(resolve => setTimeout(resolve, 6const mockConfig = mockData.BandwidthOptimization_mockConfig;            'other': 2
           }
         };
         
@@ -126,14 +55,33 @@ const fetchConfig = useCallback(async () => { {
     setSaving(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Make API call to save bandwidth optimization configuration
+      const response = await apiClient.post('/admin/content/bandwidth-optimization', {
+        compressionEnabled,
+        compressionLevel,
+        imageOptimization,
+        videoOptimization,
+        cdnEnabled,
+        cdnProvider,
+        cachingEnabled,
+        cachingDuration,
+        minifyEnabled,
+        gzipEnabled,
+        brotliEnabled,
+        adaptiveBitrate,
+        qualitySettings,
+        bandwidthLimits,
+        priorityRules
+      });
       
-      // Success
-      alert('Bandwidth optimization configuration saved successfully');
+      if (response.data.success) {
+        alert('Bandwidth optimization configuration saved successfully');
+      } else {
+        throw new Error(response.data.message || 'Failed to save configuration');
+      }
     } catch (error) {
       console.error('Error saving bandwidth optimization configuration:', error);
-      alert('Error saving configuration');
+      alert('Error saving configuration: ' + (error.response?.data?.message || error.message));
     } finally {
       setSaving(false);
     }

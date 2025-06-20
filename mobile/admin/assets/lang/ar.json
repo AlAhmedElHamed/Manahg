@@ -1,0 +1,71 @@
+{
+  "app": {
+    "title": "تطبيق الإدارة",
+    "platform_administration": "إدارة المنصة"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "forgot_password": "نسيت كلمة المرور؟",
+    "remember_me": "تذكرني",
+    "login_failed": "فشل تسجيل الدخول",
+    "invalid_credentials": "بريد إلكتروني أو كلمة مرور غير صالحة"
+  },
+  "dashboard": {
+    "welcome": "مرحبًا، المسؤول",
+    "environment": "البيئة",
+    "user_management": "إدارة المستخدمين",
+    "school_management": "إدارة المدارس",
+    "system_health": "صحة النظام",
+    "analytics": "التحليلات"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "language": "إعدادات اللغة",
+    "select_language": "اختر اللغة",
+    "language_description": "اختر لغتك المفضلة للتطبيق",
+    "english": "English",
+    "arabic": "العربية",
+    "ltr": "من اليسار إلى اليمين",
+    "rtl": "من اليمين إلى اليسار",
+    "switch_to_english": "التبديل إلى الإنجليزية (LTR)",
+    "switch_to_arabic": "التبديل إلى العربية (RTL)",
+    "notifications": "إعدادات الإشعارات",
+    "manage_notifications": "إدارة الإشعارات",
+    "notification_description": "تكوين الإشعارات التي تريد تلقيها",
+    "general_notifications": "الإشعارات العامة",
+    "general_notifications_desc": "تلقي إشعارات عامة حول المنصة",
+    "course_updates": "تحديثات الدورة",
+    "course_updates_desc": "إشعارات حول تغييرات محتوى الدورة",
+    "student_messages": "رسائل الطلاب",
+    "student_messages_desc": "تلقي إشعار عندما يرسل الطلاب رسائل",
+    "payment_alerts": "تنبيهات الدفع",
+    "payment_alerts_desc": "تلقي إشعارات حول المدفوعات والمعاملات",
+    "system_alerts": "تنبيهات النظام",
+    "system_alerts_desc": "إشعارات مهمة للنظام وتنبيهات الصيانة",
+    "save_preferences": "حفظ التفضيلات",
+    "preferences_saved": "تم حفظ تفضيلات الإشعارات",
+    "appearance": "المظهر",
+    "theme": "السمة",
+    "light": "فاتح",
+    "dark": "داكن",
+    "system": "افتراضي النظام"
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجاح",
+    "warning": "تحذير",
+    "info": "معلومات"
+  }
+}

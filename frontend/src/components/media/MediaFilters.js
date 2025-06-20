@@ -1,5 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import './MediaFilters.css';
+ 
+
 
 const MediaFilters = ({ filters, onFilterChange }) => {
   const [localFilters, setLocalFilters] = useState(filters);
@@ -26,20 +28,20 @@ const MediaFilters = ({ filters, onFilterChange }) => {
     }
   };
 
-  // Reset filters
+  // Reset filters to default values
   const resetFilters = () => {
-    const resetFilters = {
-      type: '',
+    const defaultFilters = {
       search: '',
+      type: '',
       tags: '',
       sortBy: 'createdAt',
       sortOrder: 'desc'
     };
     
-    setLocalFilters(resetFilters);
+    setLocalFilters(defaultFilters);
     
     if (onFilterChange) {
-      onFilterChange(resetFilters);
+      onFilterChange(defaultFilters);
     }
   };
 

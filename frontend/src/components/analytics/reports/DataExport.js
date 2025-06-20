@@ -1,9 +1,11 @@
 import React, {useState, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import useFormatting from '../../../localization/useFormatting';
+ 
+
 
 const DataExport = ({ analyticsData }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatDate } = useFormatting();
   
   const [exportConfig, setExportConfig] = useState({
@@ -15,19 +17,18 @@ const DataExport = ({ analyticsData }) => {
   
   // Available data types for export
   const dataTypes = [
-    { value: 'sales', label: t('analytics.salesAndRevenue') },
-    { value: 'engagement', label: t('analytics.studentEngagement') },
-    { value: 'funnels', label: t('analytics.funnelConversion') },
-    { value: 'courses', label: t('analytics.coursePerformance') },
-    { value: 'students', label: t('analytics.studentData') },
-    { value: 'all', label: t('analytics.allData') }
+    { value: 'sales', label: t('analytics.salesData') },
+    { value: 'users', label: t('analytics.userData') },
+    { value: 'courses', label: t('analytics.courseData') },
+    { value: 'engagement', label: t('analytics.engagementData') }
   ];
   
   // Available export formats
   const exportFormats = [
     { value: 'csv', label: 'CSV' },
+    { value: 'xlsx', label: 'Excel (XLSX)' },
     { value: 'json', label: 'JSON' },
-    { value: 'excel', label: 'Excel' }
+    { value: 'pdf', label: 'PDF' }
   ];
   
   // Available time ranges
@@ -305,3 +306,4 @@ const DataExport = ({ analyticsData }) => {
 };
 
 export default DataExport;
+

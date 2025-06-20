@@ -1,6 +1,8 @@
 import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
 import Chart from './Chart';
+ 
+
 
 /**
  * Pie Chart component
@@ -29,14 +31,7 @@ const PieChart = ({
   width = '100%',
   className = '',
   ...rest
-}) => {
-  // Default colors if not provided
-  const defaultColors = [
-    'rgba(var(--primary-rgb), 0.7)',
-    'rgba(var(--success-rgb), 0.7)',
-    'rgba(var(--info-rgb), 0.7)',
-    'rgba(var(--warning-rgb), 0.7)',
-    'rgba(var(--danger-rgb), 0.7)',
+}const defaultColors = mockData.PieChart_defaultColors;',
     'rgba(var(--secondary-rgb), 0.7)'
   ];
 
@@ -53,12 +48,7 @@ const PieChart = ({
     ]
   };
 
-  // Default options for pie/doughnut charts
-  const defaultOptions = {
-    plugins: {
-      legend: {
-        position: 'right'
-      }
+ const defaultOptions = mockData.PieChart_defaultOptions;
     },
     cutout: doughnut ? '50%' : 0
   };

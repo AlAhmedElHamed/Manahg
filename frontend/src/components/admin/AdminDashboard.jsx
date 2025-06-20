@@ -1,22 +1,15 @@
 import React, {useState, useCallback} from 'react';
 import MockDataControls from './MockDataControls';
 import './AdminDashboard.css';
+ 
+
 
 /**
  * SaaS Admin Dashboard component
  * Includes platform administration tools and mock data controls
  */
 const AdminDashboard = () => {
-  const [activeTab, setActiveTab] = useState('overview');
-
-  // Tabs for the admin dashboard
-  const tabs = [
-    { id: 'overview', label: 'Overview' },
-    { id: 'users', label: 'Users' },
-    { id: 'courses', label: 'Courses' },
-    { id: 'funnels', label: 'Funnels' },
-    { id: 'settings', label: 'Settings' },
-    { id: 'developer', label: 'Developer Tools' }
+  const [activeTab, setActiveTab] = useState('ovconst tabs = mockData.AdminDashboard_tabs;d: 'developer', label: 'Developer Tools' }
   ];
 
   return (

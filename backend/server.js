@@ -195,6 +195,8 @@ function safelyLoadRoutes(routePath, mountPath) {
     
     // Try to require the route module
     const routeModule = require(routePath);
+ 
+
     
     // Check if the route module is a valid router
     if (!routeModule || typeof routeModule !== 'function' || !routeModule.stack) {
@@ -248,6 +250,15 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Manually mount critical routes to ensure they're available
+try {
+  const authRoutes = require('./routes/auth.routes.debug');
+  app.use('/api/auth', authRoutes);
+  logger.info('Auth routes manually mounted at /api/auth (debug version)');
+} catch (error) {
+  logger.error(`Error manually mounting auth routes: ${error.message}`);
+}
+
 // Dynamically load all available routes from the routes directory
 try {
   const routesDir = path.join(__dirname, 'routes');
@@ -259,21 +270,16 @@ try {
       .filter(file => file.endsWith('.js') && !file.includes('.test.js'));
   }
   
-  // Core routes to try loading first (these are expected to exist)
+  // Core routes that should always be loaded
   const coreRoutes = [
-    'auth.js',
-    'users.js',
     'courses.js',
     'lessons.js',
-    'subscription-tiers.js'
+    'subscriptions.js'
   ];
   
-  // Known problematic routes to skip
+  // Routes that should be skipped
   const skipRoutes = [
-    'auditLog.routes.js',      // Mongoose model compilation issue
-    'cache.routes.js',         // Redis dependency missing
-    'ltiProvider.routes.js',   // Redis dependency missing
-    'rateLimitingExample.js',  // Example file not meant to be loaded
+    'rateLimitingExample.js'  // Example file not meant to be loaded
   ];
   
   let loadedCount = 0;
@@ -310,11 +316,11 @@ try {
     // If no routes found, try the core routes with different naming conventions
     logger.info('No route files found in routes directory, trying core routes...');
     
-    // Try different naming conventions for core routes
+    // Try loading core routes with different naming conventions
     coreRoutes.forEach(baseRoute => {
+      // Try different naming conventions for route files
       const routeVariants = [
         `./routes/${baseRoute}`,
-        `./routes/${baseRoute.replace('.js', '')}.routes.js`,
         `./routes/${baseRoute.replace('.js', '')}.route.js`
       ];
       

@@ -1,50 +1,54 @@
+ 
+
 /**
  * Utility functions for currency and date formatting based on locale
  */
 
-// Currency formatting configurations
+// Currency configurations
 const currencyConfigs = {
   en: {
     currency: 'USD',
     symbol: '$',
-    position: 'before', // 'before' or 'after'
-    decimalSeparator: '.',
+    symbolPosition: 'before',
     thousandsSeparator: ',',
+    decimalSeparator: '.',
     decimalPlaces: 2
   },
   ar: {
-    currency: 'EGP',
-    symbol: 'ج.م',
-    position: 'after', // 'before' or 'after'
-    decimalSeparator: '٫',
+    currency: 'SAR',
+    symbol: 'ر.س',
+    symbolPosition: 'after',
     thousandsSeparator: '٬',
+    decimalSeparator: '٫',
     decimalPlaces: 2
   }
 };
 
-// Date formatting configurations
+// Date configurations
 const dateConfigs = {
   en: {
-    dateFormat: 'MM/DD/YYYY', // Month/Day/Year
-    timeFormat: 'h:mm A', // 12-hour with AM/PM
+    dateFormat: 'MM/DD/YYYY',
+    timeFormat: 'h:mm A',
     dateTimeFormat: 'MM/DD/YYYY h:mm A',
     shortDateFormat: 'MM/DD/YY',
     longDateFormat: 'MMMM D, YYYY',
-    dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    firstDayOfWeek: 0, // Sunday
+    weekdayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    shortWeekdayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     monthNames: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-    shortDayNames: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     shortMonthNames: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
   },
   ar: {
-    dateFormat: 'DD/MM/YYYY', // Day/Month/Year
-    timeFormat: 'h:mm A', // 12-hour with AM/PM
+    dateFormat: 'DD/MM/YYYY',
+    timeFormat: 'h:mm A',
     dateTimeFormat: 'DD/MM/YYYY h:mm A',
     shortDateFormat: 'DD/MM/YY',
     longDateFormat: 'D MMMM, YYYY',
-    dayNames: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    firstDayOfWeek: 6, // Saturday
+    weekdayNames: ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'],
+    shortWeekdayNames: ['أحد', 'اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت'],
     monthNames: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
-    shortDayNames: ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'],
-    shortMonthNames: ['ينا', 'فبر', 'مار', 'أبر', 'مايو', 'يون', 'يول', 'أغس', 'سبت', 'أكت', 'نوف', 'ديس']
+    shortMonthNames: ['ينا', 'فبر', 'مار', 'أبر', 'ماي', 'يون', 'يول', 'أغس', 'سبت', 'أكت', 'نوف', 'ديس']
   }
 };
 
@@ -74,17 +78,25 @@ export const formatCurrency = (amount, locale = 'en') => {
     const parts = formattedNumber.split('.');
     
     // Format the integer part with thousands separator
-    const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, config.thousandsSeparator);
+    let integerPart = parts[0];
+    const pattern = /(-?\d+)(\d{3})/;
+    while (pattern.test(integerPart)) {
+      integerPart = integerPart.replace(pattern, `$1${config.thousandsSeparator}$2`);
+    }
     
     // Combine integer and decimal parts
-    const formattedAmount = parts.length > 1 
-      ? integerPart + config.decimalSeparator + parts[1] 
+    let result = parts.length > 1 
+      ? `${integerPart}${config.decimalSeparator}${parts[1]}`
       : integerPart;
     
     // Add currency symbol in the correct position
-    return config.position === 'before' 
-      ? `${config.symbol}${formattedAmount}` 
-      : `${formattedAmount} ${config.symbol}`;
+    if (config.symbolPosition === 'before') {
+      result = `${config.symbol}${result}`;
+    } else {
+      result = `${result} ${config.symbol}`;
+    }
+    
+    return result;
   } catch (error) {
     console.error('Error formatting currency:', error);
     return `${amount}`;
@@ -100,45 +112,54 @@ export const formatCurrency = (amount, locale = 'en') => {
  */
 export const formatDate = (date, format = 'default', locale = 'en') => {
   try {
-    // Convert to Date object if not already
+    // Convert to Date object if string or number
     const dateObj = date instanceof Date ? date : new Date(date);
+    
+    // Check if date is valid
+    if (isNaN(dateObj.getTime())) {
+      throw new Error('Invalid date');
+    }
     
     // Use Intl.DateTimeFormat if available (modern browsers)
     if (typeof Intl !== 'undefined' && Intl.DateTimeFormat) {
-      let options = {};
+      const options = {};
       
       switch (format) {
         case 'short':
-          options = { year: '2-digit', month: 'numeric', day: 'numeric' };
+          options.year = 'numeric';
+          options.month = 'numeric';
+          options.day = 'numeric';
           break;
         case 'long':
-          options = { year: 'numeric', month: 'long', day: 'numeric' };
+          options.year = 'numeric';
+          options.month = 'long';
+          options.day = 'numeric';
           break;
         case 'time':
-          options = { hour: 'numeric', minute: 'numeric', hour12: true };
+          options.hour = 'numeric';
+          options.minute = 'numeric';
           break;
         case 'dateTime':
-          options = { 
-            year: 'numeric', 
-            month: 'numeric', 
-            day: 'numeric',
-            hour: 'numeric', 
-            minute: 'numeric', 
-            hour12: true 
-          };
+          options.year = 'numeric';
+          options.month = 'numeric';
+          options.day = 'numeric';
+          options.hour = 'numeric';
+          options.minute = 'numeric';
           break;
         default:
-          options = { year: 'numeric', month: 'numeric', day: 'numeric' };
+          options.year = 'numeric';
+          options.month = 'numeric';
+          options.day = 'numeric';
       }
       
-      return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG' : 'en-US', options).format(dateObj);
+      return new Intl.DateTimeFormat(locale === 'ar' ? 'ar-SA' : 'en-US', options).format(dateObj);
     }
     
     // Fallback for older browsers
     const config = dateConfigs[locale] || dateConfigs.en;
-    const year = dateObj.getFullYear();
-    const month = dateObj.getMonth();
     const day = dateObj.getDate();
+    const month = dateObj.getMonth();
+    const year = dateObj.getFullYear();
     const hours = dateObj.getHours();
     const minutes = dateObj.getMinutes();
     
@@ -161,7 +182,7 @@ export const formatDate = (date, format = 'default', locale = 'en') => {
         formatString = config.dateFormat;
     }
     
-    // Replace tokens with actual values
+    // Replace format tokens with actual values
     return formatString
       .replace('YYYY', year)
       .replace('YY', String(year).slice(-2))
@@ -176,8 +197,7 @@ export const formatDate = (date, format = 'default', locale = 'en') => {
       .replace('H', hours)
       .replace('mm', String(minutes).padStart(2, '0'))
       .replace('m', minutes)
-      .replace('A', hours >= 12 ? 'PM' : 'AM')
-      .replace('a', hours >= 12 ? 'pm' : 'am');
+      .replace('A', hours >= 12 ? 'PM' : 'AM');
   } catch (error) {
     console.error('Error formatting date:', error);
     return String(date);
@@ -221,7 +241,7 @@ export const getDateConfig = (locale = 'en') => {
  */
 export const formatNumber = (number, decimals = 0, locale = 'en') => {
   try {
-    // Use Intl.NumberFormat if available
+    // Use Intl.NumberFormat if available (modern browsers)
     if (typeof Intl !== 'undefined' && Intl.NumberFormat) {
       return new Intl.NumberFormat(locale === 'ar' ? 'ar-EG' : 'en-US', {
         minimumFractionDigits: decimals,
@@ -229,17 +249,21 @@ export const formatNumber = (number, decimals = 0, locale = 'en') => {
       }).format(number);
     }
     
-    // Fallback
+    // Fallback for older browsers
     const config = currencyConfigs[locale] || currencyConfigs.en;
     const formattedNumber = number.toFixed(decimals);
     const parts = formattedNumber.split('.');
     
     // Format the integer part with thousands separator
-    const integerPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, config.thousandsSeparator);
+    let integerPart = parts[0];
+    const pattern = /(-?\d+)(\d{3})/;
+    while (pattern.test(integerPart)) {
+      integerPart = integerPart.replace(pattern, `$1${config.thousandsSeparator}$2`);
+    }
     
     // Combine integer and decimal parts
     return parts.length > 1 
-      ? integerPart + config.decimalSeparator + parts[1] 
+      ? `${integerPart}${config.decimalSeparator}${parts[1]}`
       : integerPart;
   } catch (error) {
     console.error('Error formatting number:', error);

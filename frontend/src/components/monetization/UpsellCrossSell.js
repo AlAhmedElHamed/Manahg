@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaCheck, FaArrowRight, FaShoppingCart, FaChartLine } from 'react-icons/fa';
 import './UpsellCrossSell.css';
+ 
+
 
 const UpsellCrossSell = () => {
   const [campaigns, setCampaigns] = useState([]);
@@ -18,80 +20,8 @@ const handleCampaignSubmit = useCallback((e) => { {
     setEditingCampaign(null);
   }, []);// Fetch campaigns, products, and analytics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockCampaigns = [
-      {
-        id: 1,
-        name: 'Web Development Bundle Upsell',
-        type: 'upsell',
-        triggerType: 'post-purchase',
-        triggerProducts: [1],
-        offerProducts: [2, 4],
-        discount: 20,
-        active: true,
-        startDate: '2025-04-01',
-        endDate: '2025-07-31',
-        conversionRate: 12.4,
-        revenue: 8750
-      },
-      {
-        id: 2,
-        name: 'Data Science Cross-sell',
-        type: 'cross-sell',
-        triggerType: 'product-view',
-        triggerProducts: [2],
-        offerProducts: [3],
-        discount: 15,
-        active: true,
-        startDate: '2025-04-15',
-        endDate: '2025-06-30',
-        conversionRate: 8.7,
-        revenue: 5250
-      },
-      {
-        id: 3,
-        name: 'Mobile Development Upgrade',
-        type: 'upsell',
-        triggerType: 'cart',
-        triggerProducts: [4],
-        offerProducts: [5],
-        discount: 10,
-        active: false,
-        startDate: '2025-05-01',
-        endDate: '2025-06-01',
-        conversionRate: 0,
-        revenue: 0
-      }
-    ];
-    
-    const mockProducts = [
-      { id: 1, name: 'HTML & CSS Basics', type: 'course', price: 49.99 },
-      { id: 2, name: 'JavaScript Fundamentals', type: 'course', price: 79.99 },
-      { id: 3, name: 'Python for Data Science', type: 'course', price: 99.99 },
-      { id: 4, name: 'React Essentials', type: 'course', price: 89.99 },
-      { id: 5, name: 'React Native Mobile Development', type: 'course', price: 129.99 },
-      { id: 6, name: 'Web Development Bundle', type: 'bundle', price: 199.99 },
-      { id: 7, name: 'Data Science Certification', type: 'certification', price: 299.99 }
-    ];
-    
-    const mockAnalytics = {
-      totalRevenue: 14000,
-      totalConversions: 187,
-      averageConversionRate: 10.5,
-      campaignPerformance: [
-        { name: 'Web Development Bundle Upsell', conversions: 112, revenue: 8750 },
-        { name: 'Data Science Cross-sell', conversions: 75, revenue: 5250 }
-      ],
-      conversionByType: [
-        { type: 'post-purchase', rate: 12.4 },
-        { type: 'product-view', rate: 8.7 },
-        { type: 'cart', rate: 15.2 },
-        { type: 'abandoned-cart', rate: 6.8 }
-      ],
-      topPerformingCombinations: [
-        { trigger: 'HTML & CSS Basics', offer: 'JavaScript Fundamentals', conversionRate: 18.2 },
-        { trigger: 'JavaScript Fundamentals', offer: 'React Essentials', conversionRate: 15.7 },
-        { trigger: 'Python for Data Science', offer: 'Data Science Certification', conversionRate: 12.9 }
+    // Mocconst mockCampaigns = mockData.UpsellCrossSell_mockCampaigns;onRate: 0,
+const mockProducts = mockData.UpsellCrossSell_mockProducts; type: 'certconst mockAnalytics = mockData.UpsellCrossSell_mockAnalytics;ation', conversionRate: 12.9 }
       ]
     };
     

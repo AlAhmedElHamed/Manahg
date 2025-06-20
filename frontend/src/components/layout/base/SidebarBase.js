@@ -4,6 +4,7 @@ import PropTypes from 'prop-types';
 import { FaBars } from 'react-icons/fa';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
+import { translateNavItem } from '../../../utils/navigationTranslation';
 
 /**
  * SidebarBase - Core sidebar component that all role-specific sidebars will extend
@@ -25,7 +26,7 @@ const SidebarBase = ({ items, role, logoUrl, title }) => {
   const [expandedMenus, setExpandedMenus] = useState({});
   const location = useLocation();
   const { currentUser } = useAuth();
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'roles']);
 
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
@@ -99,7 +100,7 @@ const SidebarBase = ({ items, role, logoUrl, title }) => {
                       <span className="sidebar-menu-icon">{item.icon}</span>
                       {isOpen && (
                         <>
-                          <span className="sidebar-menu-text">{t(`navigation.${role}.${item.title}`)}</span>
+                          <span className="sidebar-menu-text">{translateNavItem(t, role, item.title)}</span>
                           <span className="sidebar-menu-arrow">
                             {expandedMenus[index] ? '▲' : '▼'}
                           </span>
@@ -118,7 +119,7 @@ const SidebarBase = ({ items, role, logoUrl, title }) => {
                               className="sidebar-submenu-link"
                             >
                               <span className="sidebar-submenu-icon">{subItem.icon}</span>
-                              <span className="sidebar-submenu-text">{t(`navigation.${role}.${subItem.title}`)}</span>
+                              <span className="sidebar-submenu-text">{translateNavItem(t, role, subItem.title)}</span>
                             </Link>
                           </li>
                         ))}
@@ -133,7 +134,7 @@ const SidebarBase = ({ items, role, logoUrl, title }) => {
                   >
                     <span className="sidebar-menu-icon">{item.icon}</span>
                     {isOpen && (
-                      <span className="sidebar-menu-text">{t(`navigation.${role}.${item.title}`)}</span>
+                      <span className="sidebar-menu-text">{translateNavItem(t, role, item.title)}</span>
                     )}
                   </Link>
                 )}
@@ -174,3 +175,4 @@ SidebarBase.propTypes = {
 };
 
 export default SidebarBase;
+

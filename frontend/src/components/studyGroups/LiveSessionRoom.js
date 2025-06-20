@@ -8,6 +8,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './LiveSessionRoom.css';
+ 
+
 
 /**
  * LiveSessionRoom Component
@@ -233,20 +235,19 @@ const LiveSessionRoom = () => {
     try {
       setSendingMessage(true);
       
-      // In a real implementation, this would send the message to a WebSocket or API
-      const message = {
-        id: Date.now(),
+      // In a real implementation, this would send to a server
+      // Create the message directly instead of using mock data
+      
+      // Create message object
+      const newMessageObj = {
+        id: Date.now().toString(),
+        sender: currentUser,
         content: newMessage,
-        sender: {
-          _id: currentUser._id,
-          name: currentUser.name,
-          avatar: currentUser.avatar
-        },
         timestamp: new Date()
       };
       
       // Add message to chat
-      setChatMessages([...chatMessages, message]);
+      setChatMessages([...chatMessages, newMessageObj]);
       
       // Reset form
       setNewMessage('');

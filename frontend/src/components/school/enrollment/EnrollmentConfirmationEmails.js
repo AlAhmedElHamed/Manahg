@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaEnvelope, FaEdit, FaSave, FaUndo, FaEye, FaCog, FaHistory, FaCheck } from 'react-icons/fa';
+import { FaEnvelope, FaEdit, FaSave, FaUndo, FaEye, FaCog, FaHistory, FaCheck, FaSpinner, FaExclamationTriangle, FaPaperPlane, FaSync, FaTimes, FaDownload, FaTrash } from 'react-icons/fa';
 import '../students/school-students.css';
+import { getEmailTemplates, saveEmailTemplate, getEmailHistory, sendTestEmail, updateEmailSettings, getEmailSettings, deleteEmailTemplate } from '../../../services/schoolService';
 
 const EnrollmentConfirmationEmails = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['courses', 'common']);
   const [templates, setTemplates] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
   const [editMode, setEditMode] = useState(false);
@@ -19,526 +20,1032 @@ const EnrollmentConfirmationEmails = () => {
   });
   const [emailHistory, setEmailHistory] = useState([]);
   const [showHistory, setShowHistory] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isHistoryLoading, setIsHistoryLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isTestSending, setIsTestSending] = useState(false);
+  const [testEmailAddress, setTestEmailAddress] = useState('');
+  const [testEmailSuccess, setTestEmailSuccess] = useState(false);
+  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+  const [templateToDelete, setTemplateToDelete] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    // Load mock templates
-    const mockTemplates = generateMockTemplates();
-    setTemplates(mockTemplates);
-    setSelectedTemplate(mockTemplates[0]);
+    // Load data from API
+    fetchEmailTemplates();
+    fetchEmailSettings();
     
-    // Load mock email history
-    const mockHistory = generateMockEmailHistory(20);
-    setEmailHistory(mockHistory);
+    // Cleanup function to cancel any pending state updates when component unmounts
+    return () => {
+      // This is empty but helps prevent memory leaks from state updates after unmount
+    };
   }, []);
-
-  const generateMockTemplates = () => {
-    return [
-      {
-        id: 'welcome-email',
-        name: 'Welcome Email',
-        subject: 'Welcome to {{course.name}} at {{school.name}}',
-        body: `<p>Dear {{student.name}},</p>
-<p>Welcome to <strong>{{course.name}}</strong>! We're excited to have you join us at {{school.name}}.</p>
-<p>Your enrollment has been confirmed and you can now access the course materials. Here are some details about your enrollment:</p>
-<ul>
-  <li><strong>Course:</strong> {{course.name}}</li>
-  <li><strong>Instructor:</strong> {{course.instructor}}</li>
-  <li><strong>Start Date:</strong> {{course.startDate}}</li>
-  <li><strong>Access Until:</strong> {{enrollment.expiryDate}}</li>
-</ul>
-<p>To get started, simply log in to your student dashboard and navigate to "My Courses" where you'll find {{course.name}} listed.</p>
-<p>If you have any questions, please don't hesitate to contact us.</p>
-<p>Best regards,<br>The {{school.name}} Team</p>`,
-        variables: ['student.name', 'course.name', 'course.instructor', 'course.startDate', 'enrollment.expiryDate', 'school.name'],
-        lastModified: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
-      },
-      {
-        id: 'enrollment-confirmation',
-        name: 'Enrollment Confirmation',
-        subject: 'Your enrollment in {{course.name}} is confirmed',
-        body: `<p>Dear {{student.name}},</p>
-<p>This email confirms your enrollment in <strong>{{course.name}}</strong> at {{school.name}}.</p>
-<p>Your enrollment details:</p>
-<ul>
-  <li><strong>Course ID:</strong> {{course.id}}</li>
-  <li><strong>Enrollment Date:</strong> {{enrollment.date}}</li>
-  <li><strong>Enrollment ID:</strong> {{enrollment.id}}</li>
-</ul>
-<p>You can access your course by logging into your account.</p>
-<p>Thank you for choosing {{school.name}}!</p>`,
-        variables: ['student.name', 'course.name', 'course.id', 'enrollment.date', 'enrollment.id', 'school.name'],
-        lastModified: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000)
-      },
-      {
-        id: 'course-access-instructions',
-        name: 'Course Access Instructions',
-        subject: 'How to access your new course: {{course.name}}',
-        body: `<p>Dear {{student.name}},</p>
-<p>Thank you for enrolling in <strong>{{course.name}}</strong>. This email contains instructions on how to access your course materials.</p>
-<p>Follow these steps to get started:</p>
-<ol>
-  <li>Log in to your student account at {{school.url}}</li>
-  <li>Navigate to "My Courses" in your dashboard</li>
-  <li>Click on "{{course.name}}" to access the course content</li>
-  <li>Review the course syllabus and schedule</li>
-</ol>
-<p>If you encounter any technical issues, please contact our support team at {{school.supportEmail}}.</p>
-<p>We hope you enjoy the course!</p>
-<p>Best regards,<br>{{school.name}} Support Team</p>`,
-        variables: ['student.name', 'course.name', 'school.url', 'school.supportEmail', 'school.name'],
-        lastModified: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000)
+  
+  // Fetch email templates from API
+  const fetchEmailTemplates = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const response = await getEmailTemplates();
+      if (response && response.data) {
+        setTemplates(response.data);
+        
+        if (response.data.length > 0) {
+          setSelectedTemplate(response.data[0]);
+        }
+      } else {
+        setTemplates([]);
       }
-    ];
-  };
-
-  const generateMockEmailHistory = (count) => {
-    const emails = [];
-    const templates = ['Welcome Email', 'Enrollment Confirmation', 'Course Access Instructions'];
-    const courses = ['Introduction to Marketing', 'Advanced Web Development', 'Business Analytics', 'Graphic Design Fundamentals', 'Data Science Basics'];
-    const statuses = ['sent', 'failed', 'opened', 'clicked'];
-    
-    for (let i = 0; i < count; i++) {
-      const template = templates[Math.floor(Math.random() * templates.length)];
-      const course = courses[Math.floor(Math.random() * courses.length)];
-      const status = statuses[Math.floor(Math.random() * statuses.length)];
-      const sentDate = new Date(Date.now() - Math.floor(Math.random() * 30) * 24 * 60 * 60 * 1000);
-      
-      emails.push({
-        id: `email-${i + 1}`,
-        recipient: `student${Math.floor(Math.random() * 100) + 1}@example.com`,
-        template,
-        course,
-        sentDate,
-        status,
-        openedDate: status === 'opened' || status === 'clicked' ? new Date(sentDate.getTime() + Math.floor(Math.random() * 48) * 60 * 60 * 1000) : null,
-        clickedDate: status === 'clicked' ? new Date(sentDate.getTime() + Math.floor(Math.random() * 72) * 60 * 60 * 1000) : null
-      });
+    } catch (err) {
+      console.error('Error loading email templates:', err);
+      setError(t('enrollment.emailTemplates.errors.loadFailed'));
+    } finally {
+      setIsLoading(false);
     }
+  }, [t]);
+  
+  // Fetch email settings from API
+  const fetchEmailSettings = useCallback(async () => {
+    try {
+      const response = await getEmailSettings();
+      if (response && response.data) {
+        setEmailSettings(response.data);
+      }
+    } catch (err) {
+      console.error('Error loading email settings:', err);
+      // Don't set error state here to avoid blocking the UI
+      // We'll still show the UI with default settings
+    }
+  }, []);
+  
+  // Fetch email history from API
+  const fetchEmailHistory = useCallback(async () => {
+    setIsLoading(true);
+    setError(null);
     
-    return emails.sort((a, b) => b.sentDate - a.sentDate);
-  };
+    try {
+      const response = await getEmailHistory();
+      if (response && response.data) {
+        setEmailHistory(response.data);
+      } else {
+        setEmailHistory([]);
+      }
+      setShowHistory(true);
+    } catch (err) {
+      console.error('Error loading email history:', err);
+      setError(t('enrollment.emailTemplates.errors.historyLoadFailed'));
+    } finally {
+      setIsLoading(false);
+    }
+  }, [t]);
 
-  const handleTemplateSelect = (templateId) => {
-    const template = templates.find(t => t.id === templateId);
+  // Handle template selection
+  const handleTemplateSelect = (template) => {
     setSelectedTemplate(template);
     setEditMode(false);
     setEditedTemplate(null);
   };
 
+  // Enter edit mode for a template
   const handleEditTemplate = () => {
     setEditMode(true);
-    setEditedTemplate({...selectedTemplate});
+    setEditedTemplate({ ...selectedTemplate });
   };
 
-  const handleSaveTemplate = () => {
+  // Handle changes to template fields in edit mode
+  const handleTemplateChange = (field, value) => {
+    setEditedTemplate(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  // Save edited template to API
+  const handleSaveTemplate = useCallback(async () => {
     if (!editedTemplate) return;
     
-    // Update the template in the templates array
-    const updatedTemplates = templates.map(t => 
-      t.id === editedTemplate.id ? {...editedTemplate, lastModified: new Date()} : t
-    );
+    setIsSaving(true);
+    setError(null);
     
-    setTemplates(updatedTemplates);
-    setSelectedTemplate(editedTemplate);
-    setEditMode(false);
-    setEditedTemplate(null);
-    
-    // Show success message
-    alert(t('Template saved successfully'));
-  };
+    try {
+      const response = await saveEmailTemplate(editedTemplate);
+      
+      if (response && response.data) {
+        // Update templates list with the saved template
+        if (editedTemplate.id) {
+          // Update existing template
+          setTemplates(prev => 
+            prev.map(t => t.id === editedTemplate.id ? response.data : t)
+          );
+        } else {
+          // Add new template
+          setTemplates(prev => [...prev, response.data]);
+        }
+        
+        // Update selected template
+        setSelectedTemplate(response.data);
+        setEditMode(false);
+        setEditedTemplate(null);
+        
+        // Show success message
+        const successMessage = editedTemplate.id ? 
+          t('enrollment.emailTemplates.success.updated') : 
+          t('enrollment.emailTemplates.success.created');
+        setSuccessMessage(successMessage);
+        setTimeout(() => setSuccessMessage(null), 3000);
+      }
+    } catch (err) {
+      console.error('Error saving email template:', err);
+      setError(t('enrollment.emailTemplates.errors.saveFailed'));
+    } finally {
+      setIsSaving(false);
+    }
+  }, [editedTemplate, t]);
 
+  // Cancel editing and revert to original template
   const handleCancelEdit = () => {
     setEditMode(false);
     setEditedTemplate(null);
   };
 
-  const handlePreviewTemplate = () => {
-    setShowPreview(true);
+  // Toggle preview mode
+  const handleTogglePreview = () => {
+    setShowPreview(!showPreview);
   };
 
-  const closePreview = () => {
-    setShowPreview(false);
-  };
-
-  const handleSettingsToggle = () => {
+  // Toggle settings panel
+  const handleToggleSettings = () => {
     setShowSettings(!showSettings);
   };
 
-  const handleSettingsChange = (setting, value) => {
+  // Refresh email history
+  const handleRefreshHistory = useCallback(async () => {
+    setIsHistoryLoading(true);
+    setError(null);
+    
+    try {
+      const response = await getEmailHistory();
+      if (response && response.data) {
+        setEmailHistory(response.data);
+      } else {
+        setEmailHistory([]);
+      }
+    } catch (err) {
+      console.error('Error refreshing email history:', err);
+      setError(t('enrollment.emailTemplates.errors.historyLoadFailed'));
+    } finally {
+      setIsHistoryLoading(false);
+    }
+  }, [t]);
+
+  // Download email history as CSV
+  const handleDownloadHistory = useCallback(() => {
+    if (!emailHistory.length) return;
+    
+    // Create CSV content
+    const headers = [
+      t('enrollment.emailTemplates.history.recipient'),
+      t('enrollment.emailTemplates.history.template'),
+      t('enrollment.emailTemplates.history.sentDate'),
+      t('enrollment.emailTemplates.history.status')
+    ];
+    
+    const csvContent = [
+      headers.join(','),
+      ...emailHistory.map(item => [
+        `"${item.recipient}"`,
+        `"${item.templateName}"`,
+        `"${new Date(item.sentDate).toLocaleString()}"`,
+        `"${item.status}"`
+      ].join(','))
+    ].join('\n');
+    
+    // Create and trigger download
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', `email-history-${new Date().toISOString().slice(0, 10)}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }, [emailHistory, t]);
+
+  // Toggle history panel
+  const handleToggleHistory = useCallback(() => {
+    if (!showHistory) {
+      fetchEmailHistory();
+    } else {
+      setShowHistory(false);
+    }
+  }, [showHistory, fetchEmailHistory]);
+
+  // Update email settings
+  const handleUpdateSettings = useCallback(async () => {
+    setIsSaving(true);
+    setError(null);
+    
+    try {
+      const response = await updateEmailSettings(emailSettings);
+      
+      if (response && response.data) {
+        setEmailSettings(response.data);
+        setShowSettings(false);
+        setSuccessMessage(t('enrollment.emailTemplates.success.settingsUpdated'));
+        setTimeout(() => setSuccessMessage(null), 3000);
+      }
+    } catch (err) {
+      console.error('Error updating email settings:', err);
+      setError(t('enrollment.emailTemplates.errors.settingsUpdateFailed'));
+    } finally {
+      setIsSaving(false);
+    }
+  }, [emailSettings, t]);
+
+  // Handle email settings changes
+  const handleSettingChange = useCallback((setting, value) => {
     setEmailSettings(prev => ({
       ...prev,
       [setting]: value
     }));
-  };
-
-  const handleHistoryToggle = () => {
-    setShowHistory(!showHistory);
-  };
-
-  const formatDate = (date) => {
-    if (!date) return 'N/A';
-    return new Date(date).toLocaleString();
-  };
-
-  const getStatusBadgeClass = (status) => {
-    switch (status) {
-      case 'sent': return 'status-badge invited';
-      case 'failed': return 'status-badge error';
-      case 'opened': return 'status-badge pending';
-      case 'clicked': return 'status-badge enrolled';
-      default: return 'status-badge';
-    }
-  };
-
-  // Replace template variables with sample values for preview
-  const previewTemplate = (template) => {
-    if (!template) return { subject: '', body: '' };
+  }, []);
+  
+  // Handle showing delete confirmation modal
+  const handleShowDeleteConfirmation = useCallback((template) => {
+    setTemplateToDelete(template);
+    setShowDeleteConfirmation(true);
+  }, []);
+  
+  // Handle canceling template deletion
+  const handleCancelDelete = useCallback(() => {
+    setShowDeleteConfirmation(false);
+    setTemplateToDelete(null);
+  }, []);
+  
+  // Handle confirming template deletion
+  const handleConfirmDelete = useCallback(async () => {
+    if (!templateToDelete) return;
     
-    const sampleData = {
-      'student.name': 'John Smith',
-      'course.name': 'Introduction to Marketing',
-      'course.instructor': 'Dr. Jane Wilson',
-      'course.startDate': '2025-06-01',
-      'course.id': 'MKT101',
-      'enrollment.expiryDate': '2025-12-31',
-      'enrollment.date': '2025-05-25',
-      'enrollment.id': 'ENR-12345',
-      'school.name': 'Business Academy',
-      'school.url': 'https://business-academy.example.com',
-      'school.supportEmail': 'support@business-academy.example.com'
+    setIsDeleting(true);
+    setError(null);
+    
+    try {
+      await deleteEmailTemplate(templateToDelete.id);
+      
+      // Remove the deleted template from the list
+      setTemplates(prev => prev.filter(t => t.id !== templateToDelete.id));
+      
+      // If the deleted template was selected, select another one
+      if (selectedTemplate && selectedTemplate.id === templateToDelete.id) {
+        const remainingTemplates = templates.filter(t => t.id !== templateToDelete.id);
+        setSelectedTemplate(remainingTemplates.length > 0 ? remainingTemplates[0] : null);
+      }
+      
+      setShowDeleteConfirmation(false);
+      setTemplateToDelete(null);
+      setSuccessMessage(t('enrollment.emailTemplates.success.deleted', { name: templateToDelete.name }));
+      setTimeout(() => setSuccessMessage(null), 3000);
+    } catch (err) {
+      console.error(`Error deleting email template ${templateToDelete.id}:`, err);
+      setError(t('enrollment.emailTemplates.errors.deleteFailed'));
+    } finally {
+      setIsDeleting(false);
+    }
+  }, [templateToDelete, selectedTemplate, templates, t]);
+  
+  // Create a new template
+  const handleCreateTemplate = useCallback(() => {
+    const newTemplate = {
+      name: t('enrollment.emailTemplates.newTemplate'),
+      subject: '',
+      body: ''
     };
     
-    let subject = template.subject;
-    let body = template.body;
+    setEditedTemplate(newTemplate);
+    setEditMode(true);
+    setSelectedTemplate(null);
+  }, [t]);
+
+  // Send test email
+  const handleSendTestEmail = useCallback(async () => {
+    if (!selectedTemplate || !testEmailAddress) return;
     
-    // Replace all variables in subject and body
-    Object.entries(sampleData).forEach(([key, value]) => {
-      const regex = new RegExp(`{{${key}}}`, 'g');
-      subject = subject.replace(regex, value);
-      body = body.replace(regex, value);
-    });
+    setIsTestSending(true);
+    setError(null);
+    setTestEmailSuccess(false);
     
-    return { subject, body };
-  };
+    try {
+      await sendTestEmail(selectedTemplate.id, { recipient: testEmailAddress });
+      
+      // Show success message
+      setTestEmailSuccess(true);
+      setSuccessMessage(t('enrollment.emailTemplates.success.testEmailSent', { email: testEmailAddress }));
+      
+      // Auto-dismiss success message after 5 seconds
+      setTimeout(() => {
+        setTestEmailSuccess(false);
+        setSuccessMessage(null);
+      }, 5000);
+    } catch (err) {
+      console.error('Error sending test email:', err);
+      setError(t('enrollment.emailTemplates.errors.testEmailFailed', { email: testEmailAddress }));
+      
+      // Auto-dismiss error message after 5 seconds
+      setTimeout(() => setError(null), 5000);
+    } finally {
+      setIsTestSending(false);
+    }
+  }, [selectedTemplate, testEmailAddress, t]);
+
+  // This duplicate handleSettingChange function has been removed
+
+  // Render loading state
+  if (isLoading && !templates.length) {
+    return (
+      <div className="email-templates-container" role="region" aria-live="polite">
+        <div className="loading-container">
+          <FaSpinner className="spinner" aria-hidden="true" />
+          <p>{t('loading.emailTemplates', { ns: 'common' })}</p>
+        </div>
+      </div>
+    );
+  }
+
+  // Render error state
+  if (error && !templates.length) {
+    return (
+      <div className="email-templates-container" role="region" aria-live="assertive">
+        <div className="error-container">
+          <FaExclamationTriangle className="error-icon" aria-hidden="true" />
+          <p>{error}</p>
+          <button 
+            className="btn btn-primary" 
+            onClick={fetchEmailTemplates}
+            aria-label={t('retry', { ns: 'common' })}
+          >
+            <FaSync aria-hidden="true" /> {t('retry', { ns: 'common' })}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="school-enrollment-system">
-      <div className="page-header">
-        <h1 className="page-title">{t('Enrollment Confirmation Emails')}</h1>
-        <p className="page-description">
-          {t('Manage email templates sent to students when they are enrolled in courses.')}
-        </p>
+    <div className="email-templates-container">
+      <div className="email-templates-header">
+        <h2><FaEnvelope aria-hidden="true" /> {t('enrollment.emailTemplates.title')}</h2>
+        <div className="email-templates-actions">
+          <button 
+            className="btn btn-primary" 
+            onClick={handleCreateTemplate}
+            aria-label={t('enrollment.emailTemplates.createNew')}
+          >
+            <FaEdit aria-hidden="true" /> {t('enrollment.emailTemplates.createNew')}
+          </button>
+          <button 
+            className="btn btn-outline-secondary" 
+            onClick={handleToggleSettings}
+            title={t('enrollment.emailTemplates.settings.title')}
+            aria-label={t('settings', { ns: 'common' })}
+          >
+            <FaCog aria-hidden="true" /> {t('settings', { ns: 'common' })}
+          </button>
+          <button 
+            className="btn btn-outline-secondary" 
+            onClick={handleToggleHistory}
+            title={t('enrollment.emailTemplates.history.title')}
+            aria-label={t('history', { ns: 'common' })}
+          >
+            <FaHistory aria-hidden="true" /> {t('history', { ns: 'common' })}
+          </button>
+        </div>
       </div>
 
-      <div className="email-actions">
-        <button 
-          className="btn btn-outline"
-          onClick={handleSettingsToggle}
-        >
-          <FaCog className="icon" /> {t('Email Settings')}
-        </button>
-        <button 
-          className="btn btn-outline"
-          onClick={handleHistoryToggle}
-        >
-          <FaHistory className="icon" /> {t('Email History')}
-        </button>
-      </div>
-
-      {showSettings && (
-        <div className="email-settings-card">
-          <h2 className="section-title">
-            <FaCog className="section-icon" /> {t('Email Settings')}
-          </h2>
-          <div className="settings-grid">
-            <div className="setting-item">
-              <label className="setting-label">
-                <input 
-                  type="checkbox" 
-                  checked={emailSettings.sendAutomatically}
-                  onChange={(e) => handleSettingsChange('sendAutomatically', e.target.checked)}
-                />
-                {t('Send emails automatically when students are enrolled')}
-              </label>
-            </div>
-            <div className="setting-item">
-              <label className="setting-label">
-                <input 
-                  type="checkbox" 
-                  checked={emailSettings.ccAdmins}
-                  onChange={(e) => handleSettingsChange('ccAdmins', e.target.checked)}
-                />
-                {t('CC school administrators on enrollment emails')}
-              </label>
-            </div>
-            <div className="setting-item">
-              <label className="setting-label">
-                <input 
-                  type="checkbox" 
-                  checked={emailSettings.includeAttachments}
-                  onChange={(e) => handleSettingsChange('includeAttachments', e.target.checked)}
-                />
-                {t('Include course materials as attachments')}
-              </label>
-            </div>
-            <div className="setting-item">
-              <label className="setting-label">
-                {t('Delay sending emails by')}
-                <select 
-                  value={emailSettings.delayHours}
-                  onChange={(e) => handleSettingsChange('delayHours', parseInt(e.target.value))}
-                  className="setting-select"
-                >
-                  <option value="0">{t('No delay')}</option>
-                  <option value="1">1 {t('hour')}</option>
-                  <option value="2">2 {t('hours')}</option>
-                  <option value="6">6 {t('hours')}</option>
-                  <option value="12">12 {t('hours')}</option>
-                  <option value="24">24 {t('hours')}</option>
-                </select>
-              </label>
-            </div>
-          </div>
-          <div className="settings-actions">
-            <button className="btn btn-primary">
-              <FaSave className="icon" /> {t('Save Settings')}
-            </button>
-          </div>
+      {/* Error message */}
+      {error && (
+        <div className="alert alert-danger" role="alert">
+          <FaExclamationTriangle aria-hidden="true" /> {error}
+          <button 
+            className="btn btn-sm btn-link" 
+            onClick={() => setError(null)}
+            aria-label={t('dismiss', { ns: 'common' })}
+          >
+            {t('dismiss', { ns: 'common' })}
+          </button>
+        </div>
+      )}
+      
+      {/* Success message */}
+      {successMessage && (
+        <div className="alert alert-success" role="status">
+          <FaCheck aria-hidden="true" /> {successMessage}
+          <button 
+            className="btn btn-sm btn-link" 
+            onClick={() => setSuccessMessage(null)}
+            aria-label={t('dismiss', { ns: 'common' })}
+          >
+            {t('dismiss', { ns: 'common' })}
+          </button>
         </div>
       )}
 
-      {showHistory && (
-        <div className="email-history-card">
-          <h2 className="section-title">
-            <FaHistory className="section-icon" /> {t('Email History')}
-          </h2>
-          <div className="email-history-table-container">
-            <table className="students-table">
-              <thead>
-                <tr>
-                  <th>{t('Recipient')}</th>
-                  <th>{t('Template')}</th>
-                  <th>{t('Course')}</th>
-                  <th>{t('Sent Date')}</th>
-                  <th>{t('Status')}</th>
-                  <th>{t('Opened')}</th>
-                  <th>{t('Clicked')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {emailHistory.map(email => (
-                  <tr key={email.id}>
-                    <td>{email.recipient}</td>
-                    <td>{email.template}</td>
-                    <td>{email.course}</td>
-                    <td>{formatDate(email.sentDate)}</td>
-                    <td>
-                      <span className={getStatusBadgeClass(email.status)}>
-                        {email.status === 'sent' && <FaCheck className="status-icon" />}
-                        {email.status === 'failed' && <FaExclamationTriangle className="status-icon" />}
-                        {email.status === 'opened' && <FaEnvelope className="status-icon" />}
-                        {email.status === 'clicked' && <FaCheck className="status-icon" />}
-                        {t(email.status.charAt(0).toUpperCase() + email.status.slice(1))}
-                      </span>
-                    </td>
-                    <td>{formatDate(email.openedDate)}</td>
-                    <td>{formatDate(email.clickedDate)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      )}
-
-      <div className="email-templates-container">
-        <div className="templates-sidebar">
-          <h2 className="section-title">{t('Email Templates')}</h2>
-          <ul className="templates-list">
+      <div className="email-templates-content">
+        <div className="email-templates-sidebar">
+          <h3 id="templates-heading">{t('enrollment.emailTemplates.availableTemplates')}</h3>
+          <div 
+            className="template-list" 
+            role="listbox" 
+            aria-labelledby="templates-heading"
+          >
             {templates.map(template => (
-              <li 
+              <div 
                 key={template.id} 
-                className={`template-item ${selectedTemplate && selectedTemplate.id === template.id ? 'active' : ''}`}
-                onClick={() => handleTemplateSelect(template.id)}
+                className={`template-item ${selectedTemplate?.id === template.id ? 'selected' : ''}`}
+                onClick={() => handleTemplateSelect(template)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleTemplateSelect(template);
+                  }
+                }}
+                role="option"
+                aria-selected={selectedTemplate?.id === template.id}
+                tabIndex={0}
               >
-                <div className="template-name">{template.name}</div>
-                <div className="template-modified">{t('Last modified')}: {formatDate(template.lastModified)}</div>
-              </li>
+                <span>{template.name}</span>
+                <button 
+                  className="btn btn-sm btn-danger template-delete-btn" 
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleShowDeleteConfirmation(template);
+                  }}
+                  aria-label={t('enrollment.emailTemplates.deleteTemplate', { name: template.name })}
+                  title={t('enrollment.emailTemplates.deleteTemplate', { name: template.name })}
+                >
+                  <FaTrash aria-hidden="true" size={12} />
+                </button>
+              </div>
             ))}
-          </ul>
+            {templates.length === 0 && !isLoading && (
+              <div className="no-templates-message">
+                <p>{t('enrollment.emailTemplates.noTemplatesAvailable')}</p>
+              </div>
+            )}
+          </div>
         </div>
 
-        <div className="template-editor">
-          {selectedTemplate && !editMode && (
-            <div className="template-view">
+        <div className="email-template-editor">
+          {selectedTemplate || editMode ? (
+            <>
               <div className="template-header">
-                <h2 className="template-title">{selectedTemplate.name}</h2>
+                <h3>
+                  {editMode ? 
+                    (editedTemplate?.id ? 
+                      t('enrollment.emailTemplates.editing', { name: editedTemplate.name }) : 
+                      t('enrollment.emailTemplates.creating')
+                    ) : 
+                    selectedTemplate?.name
+                  }
+                </h3>
                 <div className="template-actions">
-                  <button 
-                    className="btn btn-outline btn-sm"
-                    onClick={handleEditTemplate}
-                  >
-                    <FaEdit className="icon" /> {t('Edit')}
-                  </button>
-                  <button 
-                    className="btn btn-outline btn-sm"
-                    onClick={handlePreviewTemplate}
-                  >
-                    <FaEye className="icon" /> {t('Preview')}
-                  </button>
-                </div>
-              </div>
-              <div className="template-content">
-                <div className="template-field">
-                  <label className="field-label">{t('Subject')}:</label>
-                  <div className="field-value">{selectedTemplate.subject}</div>
-                </div>
-                <div className="template-field">
-                  <label className="field-label">{t('Body')}:</label>
-                  <div 
-                    className="field-value template-body"
-                    dangerouslySetInnerHTML={{ __html: selectedTemplate.body }}
-                  ></div>
-                </div>
-                <div className="template-field">
-                  <label className="field-label">{t('Available Variables')}:</label>
-                  <div className="field-value variables-list">
-                    {selectedTemplate.variables.map(variable => (
-                      <span key={variable} className="variable-tag">{{variable}}</span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {selectedTemplate && editMode && editedTemplate && (
-            <div className="template-edit-form">
-              <div className="template-header">
-                <h2 className="template-title">{t('Edit Template')}: {editedTemplate.name}</h2>
-                <div className="template-actions">
-                  <button 
-                    className="btn btn-primary btn-sm"
-                    onClick={handleSaveTemplate}
-                  >
-                    <FaSave className="icon" /> {t('Save')}
-                  </button>
-                  <button 
-                    className="btn btn-outline btn-sm"
-                    onClick={handleCancelEdit}
-                  >
-                    <FaUndo className="icon" /> {t('Cancel')}
-                  </button>
-                  <button 
-                    className="btn btn-outline btn-sm"
-                    onClick={handlePreviewTemplate}
-                  >
-                    <FaEye className="icon" /> {t('Preview')}
-                  </button>
-                </div>
-              </div>
-              <div className="template-form">
-                <div className="form-group">
-                  <label className="form-label">{t('Template Name')}:</label>
-                  <input 
-                    type="text" 
-                    className="form-control"
-                    value={editedTemplate.name}
-                    onChange={(e) => setEditedTemplate({...editedTemplate, name: e.target.value})}
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">{t('Subject')}:</label>
-                  <input 
-                    type="text" 
-                    className="form-control"
-                    value={editedTemplate.subject}
-                    onChange={(e) => setEditedTemplate({...editedTemplate, subject: e.target.value})}
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label">{t('Body')}:</label>
-                  <textarea 
-                    className="form-control template-body-editor"
-                    value={editedTemplate.body}
-                    onChange={(e) => setEditedTemplate({...editedTemplate, body: e.target.value})}
-                    rows="15"
-                  ></textarea>
-                </div>
-                <div className="form-group">
-                  <label className="form-label">{t('Available Variables')}:</label>
-                  <div className="variables-list">
-                    {editedTemplate.variables.map(variable => (
-                      <span 
-                        key={variable} 
-                        className="variable-tag clickable"
-                        onClick={() => {
-                          const textArea = document.querySelector('.template-body-editor');
-                          if (textArea) {
-                            const cursorPos = textArea.selectionStart;
-                            const textBefore = editedTemplate.body.substring(0, cursorPos);
-                            const textAfter = editedTemplate.body.substring(cursorPos);
-                            const newText = textBefore + `{{${variable}}}` + textAfter;
-                            setEditedTemplate({...editedTemplate, body: newText});
-                          }
-                        }}
+                  {!editMode ? (
+                    <>
+                      <button 
+                        className="btn btn-primary" 
+                        onClick={handleEditTemplate}
+                        disabled={isLoading}
+                        aria-label={t('edit', { ns: 'common' })}
                       >
-                        {{variable}}
-                      </span>
-                    ))}
-                  </div>
+                        <FaEdit aria-hidden="true" /> {t('edit', { ns: 'common' })}
+                      </button>
+                      <button 
+                        className="btn btn-outline-secondary" 
+                        onClick={handleTogglePreview}
+                        disabled={isLoading}
+                        aria-label={t('preview', { ns: 'common' })}
+                      >
+                        <FaEye aria-hidden="true" /> {t('preview', { ns: 'common' })}
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <button 
+                        className="btn btn-success" 
+                        onClick={handleSaveTemplate}
+                        disabled={isSaving || !editedTemplate?.name || !editedTemplate?.subject}
+                        aria-label={t('save', { ns: 'common' })}
+                      >
+                        {isSaving ? 
+                          <>
+                            <FaSpinner className="spinner" aria-hidden="true" /> 
+                            <span className="sr-only">{t('saving', { ns: 'common' })}</span>
+                            {t('save', { ns: 'common' })}
+                          </> : 
+                          <>
+                            <FaSave aria-hidden="true" /> {t('save', { ns: 'common' })}
+                          </>
+                        }
+                      </button>
+                      <button 
+                        className="btn btn-outline-secondary" 
+                        onClick={handleCancelEdit}
+                        disabled={isSaving}
+                        aria-label={t('cancel', { ns: 'common' })}
+                      >
+                        <FaUndo aria-hidden="true" /> {t('cancel', { ns: 'common' })}
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
-            </div>
-          )}
 
-          {!selectedTemplate && (
+              {editMode ? (
+                <div className="template-edit-form">
+                  <div className="form-group">
+                    <label htmlFor="templateName">
+                      {t('enrollment.emailTemplates.fields.name')}
+                      <span className="required-asterisk" aria-hidden="true">*</span>
+                      <span className="sr-only">{t('required', { ns: 'common' })}</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="templateName"
+                      className="form-control"
+                      value={editedTemplate?.name || ''}
+                      onChange={(e) => handleTemplateChange('name', e.target.value)}
+                      required
+                      aria-required="true"
+                      aria-invalid={!editedTemplate?.name}
+                      placeholder={t('enrollment.emailTemplates.placeholders.name')}
+                    />
+                    {!editedTemplate?.name && (
+                      <div className="invalid-feedback d-block">
+                        {t('enrollment.emailTemplates.validation.nameRequired')}
+                      </div>
+                    )}
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="templateSubject">
+                      {t('enrollment.emailTemplates.fields.subject')}
+                      <span className="required-asterisk" aria-hidden="true">*</span>
+                      <span className="sr-only">{t('required', { ns: 'common' })}</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="templateSubject"
+                      className="form-control"
+                      value={editedTemplate?.subject || ''}
+                      onChange={(e) => handleTemplateChange('subject', e.target.value)}
+                      required
+                      aria-required="true"
+                      aria-invalid={!editedTemplate?.subject}
+                      placeholder={t('enrollment.emailTemplates.placeholders.subject')}
+                    />
+                    {!editedTemplate?.subject && (
+                      <div className="invalid-feedback d-block">
+                        {t('enrollment.emailTemplates.validation.subjectRequired')}
+                      </div>
+                    )}
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="templateBody">{t('enrollment.emailTemplates.fields.body')}</label>
+                    <textarea
+                      id="templateBody"
+                      className="form-control"
+                      rows="10"
+                      value={editedTemplate?.body || ''}
+                      onChange={(e) => handleTemplateChange('body', e.target.value)}
+                      placeholder={t('enrollment.emailTemplates.placeholders.body')}
+                      aria-describedby="template-variables-heading"
+                    />
+                  </div>
+                  <div className="template-variables" role="region" aria-labelledby="template-variables-heading">
+                    <h4 id="template-variables-heading">{t('enrollment.emailTemplates.availableVariables')}</h4>
+                    <p className="text-muted">{t('enrollment.emailTemplates.variablesHelp')}</p>
+                    <ul className="variables-list">
+                      <li><code>{'{{studentName}}'}</code> - {t('enrollment.emailTemplates.variables.studentName')}</li>
+                      <li><code>{'{{courseName}}'}</code> - {t('enrollment.emailTemplates.variables.courseName')}</li>
+                      <li><code>{'{{startDate}}'}</code> - {t('enrollment.emailTemplates.variables.startDate')}</li>
+                      <li><code>{'{{instructorName}}'}</code> - {t('enrollment.emailTemplates.variables.instructorName')}</li>
+                      <li><code>{'{{schoolName}}'}</code> - {t('enrollment.emailTemplates.variables.schoolName')}</li>
+                    </ul>
+                    <button 
+                      className="btn btn-sm btn-outline-secondary"
+                      onClick={() => {
+                        const sampleText = t('enrollment.emailTemplates.sampleTemplate');
+                        handleTemplateChange('body', sampleText);
+                      }}
+                      type="button"
+                      aria-label={t('enrollment.emailTemplates.insertSampleTemplate')}
+                    >
+                      {t('enrollment.emailTemplates.insertSampleTemplate')}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="template-view">
+                  <div className="template-info">
+                    <div className="info-item">
+                      <strong id="template-subject-label">{t('enrollment.emailTemplates.fields.subject')}:</strong>
+                      <span aria-labelledby="template-subject-label">{selectedTemplate.subject}</span>
+                    </div>
+                    <div className="info-item">
+                      <strong id="template-body-label">{t('enrollment.emailTemplates.fields.body')}:</strong>
+                      <div className="template-body" aria-labelledby="template-body-label">
+                        {selectedTemplate.body.split('\n').map((paragraph, index) => (
+                          <p key={index}>{paragraph}</p>
+                        ))}
+                      </div>
+                    </div>
+                    <div className="template-test-email" aria-labelledby="test-email-heading">
+                      <h4 id="test-email-heading">{t('enrollment.emailTemplates.sendTestEmail')}</h4>
+                      <div className="form-group">
+                        <label htmlFor="testEmailAddress">
+                          {t('enrollment.emailTemplates.fields.testEmailAddress')}
+                          <span className="required-asterisk" aria-hidden="true">*</span>
+                          <span className="sr-only">{t('required', { ns: 'common' })}</span>
+                        </label>
+                        <div className="input-group">
+                          <input
+                            type="email"
+                            id="testEmailAddress"
+                            className="form-control"
+                            value={testEmailAddress}
+                            onChange={(e) => setTestEmailAddress(e.target.value)}
+                            placeholder="email@example.com"
+                            required
+                            aria-required="true"
+                            aria-invalid={!testEmailAddress}
+                          />
+                          <div className="input-group-append">
+                            <button 
+                              className="btn btn-primary" 
+                              onClick={handleSendTestEmail}
+                              disabled={!testEmailAddress || isSendingTest}
+                              aria-label={t('enrollment.emailTemplates.sendTestEmailTo', { email: testEmailAddress || t('enrollment.emailTemplates.specifiedAddress') })}
+                            >
+                              {isSendingTest ? (
+                                <>
+                                  <FaSpinner className="spinner" aria-hidden="true" /> 
+                                  <span className="sr-only">{t('sending', { ns: 'common' })}</span>
+                                  {t('send', { ns: 'common' })}
+                                </>
+                              ) : (
+                                <>
+                                  <FaPaperPlane aria-hidden="true" /> {t('send', { ns: 'common' })}
+                                </>
+                              )}
+                            </button>
+                          </div>
+                        </div>
+                        {testEmailSent && (
+                          <div className="alert alert-success mt-2" role="status">
+                            <FaCheck aria-hidden="true" /> {t('enrollment.emailTemplates.testEmailSent')}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
             <div className="no-template-selected">
-              <FaEnvelope className="icon" />
-              <p>{t('Select a template from the list to view or edit')}</p>
+              <p>{t('enrollment.emailTemplates.noTemplateSelected')}</p>
             </div>
           )}
         </div>
       </div>
 
-      {/* Email Preview Modal */}
+      {/* Preview Modal */}
       {showPreview && selectedTemplate && (
-        <div className="modal-overlay">
-          <div className="modal-container email-preview-modal">
+        <div 
+          className="modal-overlay" 
+          role="dialog" 
+          aria-labelledby="preview-modal-title"
+          aria-modal="true"
+        >
+          <div className="modal-content">
             <div className="modal-header">
-              <h2>{t('Email Preview')}</h2>
-              <button className="close-button" onClick={closePreview}>&times;</button>
+              <h3 id="preview-modal-title">{t('enrollment.emailTemplates.preview')}: {selectedTemplate.name}</h3>
+              <button 
+                className="close-button" 
+                onClick={handleTogglePreview}
+                aria-label={t('close', { ns: 'common' })}
+              >
+                <FaTimes aria-hidden="true" />
+              </button>
             </div>
             <div className="modal-body">
-              <div className="email-preview">
+              <div className="email-preview" role="region" aria-label={t('enrollment.emailTemplates.previewDescription')}>
                 <div className="email-preview-header">
-                  <div className="preview-field">
-                    <span className="preview-label">{t('From')}:</span>
-                    <span className="preview-value">Business Academy &lt;noreply@business-academy.example.com&gt;</span>
+                  <div>
+                    <strong id="preview-from-label">{t('from', { ns: 'common' })}:</strong> 
+                    <span aria-labelledby="preview-from-label">School Admin &lt;admin@school.edu&gt;</span>
                   </div>
-                  <div className="preview-field">
-                    <span className="preview-label">{t('To')}:</span>
-                    <span className="preview-value">John Smith &lt;john.smith@example.com&gt;</span>
+                  <div>
+                    <strong id="preview-to-label">{t('to', { ns: 'common' })}:</strong> 
+                    <span aria-labelledby="preview-to-label">Student Name &lt;student@example.com&gt;</span>
                   </div>
-                  <div className="preview-field">
-                    <span className="preview-label">{t('Subject')}:</span>
-                    <span className="preview-value">{previewTemplate(selectedTemplate).subject}</span>
+                  <div>
+                    <strong id="preview-subject-label">{t('subject', { ns: 'common' })}:</strong> 
+                    <span aria-labelledby="preview-subject-label">{selectedTemplate.subject}</span>
                   </div>
                 </div>
-                <div className="email-preview-body">
-                  <div 
-                    className="email-content"
-                    dangerouslySetInnerHTML={{ __html: previewTemplate(selectedTemplate).body }}
-                  ></div>
+                <div className="email-preview-body" aria-label={t('enrollment.emailTemplates.previewBody')}>
+                  {selectedTemplate.body
+                    .replace(/{{studentName}}/g, 'John Doe')
+                    .replace(/{{courseName}}/g, 'Introduction to Programming')
+                    .replace(/{{startDate}}/g, '2023-09-01')
+                    .replace(/{{instructorName}}/g, 'Dr. Jane Smith')
+                    .replace(/{{schoolName}}/g, 'Tech Academy')
+                    .split('\n').map((paragraph, i) => (
+                      <p key={i}>{paragraph}</p>
+                    ))}
                 </div>
+              </div>
+              <div className="modal-footer">
+                <button 
+                  className="btn btn-secondary" 
+                  onClick={handleTogglePreview}
+                  aria-label={t('close', { ns: 'common' })}
+                >
+                  {t('close', { ns: 'common' })}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Settings Modal */}
+      {showSettings && (
+        <div 
+          className="modal-overlay" 
+          role="dialog" 
+          aria-labelledby="settings-modal-title"
+          aria-modal="true"
+        >
+          <div className="modal-content">
+            <div className="modal-header">
+              <h3 id="settings-modal-title">{t('enrollment.emailTemplates.settings.title')}</h3>
+              <button 
+                className="close-button" 
+                onClick={handleToggleSettings}
+                aria-label={t('close', { ns: 'common' })}
+              >
+                <FaTimes aria-hidden="true" />
+              </button>
+            </div>
+            <div className="modal-body">
+              <div className="settings-form">
+                <fieldset>
+                  <legend className="sr-only">{t('enrollment.emailTemplates.settings.emailOptions')}</legend>
+                  <div className="form-check">
+                    <input
+                      type="checkbox"
+                      id="sendAutomatically"
+                      className="form-check-input"
+                      checked={emailSettings.sendAutomatically}
+                      onChange={(e) => handleSettingChange('sendAutomatically', e.target.checked)}
+                      aria-describedby="sendAutomatically-help"
+                    />
+                    <label className="form-check-label" htmlFor="sendAutomatically">
+                      {t('enrollment.emailTemplates.settings.sendAutomatically')}
+                    </label>
+                    <small id="sendAutomatically-help" className="form-text text-muted">
+                      {t('enrollment.emailTemplates.settings.sendAutomaticallyHelp')}
+                    </small>
+                  </div>
+                  <div className="form-check">
+                    <input
+                      type="checkbox"
+                      id="ccAdmins"
+                      className="form-check-input"
+                      checked={emailSettings.ccAdmins}
+                      onChange={(e) => handleSettingChange('ccAdmins', e.target.checked)}
+                      aria-describedby="ccAdmins-help"
+                    />
+                    <label className="form-check-label" htmlFor="ccAdmins">
+                      {t('enrollment.emailTemplates.settings.ccAdmins')}
+                    </label>
+                    <small id="ccAdmins-help" className="form-text text-muted">
+                      {t('enrollment.emailTemplates.settings.ccAdminsHelp')}
+                    </small>
+                  </div>
+                  <div className="form-check">
+                    <input
+                      type="checkbox"
+                      id="includeAttachments"
+                      className="form-check-input"
+                      checked={emailSettings.includeAttachments}
+                      onChange={(e) => handleSettingChange('includeAttachments', e.target.checked)}
+                      aria-describedby="includeAttachments-help"
+                    />
+                    <label className="form-check-label" htmlFor="includeAttachments">
+                      {t('enrollment.emailTemplates.settings.includeAttachments')}
+                    </label>
+                    <small id="includeAttachments-help" className="form-text text-muted">
+                      {t('enrollment.emailTemplates.settings.includeAttachmentsHelp')}
+                    </small>
+                  </div>
+                </fieldset>
+                <div className="form-group">
+                  <label htmlFor="delayHours">{t('enrollment.emailTemplates.settings.delayHours')}</label>
+                  <input
+                    type="number"
+                    id="delayHours"
+                    className="form-control"
+                    min="0"
+                    max="72"
+                    value={emailSettings.delayHours}
+                    onChange={(e) => handleSettingChange('delayHours', parseInt(e.target.value) || 0)}
+                    aria-describedby="delayHours-help"
+                  />
+                  <small id="delayHours-help" className="form-text text-muted">
+                    {t('enrollment.emailTemplates.settings.delayHoursHelp')}
+                  </small>
+                </div>
+                <div className="modal-footer">
+                  <button
+                    className="btn btn-secondary"
+                    onClick={handleToggleSettings}
+                    disabled={isSaving}
+                    aria-label={t('cancel', { ns: 'common' })}
+                  >
+                    {t('cancel', { ns: 'common' })}
+                  </button>
+                  <button
+                    className="btn btn-primary"
+                    onClick={handleUpdateSettings}
+                    disabled={isSaving}
+                    aria-label={t('save', { ns: 'common' })}
+                  >
+                    {isSaving ? (
+                      <>
+                        <FaSpinner className="spinner" aria-hidden="true" /> 
+                        <span className="sr-only">{t('saving', { ns: 'common' })}</span>
+                        {t('save', { ns: 'common' })}
+                      </>
+                    ) : (
+                      <>
+                        <FaSave aria-hidden="true" /> {t('save', { ns: 'common' })}
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Email History Modal */}
+      {showHistory && (
+        <div 
+          className="modal-overlay" 
+          role="dialog" 
+          aria-labelledby="history-modal-title"
+          aria-modal="true"
+        >
+          <div className="modal-content">
+            <div className="modal-header">
+              <h3 id="history-modal-title">{t('enrollment.emailTemplates.history.title')}</h3>
+              <button 
+                className="close-button" 
+                onClick={handleToggleHistory}
+                aria-label={t('close', { ns: 'common' })}
+              >
+                <FaTimes aria-hidden="true" />
+              </button>
+            </div>
+            <div className="modal-body">
+              {isHistoryLoading ? (
+                <div className="loading-container">
+                  <FaSpinner className="spinner" aria-hidden="true" />
+                  <p>{t('loading.emailHistory', { ns: 'common' })}</p>
+                </div>
+              ) : emailHistory.length === 0 ? (
+                <p>{t('enrollment.emailTemplates.history.noHistory')}</p>
+              ) : (
+                <div className="email-history-table" role="region" aria-label={t('enrollment.emailTemplates.history.tableDescription')}>
+                  <table className="table">
+                    <caption className="sr-only">{t('enrollment.emailTemplates.history.tableCaption')}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">{t('enrollment.emailTemplates.history.recipient')}</th>
+                        <th scope="col">{t('enrollment.emailTemplates.history.template')}</th>
+                        <th scope="col">{t('enrollment.emailTemplates.history.sentDate')}</th>
+                        <th scope="col">{t('enrollment.emailTemplates.history.status')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {emailHistory.map(item => (
+                        <tr key={item.id}>
+                          <td>{item.recipient}</td>
+                          <td>{item.templateName}</td>
+                          <td>{new Date(item.sentDate).toLocaleString()}</td>
+                          <td>
+                            {item.status === 'delivered' ? (
+                              <span className="text-success">
+                                <FaCheck aria-hidden="true" /> 
+                                <span>{t('enrollment.emailTemplates.history.delivered')}</span>
+                              </span>
+                            ) : (
+                              <span className="text-danger">
+                                <FaExclamationTriangle aria-hidden="true" /> 
+                                <span>{t('enrollment.emailTemplates.history.failed')}</span>
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <div className="history-actions mt-3">
+                    <button 
+                      className="btn btn-outline-secondary mr-2" 
+                      onClick={handleRefreshHistory}
+                      disabled={isHistoryLoading}
+                      aria-label={t('enrollment.emailTemplates.history.refresh')}
+                    >
+                      <FaSync aria-hidden="true" /> {t('refresh', { ns: 'common' })}
+                    </button>
+                    <button 
+                      className="btn btn-outline-secondary" 
+                      onClick={handleDownloadHistory}
+                      aria-label={t('enrollment.emailTemplates.history.download')}
+                    >
+                      <FaDownload aria-hidden="true" /> {t('download', { ns: 'common' })}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <div className="modal-footer mt-3">
+                <button 
+                  className="btn btn-secondary" 
+                  onClick={handleToggleHistory}
+                  aria-label={t('close', { ns: 'common' })}
+                >
+                  {t('close', { ns: 'common' })}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {showDeleteConfirmation && templateToDelete && (
+        <div 
+          className="modal-overlay" 
+          role="alertdialog"
+          aria-labelledby="delete-modal-title"
+          aria-describedby="delete-modal-description"
+          aria-modal="true"
+        >
+          <div className="modal-content delete-confirmation-modal">
+            <div className="modal-header">
+              <h3 id="delete-modal-title">{t('enrollment.emailTemplates.deleteConfirmation.title')}</h3>
+            </div>
+            <div className="modal-body">
+              <p id="delete-modal-description">
+                {t('enrollment.emailTemplates.deleteConfirmation.message', { name: templateToDelete.name })}
+              </p>
+              <div className="alert alert-warning" role="alert">
+                <FaExclamationTriangle aria-hidden="true" /> 
+                {t('enrollment.emailTemplates.deleteConfirmation.warning')}
               </div>
             </div>
             <div className="modal-footer">
               <button 
                 className="btn btn-secondary" 
-                onClick={closePreview}
+                onClick={handleCancelDelete}
+                aria-label={t('cancel', { ns: 'common' })}
               >
-                {t('Close')}
+                {t('cancel', { ns: 'common' })}
+              </button>
+              <button 
+                className="btn btn-danger" 
+                onClick={handleConfirmDelete}
+                disabled={isDeleting}
+                aria-label={t('delete', { ns: 'common' })}
+              >
+                {isDeleting ? (
+                  <>
+                    <FaSpinner className="spinner" aria-hidden="true" /> 
+                    <span className="sr-only">{t('deleting', { ns: 'common' })}</span>
+                    {t('delete', { ns: 'common' })}
+                  </>
+                ) : (
+                  <>
+                    <FaTrash aria-hidden="true" /> {t('delete', { ns: 'common' })}
+                  </>
+                )}
               </button>
             </div>
           </div>

@@ -16,9 +16,11 @@ import {
   FaUnlock
 } from 'react-icons/fa';
 import './SecurityManagement.css';
+ 
+
 
 const SecurityManagement = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('permissions');
   const [loading, setLoading] = useState(true);
   
@@ -86,93 +88,8 @@ const SecurityManagement = () => {
         toast.error(t('admin.security.fetchError', { error: error.message }));
         setLoading(false);
         
-        // Fallback to mock data if API calls fail
-        const mockPermissions = [
-          { id: 1, name: 'view_courses', description: 'View all courses', category: 'courses' },
-          { id: 2, name: 'edit_courses', description: 'Edit course details', category: 'courses' },
-          { id: 3, name: 'delete_courses', description: 'Delete courses', category: 'courses' },
-          { id: 4, name: 'create_courses', description: 'Create new courses', category: 'courses' },
-          { id: 5, name: 'view_users', description: 'View all users', category: 'users' },
-          { id: 6, name: 'edit_users', description: 'Edit user details', category: 'users' },
-          { id: 7, name: 'delete_users', description: 'Delete users', category: 'users' },
-          { id: 8, name: 'create_users', description: 'Create new users', category: 'users' },
-          { id: 9, name: 'view_payments', description: 'View payment information', category: 'payments' },
-          { id: 10, name: 'process_refunds', description: 'Process refund requests', category: 'payments' },
-          { id: 11, name: 'view_analytics', description: 'View platform analytics', category: 'analytics' },
-          { id: 12, name: 'export_data', description: 'Export platform data', category: 'analytics' },
-          { id: 13, name: 'manage_settings', description: 'Manage platform settings', category: 'settings' },
-          { id: 14, name: 'manage_integrations', description: 'Manage third-party integrations', category: 'integrations' },
-          { id: 15, name: 'view_logs', description: 'View system logs', category: 'system' }
-        ];
-        
-        const mockRoles = [
-          { 
-            id: 1, 
-            name: 'Administrator', 
-            description: 'Full access to all system features',
-            permissions: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
-            userCount: 5
-          },
-          { 
-            id: 2, 
-            name: 'Instructor', 
-            description: 'Manage courses and related content',
-            permissions: [1, 2, 4, 5],
-            userCount: 28
-          },
-          { 
-            id: 3, 
-            name: 'Student', 
-            description: 'Access learning materials',
-            permissions: [1],
-            userCount: 1240
-          },
-          { 
-            id: 4, 
-            name: 'Support Staff', 
-            description: 'Handle customer support tasks',
-            permissions: [1, 5, 9, 11],
-            userCount: 12
-          },
-          { 
-            id: 5, 
-            name: 'Content Moderator', 
-            description: 'Review and moderate content',
-            permissions: [1, 2, 5, 15],
-            userCount: 8
-          }
-        ];
-        
-        const mockLogs = [
-          { id: 1, type: 'login', user: 'admin@example.com', ip: '192.168.1.1', timestamp: '2025-05-22T10:30:00Z', details: 'Successful login', severity: 'info' },
-          { id: 2, type: 'permission_change', user: 'admin@example.com', ip: '192.168.1.1', timestamp: '2025-05-22T11:15:00Z', details: 'Changed permissions for role: Instructor', severity: 'warning' },
-          { id: 3, type: 'failed_login', user: 'user@example.com', ip: '192.168.1.2', timestamp: '2025-05-22T12:45:00Z', details: 'Failed login attempt (3rd attempt)', severity: 'warning' },
-          { id: 4, type: 'account_locked', user: 'user@example.com', ip: '192.168.1.2', timestamp: '2025-05-22T12:46:00Z', details: 'Account locked due to multiple failed login attempts', severity: 'alert' },
-          { id: 5, type: 'role_created', user: 'admin@example.com', ip: '192.168.1.1', timestamp: '2025-05-21T09:30:00Z', details: 'Created new role: Content Moderator', severity: 'info' },
-          { id: 6, type: 'user_created', user: 'admin@example.com', ip: '192.168.1.1', timestamp: '2025-05-21T14:20:00Z', details: 'Created new user: moderator@example.com', severity: 'info' },
-          { id: 7, type: 'settings_changed', user: 'admin@example.com', ip: '192.168.1.1', timestamp: '2025-05-20T16:45:00Z', details: 'Changed 2FA settings', severity: 'warning' },
-          { id: 8, type: 'api_key_created', user: 'admin@example.com', ip: '192.168.1.1', timestamp: '2025-05-20T11:10:00Z', details: 'Generated new API key', severity: 'warning' },
-          { id: 9, type: 'suspicious_activity', user: 'instructor@example.com', ip: '203.0.113.1', timestamp: '2025-05-19T22:30:00Z', details: 'Login from unusual location', severity: 'alert' },
-          { id: 10, type: 'password_reset', user: 'student@example.com', ip: '192.168.1.5', timestamp: '2025-05-19T08:15:00Z', details: 'Password reset requested', severity: 'info' }
-        ];
-        
-        const mockTwoFactorSettings = {
-          enforceForAdmins: true,
-          enforceForInstructors: false,
-          enforceForStudents: false,
-          allowedMethods: ['app', 'sms', 'email'],
-          graceLoginCount: 3,
-          rememberDeviceDays: 30
-        };
-        
-        const mockSessions = [
-          { id: 1, user: 'admin@example.com', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', ip: '192.168.1.1', location: 'New York, USA', startTime: '2025-05-22T10:30:00Z', lastActivity: '2025-05-22T14:45:00Z', device: 'Desktop - Windows', status: 'active' },
-          { id: 2, user: 'admin@example.com', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_6 like Mac OS X)', ip: '192.168.1.10', location: 'New York, USA', startTime: '2025-05-22T09:15:00Z', lastActivity: '2025-05-22T09:30:00Z', device: 'Mobile - iOS', status: 'inactive' },
-          { id: 3, user: 'instructor@example.com', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', ip: '192.168.2.1', location: 'Boston, USA', startTime: '2025-05-22T11:00:00Z', lastActivity: '2025-05-22T14:30:00Z', device: 'Desktop - macOS', status: 'active' },
-          { id: 4, user: 'support@example.com', userAgent: 'Mozilla/5.0 (X11; Linux x86_64)', ip: '192.168.3.1', location: 'Chicago, USA', startTime: '2025-05-22T08:45:00Z', lastActivity: '2025-05-22T14:40:00Z', device: 'Desktop - Linux', status: 'active' },
-          { id: 5, user: 'student@example.com', userAgent: 'Mozilla/5.0 (Linux; Android 11; SM-G998B)', ip: '192.168.4.1', location: 'Los Angeles, USA', startTime: '2025-05-22T12:30:00Z', lastActivity: '2025-05-22T13:15:00Z', device: 'Mobile - Android', status: 'active' },
-          { id: 6, user: 'student@example.com', userAgent: 'Mozilla/5.0 (iPad; CPU OS 14_6 like Mac OS X)', ip: '192.168.4.2', location: 'Los Angeles, USA', startTime: '2025-05-21T18:20:00Z', lastActivity: '2025-05-21T19:45:00Z', device: 'Tablet - iPadOS', status: 'expired' },
-          { id: 7, user: 'instructor@example.com', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', ip: '203.0.113.1', location: 'Tokyo, Japan', startTime: '2025-05-19T22:30:00Z', lastActivity: '2025-05-19T23:00:00Z', device: 'Desktop - Windows', status: 'suspicious' }
+        // Faconst mockPermissions = mockData.SecurityManagement_mockPermissions; system logs', categconst mockRoles = mockData.SecurityManagement_mockRoles;          userCount:const mockLogs = mockData.SecurityManagement_mockLogs;eset requested', sevconst mockTwoFactorSettings = mockData.SecurityManagement_mockTwoFactorSettings;,
+          remembeconst mockSessions = mockData.SecurityManagement_mockSessions; - Windows', status: 'suspicious' }
         ];
         
         setPermissions(mockPermissions);
@@ -877,3 +794,4 @@ const SecurityManagement = () => {
 };
 
 export default SecurityManagement;
+

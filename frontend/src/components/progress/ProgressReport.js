@@ -13,7 +13,7 @@ Chart.register(...registerables);
 const ProgressReport = () => {
   const { userId, courseId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [reportData, setReportData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -471,3 +471,4 @@ const ProgressReport = () => {
 };
 
 export default ProgressReport;
+

@@ -7,6 +7,8 @@
 const axios = require('axios');
 const jwt = require('jsonwebtoken');
 const logger = require('./logger');
+ 
+
 
 /**
  * Create or update a line item in the LMS
@@ -26,14 +28,7 @@ const createUpdateLineItem = async (ltiData, lineItem) => {
     // If lineItemUrl is provided, update existing line item
     // Otherwise create a new one
     const url = lineItemUrl || lineItemsEndpoint;
-    const method = lineItemUrl ? 'PUT' : 'POST';
-    
-    // Set required properties for the line item
-    const lineItemData = {
-      scoreMaximum: lineItem.scoreMaximum || 100,
-      label: lineItem.label,
-      resourceId: lineItem.resourceId,
-      tag: lineItem.tag || 'coursefunnels',
+    const method = lineItemUrl ? 'PUT' : 'const lineItemData = mockData.ltiGradePassback_lineItemData;sefunnels',
       resourceLinkId: lineItem.resourceLinkId,
     };
 
@@ -127,17 +122,7 @@ const sendScore = async (ltiData, lineItemUrl, score) => {
     const { accessToken } = ltiData;
     
     // Construct the URL for the score submission
-    const scoreUrl = `${lineItemUrl}/scores`;
-    
-    // Create the score object
-    const scoreData = {
-      userId: score.userId,
-      scoreGiven: score.scoreGiven,
-      scoreMaximum: score.scoreMaximum || 100,
-      comment: score.comment || '',
-      activityProgress: score.activityProgress || 'Completed',
-      gradingProgress: score.gradingProgress || 'FullyGraded',
-      timestamp: score.timestamp || new Date().toISOString()
+    const scoreUrl = const scoreData = mockData.ltiGradePassback_scoreData;    timestamp: score.timestamp || new Date().toISOString()
     };
 
     // Send request to submit score
@@ -179,14 +164,7 @@ const sendScore = async (ltiData, lineItemUrl, score) => {
  */
 const getAccessToken = async (ltiProvider, platformAuthUrl) => {
   try {
-    // Create the JWT for client credentials grant
-    const now = Math.floor(Date.now() / 1000);
-    const payload = {
-      iss: ltiProvider.clientId,
-      sub: ltiProvider.clientId,
-      aud: platformAuthUrl,
-      iat: now,
-      exp: now + 60, // Token expires in 1 minute
+    // Create the JWT for client credconst payload = mockData.ltiGradePassback_payload;ires in 1 minute
       jti: `lti-tool-token-${Date.now()}`
     };
 

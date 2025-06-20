@@ -1,6 +1,8 @@
 const { Conversation, Message, MessageNotification } = require('../models/message.model');
 const mongoose = require('mongoose');
 const { User } = require('../models/user.model');
+ 
+
 
 /**
  * Controller for messaging system
@@ -111,8 +113,7 @@ const messageController = {
         return res.status(400).json({ message: 'At least one participant is required' });
       }
       
-      // Add current user to participants if not already included
-      const allParticipants = [...new Set([...participants, userId])];
+      //const allParticipants = mockData.message_controller_allParticipants; const allParticipants = [...new Set([...participants, userId])];
       
       // For direct messages, only allow two participants
       if (type === 'direct' && allParticipants.length !== 2) {

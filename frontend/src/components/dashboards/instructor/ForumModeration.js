@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './ForumModeration.css';
+ 
+
 
 const ForumModeration = ({ instructorId }) => {
   const [discussions, setDiscussions] = useState([]);
@@ -11,7 +13,7 @@ const ForumModeration = ({ instructorId }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredDiscussions, setFilteredDiscussions] = useState([]);
   
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
@@ -26,209 +28,7 @@ const ForumModeration = ({ instructorId }) => {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock data
-      const mockDiscussions = [
-        {
-          id: 'disc-1',
-          title: 'Understanding React Context API',
-          content: 'I\'m having trouble understanding when to use the Context API versus Redux. Can someone explain the key differences and use cases?',
-          course: 'React Fundamentals',
-          author: {
-            id: 'student-1',
-            name: 'Alex Johnson',
-            avatar: 'https://i.pravatar.cc/150?img=1'
-          },
-          createdAt: '2025-05-20T14:30:00',
-          updatedAt: '2025-05-22T09:15:00',
-          status: 'active',
-          flagged: false,
-          pinned: true,
-          views: 56,
-          replies: [
-            {
-              id: 'reply-1-1',
-              content: 'The Context API is great for passing data through the component tree without having to pass props down manually at every level. It\'s ideal for global themes, user authentication, or any data that many components need.\n\nRedux, on the other hand, is more powerful for complex state management with actions, reducers, and middleware. It\'s better suited for applications with complex state interactions or when you need time-travel debugging.',
-              author: {
-                id: 'student-2',
-                name: 'Sarah Williams',
-                avatar: 'https://i.pravatar.cc/150?img=5'
-              },
-              createdAt: '2025-05-20T15:45:00',
-              flagged: false
-            },
-            {
-              id: 'reply-1-2',
-              content: 'To add to Sarah\'s explanation, Context API is built into React, so there\'s no need for additional dependencies. It\'s simpler to set up but doesn\'t have the developer tools and middleware ecosystem that Redux offers.\n\nI typically use Context for simpler applications and Redux when I need more robust state management or when the app might grow significantly in complexity.',
-              author: {
-                id: 'instructor-1',
-                name: 'Professor Davis',
-                avatar: 'https://i.pravatar.cc/150?img=12',
-                isInstructor: true
-              },
-              createdAt: '2025-05-21T10:30:00',
-              flagged: false
-            },
-            {
-              id: 'reply-1-3',
-              content: 'Thanks for the explanations! That helps a lot. So it sounds like Context is good for simpler global state needs, while Redux is better for more complex state management scenarios.',
-              author: {
-                id: 'student-1',
-                name: 'Alex Johnson',
-                avatar: 'https://i.pravatar.cc/150?img=1'
-              },
-              createdAt: '2025-05-21T11:15:00',
-              flagged: false
-            }
-          ]
-        },
-        {
-          id: 'disc-2',
-          title: 'Best practices for handling API errors',
-          content: 'What are some best practices for handling API errors in a React application? I\'m currently just using try/catch blocks, but I feel like there might be more elegant solutions.',
-          course: 'Advanced JavaScript',
-          author: {
-            id: 'student-3',
-            name: 'Michael Chen',
-            avatar: 'https://i.pravatar.cc/150?img=3'
-          },
-          createdAt: '2025-05-21T16:00:00',
-          updatedAt: '2025-05-22T08:30:00',
-          status: 'active',
-          flagged: false,
-          pinned: false,
-          views: 32,
-          replies: [
-            {
-              id: 'reply-2-1',
-              content: 'One approach I find useful is to create a custom hook for API calls that handles errors consistently. Something like:\n\n```jsx\nconst useApi = (apiFunc) => {\n  const [data, setData] = useState(null);\n  const [error, setError] = useState(null);\n  const [loading, setLoading] = useState(false);
-const fetchData = useCallback(async () => { {
-    try {
-      setLoading(true);
-      
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock data
-      const mockDiscussions = [
-        {
-          id: 'disc-1',
-          title: 'Understanding React Context API',
-          content: 'I\'m having trouble understanding when to use the Context API versus Redux. Can someone explain the key differences and use cases?',
-          course: 'React Fundamentals',
-          author: {
-            id: 'student-1',
-            name: 'Alex Johnson',
-            avatar: 'https://i.pravatar.cc/150?img=1'
-          },
-          createdAt: '2025-05-20T14:30:00',
-          updatedAt: '2025-05-22T09:15:00',
-          status: 'active',
-          flagged: false,
-          pinned: true,
-          views: 56,
-          replies: [
-            {
-              id: 'reply-1-1',
-              content: 'The Context API is great for passing data through the component tree without having to pass props down manually at every level. It\'s ideal for global themes, user authentication, or any data that many components need.\n\nRedux, on the other hand, is more powerful for complex state management with actions, reducers, and middleware. It\'s better suited for applications with complex state interactions or when you need time-travel debugging.',
-              author: {
-                id: 'student-2',
-                name: 'Sarah Williams',
-                avatar: 'https://i.pravatar.cc/150?img=5'
-              },
-              createdAt: '2025-05-20T15:45:00',
-              flagged: false
-            },
-            {
-              id: 'reply-1-2',
-              content: 'To add to Sarah\'s explanation, Context API is built into React, so there\'s no need for additional dependencies. It\'s simpler to set up but doesn\'t have the developer tools and middleware ecosystem that Redux offers.\n\nI typically use Context for simpler applications and Redux when I need more robust state management or when the app might grow significantly in complexity.',
-              author: {
-                id: 'instructor-1',
-                name: 'Professor Davis',
-                avatar: 'https://i.pravatar.cc/150?img=12',
-                isInstructor: true
-              },
-              createdAt: '2025-05-21T10:30:00',
-              flagged: false
-            },
-            {
-              id: 'reply-1-3',
-              content: 'Thanks for the explanations! That helps a lot. So it sounds like Context is good for simpler global state needs, while Redux is better for more complex state management scenarios.',
-              author: {
-                id: 'student-1',
-                name: 'Alex Johnson',
-                avatar: 'https://i.pravatar.cc/150?img=1'
-              },
-              createdAt: '2025-05-21T11:15:00',
-              flagged: false
-            }
-          ]
-        },
-        {
-          id: 'disc-2',
-          title: 'Best practices for handling API errors',
-          content: 'What are some best practices for handling API errors in a React application? I\'m currently just using try/catch blocks, but I feel like there might be more elegant solutions.',
-          course: 'Advanced JavaScript',
-          author: {
-            id: 'student-3',
-            name: 'Michael Chen',
-            avatar: 'https://i.pravatar.cc/150?img=3'
-          },
-          createdAt: '2025-05-21T16:00:00',
-          updatedAt: '2025-05-22T08:30:00',
-          status: 'active',
-          flagged: false,
-          pinned: false,
-          views: 32,
-          replies: [
-            {
-              id: 'reply-2-1',
-              content: 'One approach I find useful is to create a custom hook for API calls that handles errors consistently. Something like:\n\n```jsx\nconst useApi = (apiFunc) => {\n  const [data, setData] = useState(null);\n  const [error, setError] = useState(null);\n  const [loading, setLoading] = useState(false);\n\n  const execute = async (...args) => {\n    try {\n      setLoading(true);\n      setError(null);\n      const result = await apiFunc(...args);\n      setData(result);\n      return result;\n    } catch (err) {\n      setError(err);\n      // You could also log to a service like Sentry here\n    } finally {\n      setLoading(false);\n    }\n  }, []);\n\n  const execute = async (...args) => {\n    try {\n      setLoading(true);\n      setError(null);\n      const result = await apiFunc(...args);\n      setData(result);\n      return result;\n    } catch (err) {\n      setError(err);\n      // You could also log to a service like Sentry here\n    } finally {\n      setLoading(false);\n    }\n  };\n\n  return { data, error, loading, execute };\n};\n```\n\nThis way, you have consistent error handling across your app.',
-              author: {
-                id: 'student-4',
-                name: 'Emily Rodriguez',
-                avatar: 'https://i.pravatar.cc/150?img=9'
-              },
-              createdAt: '2025-05-21T17:20:00',
-              flagged: false
-            }
-          ]
-        },
-        {
-          id: 'disc-3',
-          title: 'Microservices architecture question',
-          content: 'I\'m designing a system with microservices and I\'m wondering about the best way to handle inter-service communication. Should I use REST, gRPC, or message queues? What are the trade-offs?',
-          course: 'Node.js Microservices',
-          author: {
-            id: 'student-5',
-            name: 'David Kim',
-            avatar: 'https://i.pravatar.cc/150?img=7'
-          },
-          createdAt: '2025-05-22T09:00:00',
-          updatedAt: '2025-05-22T09:00:00',
-          status: 'active',
-          flagged: false,
-          pinned: false,
-          views: 18,
-          replies: []
-        },
-        {
-          id: 'disc-4',
-          title: 'Inappropriate content - please remove',
-          content: 'Check out this amazing deal on discount software! [link removed]',
-          course: 'Full Stack Development',
-          author: {
-            id: 'student-6',
-            name: 'Anonymous User',
-            avatar: 'https://i.pravatar.cc/150?img=11'
-          },
-          createdAt: '2025-05-22T07:45:00',
-          updatedAt: '2025-05-22T07:45:00',
-          status: 'flagged',
-          flagged: true,
-          pinned: false,
-          views: 5,
+      await new Promise(resolve => setTimeout(resoconst mockDiscussions = mockData.ForumModeration_mockDiscussions; 5,
           replies: []
         }
       ];
@@ -240,9 +40,7 @@ const fetchData = useCallback(async () => { {
       console.error('Error fetching forum data:', error);
       setLoading(false);
     }
-  };
-  
-  const filterDiscussions = () => {
+  };const filtered = mockData.ForumModeration_filtered;= () => {
     let filtered = [...discussions];
     
     // Apply status filter
@@ -284,22 +82,7 @@ const fetchData = useCallback(async () => { {
   const handleSubmitReply = (e) => {
     e.preventDefault();
     
-    if (!reply.trim() || !selectedDiscussion) return;
-    
-    const newReply = {
-      id: `reply-${selectedDiscussion.id}-${Date.now()}`,
-      content: reply.trim(),
-      author: {
-        id: 'instructor-1',
-        name: 'Professor Davis',
-        avatar: 'https://i.pravatar.cc/150?img=12',
-        isInstructor: true
-      },
-      createdAt: new Date().toISOString(),
-      flagged: false
-    };
-    
-    const updatedReplies = [...selectedDiscussion.replies, newReply];
+    if (!reply.triconst newReply = mockData.ForumModeration_newReply;().toISOStriconst updatedReplies = mockData.ForumModeration_updatedReplies;es = [...selectedDiscussion.replies, newReply];
     
     const updatedDiscussion = {
       ...selectedDiscussion,
@@ -737,3 +520,4 @@ const fetchData = useCallback(async () => { {
 };
 
 export default ForumModeration;
+

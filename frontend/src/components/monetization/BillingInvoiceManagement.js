@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaDownload, FaSearch, FaFilter, FaEnvelope, FaFileInvoiceDollar, FaCreditCard, FaExclamationTriangle, FaCheck, FaEye, FaReceipt } from 'react-icons/fa';
 import './BillingInvoiceManagement.css';
+ 
+
 
 const BillingInvoiceManagement = () => {
   const [invoices, setInvoices] = useState([]);
@@ -15,119 +17,8 @@ const BillingInvoiceManagement = () => {
   
   // Fetch invoices, customers, and billing stats
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockInvoices = [
-      {
-        id: 'INV-2025-0001',
-        customerId: 1,
-        amount: 149.99,
-        status: 'paid',
-        paymentMethod: 'credit_card',
-        issueDate: '2025-05-01',
-        dueDate: '2025-05-15',
-        paidDate: '2025-05-03',
-        items: [
-          { id: 1, name: 'Advanced Web Development Course', quantity: 1, unitPrice: 149.99, total: 149.99 }
-        ],
-        notes: '',
-        sentToCustomer: true
-      },
-      {
-        id: 'INV-2025-0002',
-        customerId: 2,
-        amount: 229.98,
-        status: 'paid',
-        paymentMethod: 'paypal',
-        issueDate: '2025-05-02',
-        dueDate: '2025-05-16',
-        paidDate: '2025-05-02',
-        items: [
-          { id: 1, name: 'Advanced Web Development Course', quantity: 1, unitPrice: 149.99, total: 149.99 },
-          { id: 2, name: 'Web Development Toolkit', quantity: 1, unitPrice: 79.99, total: 79.99 }
-        ],
-        notes: '',
-        sentToCustomer: true
-      },
-      {
-        id: 'INV-2025-0003',
-        customerId: 3,
-        amount: 99.99,
-        status: 'pending',
-        paymentMethod: null,
-        issueDate: '2025-05-05',
-        dueDate: '2025-05-19',
-        paidDate: null,
-        items: [
-          { id: 3, name: 'UI/UX Design Principles', quantity: 1, unitPrice: 99.99, total: 99.99 }
-        ],
-        notes: '',
-        sentToCustomer: true
-      },
-      {
-        id: 'INV-2025-0004',
-        customerId: 4,
-        amount: 349.97,
-        status: 'overdue',
-        paymentMethod: null,
-        issueDate: '2025-04-15',
-        dueDate: '2025-04-29',
-        paidDate: null,
-        items: [
-          { id: 1, name: 'Advanced Web Development Course', quantity: 1, unitPrice: 149.99, total: 149.99 },
-          { id: 4, name: 'Data Science Fundamentals', quantity: 1, unitPrice: 199.98, total: 199.98 }
-        ],
-        notes: 'Second reminder sent on 2025-05-10',
-        sentToCustomer: true
-      },
-      {
-        id: 'INV-2025-0005',
-        customerId: 5,
-        amount: 89.99,
-        status: 'draft',
-        paymentMethod: null,
-        issueDate: '2025-05-10',
-        dueDate: '2025-05-24',
-        paidDate: null,
-        items: [
-          { id: 5, name: 'Mobile App Development', quantity: 1, unitPrice: 89.99, total: 89.99 }
-        ],
-        notes: '',
-        sentToCustomer: false
-      }
-    ];
-    
-    const mockCustomers = [
-      { id: 1, name: 'John Smith', email: 'john.smith@example.com', company: 'Acme Inc.', phone: '555-123-4567' },
-      { id: 2, name: 'Sarah Johnson', email: 'sarah.j@example.com', company: '', phone: '555-234-5678' },
-      { id: 3, name: 'Michael Brown', email: 'michael.b@example.com', company: 'Tech Solutions', phone: '555-345-6789' },
-      { id: 4, name: 'Emily Davis', email: 'emily.d@example.com', company: '', phone: '555-456-7890' },
-      { id: 5, name: 'Robert Wilson', email: 'robert.w@example.com', company: 'Wilson Enterprises', phone: '555-567-8901' }
-    ];
-    
-    const mockBillingStats = {
-      totalInvoiced: 919.92,
-      totalPaid: 379.97,
-      totalOverdue: 349.97,
-      totalPending: 99.99,
-      averageDaysToPayment: 1.5,
-      paymentMethods: {
-        creditCard: 149.99,
-        paypal: 229.98,
-        bankTransfer: 0,
-        other: 0
-      },
-      invoicesByStatus: {
-        paid: 2,
-        pending: 1,
-        overdue: 1,
-        draft: 1
-      },
-      recentActivity: [
-        { date: '2025-05-05', action: 'Invoice created', id: 'INV-2025-0003', amount: 99.99 },
-        { date: '2025-05-03', action: 'Payment received', id: 'INV-2025-0001', amount: 149.99 },
-        { date: '2025-05-02', action: 'Payment received', id: 'INV-2025-0002', amount: 229.98 },
-        { date: '2025-05-02', action: 'Invoice created', id: 'INV-2025-0002', amount: 229.98 },
-        { date: '2025-05-01', action: 'Invoice created', id: 'INV-2025-0001', amount: 149.99 }
+    // Mocconst mockInvoices = mockData.BillingInvoiceManagement_mockInvoices;
+        senconst mockCustomers = mockData.BillingInvoiceManagement_mockCustomers;n Enterpriseconst mockBillingStats = mockData.BillingInvoiceManagement_mockBillingStats;V-2025-0001', amount: 149.99 }
       ]
     };
     
@@ -137,8 +28,7 @@ const BillingInvoiceManagement = () => {
     setBillingStats(mockBillingStats);
   }, []);
   
-  // Filter invoices based on search term and status
-  useEffect(() => {
+  // Filter invoices based on seconst filtered = mockData.BillingInvoiceManagement_filtered;fect(() => {
     let filtered = [...invoices];
     
     if (searchTerm) {

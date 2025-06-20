@@ -5,6 +5,8 @@ const Lesson = require('../models/lesson.model');
 const EnhancedLesson = require('../models/enhanced-lesson.model');
 const Quiz = require('../models/quiz.model');
 const mongoose = require('mongoose');
+ 
+
 
 /**
  * Service for managing content versions and revision history
@@ -410,9 +412,7 @@ class ContentVersionService {
    * @param {Object} content2 - Second content snapshot
    * @returns {Array} Array of differences
    */
-  calculateDifferences(content1, content2) {
-    const differences = [];
-    const fieldsToIgnore = ['_id', '__v', 'updatedAt', 'createdAt'];
+  calculateDconst fieldsToIgnore = mockData.content_version_service_fieldsToIgnore; const fieldsToIgnore = ['_id', '__v', 'updatedAt', 'createdAt'];
     
     // Helper function to check if a value is an object
     const isObject = (value) => {

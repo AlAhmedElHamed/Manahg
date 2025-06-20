@@ -31,6 +31,7 @@ const CoursePreview = () => {
       setError('Failed to load course preview');
     }
   }, [courseId, token]);
+  
   useEffect(() => {
     fetchCoursePreview();
   }, [courseId, token, fetchCoursePreview]);
@@ -41,22 +42,25 @@ const CoursePreview = () => {
   };
 
   // Handle comment submission
-  const handleCommentSubmit = (e) => {
+  const handleCommentSubmit = async (e) => {
     e.preventDefault();
     
     if (!commentText.trim()) return;
     
-    // In a real implementation, this would send the comment to the server
-    // For this demo, we'll just add it to the local state
-    const newComment = {
-      id: Date.now(),
-      text: commentText,
-      author: 'Preview User',
-      date: new Date().toISOString()
-    };
-    
-    setComments([newComment, ...comments]);
-    setCommentText('');
+    try {
+      // Send the comment to the server
+      const response = await axios.post(`/api/courses/${courseId}/comments`, {
+        content: commentText,
+        token: token
+      });
+      
+      // Add the new comment to the list
+      setComments([response.data, ...comments]);
+      setCommentText('');
+    } catch (err) {
+      setError('Failed to submit comment');
+      console.error('Error submitting comment:', err);
+    }
   };
 
   if (loading) {
@@ -203,29 +207,30 @@ const CoursePreview = () => {
             
             <form className="comment-form" onSubmit={handleCommentSubmit}>
               <textarea
-                placeholder="Leave your feedback about this course..."
+                placeholder="Write a comment..."
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
-                required
+                rows={3}
               ></textarea>
-              <button type="submit" className="btn btn-primary">Submit Comment</button>
+              <button type="submit" className="btn btn-primary">Post Comment</button>
             </form>
             
             <div className="comments-list">
               {comments.length > 0 ? (
-                comments.map((comment) => (
-                  <div className="comment-item" key={comment.id}>
-                    <div className="comment-header">
-                      <span className="comment-author">{comment.author}</span>
-                      <span className="comment-date">
-                        {new Date(comment.date).toLocaleDateString()}
-                      </span>
+                comments.map((comment, index) => (
+                  <div className="comment" key={index}>
+                    <div className="comment-author">
+                      <img src={comment.author.avatar} alt={comment.author.name} />
+                      <div>
+                        <span className="author-name">{comment.author.name}</span>
+                        <span className="comment-date">{new Date(comment.date).toLocaleDateString()}</span>
+                      </div>
                     </div>
-                    <p className="comment-text">{comment.text}</p>
+                    <div className="comment-content">{comment.content}</div>
                   </div>
                 ))
               ) : (
-                <p className="no-comments">No comments yet. Be the first to leave feedback!</p>
+                <p className="no-comments">No comments yet. Be the first to comment!</p>
               )}
             </div>
           </div>
@@ -233,8 +238,8 @@ const CoursePreview = () => {
       </div>
       
       <div className="preview-footer">
-        <p>This is a preview version of the course.</p>
-        <Link to="/" className="btn btn-outline">Back to Home</Link>
+        <p>This is a preview of the course. Some features may be limited.</p>
+        <button className="btn btn-secondary">Back to Course Catalog</button>
       </div>
     </div>
   );

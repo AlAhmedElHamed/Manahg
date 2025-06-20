@@ -9,6 +9,8 @@ const fs = require('fs');
 const path = require('path');
 const csv = require('csv-parser');
 const { v4: uuidv4 } = require('uuid');
+ 
+
 
 /**
  * Batch Certificate Controller
@@ -111,18 +113,7 @@ exports.generateBatchCertificates = async (req, res) => {
             
             // Save PDF path to certificate
             certificate.pdfPath = `/certificates/${certificateId}.pdf`;
-            await certificate.save();
-            
-            // Send email notification
-            const emailData = {
-              to: user.email,
-              subject: 'Your Certificate is Ready',
-              template: 'certificate',
-              context: {
-                name: user.name,
-                courseName: course.title,
-                certificateId,
-                certificateUrl: `${process.env.FRONTEND_URL}/certificates/${certificateId}`
+            await certificate.save();const emailData = mockData.batchCertificate_controller_emailData;RL}/certificates/${certificateId}`
               }
             };
             

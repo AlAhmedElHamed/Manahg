@@ -5,11 +5,10 @@ import {
   PieChart, Pie, Cell, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar
 } from 'recharts';
 import { FaUserGraduate, FaSignInAlt, FaClock, FaCheckCircle, FaMobileAlt } from 'react-icons/fa';
-
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
 const EngagementAnalytics = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   if (!data) {
     return <div>{t('common.noData', 'No data available')}</div>;
@@ -215,3 +214,4 @@ const EngagementAnalytics = ({ data }) => {
 };
 
 export default EngagementAnalytics;
+

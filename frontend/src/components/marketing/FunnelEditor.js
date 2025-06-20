@@ -3,6 +3,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './FunnelEditor.css';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+ 
+
 
 const FunnelEditor = () => {
   const { funnelId } = useParams();
@@ -36,53 +38,23 @@ const FunnelEditor = () => {
   const fetchFunnel = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`/api/conversion-tracking/funnels/${funnelId}`);
-      
-      // Sort steps by order
-      const sortedSteps = [...response.data.funnel.steps].sort((a, b) => a.order - b.order);
-      
-      setFormData({
-        name: response.data.funnel.name,
-        description: response.data.funnel.description || '',
-        steps: sortedSteps,
-        isActive: response.data.funnel.isActive
-      });
-      
       setError('');
-    } catch (err) {
-      console.error('Error fetching funnel:', err);
+      const response = await axios.get(`/api/conversion-tracking/funnels/${funnelId}`);
+      const funnelData = response.data;
       
-      if (err.response && err.response.status === 404) {
-        setError('Funnel not found.');
-      } else {
-        setError('Failed to load funnel details. Please try again.');
-      }
+      // Update form data with fetched funnel data
+      setFormData({
+        name: funnelData.name,
+        description: funnelData.description,
+        steps: funnelData.steps.sort((a, b) => a.order - b.order),
+        isActive: funnelData.isActive
+      });
+    } catch (error) {
+      console.error('Error fetching funnel:', error);
+      setError('Failed to load funnel. Please try again.');
     } finally {
       setLoading(false);
     }
-  };
-  
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(prevData => ({
-      ...prevData,
-      [name]: value
-    }));
-  };
-  
-  const handleStepChange = (index, field, value) => {
-    setFormData(prevData => {
-      const updatedSteps = [...prevData.steps];
-      updatedSteps[index] = {
-        ...updatedSteps[index],
-        [field]: value
-      };
-      
-      return {
-        ...prevData,
-        steps: updatedSteps
-      };
-    });
   };
   
   const addStep = () => {

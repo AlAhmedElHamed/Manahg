@@ -10,15 +10,16 @@ import { useTranslation } from 'react-i18next';
  * - Role-specific controls
  */
 const StudentHeader = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['student', 'common']);
   
   return (
     <HeaderBase
       role="student"
-      title={t('student.dashboard')}
+      title={t('student:student.dashboard')}
       showBackButton={false}
     />
   );
 };
 
 export default StudentHeader;
+

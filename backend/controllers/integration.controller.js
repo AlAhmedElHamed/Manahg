@@ -1,6 +1,8 @@
 const { Integration, IntegrationEvent } = require('../models/integration.model');
 const mongoose = require('mongoose');
 const crypto = require('crypto');
+ 
+
 
 /**
  * Controller for managing integrations
@@ -501,46 +503,7 @@ const integrationController = {
    */
   async getProviders(req, res) {
     try {
-      // In a real implementation, this might come from a database
-      // For now, return a static list
-      
-      const providers = {
-        email_marketing: [
-          { id: 'mailchimp', name: 'Mailchimp', logo: 'mailchimp.png', features: ['contacts', 'campaigns', 'automation'] },
-          { id: 'convertkit', name: 'ConvertKit', logo: 'convertkit.png', features: ['subscribers', 'sequences', 'broadcasts'] },
-          { id: 'activecampaign', name: 'ActiveCampaign', logo: 'activecampaign.png', features: ['contacts', 'campaigns', 'automation'] },
-          { id: 'aweber', name: 'AWeber', logo: 'aweber.png', features: ['subscribers', 'campaigns'] }
-        ],
-        payment_processor: [
-          { id: 'stripe', name: 'Stripe', logo: 'stripe.png', features: ['payments', 'subscriptions', 'invoices'] },
-          { id: 'paypal', name: 'PayPal', logo: 'paypal.png', features: ['payments', 'subscriptions'] },
-          { id: 'paddle', name: 'Paddle', logo: 'paddle.png', features: ['payments', 'subscriptions', 'taxes'] }
-        ],
-        video_platform: [
-          { id: 'youtube', name: 'YouTube', logo: 'youtube.png', features: ['videos', 'playlists', 'analytics'] },
-          { id: 'vimeo', name: 'Vimeo', logo: 'vimeo.png', features: ['videos', 'showcases', 'analytics'] },
-          { id: 'wistia', name: 'Wistia', logo: 'wistia.png', features: ['videos', 'channels', 'analytics'] }
-        ],
-        analytics: [
-          { id: 'google_analytics', name: 'Google Analytics', logo: 'google_analytics.png', features: ['pageviews', 'events', 'conversions'] },
-          { id: 'mixpanel', name: 'Mixpanel', logo: 'mixpanel.png', features: ['events', 'funnels', 'retention'] }
-        ],
-        crm: [
-          { id: 'hubspot', name: 'HubSpot', logo: 'hubspot.png', features: ['contacts', 'deals', 'marketing'] },
-          { id: 'salesforce', name: 'Salesforce', logo: 'salesforce.png', features: ['leads', 'opportunities', 'accounts'] }
-        ],
-        social_media: [
-          { id: 'facebook', name: 'Facebook', logo: 'facebook.png', features: ['pages', 'posts', 'ads'] },
-          { id: 'twitter', name: 'Twitter', logo: 'twitter.png', features: ['tweets', 'followers', 'analytics'] }
-        ],
-        sso: [
-          { id: 'google', name: 'Google', logo: 'google.png', features: ['authentication', 'user_info'] },
-          { id: 'facebook', name: 'Facebook', logo: 'facebook.png', features: ['authentication', 'user_info'] },
-          { id: 'github', name: 'GitHub', logo: 'github.png', features: ['authentication', 'user_info'] }
-        ],
-        lms: [
-          { id: 'moodle', name: 'Moodle', logo: 'moodle.png', features: ['courses', 'users', 'grades'] },
-          { id: 'canvas', name: 'Canvas', logo: 'canvas.png', features: ['courses', 'assignments', 'grades'] }
+      // In a real implementation, this might come from aconst providers = mockData.integration_controller_providers;ures: ['courses', 'assignments', 'grades'] }
         ]
       };
       

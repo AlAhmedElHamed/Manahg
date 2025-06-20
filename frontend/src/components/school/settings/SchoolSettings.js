@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaUserCircle, FaPalette, FaBell, FaPlug, FaChevronRight } from 'react-icons/fa';
 import ProfileManagement from './ProfileManagement';
@@ -8,92 +8,8 @@ import IntegrationSettings from './IntegrationSettings';
 import './settings.css';
 
 const SchoolSettings = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('profile');
-  const [isLoading, setIsLoading] = useState(true);
-  const [schoolData, setSchoolData] = useState(null);
-
-  useEffect(() => {
-    // Fetch school data
-    const fetchSchoolData = async () => {
-      setIsLoading(true);
-      try {
-        // In a real application, this would be an API call
-        // For now, we'll use mock data
-        const mockData = {
-          profile: {
-            name: 'Westside Academy',
-            type: 'K-12 School',
-            address: '123 Education Ave, Learning City, 90210',
-            phone: '+1 (555) 123-4567',
-            email: 'admin@westsideacademy.edu',
-            website: 'www.westsideacademy.edu',
-            description: 'A progressive school focused on personalized learning and STEM education.',
-            foundedYear: 2005,
-            logo: 'https://via.placeholder.com/150',
-            coverImage: 'https://via.placeholder.com/1200x300'
-          },
-          branding: {
-            primaryColor: '#4a6cf7',
-            secondaryColor: '#28a745',
-            fontFamily: 'Roboto',
-            logo: 'https://via.placeholder.com/150',
-            favicon: 'https://via.placeholder.com/32',
-            customCss: ''
-          },
-          notifications: {
-            emailNotifications: true,
-            pushNotifications: false,
-            smsNotifications: false,
-            notifyOnNewEnrollment: true,
-            notifyOnCourseCompletion: true,
-            notifyOnTeacherActivity: true,
-            notifyOnPayments: true,
-            digestFrequency: 'daily'
-          },
-          integrations: {
-            googleClassroom: {
-              connected: false,
-              lastSync: null
-            },
-            zoom: {
-              connected: true,
-              lastSync: '2025-05-20T10:30:00Z'
-            },
-            slack: {
-              connected: false,
-              lastSync: null
-            },
-            microsoftTeams: {
-              connected: true,
-              lastSync: '2025-05-22T14:45:00Z'
-            },
-            canvas: {
-              connected: false,
-              lastSync: null
-            }
-          }
-        };
-        
-        setSchoolData(mockData);
-      } catch (error) {
-        console.error('Error fetching school data:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchSchoolData();
-  }, []);
-
-  if (isLoading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-        <p>{t('common.loading', 'Loading...')}</p>
-      </div>
-    );
-  }
 
   return (
     <div className="school-settings">
@@ -172,20 +88,20 @@ const SchoolSettings = () => {
         </div>
 
         <div className="settings-content">
-          {activeTab === 'profile' && schoolData && (
-            <ProfileManagement data={schoolData.profile} />
+          {activeTab === 'profile' && (
+            <ProfileManagement />
           )}
           
-          {activeTab === 'branding' && schoolData && (
-            <BrandingCustomization data={schoolData.branding} />
+          {activeTab === 'branding' && (
+            <BrandingCustomization />
           )}
           
-          {activeTab === 'notifications' && schoolData && (
-            <NotificationPreferences data={schoolData.notifications} />
+          {activeTab === 'notifications' && (
+            <NotificationPreferences />
           )}
           
-          {activeTab === 'integrations' && schoolData && (
-            <IntegrationSettings data={schoolData.integrations} />
+          {activeTab === 'integrations' && (
+            <IntegrationSettings />
           )}
         </div>
       </div>
@@ -194,3 +110,4 @@ const SchoolSettings = () => {
 };
 
 export default SchoolSettings;
+

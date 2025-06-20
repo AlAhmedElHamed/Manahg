@@ -14,7 +14,7 @@ import {
  * @returns {Object} Formatting functions and configuration
  */
 export const useFormatting = () => {
-  const { i18n } = useTranslation();
+  const { i18n } = useTranslation('courses');
   const currentLocale = i18n.language || 'en';
   
   // Format currency with current locale
@@ -59,3 +59,4 @@ export const useFormatting = () => {
 };
 
 export default useFormatting;
+

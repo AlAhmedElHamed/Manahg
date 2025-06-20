@@ -10,13 +10,14 @@ import {
   FaExclamationTriangle,
   FaInfoCircle,
   FaFileExcel,
-  FaFileAlt
+  FaFileAlt,
+  FaSpinner
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { generateMockStudents } from '../../../utils/mockDataIntegration';
+import { getStudents, processBulkEnrollmentCsv } from '../../../services/schoolService';
 
 const SchoolEnrollmentSystem = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [students, setStudents] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -28,29 +29,31 @@ const SchoolEnrollmentSystem = () => {
   const [processingResults, setProcessingResults] = useState(null);
 
   useEffect(() => {
-    // Fetch students data (using mock data for now)
+    // Fetch students data from API
     const fetchStudents = async () => {
       setIsLoading(true);
       try {
-        // In a real application, this would be an API call
-        const mockStudents = generateMockStudents(20).map(student => ({
-          ...student,
-          status: ['enrolled', 'pending', 'invited'][Math.floor(Math.random() * 3)],
-          enrollmentDate: student.status === 'enrolled' ? getRandomDate(new Date(2022, 0, 1), new Date()) : null,
-          courses: student.status === 'enrolled' ? Math.floor(Math.random() * 5) + 1 : 0,
-          school: 'Main Academy',
-          grade: ['9th', '10th', '11th', '12th'][Math.floor(Math.random() * 4)]
-        }));
-        setStudents(mockStudents);
+        const response = await getStudents({
+          status: filterStatus !== 'all' ? filterStatus : undefined,
+          search: searchQuery || undefined
+        });
+        
+        if (response && Array.isArray(response)) {
+          setStudents(response);
+        } else {
+          setStudents([]);
+          console.error('Invalid response format from API');
+        }
       } catch (error) {
         console.error('Error fetching students:', error);
+        setStudents([]);
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchStudents();
-  }, []);
+  }, [searchQuery, filterStatus]);
 
   // Filter students based on search query and status
   const filteredStudents = students.filter(student => {
@@ -78,23 +81,35 @@ const SchoolEnrollmentSystem = () => {
     }
   };
 
-  const handleBulkEnroll = () => {
+  const handleBulkEnroll = async () => {
     if (selectedStudents.length === 0) return;
     
-    // In a real application, this would be an API call
-    const updatedStudents = students.map(student => {
-      if (selectedStudents.includes(student.id)) {
-        return {
-          ...student,
-          status: 'enrolled',
-          enrollmentDate: new Date().toISOString().split('T')[0]
-        };
+    try {
+      const response = await getStudents({
+        status: 'enrolled',
+        search: searchQuery || undefined
+      });
+      
+      if (response && Array.isArray(response)) {
+        const updatedStudents = response.map(student => {
+          if (selectedStudents.includes(student.id)) {
+            return {
+              ...student,
+              status: 'enrolled',
+              enrollmentDate: new Date().toISOString().split('T')[0]
+            };
+          }
+          return student;
+        });
+        
+        setStudents(updatedStudents);
+        setSelectedStudents([]);
+      } else {
+        console.error('Invalid response format from API');
       }
-      return student;
-    });
-    
-    setStudents(updatedStudents);
-    setSelectedStudents([]);
+    } catch (error) {
+      console.error('Error fetching students:', error);
+    }
   };
 
   const handleFileChange = (e) => {
@@ -107,44 +122,43 @@ const SchoolEnrollmentSystem = () => {
     }
   };
 
-  const handleUploadCSV = () => {
+  const handleCsvUpload = async () => {
     if (!csvFile) return;
     
     setUploadStatus('processing');
     
-    // Simulate CSV processing
-    setTimeout(() => {
-      // In a real application, this would process the actual CSV file
-      const successCount = Math.floor(Math.random() * 15) + 5;
-      const failedCount = Math.floor(Math.random() * 5);
+    try {
+      const formData = new FormData();
+      formData.append('file', csvFile);
       
-      setProcessingResults({
-        total: successCount + failedCount,
-        success: successCount,
-        failed: failedCount,
-        errors: failedCount > 0 ? [
-          { row: 3, error: 'Invalid email format' },
-          { row: 7, error: 'Missing required field: name' },
-          { row: 12, error: 'Duplicate email address' }
-        ].slice(0, failedCount) : []
-      });
+      const response = await processBulkEnrollmentCsv(formData);
       
-      setUploadStatus('completed');
-      
-      // Add new students from the "CSV"
-      const newStudents = Array(successCount).fill().map((_, index) => ({
-        id: students.length + index + 1,
-        name: getRandomName(),
-        email: `student${students.length + index + 1}@example.com`,
-        status: 'enrolled',
-        enrollmentDate: new Date().toISOString().split('T')[0],
-        courses: 0,
-        school: 'Main Academy',
-        grade: ['9th', '10th', '11th', '12th'][Math.floor(Math.random() * 4)]
-      }));
-      
-      setStudents([...students, ...newStudents]);
-    }, 2000);
+      if (response && response.data) {
+        const results = {
+          total: response.data.total || 0,
+          successful: response.data.successful || 0,
+          failed: response.data.failed || 0,
+          errors: response.data.errors || []
+        };
+        
+        setProcessingResults(results);
+        setUploadStatus('success');
+        
+        // Refresh student list after successful upload
+        if (results.successful > 0) {
+          // Fetch updated student list from API
+          const updatedStudents = await getStudents();
+          if (updatedStudents && Array.isArray(updatedStudents)) {
+            setStudents(updatedStudents);
+          }
+        }
+      } else {
+        setUploadStatus('error');
+      }
+    } catch (error) {
+      console.error('Error processing CSV file:', error);
+      setUploadStatus('error');
+    }
   };
 
   const handleDownloadTemplate = () => {
@@ -219,7 +233,7 @@ const SchoolEnrollmentSystem = () => {
 
       {isLoading ? (
         <div className="loading-state">
-          <div className="spinner"></div>
+          <FaSpinner className="spinner" />
           <p>{t('Loading students...')}</p>
         </div>
       ) : (
@@ -378,7 +392,7 @@ const SchoolEnrollmentSystem = () => {
                 </>
               ) : uploadStatus === 'processing' ? (
                 <div className="processing-state">
-                  <div className="spinner"></div>
+                  <FaSpinner className="spinner" />
                   <p>{t('Processing your file...')}</p>
                 </div>
               ) : (
@@ -388,7 +402,7 @@ const SchoolEnrollmentSystem = () => {
                       <FaCheckCircle className="icon" />
                       <div className="result-text">
                         <h3>{t('Successfully Imported')}</h3>
-                        <p>{processingResults.success} {t('students')}</p>
+                        <p>{processingResults.successful} {t('students')}</p>
                       </div>
                     </div>
                     {processingResults.failed > 0 && (
@@ -434,7 +448,7 @@ const SchoolEnrollmentSystem = () => {
                   </button>
                   <button 
                     className="btn btn-primary" 
-                    onClick={handleUploadCSV}
+                    onClick={handleCsvUpload}
                     disabled={!csvFile}
                   >
                     <FaUpload className="icon" />
@@ -456,19 +470,6 @@ const SchoolEnrollmentSystem = () => {
       )}
     </div>
   );
-};
-
-// Helper functions for generating random data
-const getRandomDate = (start, end) => {
-  const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-  return date.toISOString().split('T')[0];
-};
-
-const getRandomName = () => {
-  const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth'];
-  const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'];
-  
-  return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
 };
 
 export default SchoolEnrollmentSystem;

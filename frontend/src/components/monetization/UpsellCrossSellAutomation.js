@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaCheck, FaTimes, FaChartLine, FaShoppingCart, FaArrowUp, FaArrowRight } from 'react-icons/fa';
 import './UpsellCrossSellAutomation.css';
+ 
+
 
 const UpsellCrossSellAutomation = () => {
   const [campaigns, setCampaigns] = useState([]);
@@ -12,152 +14,8 @@ const UpsellCrossSellAutomation = () => {
   
   // Fetch campaigns, products, and metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockProducts = [
-      {
-        id: 1,
-        name: 'JavaScript Fundamentals',
-        type: 'course',
-        price: 49.99,
-        sales: 1245,
-        category: 'programming'
-      },
-      {
-        id: 2,
-        name: 'Advanced React Patterns',
-        type: 'course',
-        price: 79.99,
-        sales: 842,
-        category: 'programming'
-      },
-      {
-        id: 3,
-        name: 'Node.js Masterclass',
-        type: 'course',
-        price: 99.99,
-        sales: 567,
-        category: 'programming'
-      },
-      {
-        id: 4,
-        name: 'Web Development Toolkit',
-        type: 'digital_product',
-        price: 29.99,
-        sales: 328,
-        category: 'tools'
-      },
-      {
-        id: 5,
-        name: 'UI/UX Design Principles',
-        type: 'course',
-        price: 59.99,
-        sales: 721,
-        category: 'design'
-      },
-      {
-        id: 6,
-        name: 'Python for Data Science',
-        type: 'course',
-        price: 89.99,
-        sales: 934,
-        category: 'data_science'
-      }
-    ];
-    
-    const mockCampaigns = [
-      {
-        id: 1,
-        name: 'Web Dev Upsell',
-        type: 'upsell',
-        triggerProductIds: [1],
-        offerProductIds: [2, 3],
-        discount: 15,
-        timing: 'post-purchase',
-        active: true,
-        conditions: {
-          userSegments: ['new-developers'],
-          excludedUsers: ['enterprise-plan'],
-          maxDisplays: 3
-        },
-        conversions: 142,
-        displays: 845,
-        revenue: 11289.58
-      },
-      {
-        id: 2,
-        name: 'Design Cross-sell',
-        type: 'cross-sell',
-        triggerProductIds: [1, 2, 3],
-        offerProductIds: [5],
-        discount: 10,
-        timing: 'checkout',
-        active: true,
-        conditions: {
-          userSegments: ['all'],
-          excludedUsers: [],
-          maxDisplays: 5
-        },
-        conversions: 98,
-        displays: 1245,
-        revenue: 5279.12
-      },
-      {
-        id: 3,
-        name: 'Data Science Bundle',
-        type: 'cross-sell',
-        triggerProductIds: [6],
-        offerProductIds: [4],
-        discount: 20,
-        timing: 'post-purchase',
-        active: true,
-        conditions: {
-          userSegments: ['data-enthusiasts'],
-          excludedUsers: [],
-          maxDisplays: 2
-        },
-        conversions: 76,
-        displays: 412,
-        revenue: 1823.88
-      },
-      {
-        id: 4,
-        name: 'Premium Course Upgrade',
-        type: 'upsell',
-        triggerProductIds: [1, 5],
-        offerProductIds: [3, 6],
-        discount: 25,
-        timing: 'in-course',
-        active: false,
-        conditions: {
-          userSegments: ['engaged-learners'],
-          excludedUsers: ['premium-members'],
-          maxDisplays: 4
-        },
-        conversions: 0,
-        displays: 0,
-        revenue: 0
-      }
-    ];
-    
-    const mockCampaignMetrics = {
-      totalCampaigns: 4,
-      activeCampaigns: 3,
-      totalConversions: 316,
-      totalRevenue: 18392.58,
-      conversionRate: 12.6,
-      averageOrderValue: 58.20,
-      campaignPerformance: [
-        { name: 'Web Dev Upsell', conversions: 142, revenue: 11289.58, conversionRate: 16.8 },
-        { name: 'Design Cross-sell', conversions: 98, revenue: 5279.12, conversionRate: 7.9 },
-        { name: 'Data Science Bundle', conversions: 76, revenue: 1823.88, conversionRate: 18.4 }
-      ],
-      revenueByType: {
-        upsell: 11289.58,
-        crossSell: 7103.00
-      },
-      conversionsByTiming: {
-        checkout: 98,
-        postPurchase: 218,
+    // Mocconst mockProducts = mockData.UpsellCrossSellAutomation_mockProducts;      categoconst mockCampaigns = mockData.UpsellCrossSellAutomation_mockCampaigns;splays: 0,
+const mockCampaignMetrics = mockData.UpsellCrossSellAutomation_mockCampaignMetrics;ase: 218,
         inCourse: 0
       }
     };

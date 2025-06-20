@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next';
 import useFormatting from '../../../localization/useFormatting';
 
 const SalesChart = ({ data, timeRange = '30d' }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatCurrency, formatDate } = useFormatting();
   const [chartType, setChartType] = useState('area');
   
@@ -148,3 +148,4 @@ const SalesChart = ({ data, timeRange = '30d' }) => {
 };
 
 export default SalesChart;
+

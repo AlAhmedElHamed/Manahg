@@ -6,9 +6,11 @@ import {
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './InstructorTools.css';
+ 
+
 
 const FeedbackTemplates = () => {
-  const { currentUser } = useAuth();
+  // const { currentUser } = useAuth(); // Unused variable removed
   
   // State for templates
   const [templates, setTemplates] = useState([]);
@@ -36,12 +38,8 @@ const FeedbackTemplates = () => {
   const [filterCategory, setFilterCategory] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   
-  // Fetch templates
-  useEffect(() => {
-    fetchTemplates();
-  }, [filterCategory]);
-  
-  const fetchTemplates = async () => {
+  // Define fetchTemplates with useCallback
+  const fetchTemplates = useCallback(async () => {
     try {
       setLoading(true);
       
@@ -60,7 +58,12 @@ const FeedbackTemplates = () => {
       setError('Failed to load templates. Please try again.');
       setLoading(false);
     }
-  };
+  }, [filterCategory]);
+  
+  // Fetch templates on mount and when dependencies change
+  useEffect(() => {
+    fetchTemplates();
+  }, [fetchTemplates]);
   
   // Open template modal for creating new template
   const openNewTemplateModal = () => {
@@ -91,12 +94,12 @@ const FeedbackTemplates = () => {
     setTemplateVariables([...templateVariables, { name: '', description: '', defaultValue: '' }]);
   };
   
-  // Remove variable field
-  const removeVariableField = (index) => {
-    const updatedVariables = [...templateVariables];
-    updatedVariables.splice(index, 1);
-    setTemplateVariables(updatedVariables);
-  };
+  // Remove variable field - function not currently used
+  // const removeVariable = (index) => {
+  //   const updatedVariables = [...templateVariables];
+  //   updatedVariables.splice(index, 1);
+  //   setTemplateVariables(updatedVariables);
+  // };
   
   // Handle variable field change
   const handleVariableChange = (index, field, value) => {
@@ -676,24 +679,39 @@ const FeedbackTemplates = () => {
 
 // Helper functions
 const getCategoryBadgeColor = (category) => {
-  const categoryMap = {
-    'assignment': 'primary',
-    'quiz': 'warning',
-    'discussion': 'info',
-    'project': 'success',
-    'general': 'secondary',
-    'custom': 'dark'
-  };
+  if (!category) return 'primary';
   
-  return categoryMap[category] || 'secondary';
+  switch (category.toLowerCase()) {
+    case 'general':
+      return 'primary';
+    case 'positive':
+      return 'success';
+    case 'constructive':
+      return 'warning';
+    case 'technical':
+      return 'info';
+    case 'academic':
+      return 'secondary';
+    case 'personal':
+      return 'danger';
+    default:
+      return 'light';
+  }
 };
 
 const getCategoryLabel = (category) => {
+  // If category is empty, return 'General'
+  if (!category) return 'General';
+  
+  // Capitalize first letter and lowercase the rest
+  return category.charAt(0).toUpperCase() + category.slice(1).toLowerCase();
+};
+
+const getCategoryName = (category) => {
   const categoryMap = {
-    'assignment': 'Assignment',
-    'quiz': 'Quiz',
-    'discussion': 'Discussion',
-    'project': 'Project',
+    'template': 'Template',
+    'feedback': 'Feedback',
+    'rubric': 'Rubric',
     'general': 'General',
     'custom': 'Custom'
   };

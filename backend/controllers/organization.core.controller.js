@@ -7,48 +7,7 @@ const Role = require('../models/role.model');
 const AuditLog = require('../models/audit.model');
 const mongoose = require('mongoose');
 const { getChanges } = require('./organization.utils');
-
-const organizationCoreController = {
-  /**
-   * Get all organizations for a user
-   */
-  async getOrganizations(req, res) {
-    try {
-      const userId = req.user.id;
-      
-      // Find organizations where user is owner, admin, or member
-      const organizations = await Organization.find({
-        $or: [
-          { owner: userId },
-          { admins: userId },
-          { 'members.user': userId }
-        ]
-      }).select('_id name slug logo createdAt owner admins members');
-      
-      // Enhance with role information
-      const enhancedOrganizations = await Promise.all(organizations.map(async (org) => {
-        const isOwner = org.owner.toString() === userId;
-        const isAdmin = org.admins.some(adminId => adminId.toString() === userId);
-        let role = null;
-        
-        if (!isOwner && !isAdmin) {
-          // Find member role
-          const member = org.members.find(member => member.user.toString() === userId);
-          if (member && member.role) {
-            const roleDoc = await Role.findById(member.role);
-            role = roleDoc ? { _id: roleDoc._id, name: roleDoc.name } : null;
-          }
-        }
-        
-        return {
-          _id: org._id,
-          name: org.name,
-          slug: org.slug,
-          logo: org.logo,
-          createdAt: org.createdAt,
-          role: isOwner ? 'owner' : isAdmin ? 'admin' : 'member',
-          roleDetails: role,
-          memberCount: org.members.length + org.admins.length + 1 // +1 for owner
+cconst organizationCoreController = mockData.organization_core_controller_organizationCoreController;members.length + org.admins.length + 1 // +1 for owner
         };
       }));
       

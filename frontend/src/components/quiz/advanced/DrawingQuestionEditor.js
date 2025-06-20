@@ -1,568 +1,395 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Form, Button, Card, Row, Col, Alert } from 'react-bootstrap';
-import { 
-  FaPencilAlt, FaEraser, FaSquare, FaCircle, FaFont, 
-  FaSlash, FaUndo, FaRedo, FaTrash, FaSave, FaImage 
-} from 'react-icons/fa';
-import './AdvancedQuestionStyles.css';
+import React, { useState, useRef, useEffect } from 'react';
+import { Form, Button, Alert, Card, Row, Col } from 'react-bootstrap';
+import { SketchField, Tools } from 'react-sketch';
+import { CompactPicker } from 'react-color';
+import './DrawingQuestionEditor.css';
 
-/**
- * Drawing Question Editor Component
- * 
- * Allows creating and editing drawing questions with a canvas for students to draw on
- */
-const DrawingQuestionEditor = ({ questionData, onChange }) => {
-  const [drawingSettings, setDrawingSettings] = useState({
-    canvasWidth: 800,
-    canvasHeight: 600,
-    backgroundImage: '',
-    availableTools: ['pen', 'line', 'rectangle', 'circle', 'eraser', 'text'],
-    referenceImage: '',
-    scoringCriteria: ''
+const DrawingQuestionEditor = ({ question, onSave, onCancel }) => {
+  const [questionData, setQuestionData] = useState({
+    text: question?.text || '',
+    drawingPrompt: question?.drawingPrompt || '',
+    drawingSolution: question?.drawingSolution || '',
+    imageUrl: question?.imageUrl || '',
+    points: question?.points || 5,
+    timeLimit: question?.timeLimit || 300,
+    required: question?.required !== undefined ? question.required : true
   });
+
   const [error, setError] = useState('');
-  const [currentTool, setCurrentTool] = useState('pen');
-  const [brushColor, setBrushColor] = useState('#000000');
-  const [brushSize, setBrushSize] = useState(5);
-  const [isDrawing, setIsDrawing] = useState(false);
-  const [lastPoint, setLastPoint] = useState({ x: 0, y: 0 });
-  
-  const canvasRef = useRef(null);
-  const historyRef = useRef([]);
-  const historyIndexRef = useRef(-1);
+  const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(question?.imageUrl || '');
+  const [currentTool, setCurrentTool] = useState(Tools.Pencil);
+  const [lineColor, setLineColor] = useState('#000000');
+  const [lineWidth, setLineWidth] = useState(3);
+  const [showSolution, setShowSolution] = useState(false);
 
-  // Initialize from existing data if available
-  useEffect(() => {
-    if (questionData && questionData.drawingSettings) {
-      setDrawingSettings({
-        ...drawingSettings,
-        ...questionData.drawingSettings
-      });
-    }
-  }, [questionData]);
+  const sketchRef = useRef(null);
+  const solutionRef = useRef(null);
 
-  // Update parent component when settings change
-  useEffect(() => {
-    if (onChange) {
-      onChange({
-        ...questionData,
-        drawingSettings
-      });
-    }
-  }, [drawingSettings, onChange, questionData]);
+  // Handle form field changes
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setQuestionData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+  };
 
-  // Handle canvas initialization
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    
-    // Clear canvas
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Draw background if available
-    if (drawingSettings.backgroundImage) {
-      const img = new Image();
-      img.src = drawingSettings.backgroundImage;
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        saveToHistory();
+  // Handle image upload
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreviewUrl(reader.result);
       };
-    } else {
-      // White background
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      saveToHistory();
+      reader.readAsDataURL(file);
     }
-  }, [drawingSettings.canvasWidth, drawingSettings.canvasHeight, drawingSettings.backgroundImage]);
+  };
 
-  // Handle tool change
-  const handleToolChange = (tool) => {
+  // Remove image
+  const removeImage = () => {
+    setImageFile(null);
+    setPreviewUrl('');
+    setQuestionData(prev => ({
+      ...prev,
+      imageUrl: ''
+    }));
+  };
+
+  // Change drawing tool
+  const changeTool = (tool) => {
     setCurrentTool(tool);
   };
 
-  // Handle mouse down on canvas
-  const handleMouseDown = (e) => {
-    const canvas = canvasRef.current;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    setIsDrawing(true);
-    setLastPoint({ x, y });
-    
-    const ctx = canvas.getContext('2d');
-    ctx.strokeStyle = brushColor;
-    ctx.lineWidth = brushSize;
-    
-    if (currentTool === 'pen') {
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-    } else if (currentTool === 'eraser') {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(x, y, brushSize, 0, Math.PI * 2, false);
-      ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
+  // Change line color
+  const changeColor = (color) => {
+    setLineColor(color.hex);
+  };
+
+  // Change line width
+  const changeLineWidth = (e) => {
+    setLineWidth(parseInt(e.target.value, 10));
+  };
+
+  // Clear canvas
+  const clearCanvas = () => {
+    if (sketchRef.current) {
+      sketchRef.current.clear();
     }
   };
 
-  // Handle mouse move on canvas
-  const handleMouseMove = (e) => {
-    if (!isDrawing) return;
-    
-    const canvas = canvasRef.current;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    const ctx = canvas.getContext('2d');
-    ctx.strokeStyle = brushColor;
-    ctx.lineWidth = brushSize;
-    
-    if (currentTool === 'pen') {
-      ctx.lineTo(x, y);
-      ctx.stroke();
-    } else if (currentTool === 'eraser') {
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath();
-      ctx.arc(x, y, brushSize, 0, Math.PI * 2, false);
-      ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
-    }
-    
-    setLastPoint({ x, y });
-  };
-
-  // Handle mouse up on canvas
-  const handleMouseUp = (e) => {
-    if (!isDrawing) return;
-    
-    const canvas = canvasRef.current;
-    const rect = canvas.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    
-    const ctx = canvas.getContext('2d');
-    
-    if (currentTool === 'line') {
-      ctx.beginPath();
-      ctx.moveTo(lastPoint.x, lastPoint.y);
-      ctx.lineTo(x, y);
-      ctx.stroke();
-    } else if (currentTool === 'rectangle') {
-      ctx.beginPath();
-      ctx.rect(
-        lastPoint.x, 
-        lastPoint.y, 
-        x - lastPoint.x, 
-        y - lastPoint.y
-      );
-      ctx.stroke();
-    } else if (currentTool === 'circle') {
-      const radius = Math.sqrt(
-        Math.pow(x - lastPoint.x, 2) + 
-        Math.pow(y - lastPoint.y, 2)
-      );
-      ctx.beginPath();
-      ctx.arc(lastPoint.x, lastPoint.y, radius, 0, Math.PI * 2);
-      ctx.stroke();
-    } else if (currentTool === 'text') {
-      const text = prompt('Enter text:');
-      if (text) {
-        ctx.font = `${brushSize * 2}px Arial`;
-        ctx.fillStyle = brushColor;
-        ctx.fillText(text, x, y);
-      }
-    }
-    
-    setIsDrawing(false);
-    saveToHistory();
-  };
-
-  // Save current canvas state to history
-  const saveToHistory = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    // Remove any future states if we're in the middle of the history
-    if (historyIndexRef.current < historyRef.current.length - 1) {
-      historyRef.current = historyRef.current.slice(0, historyIndexRef.current + 1);
-    }
-    
-    // Add current state to history
-    historyRef.current.push(canvas.toDataURL());
-    historyIndexRef.current = historyRef.current.length - 1;
-    
-    // Limit history size
-    if (historyRef.current.length > 20) {
-      historyRef.current.shift();
-      historyIndexRef.current--;
+  // Clear solution canvas
+  const clearSolution = () => {
+    if (solutionRef.current) {
+      solutionRef.current.clear();
     }
   };
 
   // Undo last action
-  const handleUndo = () => {
-    if (historyIndexRef.current > 0) {
-      historyIndexRef.current--;
-      loadFromHistory();
+  const undo = () => {
+    if (sketchRef.current) {
+      sketchRef.current.undo();
     }
   };
 
-  // Redo last undone action
-  const handleRedo = () => {
-    if (historyIndexRef.current < historyRef.current.length - 1) {
-      historyIndexRef.current++;
-      loadFromHistory();
+  // Redo last action
+  const redo = () => {
+    if (sketchRef.current) {
+      sketchRef.current.redo();
     }
   };
 
-  // Load canvas state from history
-  const loadFromHistory = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.src = historyRef.current[historyIndexRef.current];
-    img.onload = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0);
-    };
+  // Toggle solution visibility
+  const toggleSolution = () => {
+    setShowSolution(!showSolution);
   };
 
-  // Clear the canvas
-  const clearCanvas = () => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Redraw background if available
-    if (drawingSettings.backgroundImage) {
-      const img = new Image();
-      img.src = drawingSettings.backgroundImage;
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        saveToHistory();
-      };
-    } else {
-      // White background
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      saveToHistory();
-    }
-  };
-
-  // Update a drawing setting
-  const updateDrawingSetting = (field, value) => {
-    setDrawingSettings({
-      ...drawingSettings,
-      [field]: value
-    });
-  };
-
-  // Toggle a tool in available tools
-  const toggleTool = (tool) => {
-    const tools = [...drawingSettings.availableTools];
-    const index = tools.indexOf(tool);
-    
-    if (index === -1) {
-      tools.push(tool);
-    } else {
-      tools.splice(index, 1);
-    }
-    
-    updateDrawingSetting('availableTools', tools);
-  };
-
-  // Validate the question configuration
-  const validate = () => {
-    if (drawingSettings.availableTools.length === 0) {
-      setError('You must enable at least one drawing tool');
-      return false;
-    }
-    
-    if (!drawingSettings.scoringCriteria) {
-      setError('Please provide scoring criteria for the drawing question');
-      return false;
-    }
-    
+  // Save drawing question
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
     setError('');
-    return true;
+
+    try {
+      // Validate required fields
+      if (!questionData.text.trim()) {
+        throw new Error('Question text is required');
+      }
+
+      if (!questionData.drawingPrompt.trim()) {
+        throw new Error('Drawing prompt is required');
+      }
+
+      // Get drawing solution as data URL
+      let drawingSolution = '';
+      if (solutionRef.current) {
+        drawingSolution = solutionRef.current.toDataURL();
+      }
+
+      // Upload image if present
+      let imageUrl = questionData.imageUrl;
+      if (imageFile) {
+        const formData = new FormData();
+        formData.append('image', imageFile);
+        // This would be replaced with your actual image upload API call
+        // const response = await axios.post('/api/upload-image', formData);
+        // imageUrl = response.data.url;
+        
+        // For now, we'll just use a placeholder
+        imageUrl = URL.createObjectURL(imageFile);
+      }
+
+      // Prepare data for saving
+      const dataToSave = {
+        ...questionData,
+        imageUrl,
+        drawingSolution,
+        type: 'drawing'
+      };
+
+      // Call the onSave callback with the prepared data
+      onSave(dataToSave);
+    } catch (err) {
+      setError(err.message || 'Failed to save question');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <div className="drawing-editor">
       {error && <Alert variant="danger">{error}</Alert>}
       
-      <Card className="mb-4">
-        <Card.Header>
-          <h5 className="mb-0">Drawing Canvas Settings</h5>
-        </Card.Header>
-        <Card.Body>
-          <Form.Group className="mb-3">
-            <Form.Label>Background Image URL (Optional)</Form.Label>
-            <Form.Control 
-              type="text" 
-              value={drawingSettings.backgroundImage} 
-              onChange={(e) => updateDrawingSetting('backgroundImage', e.target.value)}
-              placeholder="Enter URL to background image"
-            />
-            <Form.Text className="text-muted">
-              If provided, this image will be used as the background for the drawing canvas
-            </Form.Text>
-          </Form.Group>
-          
-          <Row>
-            <Col md={6}>
-              <Form.Group className="mb-3">
-                <Form.Label>Canvas Width (px)</Form.Label>
-                <Form.Control 
-                  type="number" 
-                  value={drawingSettings.canvasWidth} 
-                  onChange={(e) => updateDrawingSetting('canvasWidth', parseInt(e.target.value, 10))}
-                  min="300"
-                  max="1200"
+      <Form onSubmit={handleSubmit}>
+        <Card className="mb-4">
+          <Card.Header>Question Settings</Card.Header>
+          <Card.Body>
+            <Row>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Points</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="points"
+                    value={questionData.points}
+                    onChange={handleChange}
+                    min="1"
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Time Limit (seconds)</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="timeLimit"
+                    value={questionData.timeLimit}
+                    onChange={handleChange}
+                    min="30"
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+            
+            <Form.Group className="mb-3">
+              <Form.Check
+                type="checkbox"
+                label="Required Question"
+                name="required"
+                checked={questionData.required}
+                onChange={handleChange}
+              />
+            </Form.Group>
+          </Card.Body>
+        </Card>
+        
+        <Card className="mb-4">
+          <Card.Header>Question Content</Card.Header>
+          <Card.Body>
+            <Form.Group className="mb-3">
+              <Form.Label>Question Text</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={2}
+                name="text"
+                value={questionData.text}
+                onChange={handleChange}
+                placeholder="Enter your question here"
+              />
+            </Form.Group>
+            
+            <Form.Group className="mb-3">
+              <Form.Label>Drawing Prompt</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={3}
+                name="drawingPrompt"
+                value={questionData.drawingPrompt}
+                onChange={handleChange}
+                placeholder="Provide instructions for what the student should draw"
+              />
+            </Form.Group>
+            
+            <Form.Group className="mb-4">
+              <Form.Label>Reference Image (optional)</Form.Label>
+              <div className="d-flex align-items-center">
+                <Form.Control
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="me-2"
                 />
-              </Form.Group>
-            </Col>
-            <Col md={6}>
-              <Form.Group className="mb-3">
-                <Form.Label>Canvas Height (px)</Form.Label>
-                <Form.Control 
-                  type="number" 
-                  value={drawingSettings.canvasHeight} 
-                  onChange={(e) => updateDrawingSetting('canvasHeight', parseInt(e.target.value, 10))}
-                  min="200"
-                  max="800"
+                {previewUrl && (
+                  <Button 
+                    variant="outline-danger" 
+                    size="sm"
+                    onClick={removeImage}
+                  >
+                    Remove
+                  </Button>
+                )}
+              </div>
+              {previewUrl && (
+                <div className="mt-3">
+                  <img 
+                    src={previewUrl} 
+                    alt="Reference" 
+                    style={{ maxWidth: '100%', maxHeight: '200px' }} 
+                  />
+                </div>
+              )}
+            </Form.Group>
+          </Card.Body>
+        </Card>
+        
+        <Card className="mb-4">
+          <Card.Header className="d-flex justify-content-between align-items-center">
+            <span>Drawing Solution (for grading reference)</span>
+            <Button 
+              variant="outline-primary" 
+              size="sm"
+              onClick={toggleSolution}
+            >
+              {showSolution ? 'Hide Solution' : 'Show Solution'}
+            </Button>
+          </Card.Header>
+          {showSolution && (
+            <Card.Body>
+              <div className="drawing-tools mb-3">
+                <div className="tool-group">
+                  <Button 
+                    variant={currentTool === Tools.Pencil ? 'primary' : 'outline-secondary'}
+                    onClick={() => changeTool(Tools.Pencil)}
+                    className="me-2"
+                  >
+                    Pencil
+                  </Button>
+                  <Button 
+                    variant={currentTool === Tools.Line ? 'primary' : 'outline-secondary'}
+                    onClick={() => changeTool(Tools.Line)}
+                    className="me-2"
+                  >
+                    Line
+                  </Button>
+                  <Button 
+                    variant={currentTool === Tools.Rectangle ? 'primary' : 'outline-secondary'}
+                    onClick={() => changeTool(Tools.Rectangle)}
+                    className="me-2"
+                  >
+                    Rectangle
+                  </Button>
+                  <Button 
+                    variant={currentTool === Tools.Circle ? 'primary' : 'outline-secondary'}
+                    onClick={() => changeTool(Tools.Circle)}
+                    className="me-2"
+                  >
+                    Circle
+                  </Button>
+                </div>
+                
+                <div className="tool-group">
+                  <Button 
+                    variant="outline-secondary"
+                    onClick={undo}
+                    className="me-2"
+                  >
+                    Undo
+                  </Button>
+                  <Button 
+                    variant="outline-secondary"
+                    onClick={redo}
+                    className="me-2"
+                  >
+                    Redo
+                  </Button>
+                  <Button 
+                    variant="outline-danger"
+                    onClick={clearSolution}
+                  >
+                    Clear
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="color-picker-container mb-3">
+                <div className="d-flex align-items-center">
+                  <span className="me-2">Color:</span>
+                  <div 
+                    className="color-preview" 
+                    style={{ 
+                      backgroundColor: lineColor,
+                      width: '30px',
+                      height: '30px',
+                      borderRadius: '4px',
+                      border: '1px solid #ccc'
+                    }}
+                  ></div>
+                </div>
+                <div className="mt-2">
+                  <CompactPicker 
+                    color={lineColor}
+                    onChangeComplete={changeColor}
+                  />
+                </div>
+              </div>
+              
+              <div className="line-width-container mb-3">
+                <Form.Label>Line Width: {lineWidth}px</Form.Label>
+                <Form.Range
+                  min="1"
+                  max="20"
+                  value={lineWidth}
+                  onChange={changeLineWidth}
                 />
-              </Form.Group>
-            </Col>
-          </Row>
-          
-          <Form.Group className="mb-3">
-            <Form.Label>Reference Image URL (Optional)</Form.Label>
-            <Form.Control 
-              type="text" 
-              value={drawingSettings.referenceImage} 
-              onChange={(e) => updateDrawingSetting('referenceImage', e.target.value)}
-              placeholder="Enter URL to reference image"
-            />
-            <Form.Text className="text-muted">
-              If provided, this image will be shown to students as a reference for their drawing
-            </Form.Text>
-          </Form.Group>
-          
-          <Form.Group className="mb-3">
-            <Form.Label>Available Drawing Tools</Form.Label>
-            <div className="d-flex flex-wrap gap-2">
-              <Form.Check 
-                type="checkbox"
-                id="tool-pen"
-                label="Pen"
-                checked={drawingSettings.availableTools.includes('pen')}
-                onChange={() => toggleTool('pen')}
-                inline
-              />
-              <Form.Check 
-                type="checkbox"
-                id="tool-line"
-                label="Line"
-                checked={drawingSettings.availableTools.includes('line')}
-                onChange={() => toggleTool('line')}
-                inline
-              />
-              <Form.Check 
-                type="checkbox"
-                id="tool-rectangle"
-                label="Rectangle"
-                checked={drawingSettings.availableTools.includes('rectangle')}
-                onChange={() => toggleTool('rectangle')}
-                inline
-              />
-              <Form.Check 
-                type="checkbox"
-                id="tool-circle"
-                label="Circle"
-                checked={drawingSettings.availableTools.includes('circle')}
-                onChange={() => toggleTool('circle')}
-                inline
-              />
-              <Form.Check 
-                type="checkbox"
-                id="tool-eraser"
-                label="Eraser"
-                checked={drawingSettings.availableTools.includes('eraser')}
-                onChange={() => toggleTool('eraser')}
-                inline
-              />
-              <Form.Check 
-                type="checkbox"
-                id="tool-text"
-                label="Text"
-                checked={drawingSettings.availableTools.includes('text')}
-                onChange={() => toggleTool('text')}
-                inline
-              />
-            </div>
-          </Form.Group>
-          
-          <Form.Group className="mb-3">
-            <Form.Label>Scoring Criteria</Form.Label>
-            <Form.Control 
-              as="textarea"
-              rows={3}
-              value={drawingSettings.scoringCriteria} 
-              onChange={(e) => updateDrawingSetting('scoringCriteria', e.target.value)}
-              placeholder="Explain how the drawing will be scored"
-            />
-            <Form.Text className="text-muted">
-              Provide clear instructions on how the drawing will be evaluated
-            </Form.Text>
-          </Form.Group>
-        </Card.Body>
-      </Card>
-      
-      <Card className="mb-4">
-        <Card.Header>
-          <h5 className="mb-0">Drawing Preview</h5>
-        </Card.Header>
-        <Card.Body>
-          <div className="drawing-toolbar mb-3">
-            <Button 
-              variant={currentTool === 'pen' ? 'primary' : 'outline-secondary'}
-              onClick={() => handleToolChange('pen')}
-              className="drawing-tool-btn"
-              title="Pen Tool"
-            >
-              <FaPencilAlt />
-            </Button>
-            <Button 
-              variant={currentTool === 'line' ? 'primary' : 'outline-secondary'}
-              onClick={() => handleToolChange('line')}
-              className="drawing-tool-btn"
-              title="Line Tool"
-            >
-              <FaSlash />
-            </Button>
-            <Button 
-              variant={currentTool === 'rectangle' ? 'primary' : 'outline-secondary'}
-              onClick={() => handleToolChange('rectangle')}
-              className="drawing-tool-btn"
-              title="Rectangle Tool"
-            >
-              <FaSquare />
-            </Button>
-            <Button 
-              variant={currentTool === 'circle' ? 'primary' : 'outline-secondary'}
-              onClick={() => handleToolChange('circle')}
-              className="drawing-tool-btn"
-              title="Circle Tool"
-            >
-              <FaCircle />
-            </Button>
-            <Button 
-              variant={currentTool === 'eraser' ? 'primary' : 'outline-secondary'}
-              onClick={() => handleToolChange('eraser')}
-              className="drawing-tool-btn"
-              title="Eraser Tool"
-            >
-              <FaEraser />
-            </Button>
-            <Button 
-              variant={currentTool === 'text' ? 'primary' : 'outline-secondary'}
-              onClick={() => handleToolChange('text')}
-              className="drawing-tool-btn"
-              title="Text Tool"
-            >
-              <FaFont />
-            </Button>
-            
-            <div className="ms-3 d-flex align-items-center">
-              <Form.Label className="me-2 mb-0">Color:</Form.Label>
-              <Form.Control 
-                type="color"
-                value={brushColor}
-                onChange={(e) => setBrushColor(e.target.value)}
-                className="color-picker"
-                title="Choose color"
-              />
-            </div>
-            
-            <div className="ms-3 d-flex align-items-center">
-              <Form.Label className="me-2 mb-0">Size:</Form.Label>
-              <Form.Range
-                min="1"
-                max="30"
-                value={brushSize}
-                onChange={(e) => setBrushSize(parseInt(e.target.value, 10))}
-                className="size-slider"
-              />
-              <span className="ms-2">{brushSize}px</span>
-            </div>
-            
-            <div className="ms-auto">
-              <Button 
-                variant="outline-secondary"
-                onClick={handleUndo}
-                className="me-1"
-                title="Undo"
-              >
-                <FaUndo />
-              </Button>
-              <Button 
-                variant="outline-secondary"
-                onClick={handleRedo}
-                className="me-1"
-                title="Redo"
-              >
-                <FaRedo />
-              </Button>
-              <Button 
-                variant="outline-danger"
-                onClick={clearCanvas}
-                title="Clear Canvas"
-              >
-                <FaTrash />
-              </Button>
-            </div>
-          </div>
-          
-          <div className="drawing-canvas-container">
-            <canvas 
-              ref={canvasRef}
-              width={drawingSettings.canvasWidth}
-              height={drawingSettings.canvasHeight}
-              className="drawing-canvas"
-              onMouseDown={handleMouseDown}
-              onMouseMove={handleMouseMove}
-              onMouseUp={handleMouseUp}
-              onMouseLeave={() => {
-                if (isDrawing) {
-                  setIsDrawing(false);
-                  saveToHistory();
-                }
-              }}
-            />
-          </div>
-          
-          {drawingSettings.referenceImage && (
-            <div className="reference-image-container mt-3">
-              <h6><FaImage className="me-2" /> Reference Image</h6>
-              <img 
-                src={drawingSettings.referenceImage}
-                alt="Reference for drawing"
-                className="reference-image"
-              />
-            </div>
+              </div>
+              
+              <div className="sketch-container" style={{ border: '1px solid #ccc' }}>
+                <SketchField
+                  ref={solutionRef}
+                  width="100%"
+                  height="400px"
+                  tool={currentTool}
+                  lineColor={lineColor}
+                  lineWidth={lineWidth}
+                  backgroundColor="white"
+                />
+              </div>
+            </Card.Body>
           )}
-        </Card.Body>
-      </Card>
+        </Card>
+        
+        <div className="d-flex justify-content-between">
+          <Button variant="secondary" onClick={onCancel} disabled={loading}>
+            Cancel
+          </Button>
+          <Button variant="primary" type="submit" disabled={loading}>
+            {loading ? 'Saving...' : 'Save Question'}
+          </Button>
+        </div>
+      </Form>
     </div>
   );
 };

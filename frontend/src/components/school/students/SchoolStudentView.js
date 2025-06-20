@@ -13,16 +13,19 @@ import {
   FaGraduationCap,
   FaSchool,
   FaUserGraduate,
-  FaUsers
+  FaUsers,
+  FaSpinner,
+  FaSync
 } from 'react-icons/fa';
-import { getMockStudentById } from '../../../utils/mockDataIntegration';
+import { getStudentById, getCoursesByStudentId, getSchoolInfo, getSchoolEvents, getClassmates } from '../../../services/schoolService';
 
 const SchoolStudentView = () => {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [student, setStudent] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [enrolledCourses, setEnrolledCourses] = useState([]);
   const [schoolData, setSchoolData] = useState(null);
   const [classmates, setClassmates] = useState([]);
@@ -32,111 +35,78 @@ const SchoolStudentView = () => {
     // Fetch student data
     const fetchStudentData = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call
-        const studentData = getMockStudentById(parseInt(id));
+        // Get student data from API
+        const studentResponse = await getStudentById(id);
         
-        if (studentData) {
-          // Add additional student data
-          const enhancedStudent = {
-            ...studentData,
-            status: ['active', 'inactive', 'pending'][Math.floor(Math.random() * 3)],
-            enrollmentDate: getRandomDate(new Date(2022, 0, 1), new Date()),
-            phone: getRandomPhone(),
-            address: getRandomAddress(),
-            totalCourses: Math.floor(Math.random() * 10) + 1,
-            completedCourses: Math.floor(Math.random() * 5),
-            averageProgress: Math.floor(Math.random() * 100),
-            totalQuizzes: Math.floor(Math.random() * 20) + 5,
-            passedQuizzes: Math.floor(Math.random() * 15) + 3,
-            school: 'Main Academy',
-            grade: ['9th', '10th', '11th', '12th'][Math.floor(Math.random() * 4)],
-            studentId: 'STU-' + (10000 + Math.floor(Math.random() * 90000)),
-            enrollmentType: ['Full-time', 'Part-time'][Math.floor(Math.random() * 2)],
-            parentName: getRandomName(),
-            parentEmail: `parent_${studentData.email}`,
-            parentPhone: getRandomPhone()
-          };
+        if (studentResponse && studentResponse.data) {
+          setStudent(studentResponse.data);
           
-          setStudent(enhancedStudent);
+          // Get enrolled courses from API
+          const coursesResponse = await getCoursesByStudentId(id);
+          setEnrolledCourses(coursesResponse.data || []);
           
-          // Generate enrolled courses
-          const courses = [];
-          for (let i = 0; i < enhancedStudent.totalCourses; i++) {
-            const progress = Math.floor(Math.random() * 100);
-            courses.push({
-              id: i + 1,
-              title: getRandomCourseTitle(),
-              instructor: getRandomName(),
-              enrollmentDate: getRandomDate(new Date(2022, 0, 1), new Date()),
-              progress: progress,
-              status: progress === 100 ? 'completed' : progress > 0 ? 'in-progress' : 'not-started',
-              grade: progress === 100 ? ['A', 'B', 'C', 'D'][Math.floor(Math.random() * 4)] : null
-            });
-          }
-          setEnrolledCourses(courses);
-          
-          // Generate school data
-          setSchoolData({
-            name: 'Main Academy',
-            type: 'High School',
-            address: '123 Education Ave, Learning City, LC 12345',
-            principal: 'Dr. ' + getRandomName(),
-            phone: '(555) 123-4567',
-            email: 'info@mainacademy.edu',
-            website: 'www.mainacademy.edu',
-            totalStudents: 1250,
-            totalTeachers: 75,
-            yearFounded: 1985,
-            accreditation: 'National Education Association'
+          // Get school data from API
+          const schoolResponse = await getSchoolInfo();
+          setSchoolData(schoolResponse.data || {
+            name: 'School Name',
+            type: 'School Type',
+            address: 'School Address',
+            principal: 'Principal Name',
+            phone: 'School Phone',
+            email: 'school@example.com',
+            website: 'www.schoolwebsite.edu',
+            totalStudents: 0,
+            totalTeachers: 0,
+            yearFounded: 2000,
+            accreditation: 'Accreditation Info'
           });
           
-          // Generate classmates
-          const classmatesList = [];
-          for (let i = 0; i < 5; i++) {
-            classmatesList.push({
-              id: 100 + i,
-              name: getRandomName(),
-              grade: enhancedStudent.grade,
-              sharedCourses: Math.floor(Math.random() * 3) + 1
-            });
-          }
-          setClassmates(classmatesList);
+          // Get classmates from API
+          const classmatesResponse = await getClassmates(id);
+          setClassmates(classmatesResponse.data || []);
           
-          // Generate school events
-          const eventsList = [];
-          const eventTypes = ['Assembly', 'Field Trip', 'Parent-Teacher Conference', 'Sports Event', 'Science Fair', 'Art Exhibition'];
-          const today = new Date();
-          for (let i = 0; i < 5; i++) {
-            const eventDate = new Date(today);
-            eventDate.setDate(today.getDate() + Math.floor(Math.random() * 30));
-            eventsList.push({
-              id: i + 1,
-              title: eventTypes[Math.floor(Math.random() * eventTypes.length)],
-              date: eventDate.toISOString().split('T')[0],
-              time: `${Math.floor(Math.random() * 12) + 1}:${['00', '30'][Math.floor(Math.random() * 2)]} ${['AM', 'PM'][Math.floor(Math.random() * 2)]}`,
-              location: ['Main Hall', 'Gymnasium', 'Auditorium', 'Field', 'Library'][Math.floor(Math.random() * 5)],
-              description: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
-              required: Math.random() > 0.5
-            });
-          }
-          setSchoolEvents(eventsList.sort((a, b) => new Date(a.date) - new Date(b.date)));
+          // Get school events from API
+          const eventsResponse = await getSchoolEvents();
+          setSchoolEvents(eventsResponse.data || []);
+        } else {
+          setError(t('student.notFound.message'));
         }
       } catch (error) {
         console.error('Error fetching student data:', error);
+        setError(t('error.fetchingStudentData'));
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchStudentData();
-  }, [id]);
+  }, [id, t]);
 
   if (isLoading) {
     return (
       <div className="loading-container">
-        <div className="spinner"></div>
-        <p>{t('Loading student information...')}</p>
+        <FaSpinner className="spinner" />
+        <p>{t('loading.studentInformation')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <FaExclamationCircle className="error-icon" />
+        <h2>{t('error.title')}</h2>
+        <p>{error}</p>
+        <div className="error-actions">
+          <button className="btn btn-primary" onClick={() => window.location.reload()}>
+            <FaSync className="icon" /> {t('retry')}
+          </button>
+          <Link to="/school/students" className="btn btn-outline-secondary">
+            <FaArrowLeft className="icon" /> {t('back')}
+          </Link>
+        </div>
       </div>
     );
   }
@@ -145,11 +115,11 @@ const SchoolStudentView = () => {
     return (
       <div className="error-container">
         <FaExclamationCircle className="error-icon" />
-        <h2>{t('Student Not Found')}</h2>
-        <p>{t('The student you are looking for does not exist or has been removed.')}</p>
+        <h2>{t('student.notFound.title')}</h2>
+        <p>{t('student.notFound.message')}</p>
         <Link to="/school/students" className="btn btn-primary">
           <FaArrowLeft className="icon" />
-          {t('Back to Students')}
+          {t('back')}
         </Link>
       </div>
     );
@@ -576,46 +546,6 @@ const SchoolStudentView = () => {
       </div>
     </div>
   );
-};
-
-// Helper functions for generating random data
-const getRandomName = () => {
-  const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth'];
-  const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez'];
-  
-  return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
-};
-
-const getRandomDate = (start, end, includeTime = false) => {
-  const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-  
-  if (includeTime) {
-    return date.toISOString().slice(0, 19).replace('T', ' ');
-  }
-  
-  return date.toISOString().split('T')[0];
-};
-
-const getRandomPhone = () => {
-  return `(${Math.floor(Math.random() * 900) + 100}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`;
-};
-
-const getRandomAddress = () => {
-  const streetNumbers = Math.floor(Math.random() * 9000) + 1000;
-  const streets = ['Main St', 'Oak Ave', 'Maple Rd', 'Washington Blvd', 'Park Lane'];
-  const cities = ['Springfield', 'Riverside', 'Georgetown', 'Franklin', 'Clinton'];
-  const states = ['CA', 'NY', 'TX', 'FL', 'IL'];
-  const zipCodes = Math.floor(Math.random() * 90000) + 10000;
-  
-  return `${streetNumbers} ${streets[Math.floor(Math.random() * streets.length)]}, ${cities[Math.floor(Math.random() * cities.length)]}, ${states[Math.floor(Math.random() * states.length)]} ${zipCodes}`;
-};
-
-const getRandomCourseTitle = () => {
-  const subjects = ['Mathematics', 'Science', 'History', 'English', 'Art', 'Music', 'Physical Education', 'Computer Science'];
-  const levels = ['Basic', 'Intermediate', 'Advanced', 'AP', 'Honors'];
-  const numbers = ['I', 'II', 'III', '101', '201', '301'];
-  
-  return `${subjects[Math.floor(Math.random() * subjects.length)]} ${levels[Math.floor(Math.random() * levels.length)]} ${numbers[Math.floor(Math.random() * numbers.length)]}`;
 };
 
 export default SchoolStudentView;

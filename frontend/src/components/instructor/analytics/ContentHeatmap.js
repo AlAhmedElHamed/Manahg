@@ -5,6 +5,8 @@ import { useParams } from 'react-router-dom';
 import { Bar, Line } from 'react-chartjs-2';
 import { Chart, registerables } from 'chart.js';
 import { FaPlay, FaBook, FaFileAlt, FaQuestionCircle, FaClock, FaEye, FaCheckCircle } from 'react-icons/fa';
+ 
+
 
 // Register Chart.js components
 Chart.register(...registerables);
@@ -246,63 +248,7 @@ const ContentHeatmap = () => {
     // Prepare time pattern data for chart
     const timeLabels = timePatterns.map(pattern => pattern._id);
     const viewCounts = timePatterns.map(pattern => pattern.count);
-    const timeSpent = timePatterns.map(pattern => pattern.avgTimeSpent);
-    
-    const timePatternData = {
-      labels: timeLabels,
-      datasets: [
-        {
-          label: 'Views',
-          data: viewCounts,
-          backgroundColor: 'rgba(54, 162, 235, 0.5)',
-          borderColor: 'rgba(54, 162, 235, 1)',
-          borderWidth: 1,
-          yAxisID: 'y'
-        },
-        {
-          label: 'Avg. Time Spent (min)',
-          data: timeSpent,
-          backgroundColor: 'rgba(255, 99, 132, 0.5)',
-          borderColor: 'rgba(255, 99, 132, 1)',
-          borderWidth: 1,
-          type: 'line',
-          yAxisID: 'y1'
-        }
-      ]
-    };
-    
-    const timePatternOptions = {
-      responsive: true,
-      interaction: {
-        mode: 'index',
-        intersect: false,
-      },
-      scales: {
-        y: {
-          type: 'linear',
-          display: true,
-          position: 'left',
-          title: {
-            display: true,
-            text: 'View Count'
-          }
-        },
-        y1: {
-          type: 'linear',
-          display: true,
-          position: 'right',
-          grid: {
-            drawOnChartArea: false,
-          },
-          title: {
-            display: true,
-            text: 'Time Spent (min)'
-          }
-        },
-        x: {
-          title: {
-            display: true,
-            text: 'Date'
+    const timeSpent = timePatterns.const timePatternData = mockData.ContentHeatmap_timePatternData;         yconst timePatternOptions = mockData.ContentHeatmap_timePatternOptions;xt: 'Date'
           }
         }
       }

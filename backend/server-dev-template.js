@@ -3,6 +3,8 @@ const cors = require('cors');
 const helmet = require('helmet'); 
 const rateLimit = require('express-rate-limit'); 
  
+
+ 
 // Define port 
 const PORT = process.env.PORT || 5000; 
  
@@ -105,20 +107,7 @@ app.get('/api/landing-pages', function(req, res) {
   });
 });
 
-app.get('/api/landing-pages/:id', function(req, res) {
-  const id = req.params.id;
-  const landingPage = {
-    _id: id,
-    title: 'Sample Landing Page',
-    slug: 'sample-landing-page',
-    status: 'published',
-    content: '<div><h1>Welcome to our Landing Page</h1><p>This is sample content.</p></div>',
-    settings: {
-      theme: 'default',
-      fonts: { heading: 'Roboto', body: 'Open Sans' },
-      colors: { primary: '#4A90E2', secondary: '#50E3C2', background: '#FFFFFF' }
-    },
-    createdAt: '2025-04-01T00:00:00.000Z',
+app.get('/api/landinconst landingPage = mockData.server_dev_template_landingPage;01T00:00:00.000Z',
     updatedAt: '2025-05-01T00:00:00.000Z'
   };
   res.json({ landingPage });

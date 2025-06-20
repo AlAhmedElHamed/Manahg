@@ -1,5 +1,5 @@
-import React, {useState, useCallback} from 'react';
-import { Container, Row, Col, Nav, Navbar, Button, Dropdown } from 'react-bootstrap';
+import React, {useState, useEffect, useCallback} from 'react';
+import { Container, Row, Col, Nav, Navbar, Button, Dropdown, Spinner, Alert } from 'react-bootstrap';
 import { Link, useLocation } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -14,135 +14,108 @@ import {
   faSignOutAlt,
   faUser,
   faBell,
+  faChartBar,
+  faBook,
+  faFunnelDollar,
+  faUsers,
   faQuestionCircle,
   faArrowLeft
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../../contexts/AuthContext';
+import LayoutService from '../../services/layout.service';
 import '../dashboard/Dashboard.css';
 
-// Custom CSS for SaaS Admin Layout
-const styles = {
+// Default styles in case API fails
+const defaultStyles = {
   sidebar: {
     backgroundColor: '#f8f9fa',
-    borderRight: '1px solid #e9ecef',
-    boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)',
-    transition: 'width 0.3s ease, transform 0.3s ease',
-    zIndex: 1030,
-    overflow: 'hidden'
-  },
-  sidebarCollapsed: {
-    width: '60px'
-  },
-  sidebarExpanded: {
-    width: '250px'
-  },
-  sidebarHeader: {
-    padding: '1rem',
-    borderBottom: '1px solid #e9ecef',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between'
-  },
-  navItem: {
-    borderBottom: '1px solid #e9ecef',
-    transition: 'background-color 0.2s ease'
-  },
-  navLink: {
-    color: '#495057',
-    padding: '0.75rem 1rem',
-    display: 'flex',
-    alignItems: 'center',
-    textDecoration: 'none',
-    transition: 'all 0.2s ease'
-  },
-  navLinkActive: {
-    backgroundColor: '#4e73df',
-    color: '#fff',
-    fontWeight: 500
-  },
-  navIcon: {
-    width: '20px',
-    textAlign: 'center',
-    marginRight: '10px',
-    fontSize: '1rem'
-  },
-  content: {
-    backgroundColor: '#f8f9fa',
-    minHeight: 'calc(100vh - 56px)',
-    transition: 'margin-left 0.3s ease',
-    padding: '1.5rem'
-  },
-  topNav: {
-    backgroundColor: '#fff',
-    borderBottom: '1px solid #e9ecef',
-    boxShadow: '0 0.125rem 0.25rem rgba(0, 0, 0, 0.075)',
-    padding: '0.5rem 1rem'
-  },
-  mainAppButton: {
-    fontSize: '0.875rem',
-    padding: '0.375rem 0.75rem',
-    backgroundColor: 'transparent',
-    color: '#4e73df',
-    border: '1px solid #4e73df',
-    borderRadius: '0.25rem',
-    display: 'flex',
-    alignItems: 'center',
-    textDecoration: 'none',
     transition: 'all 0.2s ease'
   }
 };
 
 const SaaSAdminLayout = ({ children }) => {
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [styles, setStyles] = useState(defaultStyles);
+  const [menuItems, setMenuItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const location = useLocation();
   const { currentUser } = useAuth();
 
+  // Fetch layout data from API
+  useEffect(() => {
+    const fetchLayoutData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Get layout styles
+        const stylesData = await LayoutService.getLayoutStyles('SaaSAdminLayout');
+        setStyles(stylesData || defaultStyles);
+        
+        // Get menu items
+        const menuData = await LayoutService.getMenuItems('saas');
+        setMenuItems(menuData || defaultMenuItems);
+      } catch (err) {
+        console.error('Error fetching layout data:', err);
+        setError('Failed to load layout data. Using default settings.');
+        // Use default menu items if API fails
+        setMenuItems(defaultMenuItems);
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchLayoutData();
+  }, []);
+
   const toggleSidebar = () => {
     setSidebarCollapsed(!sidebarCollapsed);
+    // Save preference to user settings
+    LayoutService.updateUserLayoutPreferences({ sidebarCollapsed: !sidebarCollapsed })
+      .catch(err => console.error('Error saving sidebar preference:', err));
   };
 
   const isActive = (path) => {
     return location.pathname === path;
   };
-
-  const menuItems = [
-    {
-      title: 'Dashboard',
-      path: '/admin/saas',
-      icon: faTachometerAlt,
-      exact: true
-    },
-    {
-      title: 'Subscription Plans',
-      path: '/admin/saas/subscriptions',
-      icon: faCreditCard
-    },
-    {
-      title: 'User Roles',
-      path: '/admin/saas/roles',
-      icon: faIdCard
-    },
-    {
-      title: 'Billing Analytics',
-      path: '/admin/saas/billing',
-      icon: faFileInvoiceDollar
-    },
-    {
-      title: 'Access Management',
-      path: '/admin/saas/access',
-      icon: faUserShield
-    },
-    {
-      title: 'Tenant Management',
-      path: '/admin/saas/tenants',
-      icon: faBuilding
-    },
-    {
-      title: 'System Settings',
-      path: '/admin/saas/settings',
-      icon: faCog
-    }
+  
+  // Default menu items in case API fails
+  const defaultMenuItems = [
+    { id: 'dashboard', label: 'Dashboard', path: '/saas/dashboard', icon: faChartBar },
+    { id: 'courses', label: 'Courses', path: '/saas/courses', icon: faBook },
+    { id: 'funnels', label: 'Funnels', path: '/saas/funnels', icon: faFunnelDollar },
+    { id: 'users', label: 'Users', path: '/saas/users', icon: faUsers },
+    { id: 'settings', label: 'Settings', path: '/saas/settings', icon: faCog }
   ];
+
+  // Show loading spinner while fetching data
+  if (loading) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '100vh' }}>
+        <Spinner animation="border" role="status">
+          <span className="visually-hidden">Loading layout...</span>
+        </Spinner>
+      </div>
+    );
+  }
+
+  // Show error message if there was an error
+  if (error && !menuItems.length) {
+    return (
+      <Alert variant="danger" className="m-3">
+        {error}
+        <Button 
+          variant="outline-danger" 
+          size="sm" 
+          className="ms-2"
+          onClick={() => window.location.reload()}
+        >
+          Reload Page
+        </Button>
+      </Alert>
+    );
+  }
 
   return (
     <div className="saas-admin-layout">

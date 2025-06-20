@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaFileAlt, FaDownload, FaCalendarAlt, FaFilter, FaSearch, FaChartBar, FaShieldAlt, FaClipboardCheck, FaFileExport, FaEye, FaTrash, FaCog } from 'react-icons/fa';
 import './ComplianceReporting.css';
+ 
+
 
 const ComplianceReporting = () => {
   const [activeTab, setActiveTab] = useState('reports');
@@ -22,162 +24,8 @@ const paginate = useCallback((pageNumber) => { setCurrentPage(pageNumber);
     alert('Report generation started. You will be notified when it is complete.');
   }, []);// Fetch data
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockReports = [
-      {
-        id: 1,
-        name: 'GDPR Compliance Report - Q1 2025',
-        type: 'gdpr',
-        status: 'completed',
-        date: '2025-03-31',
-        size: '2.4 MB',
-        createdBy: 'John Smith',
-        downloadUrl: '#'
-      },
-      {
-        id: 2,
-        name: 'CCPA Compliance Audit',
-        type: 'ccpa',
-        status: 'completed',
-        date: '2025-02-15',
-        size: '1.8 MB',
-        createdBy: 'Sarah Johnson',
-        downloadUrl: '#'
-      },
-      {
-        id: 3,
-        name: 'Security Assessment Report',
-        type: 'security',
-        status: 'completed',
-        date: '2025-01-20',
-        size: '3.2 MB',
-        createdBy: 'Michael Brown',
-        downloadUrl: '#'
-      },
-      {
-        id: 4,
-        name: 'Data Processing Audit',
-        type: 'data',
-        status: 'completed',
-        date: '2024-12-10',
-        size: '1.5 MB',
-        createdBy: 'Emily Davis',
-        downloadUrl: '#'
-      },
-      {
-        id: 5,
-        name: 'HIPAA Compliance Check',
-        type: 'hipaa',
-        status: 'in-progress',
-        date: '2025-04-05',
-        size: '-',
-        createdBy: 'Robert Wilson',
-        downloadUrl: null
-      },
-      {
-        id: 6,
-        name: 'User Consent Audit',
-        type: 'gdpr',
-        status: 'completed',
-        date: '2024-11-25',
-        size: '1.1 MB',
-        createdBy: 'John Smith',
-        downloadUrl: '#'
-      },
-      {
-        id: 7,
-        name: 'Data Retention Policy Compliance',
-        type: 'data',
-        status: 'completed',
-        date: '2024-10-15',
-        size: '0.9 MB',
-        createdBy: 'Sarah Johnson',
-        downloadUrl: '#'
-      },
-      {
-        id: 8,
-        name: 'Third-Party Vendor Assessment',
-        type: 'security',
-        status: 'scheduled',
-        date: '2025-04-20',
-        size: '-',
-        createdBy: 'System',
-        downloadUrl: null
-      }
-    ];
-    
-    const mockTemplates = [
-      {
-        id: 1,
-        name: 'GDPR Compliance Report',
-        description: 'Comprehensive report on GDPR compliance status, user consent, and data processing activities',
-        type: 'gdpr',
-        lastGenerated: '2025-03-31'
-      },
-      {
-        id: 2,
-        name: 'CCPA Compliance Audit',
-        description: 'Audit report for California Consumer Privacy Act compliance',
-        type: 'ccpa',
-        lastGenerated: '2025-02-15'
-      },
-      {
-        id: 3,
-        name: 'Security Assessment Report',
-        description: 'Security controls assessment and vulnerability analysis',
-        type: 'security',
-        lastGenerated: '2025-01-20'
-      },
-      {
-        id: 4,
-        name: 'Data Processing Inventory',
-        description: 'Complete inventory of data processing activities and data flows',
-        type: 'data',
-        lastGenerated: '2024-12-10'
-      },
-      {
-        id: 5,
-        name: 'HIPAA Compliance Report',
-        description: 'Health Insurance Portability and Accountability Act compliance status',
-        type: 'hipaa',
-        lastGenerated: '2025-04-05'
-      },
-      {
-        id: 6,
-        name: 'User Consent Audit',
-        description: 'Audit of user consent collection and management practices',
-        type: 'gdpr',
-        lastGenerated: '2024-11-25'
-      }
-    ];
-    
-    const mockComplianceStatus = {
-      gdpr: {
-        status: 'compliant',
-        lastChecked: '2025-03-31',
-        score: 92,
-        issues: 2,
-        criticalIssues: 0
-      },
-      ccpa: {
-        status: 'compliant',
-        lastChecked: '2025-02-15',
-        score: 88,
-        issues: 3,
-        criticalIssues: 0
-      },
-      hipaa: {
-        status: 'attention',
-        lastChecked: '2025-04-05',
-        score: 78,
-        issues: 5,
-        criticalIssues: 1
-      },
-      security: {
-        status: 'compliant',
-        lastChecked: '2025-01-20',
-        score: 90,
-        issues: 4,
+    // Mocconst mockReports = mockData.ComplianceReporting_mockReports;m',
+       const mockTemplates = mockData.ComplianceReporting_mockTemplates;   lastGenerconst mockComplianceStatus = mockData.ComplianceReporting_mockComplianceStatus; 4,
         criticalIssues: 0
       }
     };

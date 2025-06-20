@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import axios from 'axios';
 import './VideoMigrationAssistant.css';
+ 
+
 
 /**
  * Video Migration Assistant Component
@@ -205,8 +207,6 @@ const VideoMigrationAssistant = ({
     
     for (let i = 1; i <= steps; i++) {
       await new Promise(resolve => setTimeout(resolve, stepTime));
-      
-      // Update progress for this video
       const updatedStatuses = [...videoStatuses];
       const videoIndex = updatedStatuses.findIndex(v => v.id === video.id);
       

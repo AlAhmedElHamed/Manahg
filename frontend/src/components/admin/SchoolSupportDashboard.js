@@ -15,8 +15,9 @@ import {
 import { Link } from 'react-router-dom';
 import './SchoolSupportDashboard.css';
 
+
 const SchoolSupportDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [supportTickets, setSupportTickets] = useState([]);
   const [filteredTickets, setFilteredTickets] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -39,98 +40,7 @@ const SchoolSupportDashboard = () => {
     const fetchSupportData = async () => {
       setIsLoading(true);
       try {
-        // This would be replaced with an actual API call
-        const mockTickets = [
-          {
-            id: 'TICKET-1001',
-            school: {
-              id: 1,
-              name: 'Springfield Academy',
-              logo: 'https://picsum.photos/seed/school1/100'
-            },
-            subject: 'Unable to create new courses',
-            description: 'We are trying to create new courses but getting an error message saying "Permission denied".',
-            status: 'open',
-            priority: 'high',
-            category: 'permissions',
-            createdAt: '2025-05-24T10:15:00',
-            lastUpdated: '2025-05-24T10:15:00',
-            assignedTo: null
-          },
-          {
-            id: 'TICKET-1002',
-            school: {
-              id: 2,
-              name: 'Westfield High School',
-              logo: 'https://picsum.photos/seed/school2/100'
-            },
-            subject: 'Billing discrepancy in latest invoice',
-            description: 'Our latest invoice shows charges for 15 teacher seats but we only have 12 active teachers.',
-            status: 'in-progress',
-            priority: 'medium',
-            category: 'billing',
-            createdAt: '2025-05-23T14:30:00',
-            lastUpdated: '2025-05-24T09:45:00',
-            assignedTo: {
-              id: 3,
-              name: 'Sarah Johnson',
-              avatar: 'https://picsum.photos/seed/admin3/100'
-            }
-          },
-          {
-            id: 'TICKET-1003',
-            school: {
-              id: 3,
-              name: 'Oakridge Learning Center',
-              logo: 'https://picsum.photos/seed/school3/100'
-            },
-            subject: 'Need help setting up custom certificates',
-            description: 'We want to create custom certificates for our courses but are having trouble with the template editor.',
-            status: 'open',
-            priority: 'low',
-            category: 'feature-help',
-            createdAt: '2025-05-24T08:20:00',
-            lastUpdated: '2025-05-24T08:20:00',
-            assignedTo: null
-          },
-          {
-            id: 'TICKET-1004',
-            school: {
-              id: 4,
-              name: 'Riverdale School of Arts',
-              logo: 'https://picsum.photos/seed/school4/100'
-            },
-            subject: 'Student enrollment API integration failing',
-            description: 'Our custom integration with the enrollment API is failing with a 500 error since yesterday.',
-            status: 'in-progress',
-            priority: 'critical',
-            category: 'api',
-            createdAt: '2025-05-23T16:45:00',
-            lastUpdated: '2025-05-24T11:30:00',
-            assignedTo: {
-              id: 2,
-              name: 'Michael Chen',
-              avatar: 'https://picsum.photos/seed/admin2/100'
-            }
-          },
-          {
-            id: 'TICKET-1005',
-            school: {
-              id: 5,
-              name: 'Tech Innovation Academy',
-              logo: 'https://picsum.photos/seed/school5/100'
-            },
-            subject: 'Request for additional teacher training',
-            description: 'We would like to schedule additional training sessions for our new teachers on using the platform.',
-            status: 'resolved',
-            priority: 'medium',
-            category: 'training',
-            createdAt: '2025-05-22T09:10:00',
-            lastUpdated: '2025-05-23T14:20:00',
-            assignedTo: {
-              id: 1,
-              name: 'Emily Rodriguez',
-              avatar: 'https://picsum.photos/seed/admin1/100'
+        // This wouconst mockTickets = mockData.SchoolSupportDashboard_mockTickets;dmin1/100'
             }
           }
         ];
@@ -190,8 +100,7 @@ const SchoolSupportDashboard = () => {
       
       if (sortField === 'date') {
         comparison = new Date(b.lastUpdated) - new Date(a.lastUpdated);
-      } else if (sortField === 'priority') {
-        const priorityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
+      const priorityOrder = mockData.SchoolSupportDashboard_priorityOrder; = { critical: 0, high: 1, medium: 2, low: 3 };
         comparison = priorityOrder[a.priority] - priorityOrder[b.priority];
       } else if (sortField === 'school') {
         comparison = a.school.name.localeCompare(b.school.name);
@@ -442,3 +351,4 @@ const SchoolSupportDashboard = () => {
 };
 
 export default SchoolSupportDashboard;
+

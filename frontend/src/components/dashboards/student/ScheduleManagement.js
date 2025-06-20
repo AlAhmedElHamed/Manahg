@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './ScheduleManagement.css';
+ 
+
 
 const ScheduleManagement = ({ studentId }) => {
   const [events, setEvents] = useState([]);
@@ -25,85 +27,9 @@ const fetchScheduleData = useCallback(async () => { {
       setLoading(true);
       
       // In a real implementation, these would be API calls
-      // For now, we'll use mock data
-      
-      // Mock events data
-      const mockEvents = [
-        {
-          id: 1,
-          title: 'JavaScript Assignment Due',
-          date: '2025-05-25',
-          startTime: '23:59',
-          endTime: '23:59',
-          type: 'assignment',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          notes: 'Complete the final project for Module 3'
-        },
-        {
-          id: 2,
-          title: 'Live Session: React Hooks',
-          date: '2025-05-23',
-          startTime: '14:00',
-          endTime: '15:30',
-          type: 'live-session',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          notes: 'Prepare questions about useEffect and custom hooks'
-        },
-        {
-          id: 3,
-          title: 'Quiz: HTML Fundamentals',
-          date: '2025-05-24',
-          startTime: '10:00',
-          endTime: '11:00',
-          type: 'quiz',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          notes: 'Review semantic HTML elements'
-        },
-        {
-          id: 4,
-          title: 'Group Project Meeting',
-          date: '2025-05-26',
-          startTime: '16:00',
-          endTime: '17:00',
-          type: 'meeting',
-          courseId: 3,
-          courseName: 'UI/UX Design Fundamentals',
-          notes: 'Discuss wireframe designs with team'
-        },
-        {
-          id: 5,
-          title: 'CSS Layout Workshop',
-          date: '2025-05-29',
-          startTime: '13:00',
-          endTime: '15:00',
-          type: 'workshop',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          notes: 'Bring examples of layouts you want to recreate'
-        },
-        {
-          id: 6,
-          title: 'Study Session: JavaScript Closures',
-          date: '2025-05-27',
-          startTime: '18:00',
-          endTime: '19:30',
-          type: 'study',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          notes: 'Self-scheduled study time'
+      // For now, we'll use mock const mockEvents = mockData.ScheduleManagement_mockEvents;Self-scheduled study time'
         }
-      ];
-      
-      // Mock courses data
-      const mockCourses = [
-        { id: 1, title: 'Introduction to Web Development' },
-        { id: 2, title: 'Advanced JavaScript Concepts' },
-        { id: 3, title: 'UI/UX Design Fundamentals' },
-        { id: 4, title: 'Digital Marketing Masterclass' },
-        { id: 5, title: 'Data Science Essentials' }
+     const mockCourses = mockData.ScheduleManagement_mockCourses;5, title: 'Data Science Essentials' }
       ];
       
       setEvents(mockEvents);
@@ -113,7 +39,7 @@ const fetchScheduleData = useCallback(async () => { {
       console.error('Error fetching schedule data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchScheduleData();
@@ -577,3 +503,4 @@ const fetchScheduleData = useCallback(async () => { {
 };
 
 export default ScheduleManagement;
+

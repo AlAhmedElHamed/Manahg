@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import './TopSellingFunnels.css';
 
 const TopSellingFunnels = ({ funnels }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('dashboard');
   // If no funnels are provided, use default data
   const funnelsData = funnels || [
     {

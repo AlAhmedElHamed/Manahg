@@ -4,18 +4,13 @@
  */
 
 const webhookService = require('./webhook.service');
+ 
+
 
 /**
  * Trigger a school created event
  * @param {Object} school - The school that was created
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const schoolCreated = async (school) => {
-  const payload = {
-    id: school._id,
-    name: school.name,
-    createdAt: school.createdAt,
-    subscription: school.subscription,
+ * @returns {Promise<Array>} - Array of webhook const payload = mockData.schoolEvent_service_payload;  subscription: school.subscription,
     owner: school.owner
   };
   
@@ -26,12 +21,7 @@ const schoolCreated = async (school) => {
  * Trigger a school updated event
  * @param {Object} school - The updated school
  * @param {Object} changes - The changes that were made
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const schoolUpdated = async (school, changes) => {
-  const payload = {
-    id: school._id,
-    name: school.name,
+ * @returns {Promise<Array>} - Array of webhook delivery const payload = mockData.schoolEvent_service_payload;school.name,
     updatedAt: new Date(),
     changes: changes
   };
@@ -46,19 +36,7 @@ const schoolUpdated = async (school, changes) => {
  * @param {Object} newSubscription - The new subscription
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const schoolSubscriptionChanged = async (school, oldSubscription, newSubscription) => {
-  const payload = {
-    id: school._id,
-    name: school.name,
-    oldSubscription: {
-      plan: oldSubscription.plan,
-      status: oldSubscription.status,
-      expiresAt: oldSubscription.expiresAt
-    },
-    newSubscription: {
-      plan: newSubscription.plan,
-      status: newSubscription.status,
-      expiresAt: newSubscription.expiresAt
+const schoolSubscriptionCconst payload = mockData.schoolEvent_service_payload;: newSubscription.expiresAt
     },
     changedAt: new Date()
   };
@@ -70,14 +48,7 @@ const schoolSubscriptionChanged = async (school, oldSubscription, newSubscriptio
  * Trigger a teacher added to school event
  * @param {Object} school - The school
  * @param {Object} teacher - The teacher that was added
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const teacherAdded = async (school, teacher) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    teacherId: teacher._id,
-    teacherName: `${teacher.firstName} ${teacher.lastName}`,
+ * @returns {Promise<Array>} - Array of webhook deliveryconst payload = mockData.schoolEvent_service_payload;}`,
     teacherEmail: teacher.email,
     addedAt: new Date()
   };
@@ -89,14 +60,7 @@ const teacherAdded = async (school, teacher) => {
  * Trigger a teacher removed from school event
  * @param {Object} school - The school
  * @param {Object} teacher - The teacher that was removed
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const teacherRemoved = async (school, teacher) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    teacherId: teacher._id,
-    teacherName: `${teacher.firstName} ${teacher.lastName}`,
+ * @returns {Promise<Array>} - Array of webhook delivery rconst payload = mockData.schoolEvent_service_payload;,
     teacherEmail: teacher.email,
     removedAt: new Date()
   };
@@ -108,14 +72,7 @@ const teacherRemoved = async (school, teacher) => {
  * Trigger a student added to school event
  * @param {Object} school - The school
  * @param {Object} student - The student that was added
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const studentAdded = async (school, student) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
+ * @returns {Promise<Array>} - Array of webhook deliveryconst payload = mockData.schoolEvent_service_payload;}`,
     studentEmail: student.email,
     addedAt: new Date()
   };
@@ -127,14 +84,7 @@ const studentAdded = async (school, student) => {
  * Trigger a student removed from school event
  * @param {Object} school - The school
  * @param {Object} student - The student that was removed
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const studentRemoved = async (school, student) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
+ * @returns {Promise<Array>} - Array of webhook delivery rconst payload = mockData.schoolEvent_service_payload;,
     studentEmail: student.email,
     removedAt: new Date()
   };
@@ -148,16 +98,7 @@ const studentRemoved = async (school, student) => {
  * @param {Object} course - The course that was approved
  * @param {Object} approver - The user who approved the course
  * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const courseApproved = async (school, course, approver) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    courseId: course._id,
-    courseName: course.title,
-    courseInstructor: course.instructor,
-    approverId: approver._id,
-    approverName: `${approver.firstName} ${approver.lastName}`,
+ *const payload = mockData.schoolEvent_service_payload;firstName} ${approver.lastName}`,
     approvedAt: new Date()
   };
   
@@ -172,15 +113,7 @@ const courseApproved = async (school, course, approver) => {
  * @param {String} reason - The reason for rejection
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const courseRejected = async (school, course, rejector, reason) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    courseId: course._id,
-    courseName: course.title,
-    courseInstructor: course.instructor,
-    rejectorId: rejector._id,
-    rejectorName: `${rejector.firstName} ${rejector.lastName}`,
+const const payload = mockData.schoolEvent_service_payload;r.lastName}`,
     reason: reason,
     rejectedAt: new Date()
   };
@@ -192,18 +125,7 @@ const courseRejected = async (school, course, rejector, reason) => {
  * Trigger a school billing updated event
  * @param {Object} school - The school
  * @param {Object} billingInfo - The updated billing information
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const billingUpdated = async (school, billingInfo) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    billingInfo: {
-      method: billingInfo.method,
-      lastFour: billingInfo.lastFour,
-      expiryMonth: billingInfo.expiryMonth,
-      expiryYear: billingInfo.expiryYear,
-      billingAddress: billingInfo.billingAddress
+ * @returns {Promise<Array>} - Array of webhook delivery resulconst payload = mockData.schoolEvent_service_payload; billingInfo.billingAddress
     },
     updatedAt: new Date()
   };
@@ -219,12 +141,7 @@ const billingUpdated = async (school, billingInfo) => {
  * @param {Number} limit - The quota limit
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const quotaExceeded = async (school, quotaType, currentUsage, limit) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    quotaType: quotaType,
-    currentUsage: currentUsage,
+const quotaconst payload = mockData.schoolEvent_service_payload;: currentUsage,
     limit: limit,
     exceededAt: new Date()
   };
@@ -236,15 +153,7 @@ const quotaExceeded = async (school, quotaType, currentUsage, limit) => {
  * Trigger a school report generated event
  * @param {Object} school - The school
  * @param {Object} report - The generated report
- * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const reportGenerated = async (school, report) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    reportId: report._id,
-    reportType: report.type,
-    reportPeriod: report.period,
+ * @returns {Promise<Array>} - Array of webhook delivery rconst payload = mockData.schoolEvent_service_payload;riod,
     generatedAt: new Date(),
     reportUrl: report.url
   };
@@ -260,14 +169,7 @@ const reportGenerated = async (school, report) => {
  * @param {String} newRole - The new role
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const teacherRoleChanged = async (school, teacher, oldRole, newRole) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    teacherId: teacher._id,
-    teacherName: `${teacher.firstName} ${teacher.lastName}`,
-    teacherEmail: teacher.email,
-    oldRole: oldRole,
+const teachconst payload = mockData.schoolEvent_service_payload;le: oldRole,
     newRole: newRole,
     changedAt: new Date()
   };
@@ -283,17 +185,7 @@ const teacherRoleChanged = async (school, teacher, oldRole, newRole) => {
  * @param {Array} newPermissions - The new permissions
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const teacherPermissionsUpdated = async (school, teacher, oldPermissions, newPermissions) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    teacherId: teacher._id,
-    teacherName: `${teacher.firstName} ${teacher.lastName}`,
-    teacherEmail: teacher.email,
-    oldPermissions: oldPermissions,
-    newPermissions: newPermissions,
-    addedPermissions: newPermissions.filter(p => !oldPermissions.includes(p)),
-    removedPermissions: oldPermissions.filter(p => !newPermissions.includes(p)),
+const teacherPermissionsUpdated const payload = mockData.schoolEvent_service_payload;p => !newPermissions.includes(p)),
     updatedAt: new Date()
   };
   
@@ -307,16 +199,7 @@ const teacherPermissionsUpdated = async (school, teacher, oldPermissions, newPer
  * @param {Object} inviter - The user who sent the invitation
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const teacherInvited = async (school, invitation, inviter) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    invitationId: invitation._id,
-    email: invitation.email,
-    role: invitation.role,
-    inviterId: inviter._id,
-    inviterName: `${inviter.firstName} ${inviter.lastName}`,
-    invitedAt: new Date(),
+cconst payload = mockData.schoolEvent_service_payload;  invitedAt: new Date(),
     expiresAt: invitation.expiresAt
   };
   
@@ -330,14 +213,7 @@ const teacherInvited = async (school, invitation, inviter) => {
  * @param {Object} teacher - The teacher who accepted the invitation
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const teacherInvitationAccepted = async (school, invitation, teacher) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    invitationId: invitation._id,
-    teacherId: teacher._id,
-    teacherName: `${teacher.firstName} ${teacher.lastName}`,
-    teacherEmail: teacher.email,
+const teacheconst payload = mockData.schoolEvent_service_payload;email,
     role: invitation.role,
     acceptedAt: new Date()
   };
@@ -352,12 +228,7 @@ const teacherInvitationAccepted = async (school, invitation, teacher) => {
  * @param {String} email - The email of the person who declined
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const teacherInvitationDeclined = async (school, invitation, email) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    invitationId: invitation._id,
-    email: email,
+const teacconst payload = mockData.schoolEvent_service_payload;email,
     role: invitation.role,
     declinedAt: new Date()
   };
@@ -372,13 +243,7 @@ const teacherInvitationDeclined = async (school, invitation, email) => {
  * @param {Object} metrics - The performance metrics
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const teacherPerformanceUpdated = async (school, teacher, metrics) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    teacherId: teacher._id,
-    teacherName: `${teacher.firstName} ${teacher.lastName}`,
-    teacherEmail: teacher.email,
+const teaconst payload = mockData.schoolEvent_service_payload;acher.email,
     metrics: metrics,
     updatedAt: new Date()
   };
@@ -392,17 +257,7 @@ const teacherPerformanceUpdated = async (school, teacher, metrics) => {
  * @param {Object} student - The student who enrolled
  * @param {Object} course - The course the student enrolled in
  * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const studentEnrolled = async (school, student, course) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
-    studentEmail: student.email,
-    courseId: course._id,
-    courseName: course.title,
-    instructorId: course.instructor,
+ *const payload = mockData.schoolEvent_service_payload; instructorId: course.instructor,
     enrolledAt: new Date()
   };
   
@@ -416,16 +271,7 @@ const studentEnrolled = async (school, student, course) => {
  * @param {Object} course - The course the student unenrolled from
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const studentUnenrolled = async (school, student, course) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
-    studentEmail: student.email,
-    courseId: course._id,
-    courseName: course.title,
-    instructorId: course.instructor,
+const payload = mockData.schoolEvent_service_payload;nstructorId: course.instructor,
     unenrolledAt: new Date()
   };
   
@@ -440,19 +286,7 @@ const studentUnenrolled = async (school, student, course) => {
  * @param {Object} completion - The completion details
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const studentCourseCompleted = async (school, student, course, completion) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
-    studentEmail: student.email,
-    courseId: course._id,
-    courseName: course.title,
-    instructorId: course.instructor,
-    completedAt: new Date(),
-    grade: completion.grade,
-    score: completion.score,
+const studentCourconst payload = mockData.schoolEvent_service_payload;ompletion.score,
     certificateId: completion.certificateId
   };
   
@@ -467,23 +301,7 @@ const studentCourseCompleted = async (school, student, course, completion) => {
  * @param {Object} enrolledBy - The user who performed the bulk enrollment
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const studentBulkEnrolled = async (school, course, students, enrolledBy) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    courseId: course._id,
-    courseName: course.title,
-    instructorId: course.instructor,
-    enrolledBy: {
-      id: enrolledBy._id,
-      name: `${enrolledBy.firstName} ${enrolledBy.lastName}`,
-      email: enrolledBy.email
-    },
-    studentCount: students.length,
-    students: students.map(student => ({
-      id: student._id,
-      name: `${student.firstName} ${student.lastName}`,
-      email: student.email
+const studentBuconst payload = mockData.schoolEvent_service_payload;    email: student.email
     })),
     enrolledAt: new Date()
   };
@@ -499,20 +317,7 @@ const studentBulkEnrolled = async (school, course, students, enrolledBy) => {
  * @param {Object} progress - The progress details
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const studentProgressUpdated = async (school, student, course, progress) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
-    studentEmail: student.email,
-    courseId: course._id,
-    courseName: course.title,
-    progress: {
-      percentComplete: progress.percentComplete,
-      lessonsCompleted: progress.lessonsCompleted,
-      totalLessons: progress.totalLessons,
-      lastActivity: progress.lastActivity
+const studentPrconst payload = mockData.schoolEvent_service_payload;vity: progress.lastActivity
     },
     updatedAt: new Date()
   };
@@ -529,26 +334,7 @@ const studentProgressUpdated = async (school, student, course, progress) => {
  * @param {Object} grade - The grade details
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const studentGradeUpdated = async (school, student, course, assessment, grade) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    studentId: student._id,
-    studentName: `${student.firstName} ${student.lastName}`,
-    studentEmail: student.email,
-    courseId: course._id,
-    courseName: course.title,
-    assessmentId: assessment._id,
-    assessmentTitle: assessment.title,
-    assessmentType: assessment.type,
-    grade: {
-      score: grade.score,
-      maxScore: grade.maxScore,
-      percentage: grade.percentage,
-      letterGrade: grade.letterGrade,
-      passingGrade: grade.passingGrade,
-      passed: grade.passed
-    },
+const studentGradeUpdconst payload = mockData.schoolEvent_service_payload;  },
     gradedBy: grade.gradedBy,
     updatedAt: new Date()
   };
@@ -561,17 +347,7 @@ const studentGradeUpdated = async (school, student, course, assessment, grade) =
  * @param {Object} school - The school
  * @param {Object} subscription - The subscription that was created
  * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const subscriptionCreated = async (school, subscription) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    tier: subscription.tier,
-    status: subscription.status,
-    startDate: subscription.startDate,
-    endDate: subscription.endDate,
-    billingCycle: subscription.billingCycle,
+ */const payload = mockData.schoolEvent_service_payload;le,
     price: subscription.price,
     createdAt: new Date()
   };
@@ -587,16 +363,7 @@ const subscriptionCreated = async (school, subscription) => {
  * @param {Date} newEndDate - The new end date
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const subscriptionRenewed = async (school, subscription, oldEndDate, newEndDate) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    tier: subscription.tier,
-    status: subscription.status,
-    oldEndDate: oldEndDate,
-    newEndDate: newEndDate,
-    billingCycle: subscription.billingCycle,
+const subscriptionRenewconst payload = mockData.schoolEvent_service_payload;le,
     price: subscription.price,
     renewedAt: new Date()
   };
@@ -612,24 +379,7 @@ const subscriptionRenewed = async (school, subscription, oldEndDate, newEndDate)
  * @param {Object} newTier - The new tier
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const subscriptionUpgraded = async (school, subscription, oldTier, newTier) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    oldTier: {
-      id: oldTier._id,
-      name: oldTier.name,
-      price: oldTier.price
-    },
-    newTier: {
-      id: newTier._id,
-      name: newTier.name,
-      price: newTier.price
-    },
-    status: subscription.status,
-    endDate: subscription.endDate,
-    billingCycle: subscription.billingCycle,
+const subscriptionconst payload = mockData.schoolEvent_service_payload;Cycle: subscription.billingCycle,
     upgradedAt: new Date()
   };
   
@@ -644,24 +394,7 @@ const subscriptionUpgraded = async (school, subscription, oldTier, newTier) => {
  * @param {Object} newTier - The new tier
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const subscriptionDowngraded = async (school, subscription, oldTier, newTier) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    oldTier: {
-      id: oldTier._id,
-      name: oldTier.name,
-      price: oldTier.price
-    },
-    newTier: {
-      id: newTier._id,
-      name: newTier.name,
-      price: newTier.price
-    },
-    status: subscription.status,
-    endDate: subscription.endDate,
-    billingCycle: subscription.billingCycle,
+const subscriptionDoconst payload = mockData.schoolEvent_service_payload;cle: subscription.billingCycle,
     downgradedAt: new Date()
   };
   
@@ -675,14 +408,7 @@ const subscriptionDowngraded = async (school, subscription, oldTier, newTier) =>
  * @param {String} reason - The reason for cancellation
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const subscriptionCancelled = async (school, subscription, reason) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    tier: subscription.tier,
-    status: subscription.status,
-    endDate: subscription.endDate,
+const subconst payload = mockData.schoolEvent_service_payload;ion.endDate,
     reason: reason,
     cancelledAt: new Date()
   };
@@ -695,15 +421,7 @@ const subscriptionCancelled = async (school, subscription, reason) => {
  * @param {Object} school - The school
  * @param {Object} subscription - The subscription that expired
  * @returns {Promise<Array>} - Array of webhook delivery results
- */
-const subscriptionExpired = async (school, subscription) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    tier: subscription.tier,
-    previousStatus: subscription.status,
-    endDate: subscription.endDate,
+ */const payload = mockData.schoolEvent_service_payload;    endDate: subscription.endDate,
     expiredAt: new Date()
   };
   
@@ -717,19 +435,7 @@ const subscriptionExpired = async (school, subscription) => {
  * @param {Object} payment - The payment details
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const subscriptionPaymentSucceeded = async (school, subscription, payment) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    tier: subscription.tier,
-    status: subscription.status,
-    payment: {
-      id: payment.id,
-      amount: payment.amount,
-      currency: payment.currency,
-      method: payment.method,
-      receiptUrl: payment.receiptUrl
+const subscriptioconst payload = mockData.schoolEvent_service_payload;receiptUrl: payment.receiptUrl
     },
     paidAt: new Date()
   };
@@ -745,19 +451,7 @@ const subscriptionPaymentSucceeded = async (school, subscription, payment) => {
  * @param {String} failureReason - The reason for the payment failure
  * @returns {Promise<Array>} - Array of webhook delivery results
  */
-const subscriptionPaymentFailed = async (school, subscription, payment, failureReason) => {
-  const payload = {
-    schoolId: school._id,
-    schoolName: school.name,
-    subscriptionId: subscription._id,
-    tier: subscription.tier,
-    status: subscription.status,
-    payment: {
-      id: payment.id,
-      amount: payment.amount,
-      currency: payment.currency,
-      method: payment.method
-    },
+const subscriptionPaymentFailconst payload = mockData.schoolEvent_service_payload;,
     failureReason: failureReason,
     failedAt: new Date()
   };

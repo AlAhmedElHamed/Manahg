@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
-import { Tabs, Tab } from 'react-bootstrap';
+import { Tabs, Tab, Spinner, Alert } from 'react-bootstrap';
+import axios from 'axios';
 import LanguageSelector from '../components/common/LanguageSelector';
 import AnalyticsFilter from '../components/analytics/filters/AnalyticsFilter';
 import SummaryCards from '../components/analytics/SummaryCards';
@@ -10,18 +11,11 @@ import FunnelConversionChart from '../components/analytics/charts/FunnelConversi
 import CoursePerformanceChart from '../components/analytics/charts/CoursePerformanceChart';
 import CustomReportGenerator from '../components/analytics/reports/CustomReportGenerator';
 import DataExport from '../components/analytics/reports/DataExport';
-import { 
-  generateSalesData, 
-  generateEngagementData, 
-  generateFunnelData, 
-  generateCourseData,
-  generateStudentData
-} from '../components/analytics/mockData';
 
 import './AnalyticsDashboard.css';
 
 const AnalyticsDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('analytics');
   const [activeTab, setActiveTab] = useState('overview');
   const [filters, setFilters] = useState({
     timeRange: '30d',
@@ -29,25 +23,60 @@ const AnalyticsDashboard = () => {
     compareWith: 'none'
   });
   
-  // Generate mock data
+  // State for analytics data
   const [analyticsData, setAnalyticsData] = useState({
-    sales: generateSalesData(filters.timeRange),
-    engagement: generateEngagementData(filters.timeRange),
-    funnels: generateFunnelData(),
-    courses: generateCourseData(),
-    students: generateStudentData()
+    sales: [],
+    engagement: [],
+    funnels: [],
+    courses: [],
+    students: []
   });
   
-  // Update data when filters change
+  // Loading and error states
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  
+  // Fetch analytics data from API
   useEffect(() => {
-    setAnalyticsData({
-      sales: generateSalesData(filters.timeRange, filters.category),
-      engagement: generateEngagementData(filters.timeRange, filters.category),
-      funnels: generateFunnelData(),
-      courses: generateCourseData(),
-      students: generateStudentData()
-    });
-  }, [filters]);
+    const fetchAnalyticsData = async () => {
+      try {
+        setLoading(true);
+        setError('');
+        
+        // Construct query parameters from filters
+        const params = new URLSearchParams({
+          timeRange: filters.timeRange,
+          category: filters.category,
+          compareWith: filters.compareWith
+        });
+        
+        // Fetch all analytics data in parallel
+        const [salesResponse, engagementResponse, funnelsResponse, coursesResponse, studentsResponse] = await Promise.all([
+          axios.get(`/api/analytics/sales?${params}`),
+          axios.get(`/api/analytics/engagement?${params}`),
+          axios.get(`/api/analytics/funnels?${params}`),
+          axios.get(`/api/analytics/courses?${params}`),
+          axios.get(`/api/analytics/students?${params}`)
+        ]);
+        
+        setAnalyticsData({
+          sales: salesResponse.data,
+          engagement: engagementResponse.data,
+          funnels: funnelsResponse.data,
+          courses: coursesResponse.data,
+          students: studentsResponse.data
+        });
+        
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching analytics data:', err);
+        setError(t('analytics.fetchError'));
+        setLoading(false);
+      }
+    };
+    
+    fetchAnalyticsData();
+  }, [filters, t]);
   
   // Handle filter changes
   const handleFilterChange = (newFilters) => {
@@ -68,13 +97,39 @@ const AnalyticsDashboard = () => {
       
       <AnalyticsFilter onFilterChange={handleFilterChange} initialFilters={filters} />
       
-      <SummaryCards 
-        salesData={analyticsData.sales} 
-        engagementData={analyticsData.engagement} 
-        funnelData={analyticsData.funnels} 
-      />
+      {/* Display error message if there's an error */}
+      {error && (
+        <Alert variant="danger" className="my-3">
+          <Alert.Heading>{t('common.error')}</Alert.Heading>
+          <p>{error}</p>
+          <div className="d-flex justify-content-end">
+            <button 
+              onClick={() => window.location.reload()} 
+              className="btn btn-outline-danger"
+            >
+              {t('common.retry')}
+            </button>
+          </div>
+        </Alert>
+      )}
       
-      <Tabs
+      {/* Display loading spinner when loading */}
+      {loading ? (
+        <div className="text-center my-5">
+          <Spinner animation="border" role="status">
+            <span className="visually-hidden">{t('common.loading')}</span>
+          </Spinner>
+          <p className="mt-2">{t('analytics.loadingData')}</p>
+        </div>
+      ) : (
+        <>
+          <SummaryCards 
+            salesData={analyticsData.sales} 
+            engagementData={analyticsData.engagement} 
+            funnelData={analyticsData.funnels} 
+          />
+          
+          <Tabs
         activeKey={activeTab}
         onSelect={(key) => setActiveTab(key)}
         className="analytics-tabs"
@@ -151,6 +206,8 @@ const AnalyticsDashboard = () => {
           </div>
         </Tab>
       </Tabs>
+        </>
+      )}
     </div>
   );
 };

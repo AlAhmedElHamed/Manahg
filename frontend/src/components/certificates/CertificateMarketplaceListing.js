@@ -7,6 +7,8 @@ import { useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
 import axios from 'axios';
 import './CertificateMarketplaceListing.css';
+ 
+
 
 /**
  * Certificate Marketplace Listing Component
@@ -83,14 +85,12 @@ const CertificateMarketplaceListing = ({
       const parsedTags = editData.tags
         .split(',')
         .map(tag => tag.trim())
-        .filter(tag => tag);
+        .filter(tag => tag.length > 0);
       
-      // Create listing data
+      // Prepare listing data
       const listingData = {
+        title: editData.title,
         price: parseFloat(editData.price),
-        currency: editData.currency,
-        transferable: editData.transferable,
-        visibility: editData.visibility,
         tags: parsedTags,
         description: editData.description
       };

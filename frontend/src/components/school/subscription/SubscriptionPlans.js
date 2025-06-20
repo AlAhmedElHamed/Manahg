@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaCheck, FaTimes, FaCrown, FaInfoCircle } from 'react-icons/fa';
+import { FaCheck, FaTimes, FaCrown, FaInfoCircle, FaSpinner } from 'react-icons/fa';
+import { updateSubscriptionPlan } from '../../../services/schoolService';
 
 const SubscriptionPlans = ({ currentPlan, availablePlans }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [selectedPlan, setSelectedPlan] = useState(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [billingCycle, setBillingCycle] = useState('monthly');
@@ -25,16 +26,42 @@ const SubscriptionPlans = ({ currentPlan, availablePlans }) => {
     setShowConfirmation(true);
   };
 
-  const handleConfirmChange = () => {
-    // In a real application, this would make an API call to change the plan
-    console.log('Changing plan to:', selectedPlan, 'with billing cycle:', billingCycle);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
+
+  const handleConfirmChange = async () => {
+    if (!selectedPlan) return;
     
-    // Reset state
-    setSelectedPlan(null);
-    setShowConfirmation(false);
+    setIsSubmitting(true);
+    setError(null);
     
-    // Show success message or redirect
-    alert(t('school.planChangeSuccess', 'Your subscription plan has been updated successfully!'));
+    try {
+      // Call API to update subscription plan
+      await updateSubscriptionPlan({
+        planId: selectedPlan,
+        billingCycle: billingCycle
+      });
+      
+      // Show success state
+      setSuccess(true);
+      
+      // Reset state after a delay
+      setTimeout(() => {
+        setSelectedPlan(null);
+        setShowConfirmation(false);
+        setSuccess(false);
+        
+        // Reload page to show updated subscription
+        window.location.reload();
+      }, 2000);
+      
+    } catch (err) {
+      console.error('Error updating subscription plan:', err);
+      setError(err.message || t('school.planChangeError', 'Failed to update subscription plan'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleCancelChange = () => {
@@ -194,17 +221,40 @@ const SubscriptionPlans = ({ currentPlan, availablePlans }) => {
                   {t('school.planChangeNote', 'Your plan will be changed immediately. You will be charged the prorated difference for the remainder of your billing cycle.')}
                 </p>
               </div>
+              
+              {error && (
+                <div className="error-message">
+                  <FaInfoCircle className="error-icon" />
+                  <p>{error}</p>
+                </div>
+              )}
+              
+              {success && (
+                <div className="success-message">
+                  <FaCheck className="success-icon" />
+                  <p>{t('school.planChangeSuccess', 'Your subscription plan has been updated successfully!')}</p>
+                </div>
+              )}
             </div>
             <div className="confirmation-actions">
               <button 
                 className="confirm-button"
                 onClick={handleConfirmChange}
+                disabled={isSubmitting || success}
               >
-                {t('school.confirmChange', 'Confirm Change')}
+                {isSubmitting ? (
+                  <>
+                    <FaSpinner className="spinner" />
+                    {t('school.updating', 'Updating...')}
+                  </>
+                ) : (
+                  t('school.confirmChange', 'Confirm Change')
+                )}
               </button>
               <button 
                 className="cancel-button"
                 onClick={handleCancelChange}
+                disabled={isSubmitting || success}
               >
                 {t('school.cancel', 'Cancel')}
               </button>
@@ -217,3 +267,4 @@ const SubscriptionPlans = ({ currentPlan, availablePlans }) => {
 };
 
 export default SubscriptionPlans;
+

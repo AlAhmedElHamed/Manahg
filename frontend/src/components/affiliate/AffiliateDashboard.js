@@ -1,82 +1,85 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
+import { getAffiliateStats, getAffiliatePayments, getAffiliateReferrals } from '../../services/affiliateService';
+import { getAffiliateProfile } from '../../services/affiliate.service';
+import { useAuth } from '../../contexts/AuthContext';
 import './AffiliateDashboard.css';
 
 /**
  * Dashboard for affiliates to track performance, manage links, and view earnings
  */
 const AffiliateDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('overview');
   const [dateRange, setDateRange] = useState('month');
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [affiliateData, setAffiliateData] = useState(null);
   
-  // Fetch affiliate data
+  // Fetch affiliate data from backend API
   useEffect(() => {
     const fetchData = async () => {
+      if (!user?.id) return;
+      
       setIsLoading(true);
+      setError(null);
+      
       try {
-        // In a real application, this would be an API call to fetch affiliate data
-        // For now, we'll use mock data
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        // Fetch affiliate profile
+        const profileData = await getAffiliateProfile();
+        
+        // Fetch affiliate stats
+        const statsData = await getAffiliateStats(user.id, { dateRange });
+        
+        // Fetch recent referrals
+        const referralsData = await getAffiliateReferrals(user.id, { limit: 5 });
+        
+        // Fetch payment history
+        const paymentsData = await getAffiliatePayments(user.id, { limit: 3 });
         
         setAffiliateData({
-          status: 'active',
-          joinDate: '2025-01-15',
-          referralCode: 'JOHN15',
-          referralLink: 'https://coursefunnels.com/ref/JOHN15',
-          balance: 450.75,
-          pendingPayment: 120.50,
-          totalEarnings: 1250.25,
-          conversionRate: 3.2,
+          status: profileData.status || 'active',
+          joinDate: profileData.joinDate || new Date().toISOString(),
+          referralCode: profileData.referralCode || 'N/A',
+          referralLink: profileData.referralLink || '',
+          balance: statsData.earnings?.pending || 0,
+          pendingPayment: statsData.earnings?.pending || 0,
+          totalEarnings: statsData.earnings?.total || 0,
+          conversionRate: statsData.referrals?.conversionRate || 0,
           clicks: {
-            today: 12,
-            week: 85,
-            month: 320,
-            total: 1540
+            today: statsData.clicks?.today || 0,
+            week: statsData.clicks?.week || 0,
+            month: statsData.clicks?.month || 0,
+            total: statsData.clicks?.total || 0
           },
           referrals: {
-            today: 1,
-            week: 5,
-            month: 18,
-            total: 42
+            today: statsData.referrals?.today || 0,
+            week: statsData.referrals?.week || 0,
+            month: statsData.referrals?.month || 0,
+            total: statsData.referrals?.total || 0
           },
           commissions: {
-            today: 25.00,
-            week: 125.50,
-            month: 450.75,
-            total: 1250.25
+            today: statsData.earnings?.today || 0,
+            week: statsData.earnings?.week || 0,
+            month: statsData.earnings?.month || 0,
+            total: statsData.earnings?.total || 0
           },
-          recentReferrals: [
-            { id: 'REF123', date: '2025-05-08', amount: 45.00, status: 'approved' },
-            { id: 'REF122', date: '2025-05-07', amount: 30.00, status: 'approved' },
-            { id: 'REF121', date: '2025-05-05', amount: 45.00, status: 'approved' },
-            { id: 'REF120', date: '2025-05-03', amount: 30.00, status: 'pending' },
-            { id: 'REF119', date: '2025-05-01', amount: 45.00, status: 'approved' }
-          ],
-          paymentHistory: [
-            { id: 'PAY123', date: '2025-04-30', amount: 350.00, method: 'PayPal' },
-            { id: 'PAY122', date: '2025-03-31', amount: 275.50, method: 'Bank Transfer' },
-            { id: 'PAY121', date: '2025-02-28', amount: 175.00, method: 'PayPal' }
-          ],
-          promotionalMaterials: [
-            { id: 'PROMO1', type: 'banner', name: 'Course Banner (728x90)', url: '/assets/promo/banner-728x90.jpg' },
-            { id: 'PROMO2', type: 'banner', name: 'Course Banner (300x250)', url: '/assets/promo/banner-300x250.jpg' },
-            { id: 'PROMO3', type: 'banner', name: 'Course Banner (160x600)', url: '/assets/promo/banner-160x600.jpg' },
-            { id: 'PROMO4', type: 'text', name: 'Product Description', content: 'Learn the most in-demand skills with CourseFunnels premium courses...' }
-          ]
+          recentReferrals: referralsData || [],
+          paymentHistory: paymentsData || [],
+          promotionalMaterials: profileData.promotionalMaterials || []
         });
-      } catch (error) {
-        console.error('Error fetching affiliate data:', error);
+      } catch (err) {
+        console.error('Error fetching affiliate data:', err);
+        setError('Failed to load affiliate data. Please try again later.');
       } finally {
         setIsLoading(false);
       }
     };
     
     fetchData();
-  }, []);
+  }, [user?.id, dateRange]);
   
   // Handle tab change
   const handleTabChange = (tab) => {
@@ -602,3 +605,4 @@ const AffiliateDashboard = () => {
 };
 
 export default AffiliateDashboard;
+

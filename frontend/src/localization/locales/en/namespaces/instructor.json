@@ -1,0 +1,18 @@
+{
+    "instructor.dashboard": "Instructor Dashboard",
+    "instructor.welcomeInstructor": "Welcome to your instructor dashboard",
+    "instructor.totalStudents": "Total Students",
+    "instructor.totalCourses": "Total Courses",
+    "instructor.totalRevenue": "Total Revenue",
+    "instructor.avgRating": "Average Rating",
+    "instructor.yourCourses": "Your Courses",
+    "instructor.createNewCourse": "Create New Course",
+    "instructor.students": "Students",
+    "instructor.edit": "Edit",
+    "instructor.analytics": "Analytics",
+    "instructor.quickActions": "Quick Actions",
+    "instructor.createCourse": "Create Course",
+    "instructor.createCourseDesc": "Start building a new course for your students",
+    "instructor.viewAnalytics": "View Analytics",
+    "instructor.viewAnalyticsDesc": "Check your performance and student engagement"
+}

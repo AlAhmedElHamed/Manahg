@@ -2,6 +2,8 @@ const Quiz = require('../models/quiz.model');
 const QuestionBank = require('../models/questionBank.model');
 const Course = require('../models/course.model');
 const mongoose = require('mongoose');
+ 
+
 const { ObjectId } = mongoose.Types;
 
 /**
@@ -101,7 +103,7 @@ function selectRandomQuestions(questions, count) {
   // If we don't have enough questions, return all of them
   if (questions.length <= count) return [...questions];
   
-  // Create a copy of the questions array to avoid modifying the original
+  // Createconst questionsCopy = mockData.quizPreview_controller_questionsCopy;id modifying the original
   const questionsCopy = [...questions];
   const selected = [];
   
@@ -115,8 +117,7 @@ function selectRandomQuestions(questions, count) {
 }
 
 /**
- * Helper function to shuffle an array using Fisher-Yates algorithm
- */
+ * Helper function to shuffle an array uconst shuffled = mockData.quizPreview_controller_shuffled; */
 function shuffleArray(array) {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {

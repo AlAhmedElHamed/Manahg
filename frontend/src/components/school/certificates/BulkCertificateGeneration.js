@@ -2,13 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { 
   FaCertificate, FaUsers, FaCog, FaCheck, 
-  FaDownload, FaEnvelope, FaArchive, FaCalendarAlt 
+  FaDownload, FaEnvelope, FaArchive, FaCalendarAlt,
+  FaSpinner, FaExclamationTriangle, FaSync
 } from 'react-icons/fa';
-import { generateMockStudents, generateMockCourses } from '../../../utils/mockDataIntegration';
+import { 
+  getCertificateTemplates,
+  generateBulkCertificates,
+  getSchoolCourses,
+  getStudentsByCourse
+} from '../../../services/schoolService';
 import './certificates.css';
 
 const BulkCertificateGeneration = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [currentStep, setCurrentStep] = useState(1);
   const [templates, setTemplates] = useState([]);
   const [selectedTemplate, setSelectedTemplate] = useState(null);
@@ -26,51 +32,86 @@ const BulkCertificateGeneration = () => {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
   const [generationResults, setGenerationResults] = useState(null);
+  
+  // Add loading and error states
+  const [isLoading, setIsLoading] = useState({
+    templates: false,
+    courses: false,
+    students: false
+  });
+  const [error, setError] = useState({
+    templates: null,
+    courses: null,
+    students: null
+  });
 
   useEffect(() => {
-    // Load mock data
-    const mockTemplates = generateMockTemplates();
-    const mockStudents = generateMockStudents(50);
-    const mockCourses = generateMockCourses(10);
+    // Load certificate templates from API
+    const fetchTemplates = async () => {
+      setIsLoading(prev => ({ ...prev, templates: true }));
+      setError(prev => ({ ...prev, templates: null }));
+      
+      try {
+        const templatesData = await getCertificateTemplates();
+        setTemplates(templatesData);
+        
+        if (templatesData.length > 0) {
+          setSelectedTemplate(templatesData[0]);
+        }
+      } catch (err) {
+        console.error('Error fetching certificate templates:', err);
+        setError(prev => ({ ...prev, templates: 'Failed to load certificate templates' }));
+      } finally {
+        setIsLoading(prev => ({ ...prev, templates: false }));
+      }
+    };
     
-    setTemplates(mockTemplates);
-    setStudents(mockStudents);
-    setCourses(mockCourses);
+    // Load courses from API
+    const fetchCourses = async () => {
+      setIsLoading(prev => ({ ...prev, courses: true }));
+      setError(prev => ({ ...prev, courses: null }));
+      
+      try {
+        const coursesData = await getSchoolCourses();
+        setCourses(coursesData);
+        
+        if (coursesData.length > 0) {
+          setSelectedCourse(coursesData[0]);
+        }
+      } catch (err) {
+        console.error('Error fetching courses:', err);
+        setError(prev => ({ ...prev, courses: 'Failed to load courses' }));
+      } finally {
+        setIsLoading(prev => ({ ...prev, courses: false }));
+      }
+    };
     
-    if (mockTemplates.length > 0) {
-      setSelectedTemplate(mockTemplates[0]);
-    }
-    
-    if (mockCourses.length > 0) {
-      setSelectedCourse(mockCourses[0]);
-    }
+    fetchTemplates();
+    fetchCourses();
   }, []);
 
-  const generateMockTemplates = () => {
-    return [
-      {
-        id: 'template-1',
-        name: 'Classic Certificate',
-        description: 'A traditional certificate design with elegant borders',
-        thumbnail: 'classic-thumbnail.jpg',
-        orientation: 'landscape'
-      },
-      {
-        id: 'template-2',
-        name: 'Modern Certificate',
-        description: 'A clean, modern design with minimalist styling',
-        thumbnail: 'modern-thumbnail.jpg',
-        orientation: 'landscape'
-      },
-      {
-        id: 'template-3',
-        name: 'Corporate Certificate',
-        description: 'Professional design for business courses',
-        thumbnail: 'corporate-thumbnail.jpg',
-        orientation: 'landscape'
+  // Add useEffect to load students when a course is selected
+  useEffect(() => {
+    if (!selectedCourse) return;
+    
+    const fetchStudents = async () => {
+      setIsLoading(prev => ({ ...prev, students: true }));
+      setError(prev => ({ ...prev, students: null }));
+      setSelectedStudents([]);
+      
+      try {
+        const studentsData = await getStudentsByCourse(selectedCourse.id);
+        setStudents(studentsData);
+      } catch (err) {
+        console.error('Error fetching students:', err);
+        setError(prev => ({ ...prev, students: 'Failed to load students for this course' }));
+      } finally {
+        setIsLoading(prev => ({ ...prev, students: false }));
       }
-    ];
-  };
+    };
+    
+    fetchStudents();
+  }, [selectedCourse]);
 
   const handleSelectTemplate = (template) => {
     setSelectedTemplate(template);
@@ -122,31 +163,29 @@ const BulkCertificateGeneration = () => {
     setCurrentStep(prev => prev - 1);
   };
 
-  const generateCertificates = () => {
+  const generateCertificates = async () => {
     setIsGenerating(true);
     
-    // Simulate certificate generation process
-    setTimeout(() => {
-      const results = {
-        totalGenerated: selectedStudents.length,
-        successCount: selectedStudents.length - Math.floor(Math.random() * 3),
-        failedCount: Math.floor(Math.random() * 3),
-        template: selectedTemplate.name,
-        course: selectedCourse.title,
-        generatedAt: new Date(),
-        downloadUrl: '#',
-        certificateIds: selectedStudents.map((id, index) => ({
-          studentId: id,
-          certificateId: `CERT-${Date.now()}-${index}`,
-          studentName: students.find(s => s.id === id)?.name || 'Unknown Student'
-        }))
-      };
+    try {
+      const results = await generateBulkCertificates({
+        templateId: selectedTemplate.id,
+        courseId: selectedCourse.id,
+        studentIds: selectedStudents,
+        options: generationOptions
+      });
       
       setGenerationResults(results);
-      setIsGenerating(false);
       setIsComplete(true);
       setCurrentStep(4);
-    }, 3000);
+    } catch (err) {
+      console.error('Error generating certificates:', err);
+      setError({
+        ...error,
+        generation: 'Failed to generate certificates. Please try again.'
+      });
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const resetGeneration = () => {
@@ -606,3 +645,4 @@ const BulkCertificateGeneration = () => {
 };
 
 export default BulkCertificateGeneration;
+

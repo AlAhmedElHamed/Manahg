@@ -1,5 +1,5 @@
-import React, {useState, useCallback} from 'react';
-import { Card, Row, Col, Form, Button, Table, Badge, Dropdown, Alert } from 'react-bootstrap';
+import React, {useState, useCallback, useEffect} from 'react';
+import { Card, Row, Col, Form, Button, Table, Badge, Dropdown, Alert, Spinner } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faChartLine, 
@@ -14,6 +14,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import AdminService from '../../services/admin.service';
+
 
 const BillingAnalytics = () => {
   const [dateRange, setDateRange] = useState({
@@ -23,34 +25,11 @@ const BillingAnalytics = () => {
   
   const [selectedMetric, setSelectedMetric] = useState('mrr');
   const [selectedPlan, setSelectedPlan] = useState('all');
-  
-  const metrics = [
-    { id: 'mrr', name: 'Monthly Recurring Revenue', value: '$48,294', change: '+12.5%', trend: 'up' },
-    { id: 'arr', name: 'Annual Recurring Revenue', value: '$579,528', change: '+15.2%', trend: 'up' },
-    { id: 'ltv', name: 'Customer Lifetime Value', value: '$1,842', change: '+5.7%', trend: 'up' },
-    { id: 'arpu', name: 'Average Revenue Per User', value: '$79', change: '+3.2%', trend: 'up' },
-    { id: 'churn', name: 'Churn Rate', value: '2.4%', change: '-0.8%', trend: 'down' },
-    { id: 'cac', name: 'Customer Acquisition Cost', value: '$142', change: '-5.3%', trend: 'down' }
-  ];
-  
-  const plans = [
-    { id: 'all', name: 'All Plans' },
-    { id: 'free', name: 'Free' },
-    { id: 'basic', name: 'Basic' },
-    { id: 'professional', name: 'Professional' },
-    { id: 'enterprise', name: 'Enterprise' }
-  ];
-  
-  const recentTransactions = [
-    { id: 'T12345', customer: 'John Smith', plan: 'Professional', amount: '$79.00', date: '2025-05-16', status: 'success' },
-    { id: 'T12344', customer: 'Sarah Johnson', plan: 'Enterprise', amount: '$199.00', date: '2025-05-16', status: 'success' },
-    { id: 'T12343', customer: 'Michael Brown', plan: 'Basic', amount: '$29.00', date: '2025-05-15', status: 'success' },
-    { id: 'T12342', customer: 'Emily Davis', plan: 'Professional', amount: '$79.00', date: '2025-05-15', status: 'failed' },
-    { id: 'T12341', customer: 'Robert Wilson', plan: 'Basic', amount: '$29.00', date: '2025-05-14', status: 'success' },
-    { id: 'T12340', customer: 'Jennifer Lee', plan: 'Enterprise', amount: '$199.00', date: '2025-05-14', status: 'success' },
-    { id: 'T12339', customer: 'David Miller', plan: 'Professional', amount: '$79.00', date: '2025-05-13', status: 'success' },
-    { id: 'T12338', customer: 'Lisa Anderson', plan: 'Basic', amount: '$29.00', date: '2025-05-13', status: 'refunded' }
-  ];
+  const [metrics, setMetrics] = useState([]);
+  const [plans, setPlans] = useState([]);
+  const [recentTransactions, setRecentTransactions] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   
   const handleDateChange = (dates) => {
     const [start, end] = dates;
@@ -59,6 +38,41 @@ const BillingAnalytics = () => {
       endDate: end
     });
   };
+  
+  // Fetch billing analytics data from API
+  const fetchBillingData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      // Prepare query parameters
+      const params = {
+        startDate: dateRange.startDate.toISOString(),
+        endDate: dateRange.endDate.toISOString(),
+        metric: selectedMetric,
+        plan: selectedPlan !== 'all' ? selectedPlan : undefined
+      };
+      
+      // Call the API
+      const response = await AdminService.getBillingAnalytics(params);
+      
+      // Update state with response data
+      setMetrics(response.metrics || []);
+      setPlans(response.plans || []);
+      setRecentTransactions(response.recentTransactions || []);
+      
+    } catch (err) {
+      console.error('Error fetching billing analytics:', err);
+      setError('Failed to load billing analytics. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }, [dateRange, selectedMetric, selectedPlan]);
+  
+  // Fetch data when component mounts or dependencies change
+  useEffect(() => {
+    fetchBillingData();
+  }, [fetchBillingData]);
   
   const getStatusBadge = (status) => {
     switch (status) {
@@ -74,22 +88,31 @@ const BillingAnalytics = () => {
   };
   
   return (
-    <>
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h4>Billing Analytics</h4>
-        <div>
-          <Button variant="outline-secondary" className="me-2">
-            <FontAwesomeIcon icon={faDownload} className="me-2" />
-            Export Report
-          </Button>
-          <Button variant="outline-primary">
-            <FontAwesomeIcon icon={faSync} className="me-2" />
-            Refresh Data
-          </Button>
-        </div>
-      </div>
+    <div className="billing-analytics">
+      <h1 className="mb-4">
+        <FontAwesomeIcon icon={faFileInvoiceDollar} className="me-2" />
+        Billing Analytics
+      </h1>
       
-      <Row className="mb-4">
+      {error && (
+        <Alert variant="danger" className="mb-4">
+          <FontAwesomeIcon icon={faExclamationTriangle} className="me-2" />
+          {error}
+        </Alert>
+      )}
+      
+      {loading && (
+        <div className="text-center my-5">
+          <Spinner animation="border" role="status" variant="primary">
+            <span className="visually-hidden">Loading...</span>
+          </Spinner>
+          <p className="mt-2">Loading billing analytics...</p>
+        </div>
+      )}
+      
+      {!loading && (
+        <>
+          <Row className="mb-4">
         <Col lg={8}>
           <Card className="shadow h-100">
             <Card.Header className="py-3 d-flex flex-row align-items-center justify-content-between">
@@ -226,41 +249,43 @@ const BillingAnalytics = () => {
         </Col>
       </Row>
       
-      <Card className="shadow mb-4">
-        <Card.Header className="py-3 d-flex flex-row align-items-center justify-content-between">
-          <h6 className="m-0 font-weight-bold text-primary">Recent Transactions</h6>
-          <Button variant="outline-primary" size="sm">
-            View All Transactions
-          </Button>
-        </Card.Header>
-        <Card.Body>
-          <Table responsive hover>
-            <thead>
-              <tr>
-                <th>Transaction ID</th>
-                <th>Customer</th>
-                <th>Plan</th>
-                <th>Amount</th>
-                <th>Date</th>
-                <th>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {recentTransactions.map(transaction => (
-                <tr key={transaction.id}>
-                  <td>{transaction.id}</td>
-                  <td>{transaction.customer}</td>
-                  <td>{transaction.plan}</td>
-                  <td>{transaction.amount}</td>
-                  <td>{transaction.date}</td>
-                  <td>{getStatusBadge(transaction.status)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Card.Body>
-      </Card>
-    </>
+          <Card className="shadow mb-4">
+            <Card.Header className="py-3 d-flex flex-row align-items-center justify-content-between">
+              <h6 className="m-0 font-weight-bold text-primary">Recent Transactions</h6>
+              <Button variant="outline-primary" size="sm">
+                View All Transactions
+              </Button>
+            </Card.Header>
+            <Card.Body>
+              <Table responsive hover>
+                <thead>
+                  <tr>
+                    <th>Transaction ID</th>
+                    <th>Customer</th>
+                    <th>Plan</th>
+                    <th>Amount</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentTransactions.map(transaction => (
+                    <tr key={transaction.id}>
+                      <td>{transaction.id}</td>
+                      <td>{transaction.customer}</td>
+                      <td>{transaction.plan}</td>
+                      <td>{transaction.amount}</td>
+                      <td>{transaction.date}</td>
+                      <td>{getStatusBadge(transaction.status)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </Table>
+            </Card.Body>
+          </Card>
+        </>
+      )}
+    </div>
   );
 };
 

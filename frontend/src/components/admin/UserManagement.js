@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
-import { mockUserAccounts } from '../../utils/mockData';
+import { useTranslation } from 'react-i18next';
+import AdminService from '../../services/admin.service';
 import './UserManagement.css';
 
 const UserManagement = () => {
+  const { t } = useTranslation('admin');
   const [users, setUsers] = useState([]);
   const [roles, setRoles] = useState([]);
   const [permissions, setPermissions] = useState([]);
@@ -21,54 +22,26 @@ const UserManagement = () => {
       setLoading(true);
       setError('');
       
-      // Use mock data directly instead of API calls
-      // Mock users from mockUserAccounts
-      setUsers(mockUserAccounts);
+      // Fetch users data from API
+      const usersResponse = await AdminService.getUsers();
+      setUsers(usersResponse.users || []);
       
-      // Mock roles
-      const mockRoles = [
-        { id: 'admin', name: 'Administrator', description: 'Full system access' },
-        { id: 'instructor', name: 'Instructor', description: 'Course creation and management' },
-        { id: 'student', name: 'Student', description: 'Course access and learning' },
-        { id: 'affiliate', name: 'Affiliate', description: 'Promotion and commission' },
-        { id: 'user', name: 'Regular User', description: 'Basic access' },
-        { id: 'demo', name: 'Demo User', description: 'Limited preview access' }
-      ];
+      // Fetch roles data from API
+      const rolesResponse = await AdminService.getRoles();
+      setRoles(rolesResponse.roles || []);
       
-      // Mock permissions
-      const mockPermissions = [
-        { id: 'admin:access', name: 'Admin Access', description: 'Access admin area' },
-        { id: 'admin:manage_users', name: 'Manage Users', description: 'Create, edit, delete users' },
-        { id: 'admin:manage_roles', name: 'Manage Roles', description: 'Assign roles to users' },
-        { id: 'admin:view_analytics', name: 'View Analytics', description: 'Access analytics data' },
-        { id: 'instructor:create_courses', name: 'Create Courses', description: 'Create new courses' },
-        { id: 'instructor:edit_courses', name: 'Edit Courses', description: 'Edit existing courses' },
-        { id: 'instructor:view_students', name: 'View Students', description: 'View student data' },
-        { id: 'student:access_courses', name: 'Access Courses', description: 'View and take courses' },
-        { id: 'student:take_quizzes', name: 'Take Quizzes', description: 'Take course quizzes' },
-        { id: 'student:view_progress', name: 'View Progress', description: 'View learning progress' },
-        { id: 'affiliate:create_links', name: 'Create Links', description: 'Create affiliate links' },
-        { id: 'affiliate:view_commissions', name: 'View Commissions', description: 'View commission data' }
-      ];
+      // Fetch permissions data from API
+      const permissionsResponse = await AdminService.getPermissions();
+      setPermissions(permissionsResponse.permissions || []);
       
-      // Mock default permissions by role
-      const mockDefaultPermissions = {
-        admin: ['admin:access', 'admin:manage_users', 'admin:manage_roles', 'admin:view_analytics'],
-        instructor: ['instructor:create_courses', 'instructor:edit_courses', 'instructor:view_students'],
-        student: ['student:access_courses', 'student:take_quizzes', 'student:view_progress'],
-        affiliate: ['affiliate:create_links', 'affiliate:view_commissions'],
-        user: ['student:access_courses', 'student:take_quizzes', 'student:view_progress'],
-        demo: ['student:access_courses']
-      };
-      
-      setRoles(mockRoles);
-      setPermissions(mockPermissions);
-      setDefaultPermissions(mockDefaultPermissions);
+      // Fetch default permissions by role
+      const defaultPermissionsResponse = await AdminService.getDefaultPermissions();
+      setDefaultPermissions(defaultPermissionsResponse.defaultPermissions || {});
       
       setLoading(false);
     } catch (err) {
-      setError('Failed to load user data');
-      console.error('Error setting up mock data:', err);
+      setError('Failed to load user data. Please try again.');
+      console.error('Error fetching user management data:', err);
       setLoading(false);
     }
   }, []);
@@ -133,11 +106,11 @@ const UserManagement = () => {
         role: selectedRole
       }));
       
-      setSuccessMessage('User role updated successfully');
+      setSuccessMessage(t('admin.userManagementSection.roleUpdateSuccess'));
       setEditMode(null);
       
     } catch (err) {
-      setError('Failed to update user role');
+      setError(t('admin.userManagementSection.roleUpdateError'));
       console.error('Error updating user role:', err);
     } finally {
       setLoading(false);
@@ -168,11 +141,11 @@ const UserManagement = () => {
         permissions: selectedPermissions
       }));
       
-      setSuccessMessage('User permissions updated successfully');
+      setSuccessMessage(t('admin.userManagementSection.permissionsUpdateSuccess'));
       setEditMode(null);
       
     } catch (err) {
-      setError('Failed to update user permissions');
+      setError(t('admin.userManagementSection.permissionsUpdateError'));
       console.error('Error updating user permissions:', err);
     } finally {
       setLoading(false);
@@ -195,27 +168,27 @@ const UserManagement = () => {
   };
 
   if (loading && !users.length) {
-    return <div className="loading">Loading user data...</div>;
+    return <div className="loading">{t('admin.userManagementSection.loadingData')}</div>;
   }
 
   return (
     <div className="user-management-container">
-      <h2>User Management</h2>
+      <h2>{t('admin.userManagementSection.title')}</h2>
       
       {error && <div className="alert alert-danger">{error}</div>}
       {successMessage && <div className="alert alert-success">{successMessage}</div>}
       
       <div className="user-management-content">
         <div className="users-list">
-          <h3>Users</h3>
+          <h3>{t('admin.userManagementSection.users')}</h3>
           <div className="users-table-container">
             <table className="users-table">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                  <th>Role</th>
-                  <th>Actions</th>
+                  <th>{t('admin.userManagementSection.nameColumn')}</th>
+                  <th>{t('admin.userManagementSection.emailColumn')}</th>
+                  <th>{t('admin.userManagementSection.roleColumn')}</th>
+                  <th>{t('admin.userManagementSection.actionsColumn')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -236,7 +209,7 @@ const UserManagement = () => {
                         className="btn btn-sm btn-outline-primary"
                         onClick={() => handleUserSelect(user)}
                       >
-                        Manage
+                        {t('admin.userManagementSection.manageButton')}
                       </button>
                     </td>
                   </tr>
@@ -248,12 +221,12 @@ const UserManagement = () => {
         
         {selectedUser && (
           <div className="user-details">
-            <h3>User Details</h3>
+            <h3>{t('admin.userManagementSection.userDetails')}</h3>
             <div className="user-info">
-              <p><strong>Name:</strong> {selectedUser.name}</p>
-              <p><strong>Email:</strong> {selectedUser.email}</p>
+              <p><strong>{t('admin.userManagementSection.nameLabel')}:</strong> {selectedUser.name}</p>
+              <p><strong>{t('admin.userManagementSection.emailLabel')}:</strong> {selectedUser.email}</p>
               <p>
-                <strong>Role:</strong> 
+                <strong>{t('admin.userManagementSection.roleLabel')}:</strong> 
                 <span className={`role-badge role-${selectedUser.role}`}>
                   {selectedUser.role}
                 </span>
@@ -262,7 +235,7 @@ const UserManagement = () => {
                     className="btn btn-sm btn-outline-primary ml-2"
                     onClick={() => setEditMode('role')}
                   >
-                    Change Role
+                    {t('admin.userManagementSection.changeRoleButton')}
                   </button>
                 )}
               </p>
@@ -270,7 +243,7 @@ const UserManagement = () => {
               {editMode === 'role' && (
                 <div className="edit-role">
                   <div className="form-group">
-                    <label htmlFor="role">Select Role:</label>
+                    <label htmlFor="role">{t('admin.userManagementSection.selectRoleLabel')}</label>
                     <select 
                       id="role" 
                       className="form-control"
@@ -288,7 +261,7 @@ const UserManagement = () => {
                       onClick={saveRoleChanges}
                       disabled={loading}
                     >
-                      {loading ? 'Saving...' : 'Save Role'}
+                      {loading ? t('admin.userManagementSection.saving') : t('admin.userManagementSection.saveRoleButton')}
                     </button>
                     <button 
                       className="btn btn-secondary"
@@ -306,13 +279,13 @@ const UserManagement = () => {
               
               <div className="permissions-section">
                 <div className="permissions-header">
-                  <h4>Permissions</h4>
+                  <h4>{t('admin.userManagementSection.permissionsTitle')}</h4>
                   {!editMode && (
                     <button 
                       className="btn btn-sm btn-outline-primary"
                       onClick={() => setEditMode('permissions')}
                     >
-                      Edit Permissions
+                      {t('admin.userManagementSection.editPermissionsButton')}
                     </button>
                   )}
                 </div>
@@ -324,7 +297,7 @@ const UserManagement = () => {
                         className="btn btn-sm btn-outline-secondary"
                         onClick={applyDefaultPermissions}
                       >
-                        Apply Default Permissions for {selectedRole}
+                        {t('admin.userManagementSection.applyDefaultPermissions', { role: selectedRole })}
                       </button>
                     </div>
                     
@@ -358,7 +331,7 @@ const UserManagement = () => {
                         onClick={savePermissionChanges}
                         disabled={loading}
                       >
-                        {loading ? 'Saving...' : 'Save Permissions'}
+                        {loading ? t('admin.userManagementSection.saving') : t('admin.userManagementSection.savePermissionsButton')}
                       </button>
                       <button 
                         className="btn btn-secondary"
@@ -368,7 +341,7 @@ const UserManagement = () => {
                         }}
                         disabled={loading}
                       >
-                        Cancel
+                        {t('common.cancel')}
                       </button>
                     </div>
                   </div>
@@ -387,7 +360,7 @@ const UserManagement = () => {
                         ))}
                       </ul>
                     ) : (
-                      <p>No specific permissions assigned.</p>
+                      <p>{t('admin.userManagementSection.noPermissionsAssigned')}</p>
                     )}
                   </div>
                 )}
@@ -401,3 +374,4 @@ const UserManagement = () => {
 };
 
 export default UserManagement;
+

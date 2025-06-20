@@ -1,0 +1,222 @@
+.student-peer-review-form {
+  padding: 1.5rem;
+}
+
+.student-peer-review-form h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-review-form .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.student-peer-review-form .card-header {
+  background-color: #f8f9fc;
+  border-bottom: 1px solid #e3e6f0;
+  padding: 1rem;
+}
+
+.student-peer-review-form .card-header h5 {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+}
+
+.student-peer-review-form .assignment-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-review-form .assignment-course {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.student-peer-review-form .assignment-description {
+  font-size: 0.9rem;
+  color: #333;
+  margin-bottom: 1.5rem;
+}
+
+.student-peer-review-form .review-instructions {
+  background-color: #f8f9fc;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.student-peer-review-form .review-instructions h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-review-form .review-instructions p {
+  font-size: 0.85rem;
+  color: #5a5c69;
+  margin-bottom: 0;
+}
+
+.student-peer-review-form .submission-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.student-peer-review-form .submission-meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.student-peer-review-form .meta-icon {
+  margin-right: 0.5rem;
+  width: 16px;
+  color: #4e73df;
+}
+
+.student-peer-review-form .submission-description h6,
+.student-peer-review-form .submission-attachments h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-review-form .submission-description p {
+  font-size: 0.9rem;
+  color: #5a5c69;
+}
+
+.student-peer-review-form .attachment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.student-peer-review-form .attachment-link {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  background-color: #f8f9fc;
+  border-radius: 0.25rem;
+  font-size: 0.8rem;
+  color: #4e73df;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.student-peer-review-form .attachment-link:hover {
+  background-color: #eaecf4;
+}
+
+.student-peer-review-form .attachment-size {
+  color: #858796;
+  font-size: 0.75rem;
+}
+
+.student-peer-review-form .submission-preview {
+  background-color: #f8f9fc;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.student-peer-review-form .submission-preview img {
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 0.25rem;
+}
+
+.student-peer-review-form .rubric-section,
+.student-peer-review-form .feedback-section {
+  border-bottom: 1px solid #e3e6f0;
+  padding-bottom: 1.5rem;
+}
+
+.student-peer-review-form .rubric-section h6,
+.student-peer-review-form .feedback-section h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-review-form .rubric-item {
+  margin-bottom: 1.25rem;
+}
+
+.student-peer-review-form .rubric-item:last-child {
+  margin-bottom: 0;
+}
+
+.student-peer-review-form .rubric-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.25rem;
+}
+
+.student-peer-review-form .rubric-item-header label {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0;
+}
+
+.student-peer-review-form .rubric-description {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-review-form .star-rating {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.student-peer-review-form .star {
+  font-size: 1.25rem;
+  color: #e3e6f0;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.student-peer-review-form .star:hover,
+.student-peer-review-form .star.active {
+  color: #f6c23e;
+}
+
+.student-peer-review-form .star-rating.has-error .star {
+  color: #e74a3b;
+}
+
+.student-peer-review-form .rating-error {
+  color: #e74a3b;
+  font-size: 0.8rem;
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 768px) {
+  .student-peer-review-form .rubric-item-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .student-peer-review-form .submission-meta-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .student-peer-review-form .meta-icon {
+    display: none;
+  }
+}

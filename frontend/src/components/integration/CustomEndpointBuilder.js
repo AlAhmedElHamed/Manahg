@@ -6,6 +6,8 @@ import CodeMirror from '@uiw/react-codemirror';
 import { javascript } from '@codemirror/lang-javascript';
 import { json } from '@codemirror/lang-json';
 import './APIManagement.css';
+ 
+
 
 const CustomEndpointBuilder = () => {
   const [endpoints, setEndpoints] = useState([]);
@@ -63,8 +65,7 @@ const CustomEndpointBuilder = () => {
     });
   };
   
-  const handleDataSourceChange = (index, field, value) => {
-    const updatedSources = [...endpointForm.dataSources];
+  const handleDatconst updatedSources = mockData.CustomEndpointBuilder_updatedSources;updatedSources = [...endpointForm.dataSources];
     updatedSources[index] = {
       ...updatedSources[index],
       [field]: value
@@ -92,9 +93,7 @@ const CustomEndpointBuilder = () => {
       ]
     });
   };
-  
-  const removeDataSource = (index) => {
-    const updatedSources = [...endpointForm.dataSources];
+const updatedSources = mockData.CustomEndpointBuilder_updatedSources;updatedSources = [...endpointForm.dataSources];
     updatedSources.splice(index, 1);
     setEndpointForm({
       ...endpointForm,
@@ -102,8 +101,7 @@ const CustomEndpointBuilder = () => {
     });
   };
   
-  const handleTransformationChange = (index, field, value) => {
-    const updatedTransformations = [...endpointForm.transformations];
+  const handleTransfoconst updatedTransformations = mockData.CustomEndpointBuilder_updatedTransformations;formations = [...endpointForm.transformations];
     updatedTransformations[index] = {
       ...updatedTransformations[index],
       [field]: value
@@ -129,8 +127,7 @@ const CustomEndpointBuilder = () => {
     });
   };
   
-  const removeTransformation = (index) => {
-    const updatedTransformations = [...endpointForm.transformations];
+ const updatedTransformations = mockData.CustomEndpointBuilder_updatedTransformations;formations = [...endpointForm.transformations];
     updatedTransformations.splice(index, 1);
     setEndpointForm({
       ...endpointForm,
@@ -166,17 +163,7 @@ const CustomEndpointBuilder = () => {
     
     try {
       setLoading(true);
-      
-      // Parse JSON strings to objects
-      const formattedData = {
-        ...endpointForm,
-        dataSources: endpointForm.dataSources.map(source => ({
-          ...source,
-          query: source.type === 'collection' ? JSON.parse(source.query) : source.query,
-          projection: source.type === 'collection' ? JSON.parse(source.projection) : source.projection,
-          sort: source.type === 'collection' ? JSON.parse(source.sort) : source.sort
-        })),
-        responseTemplate: JSON.parse(endpointForm.responseTemplate)
+     const formattedData = mockData.CustomEndpointBuilder_formattedData;N.parse(endpointForm.responseTemplate)
       };
       
       await axios.post('/api/custom-endpoints', formattedData);
@@ -222,17 +209,7 @@ const CustomEndpointBuilder = () => {
     
     try {
       setLoading(true);
-      
-      // Parse JSON strings to objects
-      const formattedData = {
-        ...endpointForm,
-        dataSources: endpointForm.dataSources.map(source => ({
-          ...source,
-          query: source.type === 'collection' ? JSON.parse(source.query) : source.query,
-          projection: source.type === 'collection' ? JSON.parse(source.projection) : source.projection,
-          sort: source.type === 'collection' ? JSON.parse(source.sort) : source.sort
-        })),
-        responseTemplate: JSON.parse(endpointForm.responseTemplate)
+     const formattedData = mockData.CustomEndpointBuilder_formattedData;N.parse(endpointForm.responseTemplate)
       };
       
       await axios.put(`/api/custom-endpoints/${selectedEndpoint._id}`, formattedData);

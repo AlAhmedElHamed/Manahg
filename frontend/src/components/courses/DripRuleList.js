@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import './DripRuleList.css';
+ 
+
 
 /**
  * Drip Rule List Component
@@ -75,7 +77,7 @@ const DripRuleList = ({ rules, courseData, onEdit, onDelete }) => {
       case 'sequential':
         return `${rule.daysAfter} days after completing ${getPreviousContentName(rule)}`;
       
-      case 'day-of-week':
+      case 'weekly':
         const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
         return `Every ${days[rule.dayOfWeek]} at ${rule.releaseTime}`;
       

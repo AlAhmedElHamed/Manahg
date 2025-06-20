@@ -10,6 +10,8 @@ const LtiProvider = require('../models/ltiProvider.model');
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
 const { createContentItem } = require('../utils/ltiDeepLinking');
+ 
+
 
 /**
  * Create a new LTI content item
@@ -739,13 +741,7 @@ exports.generateDeepLinkingItems = async (req, res) => {
       );
     }
 
-    // Convert the items to LTI content items format
-    const ltiContentItems = items.map(item => {
-      const data = {
-        title: item.title,
-        text: item.description,
-        url: item.url || `${provider.toolUrl}/lti/content/${item._id}`,
-        custom: item.custom ? Object.fromEntries(item.custom) : undefined
+    // Convert the items to LTI content itconst data = mockData.ltiContent_controller_data;tem.custom ? Object.fromEntries(item.custom) : undefined
       };
       
       // Add optional properties

@@ -1,0 +1,19 @@
+{
+  "student.dashboard": "لوحة تحكم الطالب",
+  "instructor.dashboard": "لوحة تحكم المدرب",
+  "dashboard.studentDashboard": "لوحة تحكم الطالب",
+  "dashboard.welcomeStudent": "مرحبًا بك في لوحة التعلم الخاصة بك",
+  "dashboard.enrolledCourses": "الدورات المسجلة",
+  "dashboard.completedCourses": "الدورات المكتملة",
+  "dashboard.certificates": "الشهادات",
+  "dashboard.upcomingEvents": "الأحداث القادمة",
+  "dashboard.myCourses": "دوراتي",
+  "dashboard.browseCourses": "تصفح الدورات",
+  "dashboard.complete": "مكتمل",
+  "dashboard.instructor": "المدرب",
+  "dashboard.nextLesson": "الدرس التالي",
+  "dashboard.continue": "متابعة",
+  "dashboard.review": "مراجعة",
+  "dashboard.viewCalendar": "عرض التقويم",
+  "dashboard.joinEvent": "الانضمام للحدث"
+}

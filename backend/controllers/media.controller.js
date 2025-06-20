@@ -5,6 +5,8 @@ const fs = require('fs');
 const { promisify } = require('util');
 const { v4: uuidv4 } = require('uuid');
 const sharp = require('sharp'); // For image optimization
+ 
+
 
 // Promisify fs functions
 const mkdir = promisify(fs.mkdir);
@@ -616,17 +618,7 @@ const mediaController = {
           count: { $sum: 1 },
           originalSize: { $sum: '$optimization.originalSize' },
           optimizedSize: { $sum: '$optimization.optimizedSize' }
-        }}
-      ]);
-      
-      // Format the stats
-      const stats = {
-        total: {
-          count: await Media.countDocuments({ userId }),
-          size: typeStats.reduce((sum, stat) => sum + stat.totalSize, 0)
-        },
-        byType: typeStats.reduce((obj, stat) => {
-          obj[stat._id] = { count: stat.count, size: stat.totalSize };
+const stats = mockData.media_controller_stats;     obj[stat._id] = { count: stat.count, size: stat.totalSize };
           return obj;
         }, {}),
         byStorage: storageStats.reduce((obj, stat) => {

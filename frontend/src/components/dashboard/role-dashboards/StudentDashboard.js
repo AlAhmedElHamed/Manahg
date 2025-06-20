@@ -1,191 +1,186 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaBook, FaGraduationCap, FaCertificate, FaCalendarAlt, FaPlayCircle } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 const StudentDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('student');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [studentStats, setStudentStats] = useState({
+    enrolledCourses: 0,
+    inProgressCourses: 0,
+    completedCourses: 0,
+    completionRate: 0,
+    certificates: 0,
+    pendingCertificates: 0,
+    upcomingEvents: 0
+  });
+  const [enrolledCourses, setEnrolledCourses] = useState([]);
+  const [upcomingEvents, setUpcomingEvents] = useState([]);
+  
+  useEffect(() => {
+    const fetchDashboardData = async () => {
+      setLoading(true);
+      try {
+        // Fetch student stats
+        const statsResponse = await axios.get('/api/student/dashboard/stats');
+        setStudentStats(statsResponse.data);
+        
+        // Fetch enrolled courses
+        const coursesResponse = await axios.get('/api/student/courses/enrolled');
+        setEnrolledCourses(coursesResponse.data);
+        
+        // Fetch upcoming events
+        const eventsResponse = await axios.get('/api/student/events/upcoming');
+        setUpcomingEvents(eventsResponse.data);
+        
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching dashboard data:', err);
+        setError(err.message || 'Failed to load dashboard data');
+        setLoading(false);
+      }
+    };
+    
+    fetchDashboardData();
+  }, []);
 
-  // Sample student stats
-  const studentStats = {
-    enrolledCourses: 4,
-    completedCourses: 2,
-    certificates: 2,
-    upcomingEvents: 3
-  };
-
-  // Sample enrolled courses
-  const enrolledCourses = [
-    {
-      id: 1,
-      title: "Digital Marketing Masterclass",
-      thumbnail: "https://picsum.photos/seed/digitalmarketing/300/200",
-      progress: 85,
-      instructor: "John Smith",
-      nextLesson: "Advanced SEO Techniques"
-    },
-    {
-      id: 2,
-      title: "Web Development Bootcamp",
-      thumbnail: "https://picsum.photos/seed/webdev/300/200",
-      progress: 42,
-      instructor: "Sarah Johnson",
-      nextLesson: "CSS Grid Layouts"
-    },
-    {
-      id: 3,
-      title: "Social Media Strategy",
-      thumbnail: "https://picsum.photos/seed/socialmedia/300/200",
-      progress: 100,
-      instructor: "Michael Brown",
-      nextLesson: "Course Completed"
-    },
-    {
-      id: 4,
-      title: "Data Science Fundamentals",
-      thumbnail: "https://picsum.photos/seed/datascience/300/200",
-      progress: 15,
-      instructor: "Emily Davis",
-      nextLesson: "Introduction to Python"
-    }
-  ];
-
-  // Sample upcoming events
-  const upcomingEvents = [
-    {
-      id: 1,
-      title: "Live Q&A Session: Digital Marketing",
-      date: "May 25, 2025",
-      time: "3:00 PM",
-      instructor: "John Smith"
-    },
-    {
-      id: 2,
-      title: "Workshop: Building Your First React App",
-      date: "May 28, 2025",
-      time: "5:00 PM",
-      instructor: "Sarah Johnson"
-    },
-    {
-      id: 3,
-      title: "Webinar: Social Media Trends 2025",
-      date: "June 2, 2025",
-      time: "4:00 PM",
-      instructor: "Michael Brown"
-    }
-  ];
-
+  if (loading) {
+    return (
+      <div className="dashboard-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="dashboard-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="dashboard-container">
       <div className="dashboard-header student-dashboard-header" style={{backgroundColor: '#f0fdf4', padding: '20px', borderRadius: '8px'}}>
         <div>
           <div className="dashboard-role-indicator student-role" style={{backgroundColor: '#22c55e'}}>Student Dashboard</div>
-          <h1 style={{color: '#16a34a'}}>{t('dashboard.studentDashboard')}</h1>
-          <p className="dashboard-subtitle">{t('dashboard.welcomeStudent')}</p>
+          <h1 style={{color: '#16a34a'}}>{t('student:dashboard.studentDashboard')}</h1>
+          <p className="dashboard-subtitle">{t('student:dashboard.welcomeStudent')}</p>
         </div>
         <div className="dashboard-stats">
           <div className="stat-card">
-            <div className="stat-icon courses">
+            <div className="stat-icon courses-icon">
               <FaBook />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.enrolledCourses')}</h3>
+              <h3>{t('student:dashboard.enrolledCourses')}</h3>
               <p className="stat-value">{studentStats.enrolledCourses}</p>
+              <p className="stat-change neutral">{studentStats.inProgressCourses} {t('student:dashboard.inProgress')}</p>
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon completed">
+            <div className="stat-icon completion-icon">
               <FaGraduationCap />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.completedCourses')}</h3>
+              <h3>{t('student:dashboard.completedCourses')}</h3>
               <p className="stat-value">{studentStats.completedCourses}</p>
+              <p className="stat-change positive">+{studentStats.completionRate}%</p>
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon certificates">
+            <div className="stat-icon certificates-icon">
               <FaCertificate />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.certificates')}</h3>
+              <h3>{t('student:dashboard.certificates')}</h3>
               <p className="stat-value">{studentStats.certificates}</p>
+              <p className="stat-change neutral">{studentStats.pendingCertificates} {t('student:dashboard.pending')}</p>
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon events">
+            <div className="stat-icon events-icon">
               <FaCalendarAlt />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.upcomingEvents')}</h3>
+              <h3>{t('student:dashboard.upcomingEvents')}</h3>
               <p className="stat-value">{studentStats.upcomingEvents}</p>
+              <p className="stat-change neutral">{t('student:dashboard.thisWeek')}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="dashboard-content">
-        <div className="dashboard-section">
-          <div className="dashboard-section-header">
-            <h2 className="dashboard-section-title">{t('dashboard.myCourses')}</h2>
-            <Link to="/student/courses/browse" className="browse-button">
-              <i className="fas fa-search"></i> {t('dashboard.browseCourses')}
+      <div className="dashboard-grid student-grid">
+        <div className="dashboard-card enrolled-courses">
+          <h2>{t('student:dashboard.yourCourses')}</h2>
+          <div className="card-content">
+            <div className="course-list">
+              {enrolledCourses.map((course, index) => (
+                <div className="course-item" key={index}>
+                  <img src={course.thumbnail} alt={course.title} className="course-thumbnail" />
+                  <div className="course-details">
+                    <h3>{course.title}</h3>
+                    <div className="course-instructor">{t('student:dashboard.by')} {course.instructor}</div>
+                    <div className="course-progress">
+                      <div className="progress-bar">
+                        <div 
+                          className="progress-fill" 
+                          style={{width: `${course.progress}%`}}
+                        ></div>
+                      </div>
+                      <span className="progress-text">{course.progress}% {t('student:dashboard.complete')}</span>
+                    </div>
+                    <div className="course-actions">
+                      <Link to={`/learn/courses/${course.id}`} className="continue-btn">
+                        <FaPlayCircle /> {t('student:dashboard.continue')}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Link to="/student/courses" className="dashboard-action-btn">
+              {t('student:dashboard.viewAllCourses')}
             </Link>
-          </div>
-          <div className="courses-grid">
-            {enrolledCourses.map(course => (
-              <div className="course-card" key={course.id}>
-                <div className="course-thumbnail">
-                  <img src={course.thumbnail} alt={course.title} />
-                  <div className="course-progress-wrapper">
-                    <div className="course-progress-bar" style={{ width: `${course.progress}%` }}></div>
-                    <span className="course-progress-text">{course.progress}% {t('dashboard.complete')}</span>
-                  </div>
-                </div>
-                <div className="course-details">
-                  <h3 className="course-title">{course.title}</h3>
-                  <p className="course-instructor">{t('dashboard.instructor')}: {course.instructor}</p>
-                  <div className="course-next-lesson">
-                    <p><strong>{t('dashboard.nextLesson')}:</strong> {course.nextLesson}</p>
-                  </div>
-                  <div className="course-actions">
-                    <Link to={`/student/courses/${course.id}/learn`} className="course-action-button continue">
-                      <FaPlayCircle /> {course.progress === 100 ? t('dashboard.review') : t('dashboard.continue')}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
-        <div className="dashboard-section">
-          <div className="dashboard-section-header">
-            <h2 className="dashboard-section-title">{t('dashboard.upcomingEvents')}</h2>
-            <Link to="/student/events/calendar" className="calendar-button">
-              <i className="fas fa-calendar"></i> {t('dashboard.viewCalendar')}
-            </Link>
-          </div>
-          <div className="events-list">
-            {upcomingEvents.map(event => (
-              <div className="event-card" key={event.id}>
-                <div className="event-date">
-                  <FaCalendarAlt />
-                  <div>
-                    <p className="event-day">{event.date}</p>
-                    <p className="event-time">{event.time}</p>
+        <div className="dashboard-card upcoming-events">
+          <h2>{t('student:dashboard.upcomingSchedule')}</h2>
+          <div className="card-content">
+            <div className="events-list">
+              {upcomingEvents.map((event, index) => (
+                <div className="event-item" key={index}>
+                  <div className="event-date">
+                    <div className="date-day">{new Date(event.date).getDate()}</div>
+                    <div className="date-month">{new Date(event.date).toLocaleString('default', { month: 'short' })}</div>
+                  </div>
+                  <div className="event-details">
+                    <h3>{event.title}</h3>
+                    <p className="event-time">
+                      <FaCalendarAlt /> {new Date(event.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    </p>
+                    <p className="event-description">{event.description}</p>
+                    <div className="event-course">{t('student:dashboard.course')}: {event.course}</div>
+                    <div className="event-instructor">{t('student:dashboard.instructor')}: {event.instructor}</div>
                   </div>
                 </div>
-                <div className="event-details">
-                  <h3 className="event-title">{event.title}</h3>
-                  <p className="event-instructor">{t('dashboard.instructor')}: {event.instructor}</p>
-                </div>
-                <div className="event-actions">
-                  <Link to={`/student/events/${event.id}`} className="event-action-button">
-                    {t('dashboard.joinEvent')}
-                  </Link>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
+            <Link to="/student/calendar" className="dashboard-action-btn">
+              {t('student:dashboard.viewFullCalendar')}
+            </Link>
           </div>
         </div>
       </div>

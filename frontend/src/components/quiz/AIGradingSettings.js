@@ -13,7 +13,7 @@ import './AIGradingSettings.css';
  * Allows instructors to configure AI-powered essay grading settings for quizzes
  */
 const AIGradingSettings = ({ quizId, onSave }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [settings, setSettings] = useState({
     enabled: false,
     autoGradeEssays: false,
@@ -323,3 +323,4 @@ const AIGradingSettings = ({ quizId, onSave }) => {
 };
 
 export default AIGradingSettings;
+

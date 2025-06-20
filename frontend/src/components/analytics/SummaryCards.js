@@ -1,9 +1,12 @@
-import React, { useCallback } from 'react';
+import React from 'react';
 import { useTranslation } from 'react-i18next';
 import useFormatting from '../../localization/useFormatting';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faShoppingCart, faUsers, faEye, faChartLine, faGraduationCap, faMoneyBillWave } from '@fortawesome/free-solid-svg-icons';
+
 
 const SummaryCards = ({ salesData, engagementData, funnelData }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatCurrency, formatNumber } = useFormatting();
   
   // Check if we have all the required data
@@ -11,43 +14,43 @@ const SummaryCards = ({ salesData, engagementData, funnelData }) => {
     return null;
   }
   
-  // Define the summary cards with their data
+  // Create summary cards from real data
   const summaryCards = [
     {
       title: t('analytics.totalRevenue'),
       value: formatCurrency(salesData.summary.totalRevenue),
-      icon: '💰',
-      color: '#4caf50'
+      color: '#4CAF50',
+      icon: <FontAwesomeIcon icon={faMoneyBillWave} color="#4CAF50" />
     },
     {
       title: t('analytics.totalSales'),
-      value: formatNumber(salesData.summary.totalSales, 0),
-      icon: '🛒',
-      color: '#2196f3'
+      value: formatNumber(salesData.summary.totalSales),
+      color: '#2196F3',
+      icon: <FontAwesomeIcon icon={faShoppingCart} color="#2196F3" />
     },
     {
-      title: t('analytics.averageOrderValue'),
-      value: formatCurrency(salesData.summary.averageOrderValue),
-      icon: '📊',
-      color: '#ff9800'
+      title: t('analytics.activeStudents'),
+      value: formatNumber(engagementData.summary.activeStudents),
+      color: '#FF9800',
+      icon: <FontAwesomeIcon icon={faUsers} color="#FF9800" />
     },
     {
-      title: t('analytics.conversionRate'),
-      value: `${funnelData.summary.averageConversionRate.toFixed(2)}%`,
-      icon: '📈',
-      color: '#9c27b0'
+      title: t('analytics.courseCompletionRate'),
+      value: `${engagementData.summary.completionRate}%`,
+      color: '#9C27B0',
+      icon: <FontAwesomeIcon icon={faGraduationCap} color="#9C27B0" />
     },
     {
-      title: t('analytics.activeUsers'),
-      value: formatNumber(engagementData.summary.totalActiveUsers / 30, 0),
-      icon: '👥',
-      color: '#3f51b5'
+      title: t('analytics.averageConversionRate'),
+      value: `${funnelData.summary.conversionRate}%`,
+      color: '#F44336',
+      icon: <FontAwesomeIcon icon={faChartLine} color="#F44336" />
     },
     {
-      title: t('analytics.completionRate'),
-      value: `${engagementData.summary.completionRate.toFixed(2)}%`,
-      icon: '🎓',
-      color: '#e91e63'
+      title: t('analytics.totalPageViews'),
+      value: formatNumber(funnelData.summary.pageViews),
+      color: '#607D8B',
+      icon: <FontAwesomeIcon icon={faEye} color="#607D8B" />
     }
   ];
   
@@ -97,3 +100,4 @@ const SummaryCards = ({ salesData, engagementData, funnelData }) => {
 };
 
 export default SummaryCards;
+

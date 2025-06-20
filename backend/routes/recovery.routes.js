@@ -7,21 +7,7 @@ const { sendEmail } = require('../config/email');
 const auth = require('../middleware/auth.middleware');
 const speakeasy = require('speakeasy');
 const QRCode = require('qrcode');
-
-// Get security questions list
-const SECURITY_QUESTIONS = [
-  'What was the name of your first pet?',
-  'What is your mother\'s maiden name?',
-  'What was the name of your elementary school?',
-  'In what city were you born?',
-  'What was your childhood nickname?',
-  'What is the name of your favorite childhood friend?',
-  'What street did you live on in third grade?',
-  'What is the middle name of your oldest child?',
-  'What is your oldest sibling\'s birthday month and year?',
-  'What is the middle name of your youngest child?',
-  'What is your oldest cousin\'s first and last name?',
-  'What was the name of your first stuffed animal?',
+const { mockData } = require('..const SECURITY_QUESTIONS = mockData.recovery_routes_SECURITY_QUESTIONS;ffed animal?',
   'In what city or town did your parents meet?'
 ];
 

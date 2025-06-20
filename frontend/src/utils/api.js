@@ -1,12 +1,14 @@
 import axios from 'axios';
-import MockApiService from './mockApiService';
 
 // Configure axios with default settings
 const api = axios.create({
-  baseURL: 'http://localhost:5000',
+  // Set the base URL for the real backend API
+  baseURL: '/api',
   headers: {
     'Content-Type': 'application/json'
-  }
+  },
+  // Add timeout to prevent long-hanging requests
+  timeout: 10000
 });
 
 // Add request interceptor to add auth token
@@ -41,11 +43,22 @@ api.interceptors.response.use(
   }
 );
 
-// Initialize mock API service to handle missing endpoints
-const enhancedApi = MockApiService.init(api);
+// Add a response interceptor for handling API errors consistently
+api.interceptors.response.use(
+  response => response,
+  error => {
+    // Log API errors for debugging
+    if (error.response) {
+      console.error(`API Error (${error.response.status}):`, error.response.data);
+    } else if (error.request) {
+      console.error('API Error: No response received', error.request);
+    } else {
+      console.error('API Error:', error.message);
+    }
+    
+    return Promise.reject(error);
+  }
+);
 
-// Force using mock data by default with a 300ms delay
-// This can be toggled off in production or when the real API is available
-enhancedApi.useMockData(true, 300);
-
-export default enhancedApi;
+// Export the real API instance
+export default api;

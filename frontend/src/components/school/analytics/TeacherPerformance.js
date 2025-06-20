@@ -5,11 +5,10 @@ import {
   RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar, Cell
 } from 'recharts';
 import { FaChalkboardTeacher, FaStar, FaGraduationCap, FaSmile, FaChartLine } from 'react-icons/fa';
-
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
 const TeacherPerformance = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [selectedTeacher, setSelectedTeacher] = useState(null);
   
   if (!data) {
@@ -277,3 +276,4 @@ const TeacherPerformance = ({ data }) => {
 };
 
 export default TeacherPerformance;
+

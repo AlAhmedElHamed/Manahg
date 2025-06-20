@@ -1,4 +1,6 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
+import i18n from '../localization/i18n';
+import { changeLanguage as i18nChangeLanguage } from '../localization/i18n';
 
 // Create the language context
 const LanguageContext = createContext();
@@ -10,6 +12,7 @@ export const LanguageProvider = ({ children }) => {
   
   // Function to change language
   const changeLanguage = (lang) => {
+    // Update the language state
     setLanguage(lang);
     
     // Set direction based on language
@@ -19,15 +22,28 @@ export const LanguageProvider = ({ children }) => {
       setDirection('ltr');
     }
     
+    // Call i18n's changeLanguage function to update translations
+    i18nChangeLanguage(lang);
+    
     // Store language preference in localStorage
     localStorage.setItem('preferredLanguage', lang);
   };
   
-  // Initialize language from localStorage on component mount
+  // Initialize language from localStorage or i18n on component mount
   useEffect(() => {
-    const storedLanguage = localStorage.getItem('preferredLanguage');
-    if (storedLanguage) {
-      changeLanguage(storedLanguage);
+    // First check i18n's current language
+    const currentLng = i18n.language || localStorage.getItem('i18nextLng') || 'en';
+    
+    // Set the initial language state based on i18n
+    setLanguage(currentLng);
+    
+    // Set direction based on language
+    if (['ar', 'he', 'fa', 'ur'].includes(currentLng)) {
+      setDirection('rtl');
+      document.documentElement.dir = 'rtl';
+    } else {
+      setDirection('ltr');
+      document.documentElement.dir = 'ltr';
     }
   }, []);
   

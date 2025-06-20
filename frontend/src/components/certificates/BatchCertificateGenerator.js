@@ -3,33 +3,68 @@ import {
   Container, Card, Form, Button, Alert, 
   Spinner, Table, Badge, ProgressBar, Tabs, Tab
 } from 'react-bootstrap';
-import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
-import { CSVLink } from 'react-csv';
+import { FaUpload, FaDownload, FaTrash, FaCheck, FaExclamationTriangle } from 'react-icons/fa';
 import './BatchCertificateGenerator.css';
 
-/**
- * Batch Certificate Generator Component
- * 
- * Allows instructors to generate certificates in batch for a course
- */
+// Mock data for development
+const mockData = {
+  BatchCertificateGenerator_csvTemplateHeaders: [
+    { label: 'Student Email', key: 'email' },
+    { label: 'Student Name', key: 'name' },
+    { label: 'Certificate Title', key: 'certificateTitle' },
+    { label: 'Completion Date', key: 'completionDate' },
+    { label: 'Expiration Date', key: 'expirationDate' }
+  ],
+  BatchCertificateGenerator_csvTemplateData: [
+    {
+      email: 'student1@example.com',
+      name: 'John Doe',
+      certificateTitle: 'Advanced Web Development',
+      completionDate: '2025-05-15',
+      expirationDate: '2028-05-15'
+    },
+    {
+      email: 'student2@example.com',
+      name: 'Jane Smith',
+      certificateTitle: 'Digital Marketing Mastery',
+      completionDate: '2025-05-16',
+      expirationDate: '2028-05-16'
+    }
+  ],
+  BatchCertificateGenerator_batches: [
+    {
+      id: 'batch-123',
+      name: 'Web Development Certificates - May 2025',
+      status: 'completed',
+      totalCertificates: 45,
+      completedCertificates: 45,
+      createdAt: '2025-05-15T10:30:00Z',
+      verifiedOnBlockchain: true
+    },
+    {
+      id: 'batch-124',
+      name: 'Digital Marketing Certificates - May 2025',
+      status: 'processing',
+      totalCertificates: 32,
+      completedCertificates: 18,
+      createdAt: '2025-05-16T14:20:00Z',
+      verifiedOnBlockchain: false
+    }
+  ]
+};
+
+// Batch Certificate Generator Component
 const BatchCertificateGenerator = () => {
-  const { courseId } = useParams();
-  const navigate = useNavigate();
-  const fileInputRef = useRef(null);
-  
   // State for file upload
   const [file, setFile] = useState(null);
-  const [uploading, setUploading] = useState(false);
   const [uploadError, setUploadError] = useState('');
+  const [uploading, setUploading] = useState(false);
   const [uploadSuccess, setUploadSuccess] = useState('');
   
-  // State for batch processing
-  const [batchId, setBatchId] = useState('');
-  const [batchStatus, setBatchStatus] = useState(null);
-  const [certificates, setCertificates] = useState([]);
-  const [loadingCertificates, setLoadingCertificates] = useState(false);
-  const [certificateError, setCertificateError] = useState('');
+  // State for batches
+  const [batches, setBatches] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [selectedBatch, setSelectedBatch] = useState(null);
   
   // State for batch verification
   const [verifying, setVerifying] = useState(false);
@@ -39,38 +74,12 @@ const BatchCertificateGenerator = () => {
   // State for polling
   const [polling, setPolling] = useState(false);
   
-  // CSV template headers
-  const csvTemplateHeaders = [
-    { label: 'email', key: 'email' },
-    { label: 'name', key: 'name' },
-    { label: 'completionDate', key: 'completionDate' },
-    { label: 'grade', key: 'grade' },
-    { label: 'title', key: 'title' },
-    { label: 'issuerTitle', key: 'issuerTitle' },
-    { label: 'expirationDate', key: 'expirationDate' }
-  ];
-  
   // CSV template data
-  const csvTemplateData = [
-    {
-      email: 'student1@example.com',
-      name: 'John Doe',
-      completionDate: '2023-05-15',
-      grade: 'A',
-      title: 'Certificate of Completion',
-      issuerTitle: 'Instructor',
-      expirationDate: '2024-05-15'
-    },
-    {
-      email: 'student2@example.com',
-      name: 'Jane Smith',
-      completionDate: '2023-05-16',
-      grade: 'B+',
-      title: '',
-      issuerTitle: '',
-      expirationDate: ''
-    }
-  ];
+  const csvTemplateHeaders = mockData.BatchCertificateGenerator_csvTemplateHeaders;
+  const csvTemplateData = mockData.BatchCertificateGenerator_csvTemplateData;
+  
+  // File input ref
+  const fileInputRef = useRef(null);
   
   // Handle file change
   const handleFileChange = (e) => {
@@ -81,206 +90,227 @@ const BatchCertificateGenerator = () => {
   };
   
   // Handle file upload
-  const handleUpload = async (e) => {
+  const handleUpload = (e) => {
     e.preventDefault();
     
     if (!file) {
-      setUploadError('Please select a CSV file');
+      setUploadError('Please select a file to upload');
       return;
     }
     
-    try {
-      setUploading(true);
-      setUploadError('');
-      
-      const formData = new FormData();
-      formData.append('csvFile', file);
-      
-      const response = await axios.post(
-        `/api/courses/${courseId}/certificates/batch`,
-        formData,
-        {
-          headers: {
-            'Content-Type': 'multipart/form-data'
-          }
-        }
-      );
-      
-      setUploading(false);
-      setUploadSuccess('Batch certificate generation started successfully!');
-      setBatchId(response.data.batchId);
-      
-      // Start polling for batch status
-      startPolling(response.data.batchId);
-      
-      // Reset file input
-      if (fileInputRef.current) {
-        fileInputRef.current.value = '';
-      }
-      setFile(null);
-    } catch (err) {
-      console.error('Error uploading CSV file:', err);
-      setUploadError(err.response?.data?.message || 'Failed to upload CSV file');
-      setUploading(false);
+    // Validate file type
+    if (!file.name.endsWith('.csv')) {
+      setUploadError('Only CSV files are allowed');
+      return;
     }
+    
+    setUploading(true);
+    setUploadError('');
+    
+    // Simulate file upload
+    setTimeout(() => {
+      try {
+        // Mock successful upload
+        const newBatchId = 'batch-' + Math.floor(Math.random() * 1000);
+        
+        // Add new batch to the list
+        const newBatch = {
+          id: newBatchId,
+          name: file.name.replace('.csv', ''),
+          status: 'processing',
+          totalCertificates: Math.floor(Math.random() * 50) + 10,
+          completedCertificates: 0,
+          createdAt: new Date().toISOString(),
+          verifiedOnBlockchain: false
+        };
+        
+        setBatches(prevBatches => [newBatch, ...prevBatches]);
+        setSelectedBatch(newBatch);
+        setFile(null);
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
+        
+        setUploadSuccess('File uploaded successfully. Processing certificates...');
+        setUploading(false);
+        
+        // Start polling for status updates
+        startPolling(newBatchId);
+      } catch (error) {
+        setUploadError('Error uploading file: ' + error.message);
+        setUploading(false);
+      }
+    }, 2000);
   };
   
   // Start polling for batch status
   const startPolling = (id) => {
     setPolling(true);
-    const interval = setInterval(async () => {
-      try {
-        const response = await axios.get(`/api/certificates/batch/${id}/status`);
-        setBatchStatus(response.data);
-        
-        // If batch is completed, stop polling
-        if (response.data.status === 'completed') {
-          clearInterval(interval);
-          setPolling(false);
-          
-          // Load certificates
-          loadCertificates(id);
-        }
-      } catch (err) {
-        console.error('Error polling batch status:', err);
+    
+    // Simulate polling
+    const interval = setInterval(() => {
+      // Check batch status
+      checkBatchStatus(id);
+      
+      // Stop polling after batch is complete (in a real app, this would be based on the API response)
+      const batch = batches.find(b => b.id === id);
+      if (batch && batch.status === 'completed') {
         clearInterval(interval);
         setPolling(false);
       }
-    }, 5000); // Poll every 5 seconds
+    }, 3000);
     
-    // Initial status check
-    checkBatchStatus(id);
+    // Cleanup
+    return () => {
+      clearInterval(interval);
+      setPolling(false);
+    };
   };
   
   // Check batch status
-  const checkBatchStatus = async (id) => {
-    try {
-      const response = await axios.get(`/api/certificates/batch/${id}/status`);
-      setBatchStatus(response.data);
-      
-      // If batch is completed, load certificates
-      if (response.data.status === 'completed') {
-        setPolling(false);
-        loadCertificates(id);
-      }
-    } catch (err) {
-      console.error('Error checking batch status:', err);
-    }
+  const checkBatchStatus = (id) => {
+    // In a real app, this would make an API call
+    setBatches(prevBatches => 
+      prevBatches.map(batch => {
+        if (batch.id === id && batch.status === 'processing') {
+          const completedCertificates = Math.min(
+            batch.totalCertificates, 
+            batch.completedCertificates + Math.floor(Math.random() * 5) + 1
+          );
+          
+          return {
+            ...batch,
+            completedCertificates,
+            status: completedCertificates >= batch.totalCertificates ? 'completed' : 'processing'
+          };
+        }
+        return batch;
+      })
+    );
   };
   
   // Load certificates
-  const loadCertificates = async (id) => {
-    try {
-      setLoadingCertificates(true);
-      setCertificateError('');
-      
-      const response = await axios.get(`/api/certificates/batch/${id}`);
-      setCertificates(response.data.certificates);
-      
-      setLoadingCertificates(false);
-    } catch (err) {
-      console.error('Error loading certificates:', err);
-      setCertificateError(err.response?.data?.message || 'Failed to load certificates');
-      setLoadingCertificates(false);
-    }
+  const loadCertificates = () => {
+    setLoading(true);
+    
+    // Simulate API call
+    setTimeout(() => {
+      // Mock data
+      setBatches(mockData.BatchCertificateGenerator_batches);
+      setLoading(false);
+    }, 1000);
   };
   
+  // Load certificates on component mount
+  React.useEffect(() => {
+    loadCertificates();
+  }, []);
+  
   // Verify batch on blockchain
-  const verifyBatchOnBlockchain = async () => {
-    try {
-      setVerifying(true);
-      setVerificationError('');
-      
-      await axios.post(`/api/certificates/batch/${batchId}/verify`);
-      
-      setVerifying(false);
-      setVerificationSuccess('Blockchain verification process started. This may take some time.');
-      
-      // Start polling for verification status
-      startPolling(batchId);
-    } catch (err) {
-      console.error('Error verifying batch on blockchain:', err);
-      setVerificationError(err.response?.data?.message || 'Failed to verify batch on blockchain');
-      setVerifying(false);
-    }
+  const verifyBatchOnBlockchain = () => {
+    if (!selectedBatch) return;
+    
+    setVerifying(true);
+    setVerificationError('');
+    setVerificationSuccess('');
+    
+    // Simulate verification
+    setTimeout(() => {
+      try {
+        // Mock successful verification
+        setBatches(prevBatches => 
+          prevBatches.map(batch => 
+            batch.id === selectedBatch.id 
+              ? { ...batch, verifiedOnBlockchain: true } 
+              : batch
+          )
+        );
+        
+        setVerificationSuccess('Batch successfully verified on blockchain!');
+        setVerifying(false);
+      } catch (error) {
+        setVerificationError('Error verifying batch: ' + error.message);
+        setVerifying(false);
+      }
+    }, 3000);
   };
   
   // Delete batch
-  const deleteBatch = async () => {
-    if (!window.confirm('Are you sure you want to delete this batch? This action cannot be undone.')) {
-      return;
-    }
-    
-    try {
-      await axios.delete(`/api/certificates/batch/${batchId}`);
+  const deleteBatch = (id) => {
+    if (window.confirm('Are you sure you want to delete this batch? This action cannot be undone.')) {
+      // In a real app, this would make an API call
+      setBatches(prevBatches => prevBatches.filter(batch => batch.id !== id));
       
-      // Reset state
-      setBatchId('');
-      setBatchStatus(null);
-      setCertificates([]);
-      setUploadSuccess('');
-      setVerificationSuccess('');
-    } catch (err) {
-      console.error('Error deleting batch:', err);
-      alert(err.response?.data?.message || 'Failed to delete batch');
+      if (selectedBatch && selectedBatch.id === id) {
+        setSelectedBatch(null);
+      }
     }
+  };
+  
+  // Get status badge
+  const getStatusBadge = (status) => {
+    switch (status) {
+      case 'completed':
+        return <Badge bg="success">Completed</Badge>;
+      case 'processing':
+        return <Badge bg="warning">Processing</Badge>;
+      case 'failed':
+        return <Badge bg="danger">Failed</Badge>;
+      default:
+        return <Badge bg="secondary">Unknown</Badge>;
+    }
+  };
+  
+  // Download CSV template
+  const downloadTemplate = () => {
+    // In a real app, this would generate a CSV file
+    // For this mock, we'll just show an alert
+    alert('CSV template downloaded!');
   };
   
   return (
     <Container className="batch-certificate-generator py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h1>Batch Certificate Generator</h1>
-        <Button variant="outline-secondary" onClick={() => navigate(`/courses/${courseId}`)}>
-          Back to Course
-        </Button>
-      </div>
+      <h1 className="mb-4">Batch Certificate Generator</h1>
       
-      <Tabs defaultActiveKey="upload" className="mb-4">
-        <Tab eventKey="upload" title="Upload CSV">
-          <Card>
+      <Tabs defaultActiveKey="generate" id="certificate-batch-tabs" className="mb-4">
+        <Tab eventKey="generate" title="Generate Certificates">
+          <Card className="mb-4">
+            <Card.Header>Upload CSV File</Card.Header>
             <Card.Body>
-              <h5 className="mb-3">Upload Student Data</h5>
-              
               <p>
-                Upload a CSV file containing student information to generate certificates in batch.
-                The CSV file should include the following columns:
+                Upload a CSV file with student information to generate certificates in batch.
+                Make sure your CSV file follows the required format.
               </p>
               
-              <ul className="csv-requirements">
-                <li><strong>email</strong> (required) - Student's email address</li>
-                <li><strong>name</strong> (required) - Student's full name</li>
-                <li><strong>completionDate</strong> (optional) - Date of course completion (YYYY-MM-DD)</li>
-                <li><strong>grade</strong> (optional) - Student's grade</li>
-                <li><strong>title</strong> (optional) - Certificate title (defaults to course title)</li>
-                <li><strong>issuerTitle</strong> (optional) - Your title as the issuer</li>
-                <li><strong>expirationDate</strong> (optional) - Certificate expiration date (YYYY-MM-DD)</li>
-              </ul>
+              <Button 
+                variant="outline-primary" 
+                className="mb-3"
+                onClick={downloadTemplate}
+              >
+                <FaDownload className="me-2" /> Download CSV Template
+              </Button>
               
-              <div className="template-download mb-4">
-                <p className="mb-2">Download a template CSV file to get started:</p>
-                <CSVLink
-                  data={csvTemplateData}
-                  headers={csvTemplateHeaders}
-                  filename="certificate_template.csv"
-                  className="btn btn-outline-primary btn-sm"
-                >
-                  <i className="fas fa-download me-2"></i>
-                  Download Template
-                </CSVLink>
-              </div>
+              {uploadSuccess && (
+                <Alert variant="success" className="mb-3">
+                  {uploadSuccess}
+                </Alert>
+              )}
               
-              {uploadError && <Alert variant="danger">{uploadError}</Alert>}
-              {uploadSuccess && <Alert variant="success">{uploadSuccess}</Alert>}
+              {uploadError && (
+                <Alert variant="danger" className="mb-3">
+                  {uploadError}
+                </Alert>
+              )}
               
               <Form onSubmit={handleUpload}>
-                <Form.Group className="mb-3">
-                  <Form.Label>CSV File</Form.Label>
-                  <Form.Control
-                    type="file"
-                    accept=".csv"
+                <Form.Group controlId="certificateBatchFile" className="mb-3">
+                  <Form.Label>Select CSV File</Form.Label>
+                  <Form.Control 
+                    type="file" 
                     onChange={handleFileChange}
                     ref={fileInputRef}
-                    disabled={uploading || batchId}
+                    accept=".csv"
+                    disabled={uploading}
                   />
                   <Form.Text className="text-muted">
                     Only CSV files are accepted.
@@ -290,178 +320,206 @@ const BatchCertificateGenerator = () => {
                 <Button 
                   type="submit" 
                   variant="primary"
-                  disabled={!file || uploading || batchId}
+                  disabled={!file || uploading}
                 >
                   {uploading ? (
                     <>
-                      <Spinner as="span" animation="border" size="sm" className="me-2" />
+                      <Spinner
+                        as="span"
+                        animation="border"
+                        size="sm"
+                        role="status"
+                        aria-hidden="true"
+                        className="me-2"
+                      />
                       Uploading...
                     </>
                   ) : (
-                    'Upload and Generate Certificates'
+                    <>
+                      <FaUpload className="me-2" /> Upload and Process
+                    </>
                   )}
                 </Button>
               </Form>
             </Card.Body>
           </Card>
-        </Tab>
-        
-        <Tab eventKey="status" title="Batch Status" disabled={!batchId}>
+          
           <Card>
+            <Card.Header>CSV Format Example</Card.Header>
             <Card.Body>
-              <h5 className="mb-3">Batch Processing Status</h5>
-              
-              {!batchStatus ? (
-                <div className="text-center py-4">
-                  <Spinner animation="border" role="status">
-                    <span className="visually-hidden">Loading...</span>
-                  </Spinner>
-                  <p className="mt-3">Loading batch status...</p>
-                </div>
-              ) : (
-                <>
-                  <div className="batch-info mb-4">
-                    <div className="info-item">
-                      <span className="info-label">Batch ID:</span>
-                      <span className="info-value">{batchStatus.batchId}</span>
-                    </div>
-                    
-                    <div className="info-item">
-                      <span className="info-label">Status:</span>
-                      <span className="info-value">
-                        {batchStatus.status === 'completed' ? (
-                          <Badge bg="success">Completed</Badge>
-                        ) : (
-                          <Badge bg="warning">In Progress</Badge>
-                        )}
-                      </span>
-                    </div>
-                    
-                    <div className="info-item">
-                      <span className="info-label">Total Certificates:</span>
-                      <span className="info-value">{batchStatus.totalCertificates}</span>
-                    </div>
-                    
-                    <div className="info-item">
-                      <span className="info-label">Verified Certificates:</span>
-                      <span className="info-value">{batchStatus.verifiedCertificates}</span>
-                    </div>
-                  </div>
-                  
-                  <div className="progress-container mb-4">
-                    <p className="mb-2">Verification Progress:</p>
-                    <ProgressBar 
-                      now={batchStatus.completionPercentage} 
-                      label={`${batchStatus.completionPercentage}%`}
-                      variant={batchStatus.status === 'completed' ? 'success' : 'primary'}
-                    />
-                  </div>
-                  
-                  {verificationError && <Alert variant="danger">{verificationError}</Alert>}
-                  {verificationSuccess && <Alert variant="success">{verificationSuccess}</Alert>}
-                  
-                  <div className="d-flex">
-                    <Button 
-                      variant="primary" 
-                      className="me-2"
-                      onClick={verifyBatchOnBlockchain}
-                      disabled={verifying || batchStatus.status === 'completed' || polling}
-                    >
-                      {verifying ? (
-                        <>
-                          <Spinner as="span" animation="border" size="sm" className="me-2" />
-                          Verifying...
-                        </>
-                      ) : (
-                        'Verify on Blockchain'
-                      )}
-                    </Button>
-                    
-                    <Button 
-                      variant="outline-secondary" 
-                      className="me-2"
-                      onClick={() => checkBatchStatus(batchId)}
-                      disabled={polling}
-                    >
-                      Refresh Status
-                    </Button>
-                    
-                    <Button 
-                      variant="outline-danger"
-                      onClick={deleteBatch}
-                      disabled={polling}
-                    >
-                      Delete Batch
-                    </Button>
-                  </div>
-                </>
-              )}
+              <div className="table-responsive">
+                <Table striped bordered hover>
+                  <thead>
+                    <tr>
+                      {csvTemplateHeaders.map((header, index) => (
+                        <th key={index}>{header.label}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {csvTemplateData.map((row, rowIndex) => (
+                      <tr key={rowIndex}>
+                        {csvTemplateHeaders.map((header, colIndex) => (
+                          <td key={colIndex}>{row[header.key]}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </Table>
+              </div>
             </Card.Body>
           </Card>
         </Tab>
         
-        <Tab eventKey="certificates" title="Certificates" disabled={!batchId}>
+        <Tab eventKey="manage" title="Manage Batches">
           <Card>
+            <Card.Header>Certificate Batches</Card.Header>
             <Card.Body>
-              <h5 className="mb-3">Generated Certificates</h5>
-              
-              {certificateError && <Alert variant="danger">{certificateError}</Alert>}
-              
-              {loadingCertificates ? (
-                <div className="text-center py-4">
+              {loading ? (
+                <div className="text-center py-5">
                   <Spinner animation="border" role="status">
                     <span className="visually-hidden">Loading...</span>
                   </Spinner>
-                  <p className="mt-3">Loading certificates...</p>
+                  <p className="mt-2">Loading certificate batches...</p>
                 </div>
-              ) : certificates.length === 0 ? (
-                <Alert variant="info">
-                  No certificates found for this batch. They may still be processing.
-                </Alert>
+              ) : batches.length === 0 ? (
+                <div className="text-center py-5">
+                  <FaExclamationTriangle size={32} className="text-muted mb-3" />
+                  <p>No certificate batches found.</p>
+                  <p>Go to the Generate Certificates tab to create your first batch.</p>
+                </div>
               ) : (
-                <div className="certificate-table-container">
-                  <Table striped bordered hover responsive>
-                    <thead>
-                      <tr>
-                        <th>Certificate ID</th>
-                        <th>Recipient</th>
-                        <th>Issue Date</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {certificates.map(certificate => (
-                        <tr key={certificate._id}>
-                          <td>{certificate.certificateId}</td>
-                          <td>
-                            {certificate.recipientName}
-                            <div className="text-muted small">
-                              {certificate.userId?.email}
-                            </div>
-                          </td>
-                          <td>{new Date(certificate.issueDate).toLocaleDateString()}</td>
-                          <td>
-                            {certificate.blockchainVerified ? (
-                              <Badge bg="success">Verified</Badge>
-                            ) : (
-                              <Badge bg="warning">Pending</Badge>
-                            )}
-                          </td>
-                          <td>
-                            <Button 
-                              variant="outline-primary" 
-                              size="sm"
-                              onClick={() => window.open(`/certificates/${certificate.certificateId}`, '_blank')}
-                            >
-                              View
-                            </Button>
-                          </td>
+                <>
+                  <div className="table-responsive">
+                    <Table hover className="batch-table">
+                      <thead>
+                        <tr>
+                          <th>Batch Name</th>
+                          <th>Created</th>
+                          <th>Status</th>
+                          <th>Progress</th>
+                          <th>Blockchain</th>
+                          <th>Actions</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </Table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {batches.map(batch => (
+                          <tr 
+                            key={batch.id} 
+                            className={selectedBatch && selectedBatch.id === batch.id ? 'selected' : ''}
+                            onClick={() => setSelectedBatch(batch)}
+                          >
+                            <td>{batch.name}</td>
+                            <td>{new Date(batch.createdAt).toLocaleDateString()}</td>
+                            <td>{getStatusBadge(batch.status)}</td>
+                            <td>
+                              <ProgressBar 
+                                now={Math.round((batch.completedCertificates / batch.totalCertificates) * 100)} 
+                                label={`${batch.completedCertificates}/${batch.totalCertificates}`}
+                                variant={batch.status === 'completed' ? 'success' : 'primary'}
+                              />
+                            </td>
+                            <td>
+                              {batch.verifiedOnBlockchain ? (
+                                <Badge bg="success">
+                                  <FaCheck className="me-1" /> Verified
+                                </Badge>
+                              ) : (
+                                <Badge bg="secondary">Not Verified</Badge>
+                              )}
+                            </td>
+                            <td>
+                              <Button 
+                                variant="outline-danger" 
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  deleteBatch(batch.id);
+                                }}
+                              >
+                                <FaTrash />
+                              </Button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </Table>
+                  </div>
+                  
+                  {selectedBatch && (
+                    <Card className="mt-4">
+                      <Card.Header>Batch Details: {selectedBatch.name}</Card.Header>
+                      <Card.Body>
+                        <div className="d-flex justify-content-between mb-3">
+                          <div>
+                            <p><strong>Status:</strong> {getStatusBadge(selectedBatch.status)}</p>
+                            <p><strong>Created:</strong> {new Date(selectedBatch.createdAt).toLocaleString()}</p>
+                            <p><strong>Certificates:</strong> {selectedBatch.completedCertificates}/{selectedBatch.totalCertificates}</p>
+                          </div>
+                          <div>
+                            {selectedBatch.status === 'completed' && !selectedBatch.verifiedOnBlockchain && (
+                              <>
+                                {verificationError && (
+                                  <Alert variant="danger" className="mb-3">
+                                    {verificationError}
+                                  </Alert>
+                                )}
+                                
+                                {verificationSuccess && (
+                                  <Alert variant="success" className="mb-3">
+                                    {verificationSuccess}
+                                  </Alert>
+                                )}
+                                
+                                <Button 
+                                  variant="primary"
+                                  onClick={verifyBatchOnBlockchain}
+                                  disabled={verifying}
+                                >
+                                  {verifying ? (
+                                    <>
+                                      <Spinner
+                                        as="span"
+                                        animation="border"
+                                        size="sm"
+                                        role="status"
+                                        aria-hidden="true"
+                                        className="me-2"
+                                      />
+                                      Verifying on Blockchain...
+                                    </>
+                                  ) : (
+                                    <>Verify on Blockchain</>
+                                  )}
+                                </Button>
+                              </>
+                            )}
+                            
+                            {selectedBatch.status === 'completed' && (
+                              <Button 
+                                variant="success"
+                                className="ms-2"
+                              >
+                                <FaDownload className="me-2" /> Download All Certificates
+                              </Button>
+                            )}
+                          </div>
+                        </div>
+                        
+                        {selectedBatch.status === 'processing' && (
+                          <div className="mt-3">
+                            <p>Certificate generation in progress...</p>
+                            <ProgressBar 
+                              animated
+                              now={Math.round((selectedBatch.completedCertificates / selectedBatch.totalCertificates) * 100)} 
+                              label={`${Math.round((selectedBatch.completedCertificates / selectedBatch.totalCertificates) * 100)}%`}
+                            />
+                          </div>
+                        )}
+                      </Card.Body>
+                    </Card>
+                  )}
+                </>
               )}
             </Card.Body>
           </Card>

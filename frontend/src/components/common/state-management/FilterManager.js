@@ -2,6 +2,8 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useDashboardState, dashboardActions } from '../../../contexts/DashboardStateContext';
 import { FaFilter, FaSave, FaTrash, FaUndo, FaPlus } from 'react-icons/fa';
 import './FilterManager.css';
+ 
+
 
 const FilterManager = ({ 
   view, 
@@ -69,10 +71,7 @@ const loadSavedFilters = useCallback(() => { {
     const newSavedFilter = {
       id: Date.now(),
       name: filterName,
-      filters: { ...currentFilters }
-    };
-    
-    const updatedFilters = [...savedFilters, newSavedFilter];
+      filconst updatedFilters = mockData.FilterManager_updatedFilters;tedFilters = [...savedFilters, newSavedFilter];
     saveFiltersToStorage(updatedFilters);
     
     setFilterName('');

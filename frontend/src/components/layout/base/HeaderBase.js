@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/AuthContext';
+import { useLanguage } from '../../../contexts/LanguageContext';
 import { 
   FaUser, 
   FaBell, 
@@ -10,7 +11,8 @@ import {
   FaCog, 
   FaQuestionCircle,
   FaArrowLeft,
-  FaSearch
+  FaSearch,
+  FaGlobe
 } from 'react-icons/fa';
 
 /**
@@ -37,24 +39,43 @@ const HeaderBase = ({
   backButtonUrl = '/dashboard', 
   extraControls 
 }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'navbar']);
   const { currentUser, logout } = useAuth();
+  const { language, changeLanguage } = useLanguage();
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
+  const [showLanguageDropdown, setShowLanguageDropdown] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+
+  const navigate = useNavigate();
 
   const handleLogout = () => {
     logout();
+    // Navigate to login page after logout
+    navigate('/login');
   };
 
   const toggleUserDropdown = () => {
     setShowUserDropdown(!showUserDropdown);
     if (showNotifications) setShowNotifications(false);
+    if (showLanguageDropdown) setShowLanguageDropdown(false);
   };
 
   const toggleNotifications = () => {
     setShowNotifications(!showNotifications);
     if (showUserDropdown) setShowUserDropdown(false);
+    if (showLanguageDropdown) setShowLanguageDropdown(false);
+  };
+  
+  const toggleLanguageDropdown = () => {
+    setShowLanguageDropdown(!showLanguageDropdown);
+    if (showUserDropdown) setShowUserDropdown(false);
+    if (showNotifications) setShowNotifications(false);
+  };
+  
+  const handleLanguageChange = (newLanguage) => {
+    changeLanguage(newLanguage);
+    setShowLanguageDropdown(false);
   };
 
   const handleSearch = (e) => {
@@ -96,6 +117,42 @@ const HeaderBase = ({
 
       <div className="header-right">
         {extraControls}
+        
+        <div className="header-language">
+          <button 
+            className="header-language-button" 
+            onClick={toggleLanguageDropdown}
+            aria-label={t('navbar.language')}
+            aria-expanded={showLanguageDropdown}
+          >
+            <FaGlobe />
+            <span className="language-code">{language === 'en' ? 'EN' : 'AR'}</span>
+          </button>
+          
+          {showLanguageDropdown && (
+            <div className="header-language-dropdown">
+              <div className="header-language-header">
+                <h3>{t('navbar.language')}</h3>
+              </div>
+              <div className="header-language-list">
+                <button 
+                  className={`header-language-item ${language === 'en' ? 'active' : ''}`}
+                  onClick={() => handleLanguageChange('en')}
+                >
+                  <span className="language-name">{t('navbar.english')}</span>
+                  <span className="language-native">English</span>
+                </button>
+                <button 
+                  className={`header-language-item ${language === 'ar' ? 'active' : ''}`}
+                  onClick={() => handleLanguageChange('ar')}
+                >
+                  <span className="language-name">{t('navbar.arabic')}</span>
+                  <span className="language-native">العربية</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
 
         <div className="header-notifications">
           <button 
@@ -175,19 +232,37 @@ const HeaderBase = ({
                 <div className="header-user-dropdown-email">{currentUser?.email || ''}</div>
               </div>
               <div className="header-user-dropdown-menu">
-                <Link to={`/${role}/profile`} className="header-user-dropdown-item">
+                <Link 
+                  to={`/${role}/profile`} 
+                  className="header-user-dropdown-item"
+                  onClick={() => setShowUserDropdown(false)}
+                >
                   <FaUser />
-                  <span>{t('common.profile')}</span>
+                  <span>{t('settings.profile')}</span>
                 </Link>
-                <Link to={`/${role}/settings`} className="header-user-dropdown-item">
+                <Link 
+                  to={`/${role}/settings`} 
+                  className="header-user-dropdown-item"
+                  onClick={() => setShowUserDropdown(false)}
+                >
                   <FaCog />
-                  <span>{t('common.settings')}</span>
+                  <span>{t('settings.settings')}</span>
                 </Link>
-                <Link to="/help" className="header-user-dropdown-item">
+                <Link 
+                  to="/help" 
+                  className="header-user-dropdown-item"
+                  onClick={() => setShowUserDropdown(false)}
+                >
                   <FaQuestionCircle />
                   <span>{t('common.help')}</span>
                 </Link>
-                <button onClick={handleLogout} className="header-user-dropdown-item header-user-dropdown-logout">
+                <button 
+                  onClick={() => {
+                    setShowUserDropdown(false);
+                    handleLogout();
+                  }} 
+                  className="header-user-dropdown-item header-user-dropdown-logout"
+                >
                   <FaSignOutAlt />
                   <span>{t('common.logout')}</span>
                 </button>
@@ -209,3 +284,4 @@ HeaderBase.propTypes = {
 };
 
 export default HeaderBase;
+

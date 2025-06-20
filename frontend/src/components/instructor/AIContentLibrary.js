@@ -8,6 +8,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './InstructorTools.css';
+ 
+
 
 const AIContentLibrary = () => {
   const { currentUser } = useAuth();
@@ -324,13 +326,11 @@ const AIContentLibrary = () => {
   // Get content type badge
   const getContentTypeBadge = (type) => {
     const typeMap = {
-      'course_outline': { bg: 'primary', label: 'Course Outline' },
-      'lesson_content': { bg: 'info', label: 'Lesson Content' },
-      'quiz_questions': { bg: 'warning', label: 'Quiz Questions' },
-      'assignment': { bg: 'secondary', label: 'Assignment' },
-      'description': { bg: 'dark', label: 'Description' },
-      'improvement': { bg: 'success', label: 'Improvement' },
-      'summary': { bg: 'info', label: 'Summary' },
+      'article': { bg: 'primary', label: 'Article' },
+      'quiz': { bg: 'success', label: 'Quiz' },
+      'lesson': { bg: 'info', label: 'Lesson' },
+      'assignment': { bg: 'warning', label: 'Assignment' },
+      'discussion': { bg: 'secondary', label: 'Discussion' },
       'custom': { bg: 'light', label: 'Custom Content' }
     };
     
@@ -347,7 +347,9 @@ const AIContentLibrary = () => {
   const getStatusBadge = (status) => {
     const statusMap = {
       'draft': { bg: 'secondary', label: 'Draft' },
-      'applied': { bg: 'success', label: 'Applied' },
+      'published': { bg: 'success', label: 'Published' },
+      'pending': { bg: 'warning', label: 'Pending Review' },
+      'rejected': { bg: 'danger', label: 'Rejected' },
       'archived': { bg: 'dark', label: 'Archived' }
     };
     

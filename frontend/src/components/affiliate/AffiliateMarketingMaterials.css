@@ -1,0 +1,126 @@
+.affiliate-marketing-materials {
+  padding: 1.5rem;
+}
+
+.affiliate-marketing-materials h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.affiliate-marketing-materials .search-input-wrapper {
+  position: relative;
+}
+
+.affiliate-marketing-materials .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.affiliate-marketing-materials .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.affiliate-marketing-materials .nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.affiliate-marketing-materials .nav-tabs .nav-link.active {
+  color: #4e73df;
+  font-weight: 600;
+}
+
+.affiliate-marketing-materials .material-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.affiliate-marketing-materials .material-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.affiliate-marketing-materials .material-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.affiliate-marketing-materials .banner-preview {
+  margin-bottom: 1rem;
+  text-align: center;
+  background-color: #f8f9fc;
+  border-radius: 0.35rem;
+  padding: 0.5rem;
+  min-height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.affiliate-marketing-materials .banner-preview img {
+  max-height: 200px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.affiliate-marketing-materials .text-content-preview {
+  background-color: #f8f9fc;
+  border-radius: 0.35rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  min-height: 150px;
+  font-size: 0.9rem;
+  color: #495057;
+}
+
+.affiliate-marketing-materials .code-preview {
+  background-color: #f8f9fc;
+  border-radius: 0.35rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  overflow-x: auto;
+}
+
+.affiliate-marketing-materials .code-preview pre {
+  margin-bottom: 0;
+}
+
+.affiliate-marketing-materials .code-preview code {
+  font-size: 0.85rem;
+  color: #e83e8c;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+.affiliate-marketing-materials .material-details {
+  margin-bottom: 1rem;
+}
+
+.affiliate-marketing-materials .material-meta {
+  font-size: 0.8rem;
+  color: #6c757d;
+  background-color: #f1f3f9;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.affiliate-marketing-materials .card-footer {
+  background-color: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@media (max-width: 768px) {
+  .affiliate-marketing-materials .banner-preview {
+    min-height: 100px;
+  }
+  
+  .affiliate-marketing-materials .text-content-preview {
+    min-height: 100px;
+  }
+}

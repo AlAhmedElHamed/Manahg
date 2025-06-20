@@ -3,15 +3,33 @@ import { useTranslation } from 'react-i18next';
 import { 
   FaCalendarAlt, FaPlus, FaEdit, FaTrash, 
   FaCopy, FaRegClock, FaMapMarkerAlt, 
-  FaUsers, FaRedo, FaSave
+  FaUsers, FaRedo, FaSave, FaSpinner,
+  FaExclamationTriangle, FaCheck, FaUndo
 } from 'react-icons/fa';
+import { 
+  getEventTemplates, 
+  createEventTemplate, 
+  updateEventTemplate, 
+  deleteEventTemplate, 
+  duplicateEventTemplate 
+} from '../../../services/schoolService';
 import './calendar.css';
 
+/**
+ * EventCreationManagement component allows users to create and manage event templates
+ * for quick scheduling of recurring or common events.
+ */
 const EventCreationManagement = () => {
   const { t } = useTranslation();
+  
+  // State variables
   const [templates, setTemplates] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState('');
   const [showTemplateModal, setShowTemplateModal] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [currentTemplate, setCurrentTemplate] = useState({
     id: '',
     title: '',
@@ -36,13 +54,29 @@ const EventCreationManagement = () => {
     }
   });
 
-  useEffect(() => {
-    // Load mock templates
-    const mockTemplates = generateMockTemplates();
-    setTemplates(mockTemplates);
-  }, []);
+  // Fetch event templates from API
+  const fetchTemplates = async () => {
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const data = await getEventTemplates();
+      setTemplates(data);
+    } catch (err) {
+      console.error('Error fetching event templates:', err);
+      setError(t('calendar.errors.fetchTemplatesFailed'));
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
-  const generateMockTemplates = () => {
+  // Load templates when component mounts
+  useEffect(() => {
+    fetchTemplates();
+  }, []);
+  
+  // Fallback templates for development/testing
+  const getFallbackTemplates = () => {
     return [
       {
         id: 'template-1',
@@ -179,19 +213,40 @@ const EventCreationManagement = () => {
     setShowTemplateModal(true);
   };
 
-  const handleDeleteTemplate = (templateId) => {
-    if (window.confirm(t('Are you sure you want to delete this template?'))) {
-      setTemplates(templates.filter(template => template.id !== templateId));
+  const handleDeleteTemplate = async (templateId) => {
+    if (window.confirm(t('calendar.confirmDeleteTemplate'))) {
+      setIsSubmitting(true);
+      setError(null);
+      
+      try {
+        await deleteEventTemplate(templateId);
+        setTemplates(templates.filter(template => template.id !== templateId));
+        setSuccessMessage(t('calendar.success.templateDeleted'));
+        setTimeout(() => setSuccessMessage(''), 3000);
+      } catch (err) {
+        console.error('Error deleting template:', err);
+        setError(t('calendar.errors.deleteTemplateFailed'));
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
-  const handleDuplicateTemplate = (template) => {
-    const newTemplate = {
-      ...template,
-      id: `template-${Date.now()}`,
-      title: `${template.title} (${t('Copy')})`
-    };
-    setTemplates([...templates, newTemplate]);
+  const handleDuplicateTemplate = async (template) => {
+    setIsSubmitting(true);
+    setError(null);
+    
+    try {
+      const duplicatedTemplate = await duplicateEventTemplate(template.id);
+      setTemplates([...templates, duplicatedTemplate]);
+      setSuccessMessage(t('calendar.success.templateDuplicated'));
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (err) {
+      console.error('Error duplicating template:', err);
+      setError(t('calendar.errors.duplicateTemplateFailed'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleInputChange = (e) => {
@@ -245,32 +300,47 @@ const EventCreationManagement = () => {
     });
   };
 
-  const handleSaveTemplate = () => {
-    const templateToSave = {
-      ...currentTemplate,
-      id: currentTemplate.id || `template-${Date.now()}`
-    };
+  const handleSaveTemplate = async () => {
+    setIsSubmitting(true);
+    setError(null);
     
-    if (isEditMode) {
-      setTemplates(templates.map(template => 
-        template.id === templateToSave.id ? templateToSave : template
-      ));
-    } else {
-      setTemplates([...templates, templateToSave]);
+    try {
+      let savedTemplate;
+      
+      if (isEditMode) {
+        savedTemplate = await updateEventTemplate(currentTemplate.id, currentTemplate);
+        setTemplates(templates.map(template => 
+          template.id === savedTemplate.id ? savedTemplate : template
+        ));
+        setSuccessMessage(t('calendar.success.templateUpdated'));
+      } else {
+        savedTemplate = await createEventTemplate(currentTemplate);
+        setTemplates([...templates, savedTemplate]);
+        setSuccessMessage(t('calendar.success.templateCreated'));
+      }
+      
+      setTimeout(() => setSuccessMessage(''), 3000);
+      setShowTemplateModal(false);
+    } catch (err) {
+      console.error('Error saving template:', err);
+      setError(isEditMode 
+        ? t('calendar.errors.updateTemplateFailed') 
+        : t('calendar.errors.createTemplateFailed')
+      );
+    } finally {
+      setIsSubmitting(false);
     }
-    
-    setShowTemplateModal(false);
   };
 
   const handleCreateEvent = (template) => {
     // This would typically navigate to the calendar with pre-filled event details
     console.log('Creating event from template:', template);
-    alert(t('Event creation would be implemented here, using the selected template.'));
+    alert(t('calendar.eventCreationImplementationMessage'));
   };
 
   const getRecurrenceDescription = (pattern) => {
     if (!pattern || pattern.frequency === 'none') {
-      return t('No recurrence');
+      return t('calendar.noRecurrence');
     }
     
     let description = '';
@@ -278,8 +348,8 @@ const EventCreationManagement = () => {
     switch (pattern.frequency) {
       case 'daily':
         description = pattern.interval === 1 
-          ? t('Every day') 
-          : t('Every {{interval}} days', { interval: pattern.interval });
+          ? t('calendar.everyDay') 
+          : t('calendar.everyXDays', { interval: pattern.interval });
         break;
       case 'weekly':
         if (pattern.weekdays && pattern.weekdays.length > 0) {
@@ -289,27 +359,27 @@ const EventCreationManagement = () => {
           }).join(', ');
           
           description = pattern.interval === 1 
-            ? t('Every week on {{weekdays}}', { weekdays }) 
-            : t('Every {{interval}} weeks on {{weekdays}}', { interval: pattern.interval, weekdays });
+            ? t('calendar.everyWeekOn', { weekdays: weekdayNames }) 
+            : t('calendar.everyXWeeksOn', { interval: pattern.interval, weekdays: weekdayNames });
         } else {
           description = pattern.interval === 1 
-            ? t('Every week') 
-            : t('Every {{interval}} weeks', { interval: pattern.interval });
+            ? t('calendar.everyWeek') 
+            : t('calendar.everyXWeeks', { interval: pattern.interval });
         }
         break;
       case 'monthly':
         description = pattern.interval === 1 
-          ? t('Every month on day {{day}}', { day: pattern.monthDay }) 
-          : t('Every {{interval}} months on day {{day}}', { interval: pattern.interval, day: pattern.monthDay });
+          ? t('calendar.everyMonthOnDay', { day: pattern.monthDay }) 
+          : t('calendar.everyXMonthsOnDay', { interval: pattern.interval, day: pattern.monthDay });
         break;
       default:
-        description = t('Custom recurrence');
+        description = t('calendar.customRecurrence');
     }
     
     if (pattern.endAfter > 0) {
-      description += t(', {{count}} times', { count: pattern.endAfter });
+      description += t('calendar.timesCount', { count: pattern.endAfter });
     } else if (pattern.endDate) {
-      description += t(', until {{date}}', { date: new Date(pattern.endDate).toLocaleDateString() });
+      description += t('calendar.untilDate', { date: new Date(pattern.endDate).toLocaleDateString() });
     }
     
     return description;
@@ -331,33 +401,84 @@ const EventCreationManagement = () => {
     const mins = minutes % 60;
     
     if (hours === 0) {
-      return t('{{minutes}} minutes', { minutes: mins });
+      return t('calendar.minutesOnly', { minutes: mins });
     } else if (mins === 0) {
-      return hours === 1 ? t('1 hour') : t('{{hours}} hours', { hours });
+      return hours === 1 ? t('calendar.hourOnly') : t('calendar.hoursOnly', { hours });
     } else {
-      return t('{{hours}} hours {{minutes}} minutes', { hours, minutes: mins });
+      return t('calendar.hoursAndMinutes', { hours, minutes: mins });
     }
   };
 
   return (
     <div className="event-creation-management">
       <div className="page-header">
-        <h1 className="page-title">{t('Event Creation & Management')}</h1>
+        <h1 className="page-title">
+          <FaCalendarAlt /> {t('calendar.eventManagementTitle')}
+        </h1>
         <p className="page-description">
-          {t('Create and manage event templates for quick scheduling.')}
+          {t('calendar.eventManagementDescription')}
         </p>
       </div>
+      
+      {/* Success message */}
+      {successMessage && (
+        <div className="success-message">
+          <FaCheck /> {successMessage}
+        </div>
+      )}
+      
+      {/* Error message */}
+      {error && (
+        <div className="error-container">
+          <FaExclamationTriangle className="error-icon" />
+          <p className="error-message">{error}</p>
+          <button 
+            className="retry-button"
+            onClick={fetchTemplates}
+          >
+            <FaUndo /> {t('calendar.retry')}
+          </button>
+        </div>
+      )}
 
       <div className="event-templates-container">
         <div className="templates-header">
-          <h2 className="templates-title">{t('Event Templates')}</h2>
-          <button className="btn btn-primary" onClick={handleAddTemplate}>
-            <FaPlus className="icon" /> {t('Create Template')}
+          <h2 className="templates-title">{t('calendar.eventTemplates')}</h2>
+          <button 
+            className="btn btn-primary" 
+            onClick={handleAddTemplate}
+            disabled={isSubmitting}
+          >
+            <FaPlus className="icon" /> {t('calendar.createTemplate')}
           </button>
         </div>
 
+        {/* Loading state */}
+        {isLoading && (
+          <div className="loading-overlay">
+            <div className="loading-spinner">
+              <FaSpinner className="spinner" />
+              <span>{t('calendar.loadingTemplates')}</span>
+            </div>
+          </div>
+        )}
+        
+        {/* No templates message */}
+        {!isLoading && !error && templates.length === 0 && (
+          <div className="no-templates-container">
+            <p>{t('calendar.noTemplates')}</p>
+            <button 
+              className="add-first-template-button"
+              onClick={handleAddTemplate}
+            >
+              <FaPlus /> {t('calendar.addFirstTemplate')}
+            </button>
+          </div>
+        )}
+        
+        {/* Templates grid */}
         <div className="templates-grid">
-          {templates.map(template => (
+          {!isLoading && templates.map(template => (
             <div key={template.id} className="template-card">
               <div className="template-header" style={{ backgroundColor: template.color }}>
                 <h3 className="template-title" style={{ color: 'white' }}>{template.title}</h3>
@@ -393,30 +514,34 @@ const EventCreationManagement = () => {
                 <div className="template-actions">
                   <button 
                     className="btn btn-outline" 
-                    title={t('Duplicate')}
+                    title={t('calendar.duplicate')}
                     onClick={() => handleDuplicateTemplate(template)}
+                    disabled={isSubmitting}
                   >
-                    <FaCopy className="icon" />
+                    {isSubmitting ? <FaSpinner className="spinner" /> : <FaCopy className="icon" />}
                   </button>
                   <button 
                     className="btn btn-outline" 
-                    title={t('Edit')}
+                    title={t('calendar.edit')}
                     onClick={() => handleEditTemplate(template)}
+                    disabled={isSubmitting}
                   >
                     <FaEdit className="icon" />
                   </button>
                   <button 
-                    className="btn btn-outline" 
-                    title={t('Delete')}
+                    className="btn btn-outline danger" 
+                    title={t('calendar.delete')}
                     onClick={() => handleDeleteTemplate(template.id)}
+                    disabled={isSubmitting}
                   >
                     <FaTrash className="icon" />
                   </button>
                   <button 
-                    className="btn btn-primary"
+                    className="btn btn-primary" 
                     onClick={() => handleCreateEvent(template)}
+                    disabled={isSubmitting}
                   >
-                    {t('Create Event')}
+                    <FaCalendarAlt className="icon" /> {t('calendar.useTemplate')}
                   </button>
                 </div>
               </div>
@@ -571,7 +696,7 @@ const EventCreationManagement = () => {
                   
                   {currentTemplate.recurrencePattern.frequency === 'weekly' && (
                     <div className="recurrence-details">
-                      <label className="form-label">{t('On these days')}:</label>
+                      <label className="form-label">{t('calendar.onTheseDays')}:</label>
                       <div className="weekday-selector">
                         {[0, 1, 2, 3, 4, 5, 6].map(day => {
                           const days = [t('S'), t('M'), t('T'), t('W'), t('T'), t('F'), t('S')];
@@ -754,3 +879,4 @@ const EventCreationManagement = () => {
 };
 
 export default EventCreationManagement;
+

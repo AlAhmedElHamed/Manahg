@@ -15,9 +15,11 @@ import {
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 import useFormatting from '../../../localization/useFormatting';
+ 
+
 
 const FunnelConversionChart = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatCurrency, formatNumber } = useFormatting();
   const [selectedFunnel, setSelectedFunnel] = useState(data?.funnels?.[0]?.id || 1);
   
@@ -28,8 +30,8 @@ const FunnelConversionChart = ({ data }) => {
   // Get the selected funnel data
   const funnelData = data.funnels.find(funnel => funnel.id === selectedFunnel) || data.funnels[0];
   
-  // Colors for the funnel steps
-  const colors = ['#8884d8', '#83a6ed', '#8dd1e1', '#82ca9d', '#a4de6c'];
+  // Define chart colors
+  const colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b'];
   
   // Custom tooltip formatter
   const CustomTooltip = ({ active, payload }) => {
@@ -161,3 +163,4 @@ const FunnelConversionChart = ({ data }) => {
 };
 
 export default FunnelConversionChart;
+

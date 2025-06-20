@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './ContentBookmarking.css';
+ 
+
 
 const ContentBookmarking = ({ studentId }) => {
   const [bookmarks, setBookmarks] = useState([]);
@@ -19,178 +21,15 @@ const fetchBookmarkData = useCallback(async () => { {
       setLoading(true);
       
       // In a real implementation, these would be API calls
-      // For now, we'll use mock data
-      
-      // Mock bookmarks data
-      const mockBookmarks = [
-        {
-          id: 1,
-          title: 'CSS Grid Layout System',
-          type: 'lesson',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          lessonId: 15,
-          timestamp: '10:23',
-          bookmarkedAt: '2025-05-15T14:23:00',
-          tags: ['css', 'layout', 'important']
-        },
-        {
-          id: 2,
-          title: 'JavaScript Promises and Async/Await',
-          type: 'video',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          lessonId: 8,
-          timestamp: '05:47',
-          bookmarkedAt: '2025-05-18T09:47:00',
-          tags: ['javascript', 'async']
-        },
-        {
-          id: 3,
-          title: 'Responsive Design Principles',
-          type: 'lesson',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          lessonId: 22,
-          timestamp: '00:00',
-          bookmarkedAt: '2025-05-20T11:15:00',
-          tags: ['responsive', 'design']
-        },
-        {
-          id: 4,
-          title: 'React Component Lifecycle',
-          type: 'video',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          lessonId: 12,
-          timestamp: '12:33',
-          bookmarkedAt: '2025-05-21T16:33:00',
-          tags: ['react', 'components']
+      // For now, we'll use mock datconst mockBookmarks = mockData.ContentBookmarking_mockBookmarks;s: ['react', 'components']
         }
-      ];
-      
-      // Mock notes data
-      const mockNotes = [
-        {
-          id: 1,
-          title: 'CSS Flexbox vs Grid',
-          content: 'Flexbox is better for one-dimensional layouts, while Grid is better for two-dimensional layouts. Use Flexbox for components and Grid for overall page layout.',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          lessonId: 16,
-          createdAt: '2025-05-16T15:30:00',
-          updatedAt: '2025-05-16T15:45:00',
-          color: 'blue'
-        },
-        {
-          id: 2,
-          title: 'JavaScript Closure Example',
-          content: 'function createCounter() {\n  let count = 0;\n  return function() {\n    return ++count;\n  }, []);\n\nconst { t } = useTranslation();
-  
-  useEffect(() => {
-    fetchBookmarkData();
-  }, [studentId, fetchBookmarkData]);
-  
-  \n}\n\nconst counter = createCounter();\nconsole.log(counter()); // 1\nconsole.log(counter()); // 2',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          lessonId: 5,
-          createdAt: '2025-05-17T10:20:00',
-          updatedAt: '2025-05-17T10:20:00',
-          color: 'green'
-        },
-        {
-          id: 3,
-          title: 'React Hooks Rules',
-          content: '1. Only call hooks at the top level\n2. Only call hooks from React functions\n3. Use the eslint-plugin-react-hooks to enforce these rules',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          lessonId: 14,
-          createdAt: '2025-05-19T14:10:00',
-          updatedAt: '2025-05-19T14:10:00',
+   const mockNotes = mockData.ContentBookmarking_mockNotes;
           color: 'purple'
         }
       ];
-      
-      // Mock favorite courses
-      const mockFavorites = [
-        {
-          id: 1,
-          title: 'Introduction to Web Development',
-          instructor: 'Sarah Johnson',
-          thumbnail: '/assets/images/courses/web-dev.jpg',
-          progress: 75,
-          addedAt: '2025-04-10T09:15:00'
-        },
-        {
-          id: 2,
-          title: 'Advanced JavaScript Concepts',
-          instructor: 'Michael Chen',
-          thumbnail: '/assets/images/courses/js-advanced.jpg',
-          progress: 30,
-          addedAt: '2025-04-15T14:30:00'
-        },
-        {
-          id: 3,
-          title: 'UI/UX Design Fundamentals',
-          instructor: 'Emily Rodriguez',
-          thumbnail: '/assets/images/courses/uiux.jpg',
-          progress: 90,
-          addedAt: '2025-03-22T11:45:00'
+const mockFavorites = mockData.ContentBookmarking_mockFavorites;dAt: '2025-03-22T11:45:00'
         }
-      ];
-      
-      // Mock resources
-      const mockResources = [
-        {
-          id: 1,
-          title: 'HTML5 Cheat Sheet',
-          type: 'pdf',
-          size: '2.4 MB',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          addedAt: '2025-05-05T10:15:00',
-          tags: ['html', 'reference']
-        },
-        {
-          id: 2,
-          title: 'CSS Grid Template',
-          type: 'code',
-          size: '4.8 KB',
-          courseId: 1,
-          courseName: 'Introduction to Web Development',
-          addedAt: '2025-05-08T14:30:00',
-          tags: ['css', 'grid', 'template']
-        },
-        {
-          id: 3,
-          title: 'JavaScript ES6 Reference',
-          type: 'pdf',
-          size: '3.1 MB',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          addedAt: '2025-05-12T09:45:00',
-          tags: ['javascript', 'es6', 'reference']
-        },
-        {
-          id: 4,
-          title: 'React Component Patterns',
-          type: 'code',
-          size: '7.2 KB',
-          courseId: 2,
-          courseName: 'Advanced JavaScript Concepts',
-          addedAt: '2025-05-15T16:20:00',
-          tags: ['react', 'components', 'patterns']
-        },
-        {
-          id: 5,
-          title: 'UI Design Components Library',
-          type: 'sketch',
-          size: '8.7 MB',
-          courseId: 3,
-          courseName: 'UI/UX Design Fundamentals',
-          addedAt: '2025-05-18T11:10:00',
-          tags: ['ui', 'design', 'components']
+  const mockResources = mockData.ContentBookmarking_mockResources;', 'design', 'components']
         }
       ];
       
@@ -624,3 +463,4 @@ const fetchBookmarkData = useCallback(async () => { {
 };
 
 export default ContentBookmarking;
+

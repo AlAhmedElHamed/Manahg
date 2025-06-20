@@ -2,13 +2,15 @@ import React, {useState, useCallback} from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useTranslation } from 'react-i18next';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 import { FaArrowRight, FaArrowLeft, FaCheck, FaTimes, FaShoppingBag, FaCreditCard, FaArrowUp, FaArrowDown, FaCheckCircle } from 'react-icons/fa';
 import './FunnelWizard.css';
+ 
+
 
 const FunnelWizard = ({ onCancel }) => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   
   const [currentStep, setCurrentStep] = useState(1);
@@ -56,17 +58,19 @@ const FunnelWizard = ({ onCancel }) => {
     { 
       id: 'course', 
       name: t('funnels.templates.course'), 
-      image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80' 
+      image: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80'
     }
   ];
 
-  // Available currencies
+  // Define available currencies
   const currencies = [
     { code: 'USD', name: t('currency.usd'), symbol: '$' },
     { code: 'EUR', name: t('currency.eur'), symbol: '€' },
     { code: 'GBP', name: t('currency.gbp'), symbol: '£' },
-    { code: 'EGP', name: t('currency.egp'), symbol: 'E£' },
-    { code: 'SAR', name: t('currency.sar'), symbol: 'SR' },
+    { code: 'CAD', name: t('currency.cad'), symbol: 'C$' },
+    { code: 'AUD', name: t('currency.aud'), symbol: 'A$' },
+    { code: 'JPY', name: t('currency.jpy'), symbol: '¥' },
+    { code: 'INR', name: t('currency.inr'), symbol: '₹' },
     { code: 'AED', name: t('currency.aed'), symbol: 'د.إ' }
   ];
 
@@ -145,19 +149,18 @@ const FunnelWizard = ({ onCancel }) => {
           name: t(`funnels.pageTypes.${pageType}`)
         }));
       
-      // Create new funnel data
+      // Create new funnel object
       const newFunnel = {
-        _id: `mock-${Date.now()}`, // Generate a mock ID
+        _id: `mock-funnel-${Date.now()}`,
         name: funnelData.name,
         slug: funnelData.slug,
-        description: '',
         template: funnelData.template,
         pages: pagesArray,
         currency: funnelData.currency,
         language: funnelData.language,
-        isActive: false,
-        createdAt: new Date(),
-        conversionRate: 0,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        status: 'draft',
         conversions: 0,
         visitors: 0
       };
@@ -537,3 +540,4 @@ const FunnelWizard = ({ onCancel }) => {
 };
 
 export default FunnelWizard;
+

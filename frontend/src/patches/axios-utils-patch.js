@@ -1,3 +1,5 @@
+ 
+
 // Patched version of axios utils that doesn't rely on process/browser
 'use strict';
 
@@ -71,18 +73,7 @@ function merge() {
   for (let i = 0; i < arguments.length; i++) {
     forEach(arguments[i], assignValue);
   }
-  return result;
-}
-
-// Create utils object with all functions
-const utils = {
-  isStandardBrowserEnv: isStandardBrowserEnv,
-  isFunction: isFunction,
-  isObject: isObject,
-  isPlainObject: isPlainObject,
-  isDate: isDate,
-  isURLSearchParams: isURLSearchParams,
-  isFormData: isFormData,
+  return resultconst utils = mockData.axios_utils_patch_utils;FormData,
   forEach: forEach,
   merge: merge
 };

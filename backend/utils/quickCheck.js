@@ -5,6 +5,8 @@
 require('dotenv').config();
 const fs = require('fs');
 const path = require('path');
+ 
+
 
 console.log('CourseFunnels Backend Quick Check');
 console.log('================================');
@@ -35,10 +37,7 @@ console.log(`Found ${utilFiles.length} utility files in root directory`);
 // Check for specific utility files
 const utilsSubDir = __dirname;
 const utilsSubFiles = fs.readdirSync(utilsSubDir).filter(file => file.endsWith('.js'));
-console.log(`Found ${utilsSubFiles.length} utility files in utils directory: ${utilsSubFiles.join(', ')}`);
-
-// Check for the new utility files we created
-const requiredUtils = ['emailUtils.js', 'blockchainUtils.js', 'aiHelpers.js', 'pdfGenerator.js'];
+console.log(`Found ${utilsSubFiles.length} utility files in utils directory: ${utilsSubFilconst requiredUtils = mockData.quickCheck_requiredUtils;ls.js', 'blockchainUtils.js', 'aiHelpers.js', 'pdfGenerator.js'];
 const missingUtils = requiredUtils.filter(file => !utilsSubFiles.includes(file));
 
 if (missingUtils.length === 0) {
@@ -65,25 +64,7 @@ const routesDir = path.join(__dirname, '..', 'routes');
 const routeFiles = fs.readdirSync(routesDir).filter(file => file.endsWith('.js'));
 console.log(`Found ${routeFiles.length} route files`);
 
-// Check for advanced feature controllers
-console.log('\n6. Checking for advanced feature controllers:');
-const advancedFeatures = [
-  { name: 'AI Content Generation', files: ['aiContent.controller.js'] },
-  { name: 'Blockchain Certificates', files: ['certificateVerification.controller.js', 'blockchain.controller.js'] },
-  { name: 'LTI Provider', files: ['ltiProvider.controller.js'] },
-  { name: 'Predictive Analytics', files: ['predictiveAnalytics.controller.js'] },
-  { name: 'Custom Reports', files: ['reports.controller.js', 'customReports.controller.js'] },
-  { name: 'School Analytics', files: ['schoolAnalytics.controller.js'] },
-  { name: 'Cross-school Comparison', files: ['crossSchoolAnalytics.controller.js'] },
-  { name: 'Mobile API', files: ['mobileApi.controller.js'] },
-  { name: 'Live Study Sessions', files: ['liveStudySession.controller.js'] },
-  { name: 'Gamification', files: ['gamification.controller.js', 'achievement.controller.js'] },
-  { name: 'Proctoring', files: ['proctoring.controller.js'] },
-  { name: 'Question Banks', files: ['questionBank.controller.js'] },
-  { name: 'Timed Assessments', files: ['quizAttempt.controller.js'] },
-  { name: 'Student Portfolios', files: ['portfolio.controller.js'] },
-  { name: 'Feedback Templates', files: ['feedbackTemplate.controller.js'] },
-  { name: 'Social Learning', files: ['studyGroup.controller.js', 'discussion.controller.js'] }
+// Check for advanced feature controllersconst advancedFeatures = mockData.quickCheck_advancedFeatures;es: ['studyGroup.controller.js', 'discussion.controller.js'] }
 ];
 
 advancedFeatures.forEach(feature => {

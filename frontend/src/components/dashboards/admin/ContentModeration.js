@@ -2,9 +2,11 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 import './ContentModeration.css';
+ 
+
 
 const ContentModeration = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('queue');
   const [loading, setLoading] = useState(true);
   
@@ -55,13 +57,7 @@ const ContentModeration = () => {
       toast.error(t('admin.moderation.fetchError', { error: error.message }));
       setLoading(false);
       
-      // Fallback to mock data if API calls fail
-      const mockContentQueue = [
-        { id: 1, type: 'course', title: 'Advanced Marketing Strategies', author: 'John Smith', submittedAt: '2025-05-20T14:30:00', status: 'pending' },
-        { id: 2, type: 'lesson', title: 'Introduction to SEO', author: 'Jane Doe', submittedAt: '2025-05-21T09:15:00', status: 'pending' },
-        { id: 3, type: 'quiz', title: 'Marketing Fundamentals Quiz', author: 'Robert Johnson', submittedAt: '2025-05-21T11:45:00', status: 'pending' },
-        { id: 4, type: 'course', title: 'Social Media Marketing', author: 'Emily Wilson', submittedAt: '2025-05-19T16:20:00', status: 'in_review' },
-        { id: 5, type: 'lesson', title: 'Facebook Ads Mastery', author: 'Michael Brown', submittedAt: '2025-05-18T13:10:00', status: 'in_review' }
+      // const mockContentQueue = mockData.ContentModeration_mockContentQueue;5-18T13:10:00', status: 'in_review' }
       ];
       
       // Add rest of mock data...
@@ -88,3 +84,4 @@ const ContentModeration = () => {
 };
 
 export default ContentModeration;
+

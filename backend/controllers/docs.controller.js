@@ -6,6 +6,8 @@
 const { generateOpenApiSpec } = require('../utils/openApiGenerator');
 const path = require('path');
 const fs = require('fs');
+ 
+
 
 /**
  * Get the OpenAPI specification
@@ -96,39 +98,7 @@ exports.getApiEndpoints = async (req, res) => {
  */
 exports.getApiUsageStats = async (req, res) => {
   try {
-    // This would typically come from a database or analytics service
-    // For now, we'll return some sample data
-    const stats = {
-      totalRequests: 12500,
-      requestsByEndpoint: {
-        '/api/courses': 3200,
-        '/api/users': 2800,
-        '/api/lessons': 2100,
-        '/api/quizzes': 1900,
-        '/api/analytics': 1500,
-        '/api/custom-endpoints': 1000
-      },
-      requestsByMethod: {
-        GET: 8000,
-        POST: 2500,
-        PUT: 1500,
-        DELETE: 500
-      },
-      topApiKeys: [
-        { name: 'Mobile App', requests: 5000 },
-        { name: 'Website Integration', requests: 3500 },
-        { name: 'Partner API', requests: 2000 },
-        { name: 'Admin Tools', requests: 1500 },
-        { name: 'Analytics Dashboard', requests: 500 }
-      ],
-      requestsOverTime: [
-        { date: '2025-05-20', requests: 1200 },
-        { date: '2025-05-21', requests: 1300 },
-        { date: '2025-05-22', requests: 1100 },
-        { date: '2025-05-23', requests: 1400 },
-        { date: '2025-05-24', requests: 1500 },
-        { date: '2025-05-25', requests: 1800 },
-        { date: '2025-05-26', requests: 2000 },
+    // This would typically come from a database or anaconst stats = mockData.docs_controller_stats; },
         { date: '2025-05-27', requests: 2200 }
       ]
     };

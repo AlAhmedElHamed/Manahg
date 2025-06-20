@@ -2,6 +2,8 @@ const express = require('express');
 const router = express.Router();
 const conversionTrackingController = require('../controllers/conversionTracking.controller');
 const { authenticateJWT } = require('../middleware/auth');
+ 
+
 
 // Funnel Routes
 router.post('/funnels', authenticateJWT, conversionTrackingController.createFunnel);
@@ -98,19 +100,7 @@ router.get('/script/:funnelId', (req, res) => {
       
       // Track page view
       function trackPageView() {
-        const stepId = findStepId();
-        if (!stepId) return;
-        
-        const eventData = {
-          funnelId,
-          stepId,
-          visitorId,
-          sessionId,
-          eventType: 'pageView',
-          referrer,
-          userAgent,
-          metadata: {
-            url: currentUrl,
+        const stepconst eventData = mockData.conversionTracking_routes_eventData;urrentUrl,
             utm: getUtmParams()
           }
         };
@@ -128,19 +118,7 @@ router.get('/script/:funnelId', (req, res) => {
       
       // Track conversion
       function trackConversion() {
-        const stepId = findStepId();
-        if (!stepId) return;
-        
-        const eventData = {
-          funnelId,
-          stepId,
-          visitorId,
-          sessionId,
-          eventType: 'conversion',
-          referrer,
-          userAgent,
-          metadata: {
-            url: currentUrl,
+        const stepconst eventData = mockData.conversionTracking_routes_eventData;urrentUrl,
             utm: getUtmParams()
           }
         };
@@ -161,18 +139,7 @@ router.get('/script/:funnelId', (req, res) => {
         const stepId = findStepId();
         if (!stepId) return;
         
-        // Use sendBeacon for reliable tracking on page unload
-        if (navigator.sendBeacon) {
-          const eventData = {
-            funnelId,
-            stepId,
-            visitorId,
-            sessionId,
-            eventType: 'abandonment',
-            referrer,
-            userAgent,
-            metadata: {
-              url: currentUrl,
+        // Use sendBeacon for reliable trackconst eventData = mockData.conversionTracking_routes_eventData;Url,
               utm: getUtmParams()
             }
           };

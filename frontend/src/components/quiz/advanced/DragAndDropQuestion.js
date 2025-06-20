@@ -6,6 +6,8 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import { TouchBackend } from 'react-dnd-touch-backend';
 import { isTouchDevice } from '../../../utils/deviceDetection';
 import './AdvancedQuestionStyles.css';
+ 
+
 
 // DraggableItem component
 const DraggableItem = ({ item, onDrop }) => {
@@ -109,7 +111,7 @@ const DragAndDropQuestion = ({ question, onAnswer, readOnly, userAnswer }) => {
     
     if (!originalItem) return;
     
-    // Create a copy of placed items
+    // Create a copy of the current placed items array
     const newPlacedItems = [...placedItems];
     
     if (itemIndex !== -1) {

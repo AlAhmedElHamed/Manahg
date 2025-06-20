@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './AutomatedMessaging.css';
+ 
+
 
 const AutomatedMessaging = ({ instructorId }) => {
   const [automations, setAutomations] = useState([]);
@@ -24,85 +26,7 @@ const fetchData = useCallback(async () => { {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock data
-      const mockTriggers = [
-        { id: 'enrollment', name: t('instructor.automated.triggers.enrollment') },
-        { id: 'course_completion', name: t('instructor.automated.triggers.courseCompletion') },
-        { id: 'lesson_completion', name: t('instructor.automated.triggers.lessonCompletion') },
-        { id: 'quiz_completion', name: t('instructor.automated.triggers.quizCompletion') },
-        { id: 'assignment_due', name: t('instructor.automated.triggers.assignmentDue') },
-        { id: 'inactivity', name: t('instructor.automated.triggers.inactivity') }
-      ];
-      
-      const mockAutomations = [
-        {
-          id: 'auto-1',
-          name: 'Welcome Message',
-          trigger: 'enrollment',
-          delay: 0,
-          delayUnit: 'days',
-          subject: 'Welcome to the course!',
-          content: 'Hello {{student_name}},\n\nWelcome to {{course_name}}! We\'re excited to have you join us on this learning journey.\n\nIn this course, you\'ll learn:\n- Key concepts and fundamentals\n- Practical applications\n- Advanced techniques\n\nIf you have any questions, feel free to reach out to your instructor.\n\nHappy learning!\n{{instructor_name}}',
-          enabled: true,
-          createdAt: '2025-05-10T14:30:00',
-          updatedAt: '2025-05-10T14:30:00',
-          stats: {
-            sent: 156,
-            opened: 132,
-            clicked: 98
-          }
-        },
-        {
-          id: 'auto-2',
-          name: 'Course Completion Congratulations',
-          trigger: 'course_completion',
-          delay: 0,
-          delayUnit: 'days',
-          subject: 'Congratulations on completing the course!',
-          content: 'Dear {{student_name}},\n\nCongratulations on completing {{course_name}}! This is a significant achievement, and you should be proud of your hard work and dedication.\n\nWe hope you found the course valuable and that the knowledge you\'ve gained will help you in your future endeavors.\n\nDon\'t forget to check out our other courses that might interest you based on what you\'ve learned.\n\nBest regards,\n{{instructor_name}}',
-          enabled: true,
-          createdAt: '2025-05-12T10:15:00',
-          updatedAt: '2025-05-12T10:15:00',
-          stats: {
-            sent: 78,
-            opened: 65,
-            clicked: 42
-          }
-        },
-        {
-          id: 'auto-3',
-          name: 'Inactivity Reminder',
-          trigger: 'inactivity',
-          delay: 7,
-          delayUnit: 'days',
-          subject: 'We miss you in the course!',
-          content: 'Hi {{student_name}},\n\nWe noticed that you haven\'t logged into {{course_name}} for a while. We hope everything is going well!\n\nLearning is most effective when it\'s consistent, so we encourage you to continue your journey. You\'ve already made progress, and we\'d love to see you complete the course.\n\nIf you\'re facing any challenges or have questions, please don\'t hesitate to reach out.\n\nBest regards,\n{{instructor_name}}',
-          enabled: true,
-          createdAt: '2025-05-15T16:45:00',
-          updatedAt: '2025-05-15T16:45:00',
-          stats: {
-            sent: 42,
-            opened: 28,
-            clicked: 15
-          }
-        },
-        {
-          id: 'auto-4',
-          name: 'Assignment Due Reminder',
-          trigger: 'assignment_due',
-          delay: 2,
-          delayUnit: 'days',
-          subject: 'Reminder: Assignment due soon',
-          content: 'Hello {{student_name}},\n\nThis is a friendly reminder that your assignment "{{assignment_name}}" for {{course_name}} is due in 2 days.\n\nPlease make sure to submit your work through the course platform before the deadline.\n\nIf you need any assistance, don\'t hesitate to reach out.\n\nGood luck!\n{{instructor_name}}',
-          enabled: false,
-          createdAt: '2025-05-18T09:30:00',
-          updatedAt: '2025-05-18T09:30:00',
-          stats: {
-            sent: 0,
-            opened: 0,
-            clicked: 0
+      await new Promise(resolve => setTimeout(resoconst mockTriggers = mockData.AutomatedMessaging_mockTriggers;tor.automated.trconst mockAutomations = mockData.AutomatedMessaging_mockAutomations;   clicked: 0
           }
         }
       ];
@@ -114,7 +38,7 @@ const fetchData = useCallback(async () => { {
       console.error('Error fetching automated messaging data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
@@ -214,16 +138,7 @@ const fetchData = useCallback(async () => { {
         ...formData,
         updatedAt: new Date().toISOString()
       });
-    } else {
-      // Create new automation
-      const newAutomation = {
-        id: `auto-${Date.now()}`,
-        ...formData,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        stats: {
-          sent: 0,
-          opened: 0,
+    }const newAutomation = mockData.AutomatedMessaging_newAutomation;: 0,
           clicked: 0
         }
       };
@@ -679,3 +594,4 @@ const fetchData = useCallback(async () => { {
 };
 
 export default AutomatedMessaging;
+

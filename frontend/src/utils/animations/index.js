@@ -1,115 +1,101 @@
+import { 
+  DURATIONS, 
+  EASINGS, 
+  pageTransitionVariants, 
+  staggeredListVariants, 
+  modalVariants, 
+  backdropVariants,
+  spinnerVariants,
+  progressVariants,
+  fadeVariants
+} from '../defaultAnimationData';
+
 /**
  * Animation utilities for the CourseFunnels application
  * This file contains reusable animation configurations and helper functions
  */
 
-// Common animation durations
-export const DURATIONS = {
-  VERY_FAST: 150,
-  FAST: 200,
-  NORMAL: 300,
-  SLOW: 500,
-  VERY_SLOW: 800
-};
-
-// Common animation easings
-export const EASINGS = {
-  // Standard
-  LINEAR: 'linear',
-  EASE: 'ease',
-  EASE_IN: 'ease-in',
-  EASE_OUT: 'ease-out',
-  EASE_IN_OUT: 'ease-in-out',
-  
-  // Cubic bezier presets
-  SWIFT: 'cubic-bezier(0.55, 0, 0.1, 1)',
-  BOUNCE: 'cubic-bezier(0.68, -0.55, 0.27, 1.55)',
-  SMOOTH: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
-  DECELERATE: 'cubic-bezier(0, 0, 0.2, 1)',
-  ACCELERATE: 'cubic-bezier(0.4, 0, 1, 1)'
-};
-
-// Page transition variants for framer-motion
-export const pageTransitionVariants = {
+// Page
+const pageTransitionVariants = {
   initial: {
     opacity: 0,
-    y: 8
+    x: 300,
+    scale: 0.5
   },
   animate: {
     opacity: 1,
-    y: 0,
+    x: 0,
+    scale: 1,
     transition: {
-      duration: 0.3,
-      ease: EASINGS.DECELERATE
+      duration: DURATIONS.NORMAL,
+      ease: EASINGS.ACCELERATE
     }
   },
   exit: {
     opacity: 0,
-    y: -8,
+    x: 300,
+    scale: 0.5,
     transition: {
-      duration: 0.2,
+      duration: DURATIONS.NORMAL,
       ease: EASINGS.ACCELERATE
     }
   }
 };
 
-// Staggered children animation for lists
-export const staggeredListVariants = {
-  initial: {
-    opacity: 0,
-    y: 20
-  },
-  animate: {
+// Staggered list
+const staggeredListVariants = {
+  visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
     transition: {
-      when: 'beforeChildren',
-      staggerChildren: 0.1
+      staggerChildren: 0.05,
+      staggerDirection: -1
     }
   },
-  exit: {
+  hidden: {
     opacity: 0,
+    x: -300,
     transition: {
-      when: 'afterChildren',
       staggerChildren: 0.05,
       staggerDirection: -1
     }
   }
 };
 
-// Modal/dialog animation variants
-export const modalVariants = {
+// Modal
+const modalVariants = {
   initial: {
     opacity: 0,
-    scale: 0.95
+    scale: 0.5
   },
   animate: {
     opacity: 1,
     scale: 1,
     transition: {
-      duration: 0.3,
-      ease: EASINGS.SWIFT
+      duration: DURATIONS.NORMAL,
+      ease: EASINGS.ACCELERATE
     }
   },
   exit: {
     opacity: 0,
-    scale: 0.98,
+    scale: 0.5,
     transition: {
-      duration: 0.2,
+      duration: DURATIONS.NORMAL,
       ease: EASINGS.ACCELERATE
     }
   }
 };
 
-// Backdrop/overlay animation variants
-export const backdropVariants = {
+// Backdrop
+const backdropVariants = {
   initial: {
     opacity: 0
   },
   animate: {
     opacity: 1,
     transition: {
-      duration: 0.2
+      duration: 0.2,
+      delay: 0.1
     }
   },
   exit: {
@@ -153,41 +139,38 @@ export const slideInVariants = (direction = 'right') => {
   };
 };
 
-// Loading spinner animation variants
-export const spinnerVariants = {
+// Spinner
+const spinnerVariants = {
   animate: {
     rotate: 360,
     transition: {
-      duration: 1,
-      ease: EASINGS.LINEAR,
-      repeat: Infinity
+      duration: 2,
+      repeat: Infinity,
+      ease: EASINGS.LINEAR
     }
   }
 };
 
-// Progress indicator animation
-export const progressVariants = {
-  initial: {
-    width: '0%'
-  },
-  animate: (progress) => ({
-    width: `${progress}%`,
+// Progress
+const progressVariants = {
+  animate: {
+    width: '100%',
     transition: {
-      duration: 0.4,
+      duration: 2,
       ease: EASINGS.EASE_OUT
     }
-  })
+  }
 };
 
-// Fade animation variants
-export const fadeVariants = {
+// Fade
+const fadeVariants = {
   initial: {
     opacity: 0
   },
   animate: {
     opacity: 1,
     transition: {
-      duration: 0.3
+      duration: 0.2
     }
   },
   exit: {
@@ -196,6 +179,19 @@ export const fadeVariants = {
       duration: 0.2
     }
   }
+};
+
+// Export all animation variants
+export {
+  DURATIONS,
+  EASINGS,
+  pageTransitionVariants,
+  staggeredListVariants,
+  modalVariants,
+  backdropVariants,
+  spinnerVariants,
+  progressVariants,
+  fadeVariants
 };
 
 // Helper function to create CSS transition string

@@ -1,30 +1,32 @@
 import React, {useState, useRef, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage } from '../../contexts/LanguageContext';
 import './LanguageSwitcher.css';
+ 
+
 
 const LanguageSwitcher = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { language, changeLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   
-const handleClickOutside = useCallback(() => {, [useCallback, event, dropdownRef, current, contains, target]);const dropdownRef = useRef(null);
+  const dropdownRef = useRef(null);
   
-  // Map between context language and i18n language code
-  const languageCodeMap = {
-    'English': 'en',
-    'Arabic': 'ar'
-  };
+  const handleClickOutside = useCallback((event) => {
+    if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+      setIsOpen(false);
+    }
+  }, []);
   
+  // Available languages
   const languages = [
     { code: 'en', name: 'English', flag: '🇺🇸' },
     { code: 'ar', name: 'العربية', flag: '🇸🇦' }
   ];
   
   const handleLanguageChange = (languageCode) => {
-    // Convert i18n language code to context language name
-    const contextLanguage = languageCode === 'en' ? 'English' : 'Arabic';
-    changeLanguage(contextLanguage);
+    // Pass the language code directly to the changeLanguage function
+    changeLanguage(languageCode);
     setIsOpen(false);
   };
   
@@ -34,28 +36,19 @@ const handleClickOutside = useCallback(() => {, [useCallback, event, dropdownRef
   
   // Close dropdown when clicking outside
   useEffect(() => {
-    
-    
     document.addEventListener('mousedown', handleClickOutside);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, []);
+  }, [handleClickOutside]);
   
   // Get current language display
   const getCurrentLanguageDisplay = () => {
-    // Convert context language to i18n language code
-    const currentLanguageCode = languageCodeMap[language] || 'en';
-    const currentLang = languages.find(lang => lang.code === currentLanguageCode);
-    return currentLang ? (
+    const currentLang = languages.find(lang => lang.code === language) || languages[0];
+    return (
       <>
         <span className="language-flag">{currentLang.flag}</span>
         <span className="language-name">{currentLang.name}</span>
-      </>
-    ) : (
-      <>
-        <span className="language-flag">🇺🇸</span>
-        <span className="language-name">English</span>
       </>
     );
   };
@@ -78,15 +71,15 @@ const handleClickOutside = useCallback(() => {, [useCallback, event, dropdownRef
             {t('common.language')}
           </div>
           <ul className="language-list">
-            {languages.map((language) => (
+            {languages.map((lang) => (
               <li 
-                key={language.code} 
-                className={`language-item ${languageCodeMap[language] === language.code ? 'active' : ''}`}
-                onClick={() => handleLanguageChange(language.code)}
+                key={lang.code} 
+                className={`language-item ${language === lang.code ? 'active' : ''}`}
+                onClick={() => handleLanguageChange(lang.code)}
               >
-                <span className="language-flag">{language.flag}</span>
-                <span className="language-name">{language.name}</span>
-                {languageCodeMap[language] === language.code && (
+                <span className="language-flag">{lang.flag}</span>
+                <span className="language-name">{lang.name}</span>
+                {language === lang.code && (
                   <span className="language-selected">✓</span>
                 )}
               </li>
@@ -99,3 +92,4 @@ const handleClickOutside = useCallback(() => {, [useCallback, event, dropdownRef
 };
 
 export default LanguageSwitcher;
+

@@ -1,0 +1,71 @@
+{
+  "app": {
+    "title": "Admin App",
+    "platform_administration": "Platform Administration"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "forgot_password": "Forgot Password?",
+    "remember_me": "Remember Me",
+    "login_failed": "Login Failed",
+    "invalid_credentials": "Invalid email or password"
+  },
+  "dashboard": {
+    "welcome": "Welcome, Administrator",
+    "environment": "Environment",
+    "user_management": "User Management",
+    "school_management": "School Management",
+    "system_health": "System Health",
+    "analytics": "Analytics"
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language Settings",
+    "select_language": "Select Language",
+    "language_description": "Choose your preferred language for the app",
+    "english": "English",
+    "arabic": "Arabic",
+    "ltr": "Left-to-Right",
+    "rtl": "Right-to-Left",
+    "switch_to_english": "Switch to English (LTR)",
+    "switch_to_arabic": "Switch to Arabic (RTL)",
+    "notifications": "Notification Settings",
+    "manage_notifications": "Manage Notifications",
+    "notification_description": "Configure which notifications you want to receive",
+    "general_notifications": "General Notifications",
+    "general_notifications_desc": "Receive general notifications about the platform",
+    "course_updates": "Course Updates",
+    "course_updates_desc": "Notifications about course content changes",
+    "student_messages": "Student Messages",
+    "student_messages_desc": "Get notified when students send messages",
+    "payment_alerts": "Payment Alerts",
+    "payment_alerts_desc": "Receive notifications about payments and transactions",
+    "system_alerts": "System Alerts",
+    "system_alerts_desc": "Important system notifications and maintenance alerts",
+    "save_preferences": "Save Preferences",
+    "preferences_saved": "Notification preferences saved",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System Default"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "warning": "Warning",
+    "info": "Information"
+  }
+}

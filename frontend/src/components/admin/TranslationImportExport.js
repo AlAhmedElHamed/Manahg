@@ -5,7 +5,7 @@ import useTranslationManager from '../../localization/useTranslationManager';
 import './TranslationImportExport.css';
 
 const TranslationImportExport = ({ languages, namespaces }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('admin');
   const translationManager = useTranslationManager();
   
   const [exportLanguage, setExportLanguage] = useState('en');
@@ -338,3 +338,4 @@ TranslationImportExport.propTypes = {
 };
 
 export default TranslationImportExport;
+

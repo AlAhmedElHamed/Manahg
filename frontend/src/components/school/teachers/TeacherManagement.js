@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaSearch, FaPlus, FaFilter, FaSortAmountDown, FaEllipsisV } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { generateMockTeachers } from '../../../utils/mockDataIntegration';
+import { getTeachers } from '../../../services/schoolService';
 
 const TeacherManagement = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [teachers, setTeachers] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -13,12 +13,31 @@ const TeacherManagement = () => {
   const [sortOrder, setSortOrder] = useState('asc');
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Fetch teachers data (using mock data for now)
-    const mockTeachers = generateMockTeachers(25);
-    setTeachers(mockTeachers);
-  }, []);
+    // Fetch teachers data from API
+    const fetchTeachers = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        // Pass search and filter parameters to the API
+        const teachersData = await getTeachers({
+          search: searchQuery || undefined,
+          status: filterStatus !== 'all' ? filterStatus : undefined
+        });
+        setTeachers(teachersData || []);
+      } catch (error) {
+        console.error('Error fetching teachers:', error);
+        setError('Failed to load teachers. Please try again later.');
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    fetchTeachers();
+  }, [searchQuery, filterStatus]);
 
   // Filter teachers based on search query and status
   const filteredTeachers = teachers.filter(teacher => {
@@ -69,6 +88,24 @@ const TeacherManagement = () => {
     }
   };
 
+  if (isLoading) {
+    return (
+      <div className="loading-container">
+        <div className="loading-spinner"></div>
+        <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+      </div>
+    );
+  }
+  
   return (
     <div className="teacher-management">
       <div className="page-header">
@@ -281,3 +318,4 @@ const TeacherManagement = () => {
 };
 
 export default TeacherManagement;
+

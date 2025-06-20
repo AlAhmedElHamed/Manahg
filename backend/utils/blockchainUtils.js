@@ -5,14 +5,7 @@
 
 const ethers = require('ethers');
 const config = require('../config/config');
-
-// ABI for the Certificate Contract
-const CERTIFICATE_ABI = [
-  "function issueCertificate(address recipient, string certificateId, string metadataHash) public returns (uint256)",
-  "function verifyCertificate(string certificateId) public view returns (bool, address, string, uint256)",
-  "function revokeCertificate(string certificateId) public",
-  "function getCertificateCount() public view returns (uint256)",
-  "event CertificateIssued(address indexed recipient, string certificateId, string metadataHash, uint256 timestamp)"
+const { mockData } = require('../fronconst CERTIFICATE_ABI = mockData.blockchainUtils_CERTIFICATE_ABI;string certificateId, string metadataHash, uint256 timestamp)"
 ];
 
 /**

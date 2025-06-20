@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './EmailCampaignTool.css';
+ 
+
 
 const EmailCampaignTool = ({ instructorId }) => {
   const [campaigns, setCampaigns] = useState([]);
@@ -26,68 +28,7 @@ const fetchData = useCallback(async () => { {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock data
-      const mockTemplates = [
-        { id: 'template-1', name: 'Course Welcome', subject: 'Welcome to the course!', content: 'Welcome to our course! We\'re excited to have you join us on this learning journey...' },
-        { id: 'template-2', name: 'New Module Release', subject: 'New Module Available', content: 'We\'ve just released a new module in your course. Check it out now...' },
-        { id: 'template-3', name: 'Assignment Reminder', subject: 'Assignment Due Soon', content: 'This is a friendly reminder that your assignment is due soon...' },
-        { id: 'template-4', name: 'Course Completion', subject: 'Congratulations on Completing the Course!', content: 'Congratulations on completing the course! We hope you enjoyed the learning experience...' }
-      ];
-      
-      const mockAudiences = [
-        { id: 'audience-1', name: 'All Students', count: 256 },
-        { id: 'audience-2', name: 'Active Students', count: 189 },
-        { id: 'audience-3', name: 'Inactive Students', count: 67 },
-        { id: 'audience-4', name: 'New Enrollments', count: 42 },
-        { id: 'audience-5', name: 'Near Completion', count: 28 }
-      ];
-      
-      const mockCampaigns = [
-        {
-          id: 'campaign-1',
-          name: 'Welcome Email',
-          subject: 'Welcome to JavaScript Mastery!',
-          content: 'Dear student,\n\nWelcome to JavaScript Mastery! We\'re excited to have you join our course.\n\nIn this course, you\'ll learn everything from the basics to advanced concepts of JavaScript. Here\'s what you can expect in the coming weeks:\n\n- Fundamentals of JavaScript\n- Working with DOM\n- Asynchronous JavaScript\n- Modern JavaScript features\n\nIf you have any questions, feel free to reach out to your instructor.\n\nHappy learning!\nThe Course Team',
-          targetAudience: 'audience-4',
-          scheduledDate: '2025-05-15',
-          status: 'sent',
-          sentDate: '2025-05-15',
-          createdAt: '2025-05-10',
-          updatedAt: '2025-05-15',
-          stats: {
-            sent: 42,
-            delivered: 42,
-            opened: 38,
-            clicked: 31,
-            bounced: 0
-          }
-        },
-        {
-          id: 'campaign-2',
-          name: 'Module 3 Release',
-          subject: 'New Module Available: Asynchronous JavaScript',
-          content: 'Hello,\n\nWe\'ve just released Module 3: Asynchronous JavaScript.\n\nIn this module, you\'ll learn about:\n- Promises\n- Async/Await\n- Fetch API\n- Error handling\n\nLog in to your dashboard to access the new content.\n\nBest regards,\nYour Instructor',
-          targetAudience: 'audience-2',
-          scheduledDate: '2025-05-20',
-          status: 'scheduled',
-          sentDate: null,
-          createdAt: '2025-05-18',
-          updatedAt: '2025-05-18',
-          stats: null
-        },
-        {
-          id: 'campaign-3',
-          name: 'Assignment Reminder',
-          subject: 'Reminder: JavaScript Project Due in 3 Days',
-          content: 'Hi there,\n\nThis is a friendly reminder that your JavaScript project is due in 3 days.\n\nPlease make sure to submit your work through the course platform before the deadline.\n\nIf you need any assistance, don\'t hesitate to reach out.\n\nGood luck!\nYour Instructor',
-          targetAudience: 'all',
-          scheduledDate: '2025-05-22',
-          status: 'draft',
-          sentDate: null,
-          createdAt: '2025-05-19',
-          updatedAt: '2025-05-19',
+      await new Promise(resolve => setTimeout(resoconst mockTemplates = mockData.EmailCampaignTool_mockTemplates;enjoyed the learconst mockAudiences = mockData.EmailCampaignTool_mockAudiences; name: 'Near Comconst mockCampaigns = mockData.EmailCampaignTool_mockCampaigns;9',
           stats: null
         }
       ];
@@ -100,7 +41,7 @@ const fetchData = useCallback(async () => { {
       console.error('Error fetching email campaign data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
@@ -191,14 +132,7 @@ const fetchData = useCallback(async () => { {
         ...formData,
         updatedAt: new Date().toISOString().split('T')[0]
       });
-    } else {
-      // Create new campaign
-      const newCampaign = {
-        id: `campaign-${Date.now()}`,
-        ...formData,
-        createdAt: new Date().toISOString().split('T')[0],
-        updatedAt: new Date().toISOString().split('T')[0],
-        sentDate: null,
+   const newCampaign = mockData.EmailCampaignTool_newCampaign; sentDate: null,
         stats: null
       };
       
@@ -688,3 +622,4 @@ const fetchData = useCallback(async () => { {
 };
 
 export default EmailCampaignTool;
+

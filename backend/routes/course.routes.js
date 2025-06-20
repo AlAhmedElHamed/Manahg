@@ -3,6 +3,8 @@ const router = express.Router();
 const auth = require('../middleware/auth.middleware');
 const Course = require('../models/course.model');
 const crypto = require('crypto');
+ 
+
 
 // Get all courses
 router.get('/', async (req, res) => {
@@ -126,12 +128,7 @@ router.post('/:id/preview', auth, async (req, res) => {
     // Set expiration date (default: 7 days from now)
     const expirationDays = req.body.expirationDays || 7;
     const previewExpiration = new Date();
-    previewExpiration.setDate(previewExpiration.getDate() + expirationDays);
-    
-    // Update preview settings if provided
-    const previewSettings = {
-      allowComments: req.body.allowComments !== undefined ? req.body.allowComments : true,
-      showPricing: req.body.showPricing !== undefined ? req.body.showPricing : true,
+    previewExpiration.setDate(previewExpiration.getDate() + expiconst previewSettings = mockData.course_routes_previewSettings;,
       accessibleLessons: req.body.accessibleLessons || 1
     };
     
@@ -214,20 +211,7 @@ router.get('/:id/preview/:token', async (req, res) => {
     
     // Check if preview has expired
     if (course.previewExpiration < Date.now()) {
-      return res.status(401).json({ message: 'Preview link has expired' });
-    }
-    
-    // Prepare preview data based on settings
-    const previewData = {
-      _id: course._id,
-      title: course.title,
-      description: course.description,
-      instructor: course.instructor,
-      category: course.category,
-      thumbnail: course.thumbnail,
-      createdAt: course.createdAt,
-      updatedAt: course.updatedAt,
-      previewSettings: course.previewSettings,
+      return res.status(401).json({ message: 'Preview link has expired' const previewData = mockData.course_routes_previewData;ettings,
       previewExpiration: course.previewExpiration
     };
     
@@ -264,15 +248,7 @@ router.get('/:id/completion-status', auth, async (req, res) => {
     
     // Check if user is the course instructor
     if (course.instructor.toString() !== req.user._id.toString()) {
-      return res.status(401).json({ message: 'Not authorized' });
-    }
-    
-    // Check completion requirements
-    const completionRequirements = {
-      hasThumbnail: !!course.thumbnail,
-      hasDescription: !!course.description && course.description.length >= 100,
-      hasModules: course.modules && course.modules.length > 0,
-      meetsMinimumModules: course.modules && course.modules.length >= course.completionRequirements.minimumModules
+      return res.status(401).json({ message: 'Not autconst completionRequirements = mockData.course_routes_completionRequirements;les.length >= course.completionRequirements.minimumModules
     };
     
     // Update course completion status
@@ -914,18 +890,7 @@ router.post('/:courseId/modules/:moduleId/lessons', auth, async (req, res) => {
     
     // Get the highest order in the module's lessons
     const highestOrder = module.lessons.length > 0 
-      ? Math.max(...module.lessons.map(lesson => lesson.order))
-      : 0;
-    
-    // Create a new lesson
-    const newLesson = {
-      title,
-      description: description || '',
-      content: content || '',
-      order: highestOrder + 1,
-      status: status || 'draft',
-      visibility: visibility || 'enrolled',
-      createdAt: Date.now(),
+      ? Math.max(...module.lessons.map(lesson const newLesson = mockData.course_routes_newLesson;    createdAt: Date.now(),
       lastUpdatedAt: Date.now()
     };
     
@@ -1253,16 +1218,7 @@ router.post('/:courseId/modules/:moduleId/lessons/:lessonId/quizzes', auth, asyn
     const lesson = module.lessons.id(lessonId);
     
     if (!lesson) {
-      return res.status(404).json({ message: 'Lesson not found' });
-    }
-    
-    // Create new quiz
-    const newQuiz = {
-      title,
-      questions: questions.map(q => ({
-        question: q.question,
-        options: q.options,
-        explanation: q.explanation || ''
+      return res.status(404).json({ messaconst newQuiz = mockData.course_routes_newQuiz;on || ''
       })),
       passingScore: passingScore || 70
     };
@@ -1342,22 +1298,7 @@ router.post('/:courseId/migrate-lessons', auth, async (req, res) => {
     
     // Check if there are legacy lessons to migrate
     if (!course.lessons || course.lessons.length === 0) {
-      return res.status(400).json({ message: 'No legacy lessons to migrate' });
-    }
-    
-    // Create a default module
-    const defaultModule = {
-      title: 'Module 1',
-      description: 'Automatically created from legacy lessons',
-      order: 0,
-      isPublished: course.published,
-      lessons: course.lessons.map((lesson, index) => ({
-        title: lesson.title || `Lesson ${index + 1}`,
-        content: lesson.content || '',
-        videoUrl: lesson.videoUrl || '',
-        duration: lesson.duration || 0,
-        order: lesson.order || index,
-        isPublished: course.published,
+      return res.status(400).json({ message: 'No legacy lessoconst defaultModule = mockData.course_routes_defaultModule;shed,
         resources: [],
         quizzes: []
       }))

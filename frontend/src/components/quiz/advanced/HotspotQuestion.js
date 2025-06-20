@@ -1,267 +1,397 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Card, Alert } from 'react-bootstrap';
-import { FaCheck, FaTimes } from 'react-icons/fa';
-import './AdvancedQuestionStyles.css';
+import React, { useState, useRef, useEffect } from 'react';
+import { Form, Button, Alert, Card, Row, Col } from 'react-bootstrap';
+import { v4 as uuidv4 } from 'uuid';
+import './HotspotQuestion.css';
 
-/**
- * Hotspot Question Component
- * 
- * Allows students to answer hotspot questions by clicking on specific areas of an image
- */
-const HotspotQuestion = ({ question, onAnswer, readOnly, userAnswer }) => {
-  const [areas, setAreas] = useState([]);
-  const [backgroundImage, setBackgroundImage] = useState('');
-  const [canvasWidth, setCanvasWidth] = useState(800);
-  const [canvasHeight, setCanvasHeight] = useState(600);
-  const [selectedAreas, setSelectedAreas] = useState([]);
-  const [feedback, setFeedback] = useState(null);
+const HotspotQuestion = ({ question, onSave, onCancel }) => {
+  const [questionData, setQuestionData] = useState({
+    text: question?.text || '',
+    imageUrl: question?.imageUrl || '',
+    hotspots: question?.hotspots || [],
+    points: question?.points || 5,
+    timeLimit: question?.timeLimit || 60,
+    required: question?.required !== undefined ? question.required : true
+  });
+
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(question?.imageUrl || '');
+  const [selectedHotspot, setSelectedHotspot] = useState(null);
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [startPoint, setStartPoint] = useState({ x: 0, y: 0 });
   
-  const canvasRef = useRef(null);
+  const imageContainerRef = useRef(null);
+  const imageRef = useRef(null);
 
-  // Initialize from question data
-  useEffect(() => {
-    if (question) {
-      setAreas(question.hotspotAreas || []);
-      setBackgroundImage(question.questionMedia || '');
-      
-      if (question.canvasWidth) {
-        setCanvasWidth(question.canvasWidth);
-      }
-      
-      if (question.canvasHeight) {
-        setCanvasHeight(question.canvasHeight);
-      }
-      
-      // If we have a user answer, initialize selected areas
-      if (userAnswer && userAnswer.hotspotAnswers) {
-        const selected = userAnswer.hotspotAnswers
-          .filter(answer => answer.selected)
-          .map(answer => answer.areaId);
-        
-        setSelectedAreas(selected);
-      }
-    }
-  }, [question, userAnswer]);
-
-  // Draw the canvas when component mounts or data changes
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    
-    const ctx = canvas.getContext('2d');
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    
-    // Draw background image
-    if (backgroundImage) {
-      const img = new Image();
-      img.src = backgroundImage;
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        
-        // In read-only mode, show correct areas
-        if (readOnly) {
-          drawAreas(ctx, true);
-        }
-      };
-    }
-  }, [backgroundImage, canvasWidth, canvasHeight, areas, readOnly]);
-
-  // Draw hotspot areas on the canvas
-  const drawAreas = (ctx, showCorrect) => {
-    areas.forEach(area => {
-      const isSelected = selectedAreas.includes(area.id);
-      
-      // In read-only mode, highlight correct and incorrect selections
-      if (showCorrect) {
-        if (area.isCorrect) {
-          // Correct area
-          ctx.strokeStyle = '#28a745';
-          ctx.fillStyle = 'rgba(40, 167, 69, 0.3)';
-        } else if (isSelected) {
-          // Incorrect selection
-          ctx.strokeStyle = '#dc3545';
-          ctx.fillStyle = 'rgba(220, 53, 69, 0.3)';
-        } else {
-          // Not selected, not correct
-          ctx.strokeStyle = '#6c757d';
-          ctx.fillStyle = 'rgba(108, 117, 125, 0.1)';
-        }
-      } else {
-        // Normal mode, just show selections
-        if (isSelected) {
-          ctx.strokeStyle = '#007bff';
-          ctx.fillStyle = 'rgba(0, 123, 255, 0.3)';
-        } else {
-          return; // Don't draw unselected areas in normal mode
-        }
-      }
-      
-      ctx.lineWidth = 2;
-      
-      if (area.shape === 'rectangle') {
-        ctx.beginPath();
-        ctx.rect(
-          area.coordinates.x,
-          area.coordinates.y,
-          area.coordinates.width,
-          area.coordinates.height
-        );
-        ctx.stroke();
-        ctx.fill();
-      } else if (area.shape === 'circle') {
-        ctx.beginPath();
-        ctx.arc(
-          area.coordinates.x,
-          area.coordinates.y,
-          area.coordinates.radius,
-          0,
-          2 * Math.PI
-        );
-        ctx.stroke();
-        ctx.fill();
-      }
-    });
+  // Handle form field changes
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setQuestionData(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
   };
 
-  // Handle canvas click
-  const handleCanvasClick = (e) => {
-    if (readOnly) return;
+  // Handle image upload
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreviewUrl(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Remove image
+  const removeImage = () => {
+    setImageFile(null);
+    setPreviewUrl('');
+    setQuestionData(prev => ({
+      ...prev,
+      imageUrl: ''
+    }));
+  };
+
+  // Start drawing a new hotspot
+  const handleMouseDown = (e) => {
+    if (!previewUrl) return;
     
-    const canvas = canvasRef.current;
-    const rect = canvas.getBoundingClientRect();
+    const rect = imageContainerRef.current.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     
-    // Check if click is within any area
-    let clickedArea = null;
+    setIsDrawing(true);
+    setStartPoint({ x, y });
     
-    for (const area of areas) {
-      if (area.shape === 'rectangle') {
-        if (
-          x >= area.coordinates.x && 
-          x <= area.coordinates.x + area.coordinates.width &&
-          y >= area.coordinates.y && 
-          y <= area.coordinates.y + area.coordinates.height
-        ) {
-          clickedArea = area;
-          break;
+    // Create a new hotspot
+    const newHotspot = {
+      id: uuidv4(),
+      x,
+      y,
+      width: 0,
+      height: 0,
+      label: `Hotspot ${questionData.hotspots.length + 1}`
+    };
+    
+    setQuestionData(prev => ({
+      ...prev,
+      hotspots: [...prev.hotspots, newHotspot]
+    }));
+    
+    setSelectedHotspot(newHotspot.id);
+  };
+
+  // Update hotspot size while drawing
+  const handleMouseMove = (e) => {
+    if (!isDrawing || !selectedHotspot) return;
+    
+    const rect = imageContainerRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    
+    setQuestionData(prev => ({
+      ...prev,
+      hotspots: prev.hotspots.map(hotspot => {
+        if (hotspot.id === selectedHotspot) {
+          return {
+            ...hotspot,
+            x: Math.min(startPoint.x, x),
+            y: Math.min(startPoint.y, y),
+            width: Math.abs(x - startPoint.x),
+            height: Math.abs(y - startPoint.y)
+          };
         }
-      } else if (area.shape === 'circle') {
-        const distance = Math.sqrt(
-          Math.pow(x - area.coordinates.x, 2) + 
-          Math.pow(y - area.coordinates.y, 2)
-        );
-        
-        if (distance <= area.coordinates.radius) {
-          clickedArea = area;
-          break;
-        }
-      }
+        return hotspot;
+      })
+    }));
+  };
+
+  // Finish drawing a hotspot
+  const handleMouseUp = () => {
+    if (isDrawing) {
+      setIsDrawing(false);
+      
+      // Remove hotspots that are too small
+      setQuestionData(prev => ({
+        ...prev,
+        hotspots: prev.hotspots.filter(hotspot => 
+          hotspot.width > 10 && hotspot.height > 10
+        )
+      }));
     }
+  };
+
+  // Select a hotspot for editing
+  const selectHotspot = (id) => {
+    setSelectedHotspot(id);
+  };
+
+  // Update hotspot properties
+  const updateHotspot = (id, field, value) => {
+    setQuestionData(prev => ({
+      ...prev,
+      hotspots: prev.hotspots.map(hotspot => 
+        hotspot.id === id ? { ...hotspot, [field]: value } : hotspot
+      )
+    }));
+  };
+
+  // Remove a hotspot
+  const removeHotspot = (id) => {
+    setQuestionData(prev => ({
+      ...prev,
+      hotspots: prev.hotspots.filter(hotspot => hotspot.id !== id)
+    }));
     
-    if (clickedArea) {
-      // Toggle selection
-      const newSelectedAreas = [...selectedAreas];
-      const index = newSelectedAreas.indexOf(clickedArea.id);
-      
-      if (index === -1) {
-        newSelectedAreas.push(clickedArea.id);
-      } else {
-        newSelectedAreas.splice(index, 1);
+    if (selectedHotspot === id) {
+      setSelectedHotspot(null);
+    }
+  };
+
+  // Save hotspot question
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
+
+    try {
+      // Validate required fields
+      if (!questionData.text.trim()) {
+        throw new Error('Question text is required');
       }
-      
-      setSelectedAreas(newSelectedAreas);
-      
-      // Show feedback if available
-      if (clickedArea.feedback) {
-        setFeedback({
-          text: clickedArea.feedback,
-          isCorrect: clickedArea.isCorrect
-        });
+
+      if (!previewUrl) {
+        throw new Error('An image is required for hotspot questions');
       }
-      
-      // Redraw canvas
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Redraw background
-      if (backgroundImage) {
-        const img = new Image();
-        img.src = backgroundImage;
-        img.onload = () => {
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          drawAreas(ctx, false);
-        };
+
+      if (questionData.hotspots.length === 0) {
+        throw new Error('At least one hotspot is required');
       }
-      
-      // Send answer to parent component
-      if (onAnswer) {
-        const hotspotAnswers = areas.map(area => ({
-          areaId: area.id,
-          selected: newSelectedAreas.includes(area.id)
-        }));
+
+      // Upload image if present
+      let imageUrl = questionData.imageUrl;
+      if (imageFile) {
+        const formData = new FormData();
+        formData.append('image', imageFile);
+        // This would be replaced with your actual image upload API call
+        // const response = await axios.post('/api/upload-image', formData);
+        // imageUrl = response.data.url;
         
-        onAnswer(hotspotAnswers);
+        // For now, we'll just use a placeholder
+        imageUrl = URL.createObjectURL(imageFile);
       }
+
+      // Prepare data for saving
+      const dataToSave = {
+        ...questionData,
+        imageUrl,
+        type: 'hotspot'
+      };
+
+      // Call the onSave callback with the prepared data
+      onSave(dataToSave);
+    } catch (err) {
+      setError(err.message || 'Failed to save question');
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="hotspot-question">
-      <Card className="mb-3">
-        <Card.Body>
-          {feedback && !readOnly && (
-            <Alert 
-              variant={feedback.isCorrect ? 'success' : 'danger'}
-              dismissible
-              onClose={() => setFeedback(null)}
-              className="mb-3"
-            >
-              {feedback.isCorrect ? (
-                <><FaCheck className="me-2" /> {feedback.text}</>
-              ) : (
-                <><FaTimes className="me-2" /> {feedback.text}</>
-              )}
-            </Alert>
-          )}
-          
-          <div className="hotspot-canvas-container">
-            <canvas 
-              ref={canvasRef}
-              width={canvasWidth}
-              height={canvasHeight}
-              className="hotspot-canvas"
-              onClick={handleCanvasClick}
-            />
-            {!backgroundImage && (
-              <div className="canvas-placeholder">
-                <p className="text-center text-muted">
-                  Image not available
-                </p>
-              </div>
-            )}
-          </div>
-          
-          {!readOnly && (
-            <div className="mt-3 text-muted">
-              <small>Click on the areas of the image that match the question criteria.</small>
-            </div>
-          )}
-        </Card.Body>
-      </Card>
+    <div className="hotspot-question-editor">
+      {error && <Alert variant="danger">{error}</Alert>}
       
-      {readOnly && (
-        <div className="answer-feedback mt-3">
-          <h6>Correct Areas:</h6>
-          <ul>
-            {areas.filter(area => area.isCorrect).map(area => (
-              <li key={area.id}>
-                {area.feedback || `Area ${area.id.substring(5, 9)}`}
-              </li>
-            ))}
-          </ul>
+      <Form onSubmit={handleSubmit}>
+        <Card className="mb-4">
+          <Card.Header>Question Settings</Card.Header>
+          <Card.Body>
+            <Row>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Points</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="points"
+                    value={questionData.points}
+                    onChange={handleChange}
+                    min="1"
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Time Limit (seconds)</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="timeLimit"
+                    value={questionData.timeLimit}
+                    onChange={handleChange}
+                    min="10"
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
+            
+            <Form.Group className="mb-3">
+              <Form.Check
+                type="checkbox"
+                label="Required Question"
+                name="required"
+                checked={questionData.required}
+                onChange={handleChange}
+              />
+            </Form.Group>
+          </Card.Body>
+        </Card>
+        
+        <Card className="mb-4">
+          <Card.Header>Question Content</Card.Header>
+          <Card.Body>
+            <Form.Group className="mb-3">
+              <Form.Label>Question Text</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={3}
+                name="text"
+                value={questionData.text}
+                onChange={handleChange}
+                placeholder="Enter your question here (e.g., 'Click on all the correct areas')"
+              />
+            </Form.Group>
+            
+            <Form.Group className="mb-4">
+              <Form.Label>Question Image (required)</Form.Label>
+              <div className="d-flex align-items-center">
+                <Form.Control
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="me-2"
+                />
+                {previewUrl && (
+                  <Button 
+                    variant="outline-danger" 
+                    size="sm"
+                    onClick={removeImage}
+                  >
+                    Remove
+                  </Button>
+                )}
+              </div>
+            </Form.Group>
+          </Card.Body>
+        </Card>
+        
+        <Card className="mb-4">
+          <Card.Header>Hotspot Editor</Card.Header>
+          <Card.Body>
+            {!previewUrl ? (
+              <Alert variant="info">
+                Please upload an image first to create hotspots
+              </Alert>
+            ) : (
+              <>
+                <div className="mb-3">
+                  <p>Click and drag on the image to create hotspot areas. Select a hotspot to edit its properties.</p>
+                </div>
+                
+                <div 
+                  className="image-container position-relative"
+                  ref={imageContainerRef}
+                  onMouseDown={handleMouseDown}
+                  onMouseMove={handleMouseMove}
+                  onMouseUp={handleMouseUp}
+                  onMouseLeave={handleMouseUp}
+                  style={{ cursor: 'crosshair' }}
+                >
+                  <img 
+                    ref={imageRef}
+                    src={previewUrl} 
+                    alt="Hotspot" 
+                    style={{ maxWidth: '100%', display: 'block' }}
+                    draggable="false"
+                  />
+                  
+                  {questionData.hotspots.map(hotspot => (
+                    <div
+                      key={hotspot.id}
+                      className={`hotspot-area ${selectedHotspot === hotspot.id ? 'selected' : ''}`}
+                      style={{
+                        position: 'absolute',
+                        left: `${hotspot.x}px`,
+                        top: `${hotspot.y}px`,
+                        width: `${hotspot.width}px`,
+                        height: `${hotspot.height}px`,
+                        border: '2px solid red',
+                        backgroundColor: 'rgba(255, 0, 0, 0.2)',
+                        cursor: 'pointer'
+                      }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        selectHotspot(hotspot.id);
+                      }}
+                    >
+                      <div className="hotspot-label">{hotspot.label}</div>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="hotspot-list mt-4">
+                  <h5>Hotspot Areas</h5>
+                  {questionData.hotspots.length === 0 ? (
+                    <p>No hotspots created yet</p>
+                  ) : (
+                    questionData.hotspots.map(hotspot => (
+                      <Card 
+                        key={hotspot.id} 
+                        className={`mb-2 ${selectedHotspot === hotspot.id ? 'border-primary' : ''}`}
+                        onClick={() => selectHotspot(hotspot.id)}
+                      >
+                        <Card.Body className="py-2">
+                          <Row className="align-items-center">
+                            <Col>
+                              <Form.Control
+                                value={hotspot.label}
+                                onChange={(e) => updateHotspot(hotspot.id, 'label', e.target.value)}
+                                onClick={(e) => e.stopPropagation()}
+                              />
+                            </Col>
+                            <Col xs="auto">
+                              <Button 
+                                variant="outline-danger" 
+                                size="sm"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeHotspot(hotspot.id);
+                                }}
+                              >
+                                Remove
+                              </Button>
+                            </Col>
+                          </Row>
+                        </Card.Body>
+                      </Card>
+                    ))
+                  )}
+                </div>
+              </>
+            )}
+          </Card.Body>
+        </Card>
+        
+        <div className="d-flex justify-content-between">
+          <Button variant="secondary" onClick={onCancel} disabled={loading}>
+            Cancel
+          </Button>
+          <Button variant="primary" type="submit" disabled={loading}>
+            {loading ? 'Saving...' : 'Save Question'}
+          </Button>
         </div>
-      )}
+      </Form>
     </div>
   );
 };

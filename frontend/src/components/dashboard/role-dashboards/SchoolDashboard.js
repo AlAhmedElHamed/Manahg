@@ -1,20 +1,10 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { 
-  FaChalkboardTeacher, 
-  FaUserGraduate, 
-  FaBook, 
-  FaMoneyBillWave, 
-  FaCalendarAlt, 
-  FaCertificate,
-  FaChartLine,
-  FaPlus,
-  FaFolder
-} from 'react-icons/fa';
+// Font Awesome icons removed - unused imports
 import { Link } from 'react-router-dom';
 
 const SchoolDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
 
   // Sample school stats
   const [schoolStats] = useState({
@@ -336,3 +326,4 @@ const SchoolDashboard = () => {
 };
 
 export default SchoolDashboard;
+

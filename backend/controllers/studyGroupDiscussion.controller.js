@@ -1,6 +1,8 @@
 const StudyGroup = require('../models/studyGroup.model');
 const StudyGroupDiscussion = require('../models/studyGroupDiscussion.model');
 const Notification = require('../models/notification.model');
+ 
+
 
 /**
  * Study Group Discussion Controller
@@ -411,15 +413,7 @@ exports.addReply = async (req, res) => {
     const isMember = studyGroup.members.includes(req.user._id);
     
     if (!isMember) {
-      return res.status(403).json({ message: 'You must be a member of the study group to reply to discussions' });
-    }
-    
-    // Create reply
-    const reply = {
-      content,
-      createdBy: req.user._id,
-      createdAt: new Date(),
-      updatedAt: new Date(),
+      return res.status(403).json({ message: 'You must be a member of the study groupconst reply = mockData.studyGroupDiscussion_controller_reply; updatedAt: new Date(),
       likes: [],
       replies: []
     };
@@ -509,14 +503,7 @@ exports.addNestedReply = async (req, res) => {
     );
     
     if (parentReplyIndex === -1) {
-      return res.status(404).json({ message: 'Parent reply not found' });
-    }
-    
-    // Create nested reply
-    const nestedReply = {
-      content,
-      createdBy: req.user._id,
-      createdAt: new Date(),
+      return res.status(404).json({ message: 'Parenconst nestedReply = mockData.studyGroupDiscussion_controller_nestedReply;: new Date(),
       updatedAt: new Date(),
       likes: []
     };

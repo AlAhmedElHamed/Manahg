@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import './StudentProgress.css';
 
 const StudentProgress = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -256,3 +256,4 @@ const fetchStudentProgress = useCallback(async () => {
 };
 
 export default StudentProgress;
+

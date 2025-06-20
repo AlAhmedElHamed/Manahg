@@ -1,0 +1,63 @@
+.drag-drop-editor {
+  margin-bottom: 20px;
+}
+
+.drag-drop-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.drag-items-container, .drop-zones-container {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  background-color: #f9f9f9;
+}
+
+.drag-item, .drop-zone {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: move;
+  position: relative;
+}
+
+.drag-item {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.drop-zone {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #aaa;
+}
+
+.drop-zone.active {
+  border-color: #007bff;
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+.item-controls, .zone-controls {
+  display: flex;
+  gap: 5px;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+}
+
+.item-controls button, .zone-controls button {
+  padding: 2px 5px;
+  font-size: 12px;
+}
+
+.editor-controls {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}

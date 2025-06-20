@@ -207,33 +207,7 @@ exports.getSchoolRateLimitUsage = async (req, res) => {
       } else {
         // Use default limits based on tier name
         const tierName = tier.name.toLowerCase();
-        const defaultLimits = {
-          'free': {
-            requestsPerMinute: 60,
-            requestsPerHour: 1000,
-            requestsPerDay: 10000
-          },
-          'basic': {
-            requestsPerMinute: 120,
-            requestsPerHour: 3000,
-            requestsPerDay: 30000
-          },
-          'standard': {
-            requestsPerMinute: 300,
-            requestsPerHour: 10000,
-            requestsPerDay: 100000
-          },
-          'premium': {
-            requestsPerMinute: 600,
-            requestsPerHour: 20000,
-            requestsPerDay: 200000
-          },
-          'enterprise': {
-            requestsPerMinute: 1200,
-            requestsPerHour: 50000,
-            requestsPerDay: 500000
-          }
-        };
+        const defaultLimits = mockData.rateLimitMonitoring_controller_defaultLimits;
         
         limits = defaultLimits[tierName] || defaultLimits.basic;
       }
@@ -279,44 +253,7 @@ exports.getSchoolRateLimitUsage = async (req, res) => {
     })).sort((a, b) => b.count - a.count);
     
     // Prepare response
-    const response = {
-      school: {
-        id: school._id,
-        name: school.name
-      },
-      subscription: school.subscription ? {
-        id: school.subscription._id,
-        tier: school.subscription.tier ? {
-          id: school.subscription.tier._id,
-          name: school.subscription.tier.name
-        } : null,
-        status: school.subscription.status
-      } : null,
-      limits,
-      usage: {
-        minute: {
-          count: minuteUsage,
-          percentage: minutePercentage,
-          remaining: Math.max(0, limits.requestsPerMinute - minuteUsage)
-        },
-        hour: {
-          count: hourUsage,
-          percentage: hourPercentage,
-          remaining: Math.max(0, limits.requestsPerHour - hourUsage)
-        },
-        day: {
-          count: dayUsage,
-          percentage: dayPercentage,
-          remaining: Math.max(0, limits.requestsPerDay - dayUsage)
-        }
-      },
-      features: featureUsage,
-      resetTimes: {
-        minute: (currentMinute + 1) * 60 * 1000,
-        hour: (currentHour + 1) * 60 * 60 * 1000,
-        day: (currentDay + 1) * 24 * 60 * 60 * 1000
-      }
-    };
+    const response = mockData.rateLimitMonitoring_controller_response;
     
     return res.status(200).json(response);
   } catch (error) {
@@ -341,43 +278,7 @@ exports.getUserRateLimitUsage = async (req, res) => {
     }
     
     // Get user's rate limits based on role
-    const roleLimits = {
-      'admin': {
-        requestsPerMinute: 1000,
-        requestsPerHour: 30000,
-        requestsPerDay: 300000
-      },
-      'platform_manager': {
-        requestsPerMinute: 500,
-        requestsPerHour: 15000,
-        requestsPerDay: 150000
-      },
-      'school_admin': {
-        requestsPerMinute: 300,
-        requestsPerHour: 9000,
-        requestsPerDay: 90000
-      },
-      'school_manager': {
-        requestsPerMinute: 200,
-        requestsPerHour: 6000,
-        requestsPerDay: 60000
-      },
-      'teacher': {
-        requestsPerMinute: 100,
-        requestsPerHour: 3000,
-        requestsPerDay: 30000
-      },
-      'student': {
-        requestsPerMinute: 60,
-        requestsPerHour: 1800,
-        requestsPerDay: 18000
-      },
-      'guest': {
-        requestsPerMinute: 30,
-        requestsPerHour: 900,
-        requestsPerDay: 9000
-      }
-    };
+    const roleLimits = mockData.rateLimitMonitoring_controller_roleLimits;
     
     const role = user.role || 'guest';
     const limits = roleLimits[role] || roleLimits.guest;
@@ -422,38 +323,7 @@ exports.getUserRateLimitUsage = async (req, res) => {
     })).sort((a, b) => b.count - a.count);
     
     // Prepare response
-    const response = {
-      user: {
-        id: user._id,
-        name: `${user.firstName} ${user.lastName}`,
-        email: user.email,
-        role: user.role
-      },
-      limits,
-      usage: {
-        minute: {
-          count: minuteUsage,
-          percentage: minutePercentage,
-          remaining: Math.max(0, limits.requestsPerMinute - minuteUsage)
-        },
-        hour: {
-          count: hourUsage,
-          percentage: hourPercentage,
-          remaining: Math.max(0, limits.requestsPerHour - hourUsage)
-        },
-        day: {
-          count: dayUsage,
-          percentage: dayPercentage,
-          remaining: Math.max(0, limits.requestsPerDay - dayUsage)
-        }
-      },
-      endpoints: endpointUsage,
-      resetTimes: {
-        minute: (currentMinute + 1) * 60 * 1000,
-        hour: (currentHour + 1) * 60 * 60 * 1000,
-        day: (currentDay + 1) * 24 * 60 * 60 * 1000
-      }
-    };
+    const response = mockData.rateLimitMonitoring_controller_response;
     
     return res.status(200).json(response);
   } catch (error) {
@@ -493,53 +363,7 @@ exports.getSchoolQuotaUsage = async (req, res) => {
       } else {
         // Use default quotas based on tier name
         const tierName = tier.name.toLowerCase();
-        const defaultQuotas = {
-          'free': {
-            api: 10000,
-            storage: 1, // GB
-            users: 50,
-            courses: 10,
-            aiContent: 100,
-            videoStorage: 1, // GB
-            liveStudySessions: 10
-          },
-          'basic': {
-            api: 100000,
-            storage: 10, // GB
-            users: 200,
-            courses: 50,
-            aiContent: 500,
-            videoStorage: 10, // GB
-            liveStudySessions: 50
-          },
-          'standard': {
-            api: 1000000,
-            storage: 50, // GB
-            users: 1000,
-            courses: 200,
-            aiContent: 2000,
-            videoStorage: 50, // GB
-            liveStudySessions: 200
-          },
-          'premium': {
-            api: 10000000,
-            storage: 200, // GB
-            users: 5000,
-            courses: 1000,
-            aiContent: 10000,
-            videoStorage: 200, // GB
-            liveStudySessions: 1000
-          },
-          'enterprise': {
-            api: 100000000,
-            storage: 1000, // GB
-            users: 25000,
-            courses: 5000,
-            aiContent: 50000,
-            videoStorage: 1000, // GB
-            liveStudySessions: 5000
-          }
-        };
+        const defaultQuotas = mockData.rateLimitMonitoring_controller_defaultQuotas;
         
         quotas = defaultQuotas[tierName] || defaultQuotas.basic;
       }
@@ -589,6 +413,8 @@ exports.getSchoolQuotaUsage = async (req, res) => {
       
       // Get live study session usage (if available)
       const LiveStudySession = require('../models/liveStudySession.model');
+ 
+
       const liveStudySessionCount = await LiveStudySession.countDocuments({ school: schoolId });
       usageData.liveStudySessions = liveStudySessionCount;
     } catch (error) {
@@ -607,24 +433,7 @@ exports.getSchoolQuotaUsage = async (req, res) => {
         usage,
         limit,
         percentage,
-        remaining: Math.max(0, limit - usage)
-      };
-    });
-    
-    // Prepare response
-    const response = {
-      school: {
-        id: school._id,
-        name: school.name
-      },
-      subscription: school.subscription ? {
-        id: school.subscription._id,
-        tier: school.subscription.tier ? {
-          id: school.subscription.tier._id,
-          name: school.subscription.tier.name
-        } : null,
-        status: school.subscription.status
-      } : null,
+        remaining: Math.max(0, const response = mockData.rateLimitMonitoring_controller_response;,
       quotaUsage,
       resetDate: getMonthlyResetDate()
     };

@@ -1,269 +1,631 @@
+import React from 'react';
 import { 
   FaHome, 
-  FaBook, 
-  FaFileAlt, 
-  FaFunnelDollar, 
-  FaShoppingCart, 
   FaChartBar, 
   FaUsers, 
-  FaBuilding,
-  FaCog,
-  FaLightbulb,
-  FaDownload,
-  FaMobileAlt,
-  FaMoneyBillWave,
-  FaPlus,
-  FaChartLine,
-  FaCreditCard,
-  FaMoneyCheck,
-  FaCalendarAlt,
-  FaLink,
-  FaTachometerAlt,
-  FaUserShield,
-  FaGraduationCap,
-  FaComments,
-  FaTasks,
-  FaCertificate,
-  FaExchangeAlt,
-  FaFileInvoiceDollar,
-  FaIdCard,
-  FaVideo,
-  FaClock,
-  FaLock
+  FaCog, 
+  FaBook, 
+  FaShoppingCart, 
+  FaComments, 
+  FaFileAlt, 
+  FaMoneyBillWave, 
+  FaQuestionCircle, 
+  FaTools, 
+  FaUsersCog, 
+  FaChartLine, 
+  FaLaptop, 
+  FaGraduationCap, 
+  FaClipboardList, 
+  FaEnvelope, 
+  FaCalendarAlt, 
+  FaHandshake, 
+  FaBullhorn, 
+  FaGlobe 
 } from 'react-icons/fa';
 
-// Define navigation items for each role
-const navigationConfig = {
-  // Admin navigation items
-  admin: [
-    {
-      title: 'Dashboard',
-      path: '/admin/dashboard',
-      icon: <FaHome />,
-      exact: true
-    },
-    {
-      title: 'Users',
-      path: '/admin/users',
-      icon: <FaUsers />,
-    },
-    {
-      title: 'Roles',
-      path: '/admin/roles',
-      icon: <FaIdCard />,
-    },
-    {
-      title: 'Permissions',
-      path: '/admin/permissions',
-      icon: <FaUserShield />,
-    },
-    {
-      title: 'Audit Logs',
-      path: '/admin/audit-logs',
-      icon: <FaFileAlt />,
-    },
-    {
-      title: 'Access Analytics',
-      path: '/admin/access-analytics',
-      icon: <FaChartBar />,
-    },
-    {
-      title: 'Subscriptions',
-      path: '/admin/subscriptions',
-      icon: <FaCreditCard />,
-    },
-    {
-      title: 'Role Assignment',
-      path: '/admin/role-assignment',
-      icon: <FaUserShield />,
-    },
-    {
-      title: 'Course Reviews',
-      path: '/admin/course-reviews',
-      icon: <FaBook />,
-    },
-    {
-      title: 'Translations',
-      path: '/admin/translations',
-      icon: <FaExchangeAlt />,
-    },
-    {
-      title: 'Commission Config',
-      path: '/admin/commission-config',
-      icon: <FaMoneyBillWave />,
-    }
-  ],
-  
-  // SaaS Admin navigation items
-  saas: [
-    {
-      title: 'Dashboard',
-      path: '/saas/dashboard',
-      icon: <FaTachometerAlt />,
-      exact: true
-    },
-    {
-      title: 'Subscriptions',
-      path: '/saas/subscriptions',
-      icon: <FaCreditCard />,
-    },
-    {
-      title: 'Roles',
-      path: '/saas/roles',
-      icon: <FaIdCard />,
-    },
-    {
-      title: 'Billing',
-      path: '/saas/billing',
-      icon: <FaFileInvoiceDollar />,
-    },
-    {
-      title: 'Access',
-      path: '/saas/access',
-      icon: <FaUserShield />,
-    },
-    {
-      title: 'Tenants',
-      path: '/saas/tenants',
-      icon: <FaBuilding />,
-    },
-    {
-      title: 'Settings',
-      path: '/saas/settings',
-      icon: <FaCog />,
-    }
-  ],
-  
-  // Instructor navigation items
-  instructor: [
-    {
-      title: 'Dashboard',
-      path: '/instructor/dashboard',
-      icon: <FaHome />,
-      exact: true
-    },
-    {
-      title: 'Courses',
-      path: '/instructor/courses',
-      icon: <FaBook />,
-    },
-    {
-      title: 'Create Course',
-      path: '/instructor/courses/create',
-      icon: <FaPlus />,
-    },
-    {
-      title: 'Content Management',
-      icon: <FaFileAlt />,
-      children: [
-        {
-          title: 'Video Providers',
-          path: '/instructor/videos',
-          icon: <FaVideo />,
-        },
-        {
-          title: 'Content Dripping',
-          path: '/instructor/content-dripping',
-          icon: <FaClock />,
-        },
-        {
-          title: 'Import/Export',
-          path: '/instructor/content-import-export',
-          icon: <FaExchangeAlt />,
-        }
-      ]
-    },
-    {
-      title: 'Students',
-      path: '/instructor/students',
-      icon: <FaUsers />,
-    },
-    {
-      title: 'Analytics',
-      path: '/instructor/analytics',
-      icon: <FaChartBar />,
-    },
-    {
-      title: 'Revenue',
-      path: '/instructor/revenue',
-      icon: <FaMoneyBillWave />,
-    }
-  ],
-  
-  // Student navigation
-  student: [
-    {
-      title: 'Dashboard',
-      path: '/student/dashboard',
-      icon: <FaHome />,
-      exact: true
-    },
-    {
-      title: 'Offline Content',
-      path: '/student/offline-content',
-      icon: <FaDownload />,
-    },
-    {
-      title: 'My Courses',
-      path: '/student/courses',
-      icon: <FaBook />,
-    },
-    {
-      title: 'Progress',
-      path: '/student/progress',
-      icon: <FaChartLine />,
-    },
-    {
-      title: 'Certificates',
-      path: '/student/certificates',
-      icon: <FaCertificate />,
-    },
-    {
-      title: 'Discussions',
-      path: '/student/discussions',
-      icon: <FaComments />,
-    },
-    {
-      title: 'Assignments',
-      path: '/student/assignments',
-      icon: <FaTasks />,
-    }
-  ],
-  
-  // Affiliate navigation items
-  affiliate: [
-    {
-      title: 'Dashboard',
-      path: '/affiliate/dashboard',
-      icon: <FaHome />,
-      exact: true
-    },
-    {
-      title: 'Earnings',
-      path: '/affiliate/earnings',
-      icon: <FaMoneyBillWave />,
-    },
-    {
-      title: 'Links',
-      path: '/affiliate/links',
-      icon: <FaLink />,
-    },
-    {
-      title: 'Analytics',
-      path: '/affiliate/analytics',
-      icon: <FaChartBar />,
-    },
-    {
-      title: 'Payments',
-      path: '/affiliate/payments',
-      icon: <FaMoneyCheck />,
-    },
-    {
-      title: 'Campaigns',
-      path: '/affiliate/campaigns',
-      icon: <FaFunnelDollar />,
-    }
-  ]
-};
+const navigationConfig = [
+  {
+    id: 'dashboard',
+    title: 'Dashboard',
+    icon: <FaHome />,
+    path: '/dashboard',
+    roles: ['admin', 'instructor', 'student', 'affiliate'],
+    badge: null
+  },
+  {
+    id: 'analytics',
+    title: 'Analytics',
+    icon: <FaChartBar />,
+    path: '/analytics',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'sales-analytics',
+        title: 'Sales Analytics',
+        path: '/analytics/sales',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'student-analytics',
+        title: 'Student Analytics',
+        path: '/analytics/students',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'course-analytics',
+        title: 'Course Analytics',
+        path: '/analytics/courses',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'courses',
+    title: 'Courses',
+    icon: <FaBook />,
+    path: '/courses',
+    roles: ['admin', 'instructor', 'student'],
+    badge: null,
+    children: [
+      {
+        id: 'all-courses',
+        title: 'All Courses',
+        path: '/courses/all',
+        roles: ['admin', 'instructor', 'student']
+      },
+      {
+        id: 'my-courses',
+        title: 'My Courses',
+        path: '/courses/my-courses',
+        roles: ['instructor', 'student']
+      },
+      {
+        id: 'create-course',
+        title: 'Create Course',
+        path: '/courses/create',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'course-categories',
+        title: 'Categories',
+        path: '/courses/categories',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'funnels',
+    title: 'Funnels',
+    icon: <FaChartLine />,
+    path: '/funnels',
+    roles: ['admin', 'instructor'],
+    badge: { text: 'New', color: 'success' },
+    children: [
+      {
+        id: 'all-funnels',
+        title: 'All Funnels',
+        path: '/funnels/all',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'create-funnel',
+        title: 'Create Funnel',
+        path: '/funnels/create',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'funnel-templates',
+        title: 'Templates',
+        path: '/funnels/templates',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'landing-pages',
+    title: 'Landing Pages',
+    icon: <FaLaptop />,
+    path: '/landing-pages',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'all-landing-pages',
+        title: 'All Pages',
+        path: '/landing-pages/all',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'create-landing-page',
+        title: 'Create Page',
+        path: '/landing-pages/create',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'page-templates',
+        title: 'Templates',
+        path: '/landing-pages/templates',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'students',
+    title: 'Students',
+    icon: <FaUsers />,
+    path: '/students',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'all-students',
+        title: 'All Students',
+        path: '/students/all',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'add-student',
+        title: 'Add Student',
+        path: '/students/add',
+        roles: ['admin']
+      },
+      {
+        id: 'student-groups',
+        title: 'Groups',
+        path: '/students/groups',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'quizzes',
+    title: 'Quizzes',
+    icon: <FaQuestionCircle />,
+    path: '/quizzes',
+    roles: ['admin', 'instructor', 'student'],
+    badge: null,
+    children: [
+      {
+        id: 'all-quizzes',
+        title: 'All Quizzes',
+        path: '/quizzes/all',
+        roles: ['admin', 'instructor', 'student']
+      },
+      {
+        id: 'create-quiz',
+        title: 'Create Quiz',
+        path: '/quizzes/create',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'quiz-results',
+        title: 'Results',
+        path: '/quizzes/results',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'assignments',
+    title: 'Assignments',
+    icon: <FaClipboardList />,
+    path: '/assignments',
+    roles: ['admin', 'instructor', 'student'],
+    badge: null,
+    children: [
+      {
+        id: 'all-assignments',
+        title: 'All Assignments',
+        path: '/assignments/all',
+        roles: ['admin', 'instructor', 'student']
+      },
+      {
+        id: 'create-assignment',
+        title: 'Create Assignment',
+        path: '/assignments/create',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'submissions',
+        title: 'Submissions',
+        path: '/assignments/submissions',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'certificates',
+    title: 'Certificates',
+    icon: <FaGraduationCap />,
+    path: '/certificates',
+    roles: ['admin', 'instructor', 'student'],
+    badge: null,
+    children: [
+      {
+        id: 'all-certificates',
+        title: 'All Certificates',
+        path: '/certificates/all',
+        roles: ['admin', 'instructor', 'student']
+      },
+      {
+        id: 'create-certificate',
+        title: 'Create Certificate',
+        path: '/certificates/create',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'certificate-templates',
+        title: 'Templates',
+        path: '/certificates/templates',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'emails',
+    title: 'Email Marketing',
+    icon: <FaEnvelope />,
+    path: '/emails',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'email-campaigns',
+        title: 'Campaigns',
+        path: '/emails/campaigns',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'email-templates',
+        title: 'Templates',
+        path: '/emails/templates',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'email-automation',
+        title: 'Automation',
+        path: '/emails/automation',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'email-subscribers',
+        title: 'Subscribers',
+        path: '/emails/subscribers',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'ecommerce',
+    title: 'E-Commerce',
+    icon: <FaShoppingCart />,
+    path: '/ecommerce',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'products',
+        title: 'Products',
+        path: '/ecommerce/products',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'orders',
+        title: 'Orders',
+        path: '/ecommerce/orders',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'coupons',
+        title: 'Coupons',
+        path: '/ecommerce/coupons',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'payment-methods',
+        title: 'Payment Methods',
+        path: '/ecommerce/payment-methods',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'affiliate',
+    title: 'Affiliate Program',
+    icon: <FaHandshake />,
+    path: '/affiliate',
+    roles: ['admin', 'instructor', 'affiliate'],
+    badge: null,
+    children: [
+      {
+        id: 'affiliate-dashboard',
+        title: 'Dashboard',
+        path: '/affiliate/dashboard',
+        roles: ['admin', 'instructor', 'affiliate']
+      },
+      {
+        id: 'affiliate-links',
+        title: 'My Links',
+        path: '/affiliate/links',
+        roles: ['affiliate']
+      },
+      {
+        id: 'affiliate-commissions',
+        title: 'Commissions',
+        path: '/affiliate/commissions',
+        roles: ['admin', 'instructor', 'affiliate']
+      },
+      {
+        id: 'affiliate-settings',
+        title: 'Settings',
+        path: '/affiliate/settings',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'community',
+    title: 'Community',
+    icon: <FaComments />,
+    path: '/community',
+    roles: ['admin', 'instructor', 'student'],
+    badge: { text: 'New', color: 'primary' },
+    children: [
+      {
+        id: 'forums',
+        title: 'Forums',
+        path: '/community/forums',
+        roles: ['admin', 'instructor', 'student']
+      },
+      {
+        id: 'discussions',
+        title: 'Discussions',
+        path: '/community/discussions',
+        roles: ['admin', 'instructor', 'student']
+      },
+      {
+        id: 'announcements',
+        title: 'Announcements',
+        path: '/community/announcements',
+        roles: ['admin', 'instructor', 'student']
+      }
+    ]
+  },
+  {
+    id: 'calendar',
+    title: 'Calendar',
+    icon: <FaCalendarAlt />,
+    path: '/calendar',
+    roles: ['admin', 'instructor', 'student'],
+    badge: null
+  },
+  {
+    id: 'marketing',
+    title: 'Marketing',
+    icon: <FaBullhorn />,
+    path: '/marketing',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'seo',
+        title: 'SEO',
+        path: '/marketing/seo',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'social-media',
+        title: 'Social Media',
+        path: '/marketing/social-media',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'promotions',
+        title: 'Promotions',
+        path: '/marketing/promotions',
+        roles: ['admin', 'instructor']
+      }
+    ]
+  },
+  {
+    id: 'reports',
+    title: 'Reports',
+    icon: <FaFileAlt />,
+    path: '/reports',
+    roles: ['admin', 'instructor'],
+    badge: null,
+    children: [
+      {
+        id: 'sales-reports',
+        title: 'Sales Reports',
+        path: '/reports/sales',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'student-reports',
+        title: 'Student Reports',
+        path: '/reports/students',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'course-reports',
+        title: 'Course Reports',
+        path: '/reports/courses',
+        roles: ['admin', 'instructor']
+      },
+      {
+        id: 'financial-reports',
+        title: 'Financial Reports',
+        path: '/reports/financial',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'finance',
+    title: 'Finance',
+    icon: <FaMoneyBillWave />,
+    path: '/finance',
+    roles: ['admin'],
+    badge: null,
+    children: [
+      {
+        id: 'transactions',
+        title: 'Transactions',
+        path: '/finance/transactions',
+        roles: ['admin']
+      },
+      {
+        id: 'payouts',
+        title: 'Payouts',
+        path: '/finance/payouts',
+        roles: ['admin']
+      },
+      {
+        id: 'taxes',
+        title: 'Taxes',
+        path: '/finance/taxes',
+        roles: ['admin']
+      },
+      {
+        id: 'invoices',
+        title: 'Invoices',
+        path: '/finance/invoices',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'website',
+    title: 'Website',
+    icon: <FaGlobe />,
+    path: '/website',
+    roles: ['admin'],
+    badge: null,
+    children: [
+      {
+        id: 'pages',
+        title: 'Pages',
+        path: '/website/pages',
+        roles: ['admin']
+      },
+      {
+        id: 'themes',
+        title: 'Themes',
+        path: '/website/themes',
+        roles: ['admin']
+      },
+      {
+        id: 'menus',
+        title: 'Menus',
+        path: '/website/menus',
+        roles: ['admin']
+      },
+      {
+        id: 'widgets',
+        title: 'Widgets',
+        path: '/website/widgets',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'users',
+    title: 'User Management',
+    icon: <FaUsersCog />,
+    path: '/users',
+    roles: ['admin'],
+    badge: null,
+    children: [
+      {
+        id: 'all-users',
+        title: 'All Users',
+        path: '/users/all',
+        roles: ['admin']
+      },
+      {
+        id: 'roles',
+        title: 'Roles & Permissions',
+        path: '/users/roles',
+        roles: ['admin']
+      },
+      {
+        id: 'add-user',
+        title: 'Add User',
+        path: '/users/add',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'settings',
+    title: 'Settings',
+    icon: <FaCog />,
+    path: '/settings',
+    roles: ['admin', 'instructor', 'student', 'affiliate'],
+    badge: null,
+    children: [
+      {
+        id: 'general-settings',
+        title: 'General',
+        path: '/settings/general',
+        roles: ['admin']
+      },
+      {
+        id: 'profile-settings',
+        title: 'My Profile',
+        path: '/settings/profile',
+        roles: ['admin', 'instructor', 'student', 'affiliate']
+      },
+      {
+        id: 'notification-settings',
+        title: 'Notifications',
+        path: '/settings/notifications',
+        roles: ['admin', 'instructor', 'student', 'affiliate']
+      },
+      {
+        id: 'payment-settings',
+        title: 'Payment',
+        path: '/settings/payment',
+        roles: ['admin', 'instructor', 'affiliate']
+      },
+      {
+        id: 'api-settings',
+        title: 'API & Integrations',
+        path: '/settings/integrations',
+        roles: ['admin']
+      }
+    ]
+  },
+  {
+    id: 'tools',
+    title: 'Tools',
+    icon: <FaTools />,
+    path: '/tools',
+    roles: ['admin'],
+    badge: null,
+    children: [
+      {
+        id: 'import-export',
+        title: 'Import/Export',
+        path: '/tools/import-export',
+        roles: ['admin']
+      },
+      {
+        id: 'system-status',
+        title: 'System Status',
+        path: '/tools/system-status',
+        roles: ['admin']
+      },
+      {
+        id: 'logs',
+        title: 'Logs',
+        path: '/tools/logs',
+        roles: ['admin']
+      }
+    ]
+  }
+];
 
 export default navigationConfig;

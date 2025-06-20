@@ -5,96 +5,9 @@ import './TreeViewDemo.css';
 
 const TreeViewDemo = () => {
   // Sample hierarchical data for the tree view
-  const fileSystemData = [
-    {
-      id: 'root-1',
-      label: 'Project Files',
-      type: 'folder',
-      children: [
-        {
-          id: 'folder-1',
-          label: 'src',
-          type: 'folder',
-          children: [
-            {
-              id: 'folder-1-1',
-              label: 'components',
-              type: 'folder',
-              children: [
-                { id: 'file-1-1-1', label: 'App.js', type: 'file', fileType: 'js' },
-                { id: 'file-1-1-2', label: 'Header.js', type: 'file', fileType: 'js' },
-                { id: 'file-1-1-3', label: 'Footer.js', type: 'file', fileType: 'js' }
-              ]
-            },
-            {
-              id: 'folder-1-2',
-              label: 'styles',
-              type: 'folder',
-              children: [
-                { id: 'file-1-2-1', label: 'main.css', type: 'file', fileType: 'css' },
-                { id: 'file-1-2-2', label: 'variables.css', type: 'file', fileType: 'css' }
-              ]
-            },
-            { id: 'file-1-3', label: 'index.js', type: 'file', fileType: 'js' }
-          ]
-        },
-        {
-          id: 'folder-2',
-          label: 'public',
-          type: 'folder',
-          children: [
-            { id: 'file-2-1', label: 'index.html', type: 'file', fileType: 'html' },
-            { id: 'file-2-2', label: 'favicon.ico', type: 'file', fileType: 'ico' }
-          ]
-        },
-        { id: 'file-3', label: 'package.json', type: 'file', fileType: 'json' },
-        { id: 'file-4', label: 'README.md', type: 'file', fileType: 'md' }
-      ]
-    }
-  ];
+  const fileSystemData = mockData.TreeViewDemo_fileSystemData;
 
-  const courseStructureData = [
-    {
-      id: 'course-1',
-      label: 'Web Development Fundamentals',
-      type: 'course',
-      children: [
-        {
-          id: 'module-1',
-          label: 'HTML Basics',
-          type: 'module',
-          children: [
-            { id: 'lesson-1-1', label: 'Introduction to HTML', type: 'lesson', contentType: 'video' },
-            { id: 'lesson-1-2', label: 'HTML Elements', type: 'lesson', contentType: 'document' },
-            { id: 'lesson-1-3', label: 'HTML Forms', type: 'lesson', contentType: 'video' },
-            { id: 'quiz-1', label: 'HTML Quiz', type: 'quiz' }
-          ]
-        },
-        {
-          id: 'module-2',
-          label: 'CSS Styling',
-          type: 'module',
-          children: [
-            { id: 'lesson-2-1', label: 'CSS Selectors', type: 'lesson', contentType: 'video' },
-            { id: 'lesson-2-2', label: 'CSS Box Model', type: 'lesson', contentType: 'document' },
-            { id: 'lesson-2-3', label: 'CSS Flexbox', type: 'lesson', contentType: 'video' },
-            { id: 'quiz-2', label: 'CSS Quiz', type: 'quiz' }
-          ]
-        },
-        {
-          id: 'module-3',
-          label: 'JavaScript Basics',
-          type: 'module',
-          children: [
-            { id: 'lesson-3-1', label: 'Variables and Data Types', type: 'lesson', contentType: 'video' },
-            { id: 'lesson-3-2', label: 'Functions', type: 'lesson', contentType: 'document' },
-            { id: 'lesson-3-3', label: 'DOM Manipulation', type: 'lesson', contentType: 'video' },
-            { id: 'quiz-3', label: 'JavaScript Quiz', type: 'quiz' }
-          ]
-        }
-      ]
-    }
-  ];
+  const courseStructureData = mockData.TreeViewDemo_courseStructureData;
 
   // State for selected nodes
   const [selectedFileNode, setSelectedFileNode] = useState(null);
@@ -227,16 +140,7 @@ const TreeViewDemo = () => {
               <pre>
 {`import { TreeView } from '../common/trees';
 
-const fileSystemData = [
-  {
-    id: 'root-1',
-    label: 'Project Files',
-    type: 'folder',
-    children: [
-      // ... nested structure
-    ]
-  }
-];
+const fileSystemData = mockData.TreeViewDemo_fileSystemData;
 
 const renderFileIcon = (node) => {
   // Custom icon rendering logic
@@ -299,13 +203,7 @@ const renderFileIcon = (node) => {
               <h3>Usage Example</h3>
               <pre>
 {`import { TreeView } from '../common/trees';
-
-const courseStructureData = [
-  {
-    id: 'course-1',
-    label: 'Web Development Fundamentals',
-    type: 'course',
-    children: [
+imconst courseStructureData = mockData.TreeViewDemo_courseStructureData;
       // ... nested structure
     ]
   }

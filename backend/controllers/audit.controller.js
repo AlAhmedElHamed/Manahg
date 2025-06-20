@@ -1,5 +1,7 @@
 const AuditLog = require('../models/audit.model');
 const mongoose = require('mongoose');
+ 
+
 
 /**
  * Controller for audit log management
@@ -173,10 +175,7 @@ const auditController = {
         .limit(10000);
       
       // Format for export
-      if (format === 'csv') {
-        // Convert to CSV
-        const fields = [
-          'id', 'action', 'resourceType', 'resourceId', 'description',
+ const fields = mockData.audit_controller_fields;
           'user', 'ipAddress', 'status', 'createdAt'
         ];
         

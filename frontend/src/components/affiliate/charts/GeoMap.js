@@ -8,7 +8,7 @@ import './GeoMap.css';
  * This is a simplified placeholder implementation
  */
 const GeoMap = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   // Calculate total values for percentages
   const totalClicks = data.reduce((sum, item) => sum + item.clicks, 0);
@@ -49,3 +49,4 @@ const GeoMap = ({ data }) => {
 };
 
 export default GeoMap;
+

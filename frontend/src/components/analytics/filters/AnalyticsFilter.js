@@ -1,8 +1,10 @@
 import React, {useState, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+ 
+
 
 const AnalyticsFilter = ({ onFilterChange, initialFilters = {} }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   const [filters, setFilters] = useState({
     timeRange: initialFilters.timeRange || '30d',
@@ -18,22 +20,22 @@ const AnalyticsFilter = ({ onFilterChange, initialFilters = {} }) => {
   
   // Available time ranges
   const timeRanges = [
-    { value: '7d', label: t('analytics.last7Days') },
-    { value: '30d', label: t('analytics.last30Days') },
-    { value: '90d', label: t('analytics.last90Days') },
-    { value: '6m', label: t('analytics.last6Months') },
-    { value: '1y', label: t('analytics.lastYear') },
-    { value: 'all', label: t('analytics.allTime') }
+    { id: '7d', name: t('analytics.last7Days') },
+    { id: '30d', name: t('analytics.last30Days') },
+    { id: '90d', name: t('analytics.last90Days') },
+    { id: '6m', name: t('analytics.last6Months') },
+    { id: '1y', name: t('analytics.lastYear') },
+    { id: 'custom', name: t('analytics.customRange') }
   ];
   
-  // Available categories (would typically come from API)
+  // Available categories
   const categories = [
-    { value: 'all', label: t('analytics.allCategories') },
-    { value: 'Marketing', label: t('analytics.marketing') },
-    { value: 'Development', label: t('analytics.development') },
-    { value: 'Design', label: t('analytics.design') },
-    { value: 'Business', label: t('analytics.business') },
-    { value: 'Data Science', label: t('analytics.dataScience') }
+    { id: 'all', name: t('analytics.allCategories') },
+    { id: 'programming', name: t('categories.programming') },
+    { id: 'design', name: t('categories.design') },
+    { id: 'business', name: t('categories.business') },
+    { id: 'marketing', name: t('categories.marketing') },
+    { id: 'personal', name: t('categories.personalDevelopment') }
   ];
   
   return (
@@ -132,3 +134,4 @@ const AnalyticsFilter = ({ onFilterChange, initialFilters = {} }) => {
 };
 
 export default AnalyticsFilter;
+

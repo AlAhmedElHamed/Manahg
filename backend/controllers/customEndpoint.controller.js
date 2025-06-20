@@ -2,6 +2,8 @@ const CustomEndpoint = require('../models/customEndpoint.model');
 const AuditLog = require('../models/audit.model');
 const mongoose = require('mongoose');
 const vm = require('vm');
+ 
+
 
 /**
  * Controller for custom API endpoints
@@ -465,16 +467,7 @@ const customEndpointController = {
             // Execute an aggregation pipeline
             const collection = mongoose.model(dataSource.collection);
             context.results[dataSource.resultVariable] = await collection.aggregate(dataSource.pipeline).exec();
-          } else if (dataSource.type === 'custom') {
-            // Execute custom function code
-            const sandbox = {
-              req,
-              res,
-              mongoose,
-              results: context.results,
-              console: {
-                log: console.log,
-                error: console.error
+          } else if (dataSource.type === 'cuconst sandbox = mockData.customEndpoint_controller_sandbox;              error: console.error
               }
             };
             
@@ -501,14 +494,7 @@ const customEndpointController = {
           const inputData = context.results[transformation.inputVariable];
           
           if (inputData === undefined) {
-            throw new Error(`Input variable ${transformation.inputVariable} not found`);
-          }
-          
-          const sandbox = {
-            data: inputData,
-            results: context.results,
-            console: {
-              log: console.log,
+            throw new Error(`Input variable ${transformatconst sandbox = mockData.customEndpoint_controller_sandbox;og,
               error: console.error
             }
           };
@@ -621,15 +607,7 @@ const customEndpointController = {
       // Check if the user owns this custom endpoint
       if (customEndpoint.owner.toString() !== userId.toString()) {
         return res.status(403).json({ message: 'Not authorized to test this custom endpoint' });
-      }
-      
-      // Create a mock request and response
-      const mockReq = {
-        method: customEndpoint.method,
-        query: testData?.query || {},
-        body: testData?.body || {},
-        params: testData?.params || {},
-        headers: testData?.headers || {},
+const mockReq = mockData.customEndpoint_controller_mockReq;headers: testData?.headers || {},
         user: req.user
       };
       
@@ -647,12 +625,7 @@ const customEndpointController = {
           return this;
         }
       };
-      
-      // Execute the endpoint with mock request/response
-      const context = {
-        req: mockReq,
-        res: mockRes,
-        mongoose,
+     const context = mockData.customEndpoint_controller_context;       mongoose,
         results: {},
         errors: {}
       };
@@ -686,16 +659,7 @@ const customEndpointController = {
             // Execute an aggregation pipeline
             const collection = mongoose.model(dataSource.collection);
             context.results[dataSource.resultVariable] = await collection.aggregate(dataSource.pipeline).exec();
-          } else if (dataSource.type === 'custom') {
-            // Execute custom function code
-            const sandbox = {
-              req: mockReq,
-              res: mockRes,
-              mongoose,
-              results: context.results,
-              console: {
-                log: console.log,
-                error: console.error
+          } else if (dataSource.type === 'cuconst sandbox = mockData.customEndpoint_controller_sandbox;              error: console.error
               }
             };
             
@@ -722,14 +686,7 @@ const customEndpointController = {
           const inputData = context.results[transformation.inputVariable];
           
           if (inputData === undefined) {
-            throw new Error(`Input variable ${transformation.inputVariable} not found`);
-          }
-          
-          const sandbox = {
-            data: inputData,
-            results: context.results,
-            console: {
-              log: console.log,
+            throw new Error(`Input variable ${transformatconst sandbox = mockData.customEndpoint_controller_sandbox;og,
               error: console.error
             }
           };

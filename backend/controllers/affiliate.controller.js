@@ -8,6 +8,8 @@ const {
 const mongoose = require('mongoose');
 const { Order } = require('../models/order.model');
 const { User } = require('../models/user.model');
+ 
+
 
 /**
  * Controller for affiliate management
@@ -271,10 +273,7 @@ const affiliateController = {
       
       if (!isOwner && !isAffiliate) {
         return res.status(403).json({ message: 'Not authorized to update this affiliate' });
-      }
-      
-      // Fields that only owner can update
-      const ownerOnlyFields = ['commissionType', 'commissionValue', 'customCommissions', 'cookieDuration', 'status'];
+  const ownerOnlyFields = mockData.affiliate_controller_ownerOnlyFields;mmissionValue', 'customCommissions', 'cookieDuration', 'status'];
       
       // Check if non-owner is trying to update owner-only fields
       if (!isOwner && Object.keys(updates).some(key => ownerOnlyFields.includes(key))) {

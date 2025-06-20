@@ -19,7 +19,7 @@ import './QuizAttempt.css';
 const QuizAttempt = () => {
   const { quizId, courseId, attemptId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   const [quiz, setQuiz] = useState(null);
   const [attempt, setAttempt] = useState(null);
@@ -716,3 +716,4 @@ const QuizAttempt = () => {
 };
 
 export default QuizAttempt;
+

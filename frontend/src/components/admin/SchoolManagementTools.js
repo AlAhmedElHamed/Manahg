@@ -15,9 +15,11 @@ import {
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import './SchoolManagementTools.css';
+ 
+
 
 const SchoolManagementTools = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [schools, setSchools] = useState([]);
   const [filteredSchools, setFilteredSchools] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
@@ -33,67 +35,7 @@ const SchoolManagementTools = () => {
     const fetchSchools = async () => {
       setIsLoading(true);
       try {
-        // This would be replaced with an actual API call
-        const mockSchools = [
-          {
-            id: 1,
-            name: "Springfield Academy",
-            logo: "https://picsum.photos/seed/school1/100",
-            status: "active",
-            subscription: "premium",
-            teachers: 15,
-            students: 320,
-            courses: 24,
-            createdAt: "2023-01-15",
-            lastActive: "2025-05-24"
-          },
-          {
-            id: 2,
-            name: "Westfield High School",
-            logo: "https://picsum.photos/seed/school2/100",
-            status: "active",
-            subscription: "standard",
-            teachers: 8,
-            students: 180,
-            courses: 12,
-            createdAt: "2023-03-22",
-            lastActive: "2025-05-23"
-          },
-          {
-            id: 3,
-            name: "Oakridge Learning Center",
-            logo: "https://picsum.photos/seed/school3/100",
-            status: "pending",
-            subscription: "basic",
-            teachers: 5,
-            students: 75,
-            courses: 8,
-            createdAt: "2023-04-10",
-            lastActive: "2025-05-20"
-          },
-          {
-            id: 4,
-            name: "Riverdale School of Arts",
-            logo: "https://picsum.photos/seed/school4/100",
-            status: "active",
-            subscription: "premium",
-            teachers: 12,
-            students: 210,
-            courses: 18,
-            createdAt: "2023-02-05",
-            lastActive: "2025-05-24"
-          },
-          {
-            id: 5,
-            name: "Tech Innovation Academy",
-            logo: "https://picsum.photos/seed/school5/100",
-            status: "inactive",
-            subscription: "standard",
-            teachers: 7,
-            students: 120,
-            courses: 10,
-            createdAt: "2023-01-30",
-            lastActive: "2025-04-15"
+        // This wouconst mockSchools = mockData.SchoolManagementTools_mockSchools;lastActive: "2025-04-15"
           }
         ];
         
@@ -398,3 +340,4 @@ const SchoolManagementTools = () => {
 };
 
 export default SchoolManagementTools;
+

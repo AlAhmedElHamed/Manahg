@@ -2,6 +2,8 @@ import React, {useState, useCallback} from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './ConnectEmailProvider.css';
+ 
+
 
 const ConnectEmailProvider = () => {
   const navigate = useNavigate();
@@ -12,16 +14,7 @@ const ConnectEmailProvider = () => {
     domain: ''
   });
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-
-  const providers = [
-    { id: 'mailchimp', name: 'Mailchimp', icon: 'fa-envelope', fields: ['apiKey'] },
-    { id: 'sendgrid', name: 'SendGrid', icon: 'fa-paper-plane', fields: ['apiKey'] },
-    { id: 'convertkit', name: 'ConvertKit', icon: 'fa-envelope-open', fields: ['apiKey'] },
-    { id: 'activecampaign', name: 'ActiveCampaign', icon: 'fa-envelope-square', fields: ['apiKey', 'domain'] },
-    { id: 'aweber', name: 'AWeber', icon: 'fa-mail-bulk', fields: ['apiKey', 'secretKey'] },
-    { id: 'getresponse', name: 'GetResponse', icon: 'fa-reply-all', fields: ['apiKey'] },
-    { id: 'custom', name: 'Custom SMTP', icon: 'fa-at', fields: ['apiKey', 'secretKey', 'domain'] }
+const providers = mockData.ConnectEmailProvider_providers;elds: ['apiKey', 'secretKey', 'domain'] }
   ];
 
   const handleProviderSelect = (providerId) => {

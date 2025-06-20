@@ -3,7 +3,7 @@
  * This provides a simplified authentication mechanism for development and testing
  */
 
-import { mockUserAccounts } from './mockData';
+import { defaultUserAccounts, generateNewUser } from './defaultUserAccounts';
 
 // Store the current authenticated user
 let currentUser = null;
@@ -16,8 +16,8 @@ const initFromStorage = () => {
     
     if (storedToken && storedToken.startsWith('mock-jwt-token-') && storedUser) {
       const userData = JSON.parse(storedUser);
-      // Find the user in our mock accounts to ensure it's valid
-      const validUser = mockUserAccounts.find(u => u._id === userData._id);
+      // Find the user in our default accounts to ensure it's valid
+      const validUser = defaultUserAccounts.find(u => u._id === userData._id);
       if (validUser) {
         // Don't include the password in the current user
         const { password, ...userWithoutPassword } = validUser;
@@ -45,7 +45,7 @@ const mockAuth = {
    */
   login(email, password) {
     // Find user by email
-    const user = mockUserAccounts.find(u => u.email === email);
+    const user = defaultUserAccounts.find(u => u.email === email);
     
     // Check if user exists and password matches
     if (!user || user.password !== password) {
@@ -85,7 +85,7 @@ const mockAuth = {
     const { name, email, password } = userData;
     
     // Check if user already exists
-    const existingUser = mockUserAccounts.find(u => u.email === email);
+    const existingUser = defaultUserAccounts.find(u => u.email === email);
     
     if (existingUser) {
       console.log('Mock Auth: Registration failed - User already exists');
@@ -96,18 +96,10 @@ const mockAuth = {
     }
     
     // Create new user
-    const newUser = {
-      _id: `user${mockUserAccounts.length + 1}`,
-      name,
-      email,
-      password,
-      role: 'user',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
+    const newUser = generateNewUser({ name, email, password });
     
-    // Add to mock users
-    mockUserAccounts.push(newUser);
+    // Add to default users
+    defaultUserAccounts.push(newUser);
     
     // Create a mock token
     const token = `mock-jwt-token-${newUser._id}-${Date.now()}`;

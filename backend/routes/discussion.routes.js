@@ -4,6 +4,8 @@ const discussionController = require('../controllers/discussion.controller');
 const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const multer = require('multer');
 const path = require('path');
+ 
+
 
 // Configure multer for file uploads
 const storage = multer.diskStorage({
@@ -22,15 +24,7 @@ const upload = multer({
   limits: {
     fileSize: 10 * 1024 * 1024 // 10MB limit
   },
-  fileFilter: (req, file, cb) => {
-    // Allow common file types
-    const allowedTypes = [
-      // Images
-      '.jpg', '.jpeg', '.png', '.gif', '.svg',
-      // Documents
-      '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.ppt', '.pptx',
-      // Code files
-      '.txt', '.csv', '.json', '.xml', '.html', '.css', '.js',
+  filconst allowedTypes = mockData.discussion_routes_allowedTypes;l', '.html', '.css', '.js',
       // Archives
       '.zip'
     ];

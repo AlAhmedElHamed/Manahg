@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaEdit, FaSave, FaUndo, FaPlus, FaTrash, FaCheck, FaTimes, FaChartLine, FaUsers, FaBox, FaPercentage } from 'react-icons/fa';
 import './BundleOfferings.css';
+ 
+
 
 const BundleOfferings = () => {
   const [bundles, setBundles] = useState([]);
@@ -42,156 +44,9 @@ const handleSaveBundle = useCallback((bundleId) => { {
     setIsEditing(true);
   }, []);// Fetch bundles, products, and metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockProducts = [
-      {
-        id: 1,
-        name: 'JavaScript Fundamentals',
-        type: 'course',
-        price: 49.99,
-        sales: 1245
-      },
-      {
-        id: 2,
-        name: 'Advanced React Patterns',
-        type: 'course',
-        price: 79.99,
-        sales: 842
-      },
-      {
-        id: 3,
-        name: 'Node.js Masterclass',
-        type: 'course',
-        price: 99.99,
-        sales: 567
-      },
-      {
-        id: 4,
-        name: 'Web Development Toolkit',
-        type: 'digital_product',
-        price: 29.99,
-        sales: 328
-      },
-      {
-        id: 5,
-        name: 'UI/UX Design Principles',
-        type: 'course',
-        price: 59.99,
-        sales: 721
-      },
-      {
-        id: 6,
-        name: 'Python for Data Science',
-        type: 'course',
-        price: 89.99,
-        sales: 934
-      },
-      {
-        id: 7,
-        name: 'Mobile App Development',
-        type: 'course',
-        price: 69.99,
-        sales: 412
-      },
-      {
-        id: 8,
-        name: 'Developer Productivity Pack',
-        type: 'digital_product',
-        price: 39.99,
-        sales: 256
-      }
-    ];
-    
-    const mockBundles = [
-      {
-        id: 1,
-        name: 'Web Development Complete Package',
-        description: 'Everything you need to become a full-stack web developer',
-        price: 199.99,
-        originalPrice: 229.97,
-        discount: 13,
-        products: [1, 2, 3],
-        active: true,
-        sales: 345,
-        revenue: 68996.55
-      },
-      {
-        id: 2,
-        name: 'Frontend Developer Bundle',
-        description: 'Master frontend development with JavaScript and React',
-        price: 109.99,
-        originalPrice: 129.98,
-        discount: 15,
-        products: [1, 2],
-        active: true,
-        sales: 521,
-        revenue: 57294.79
-      },
-      {
-        id: 3,
-        name: 'Developer Essentials',
-        description: 'Core courses and tools for modern web development',
-        price: 149.99,
-        originalPrice: 179.97,
-        discount: 17,
-        products: [1, 3, 4],
-        active: true,
-        sales: 287,
-        revenue: 43047.13
-      },
-      {
-        id: 4,
-        name: 'Design & Development Combo',
-        description: 'Learn both design and development skills',
-        price: 99.99,
-        originalPrice: 139.98,
-        discount: 29,
-        products: [1, 5],
-        active: true,
-        sales: 198,
-        revenue: 19798.02
-      },
-      {
-        id: 5,
-        name: 'Legacy Full Stack Bundle',
-        description: 'Previous version of our full stack curriculum',
-        price: 179.99,
-        originalPrice: 219.97,
-        discount: 18,
-        products: [1, 3, 7],
-        active: false,
-        sales: 124,
-        revenue: 22318.76
-      }
-    ];
-    
-    const mockBundleMetrics = {
-      totalBundles: 5,
-      activeBundles: 4,
-      totalSales: 1475,
-      totalRevenue: 211455.25,
-      averageDiscount: 18.4,
-      conversionRate: 8.2,
-      topPerformers: [
-        { name: 'Frontend Developer Bundle', sales: 521, revenue: 57294.79 },
-        { name: 'Web Development Complete Package', sales: 345, revenue: 68996.55 },
-        { name: 'Developer Essentials', sales: 287, revenue: 43047.13 }
-      ],
-      salesByMonth: [
-        { month: 'Jan', sales: 245 },
-        { month: 'Feb', sales: 278 },
-        { month: 'Mar', sales: 312 },
-        { month: 'Apr', sales: 298 },
-        { month: 'May', sales: 342 }
-      ],
-      comparisonToIndividual: {
-        bundleSales: 1475,
-        individualSales: 5305,
-        bundleRevenue: 211455.25,
-        individualRevenue: 324567.89,
-        averageOrderValue: {
-          bundle: 143.36,
-          individual: 61.18
+    // Mocconst mockProducts = mockData.BundleOfferings_mockProducts;ce: 39.99,
+const mockBundles = mockData.BundleOfferings_mockBundles;24,
+       const mockBundleMetrics = mockData.BundleOfferings_mockBundleMetrics;  individual: 61.18
         }
       }
     };

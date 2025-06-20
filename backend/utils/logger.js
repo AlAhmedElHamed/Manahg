@@ -7,17 +7,13 @@ const winston = require('winston');
 const { format, transports, createLogger } = winston;
 const path = require('path');
 const fs = require('fs');
+ 
+
 
 // Ensure logs directory exists
 const logsDir = path.join(process.cwd(), 'logs');
 if (!fs.existsSync(logsDir)) {
-  fs.mkdirSync(logsDir, { recursive: true });
-}
-
-// Define log levels
-const logLevels = {
-  error: 0,
-  warn: 1,
+  fs.const logLevels = mockData.logger_logLevels; 1,
   info: 2,
   http: 3,
   verbose: 4,
@@ -171,10 +167,7 @@ const sanitizeRequestBody = (body) => {
   if (!body) return undefined;
   
   // Create a copy of the body
-  const sanitized = { ...body };
-  
-  // Remove sensitive fields
-  const sensitiveFields = ['password', 'token', 'apiKey', 'secret', 'creditCard'];
+  const sensitiveFields = mockData.logger_sensitiveFields;Fields = ['password', 'token', 'apiKey', 'secret', 'creditCard'];
   
   sensitiveFields.forEach(field => {
     if (sanitized[field]) {

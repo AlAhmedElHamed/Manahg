@@ -1,0 +1,802 @@
+/**
+ * DEPRECATED: Mock API Service
+ * 
+ * This service has been disabled as part of removing all mockdata from the project.
+ * It now returns a no-op implementation that doesn't modify the API instance.
+ */
+
+/**
+ * No-op Mock API Service Factory
+ * @returns {Object} - A mock API service that doesn't do anything
+ */
+const MockApiService = {
+  /**
+   * Initialize the mock API service (no-op implementation)
+   * @param {Object} api - The axios instance (not modified)
+   * @returns {Object} - The unmodified axios instance
+   */
+  init(api) {
+    // No-op implementation that doesn't modify the API instance
+    // We're keeping the interface to prevent breaking existing code
+    
+    // Add dummy methods that do nothing
+    api.useMockData = function() {
+      console.warn('Mock data has been removed from the project');
+      return this;
+    };
+    
+    api.resetMockData = function() {
+      console.warn('Mock data has been removed from the project');
+      return this;
+    };
+    
+    return api;
+  },
+  
+  /**
+   * Handle mock requests based on the URL and method
+   * @param {string} method - The HTTP method (GET, POST, PUT, DELETE)
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock data
+   */
+  handleRequest(method, url, config, data) {
+    try {
+      // Handle authentication requests
+      if (url.startsWith('/api/auth')) {
+        return this.handleAuthRequest(method, url, config, data);
+      }
+      
+      // Handle user requests
+      if (url.startsWith('/api/users')) {
+        return this.handleUsersRequest(method, url, config, data);
+      }
+      
+      // Handle landing pages requests
+      if (url.startsWith('/api/landing-pages')) {
+        return this.handleLandingPagesRequest(method, url, config, data);
+      }
+      
+      // Handle courses requests
+      if (url.startsWith('/api/courses')) {
+        return this.handleCoursesRequest(method, url, config, data);
+      }
+      
+      // Handle funnels requests
+      if (url.startsWith('/api/funnels')) {
+        return this.handleFunnelsRequest(method, url, config, data);
+      }
+      
+      // Handle analytics requests
+      if (url.startsWith('/api/analytics')) {
+        return this.handleAnalyticsRequest(method, url, config, data);
+      }
+      
+      // Handle admin requests
+      if (url.startsWith('/api/admin')) {
+        return this.handleAdminRequest(method, url, config, data);
+      }
+      
+      // If no mock handler is found, return a generic response
+      console.log(`No mock handler found for ${method} ${url}`);
+      return Promise.resolve({
+        data: {
+          message: 'This is mock data. No specific handler found for this endpoint.',
+          endpoint: url,
+          method: method
+        }
+      });
+    } catch (error) {
+      console.error('Error in mock API handler:', error);
+      return Promise.resolve({
+        data: {
+          message: 'Error in mock API handler',
+          error: error.message
+        }
+      });
+    }
+  },
+  
+  /**
+   * Handle authentication requests (login, register, etc.)
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock auth data
+   */
+  handleAuthRequest(method, url, config, data) {
+    try {
+      // Handle login request
+      if (url.includes('/api/auth/login') && method === 'POST') {
+        const { email, password } = data;
+        
+        // Find user by email
+        const user = mockUserAccounts.find(u => u.email === email);
+        
+        // Check if user exists and password matches
+        if (!user) {
+          return Promise.resolve({
+            status: 400,
+            data: { message: 'Invalid credentials (mock)' }
+          });
+        }
+        
+        if (user.password !== password) {
+          return Promise.resolve({
+            status: 400,
+            data: { message: 'Invalid credentials (mock)' }
+          });
+        }
+        
+        // Create a mock token
+        const token = `mock-jwt-token-${user._id}-${Date.now()}`;
+        
+        // Return user data without password and with token
+        const { password: _, ...userWithoutPassword } = user;
+        
+        return Promise.resolve({
+          data: {
+            token,
+            user: userWithoutPassword
+          }
+        });
+      }
+      
+      // Handle register request
+      if (url.includes('/api/auth/register') && method === 'POST') {
+        const { name, email, password } = data;
+        
+        // Check if user already exists
+        const existingUser = mockUserAccounts.find(u => u.email === email);
+        
+        if (existingUser) {
+          return Promise.resolve({
+            status: 400,
+            data: { message: 'User already exists (mock)' }
+          });
+        }
+        
+        // Create new user
+        const newUser = {
+          _id: `user${mockUserAccounts.length + 1}`,
+          name,
+          email,
+          password,
+          role: 'user',
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        
+        // Add user to mock data
+        mockDataService.create('users', newUser);
+        
+        // Create a mock token
+        const token = `mock-jwt-token-${newUser._id}-${Date.now()}`;
+        
+        // Return user data without password and with token
+        const { password: _, ...userWithoutPassword } = newUser;
+        
+        return Promise.resolve({
+          data: {
+            token,
+            user: userWithoutPassword
+          }
+        });
+      }
+      
+      // Handle verify token request
+      if ((url.includes('/api/auth/verify') || url.includes('/api/auth/me')) && method === 'GET') {
+        // Extract token from authorization header
+        const authHeader = config?.headers?.Authorization || '';
+        const token = authHeader.replace('Bearer ', '');
+        
+        if (!token || !token.startsWith('mock-jwt-token-')) {
+          console.log('Invalid token format:', token);
+          return Promise.resolve({
+            status: 401,
+            data: { message: 'Invalid token (mock)' }
+          });
+        }
+        
+        // Extract user ID from token
+        const userId = token.split('-')[2];
+        const user = mockUserAccounts.find(u => u._id === userId);
+        
+        if (!user) {
+          console.log('User not found for ID:', userId);
+          return Promise.resolve({
+            status: 401,
+            data: { message: 'User not found (mock)' }
+          });
+        }
+        
+        // Return user data without password
+        const { password: _, ...userWithoutPassword } = user;
+        
+        console.log('Auth verification successful for user:', userWithoutPassword.name);
+        
+        // For /api/auth/me endpoint, return the user directly in the data property
+        // This matches what the PrivateRoute component expects
+        if (url.includes('/api/auth/me')) {
+          console.log('Responding to /api/auth/me with user:', userWithoutPassword.name);
+          // Return the user object directly as the data
+          return Promise.resolve({
+            data: userWithoutPassword
+          });
+        }
+        
+        // For other auth verification endpoints
+        return Promise.resolve({
+          data: {
+            user: userWithoutPassword
+          }
+        });
+      }
+      
+      return Promise.resolve({
+        status: 404,
+        data: { message: 'Auth endpoint not found (mock)' }
+      });
+    } catch (error) {
+      console.error('Error in auth handler:', error);
+      return Promise.resolve({
+        status: 500,
+        data: { message: 'Error in mock auth handler', error: error.message }
+      });
+    }
+  },
+  
+  /**
+   * Handle user requests (profile, update, etc.)
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock user data
+   */
+  handleUsersRequest(method, url, config, data) {
+    try {
+      // Extract the ID from the URL if it's a single user request
+      const matches = url.match(/\/api\/users\/([^/?]+)/);
+      const id = matches ? matches[1] : null;
+      
+      // Handle based on HTTP method
+      switch (method) {
+        case 'GET':
+          // If it's a profile request
+          if (url.includes('/api/users/me')) {
+            // Extract token from authorization header
+            const authHeader = config?.headers?.Authorization || '';
+            const token = authHeader.replace('Bearer ', '');
+            
+            if (!token || !token.startsWith('mock-jwt-token-')) {
+              return Promise.resolve({
+                status: 401,
+                data: { message: 'Invalid token (mock)' }
+              });
+            }
+            
+            // Extract user ID from token
+            const userId = token.split('-')[2];
+            const user = mockUserAccounts.find(u => u._id === userId);
+            
+            if (!user) {
+              return Promise.resolve({
+                status: 401,
+                data: { message: 'User not found (mock)' }
+              });
+            }
+            
+            // Return user data without password
+            const { password: _, ...userWithoutPassword } = user;
+            
+            return Promise.resolve({
+              data: userWithoutPassword
+            });
+          }
+          
+          // If an ID is provided, return a single user
+          if (id) {
+            const user = mockDataService.getById('users', id) || mockUserAccounts.find(u => u._id === id);
+            
+            if (!user) {
+              return Promise.resolve({
+                status: 404,
+                data: { message: 'User not found (mock)' }
+              });
+            }
+            
+            // Return user data without password
+            const { password: _, ...userWithoutPassword } = user;
+            
+            return Promise.resolve({
+              data: userWithoutPassword
+            });
+          }
+          
+          // Otherwise, return all users (admin only)
+          try {
+            const allUsers = mockDataService.getAll('users') || mockUserAccounts;
+            
+            // Remove passwords from all users
+            const usersWithoutPasswords = allUsers.map(user => {
+              const { password: _, ...userWithoutPassword } = user;
+              return userWithoutPassword;
+            });
+            
+            return Promise.resolve({
+              data: {
+                users: usersWithoutPasswords,
+                pagination: {
+                  total: usersWithoutPasswords.length,
+                  page: 1,
+                  limit: usersWithoutPasswords.length,
+                  pages: 1
+                }
+              }
+            });
+          } catch (error) {
+            console.error('Error getting users:', error);
+            return Promise.resolve({
+              status: 500,
+              data: { message: 'Error getting users (mock)', error: error.message }
+            });
+          }
+          
+        case 'PUT':
+          // Update user profile
+          if (url.includes('/api/users/me')) {
+            // Extract token from authorization header
+            const authHeader = config?.headers?.Authorization || '';
+            const token = authHeader.replace('Bearer ', '');
+            
+            if (!token || !token.startsWith('mock-jwt-token-')) {
+              return Promise.resolve({
+                status: 401,
+                data: { message: 'Invalid token (mock)' }
+              });
+            }
+            
+            // Extract user ID from token
+            const userId = token.split('-')[2];
+            
+            try {
+              // Update user in mock data
+              const updatedUser = mockDataService.update('users', userId, {
+                ...data,
+                updatedAt: new Date().toISOString()
+              });
+              
+              if (!updatedUser) {
+                return Promise.resolve({
+                  status: 404,
+                  data: { message: 'User not found (mock)' }
+                });
+              }
+              
+              // Return user data without password
+              const { password: _, ...userWithoutPassword } = updatedUser;
+              
+              return Promise.resolve({
+                data: userWithoutPassword
+              });
+            } catch (error) {
+              console.error('Error updating user:', error);
+              
+              // Find the user in the original mock data
+              const user = mockUserAccounts.find(u => u._id === userId);
+              
+              if (!user) {
+                return Promise.resolve({
+                  status: 404,
+                  data: { message: 'User not found (mock)' }
+                });
+              }
+              
+              // Create an updated user object
+              const updatedUser = {
+                ...user,
+                ...data,
+                updatedAt: new Date().toISOString()
+              };
+              
+              // Return user data without password
+              const { password: _, ...userWithoutPassword } = updatedUser;
+              
+              return Promise.resolve({
+                data: userWithoutPassword
+              });
+            }
+          }
+          
+          return Promise.resolve({
+            status: 404,
+            data: { message: 'User endpoint not found (mock)' }
+          });
+          
+        default:
+          return Promise.resolve({
+            status: 405,
+            data: { message: 'Method not allowed for users (mock)' }
+          });
+      }
+    } catch (error) {
+      console.error('Error in users handler:', error);
+      return Promise.resolve({
+        status: 500,
+        data: { message: 'Error in mock users handler', error: error.message }
+      });
+    }
+  },
+  
+  /**
+   * Handle landing pages requests
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock landing pages data
+   */
+  handleLandingPagesRequest(method, url, config, data) {
+    try {
+      // Extract query parameters
+      const urlObj = new URL(url, 'http://localhost');
+      const sortBy = urlObj.searchParams.get('sortBy') || 'updatedAt';
+      const sortOrder = urlObj.searchParams.get('sortOrder') || 'desc';
+      
+      // Extract the ID from the URL if it's a single landing page request
+      const matches = url.match(/\/api\/landing-pages\/([^/?]+)/);
+      const id = matches ? matches[1] : null;
+      
+      // Handle based on HTTP method
+      switch (method) {
+        case 'GET':
+          // If an ID is provided, return a single landing page
+          if (id) {
+            const landingPage = mockDataService.getById('landingPages', id) || mockLandingPages.find(p => p._id === id);
+            
+            if (!landingPage) {
+              return Promise.resolve({
+                status: 404,
+                data: { message: 'Landing page not found (mock)' }
+              });
+            }
+            
+            return Promise.resolve({ data: landingPage });
+          }
+          
+          // Otherwise, return all landing pages
+          try {
+            // Get all landing pages from the mock data service
+            const allPages = mockDataService.getAll('landingPages') || mockLandingPages;
+            
+            // Sort the landing pages based on the provided parameters
+            const sortedPages = [...allPages].sort((a, b) => {
+              // Handle missing properties gracefully
+              const aValue = a[sortBy] !== undefined ? a[sortBy] : '';
+              const bValue = b[sortBy] !== undefined ? b[sortBy] : '';
+              
+              if (sortOrder === 'asc') {
+                return aValue > bValue ? 1 : -1;
+              } else {
+                return aValue < bValue ? 1 : -1;
+              }
+            });
+            
+            return Promise.resolve({
+              data: {
+                landingPages: sortedPages,
+                pagination: {
+                  total: sortedPages.length,
+                  page: 1,
+                  limit: sortedPages.length,
+                  pages: 1
+                }
+              }
+            });
+          } catch (error) {
+            console.error('Error handling landing pages:', error);
+            // Fallback to returning the raw mock data
+            return Promise.resolve({
+              data: {
+                landingPages: mockLandingPages,
+                pagination: {
+                  total: mockLandingPages.length,
+                  page: 1,
+                  limit: mockLandingPages.length,
+                  pages: 1
+                }
+              }
+            });
+          }
+          
+        case 'POST':
+          // Create a new landing page
+          try {
+            const newLandingPage = mockDataService.create('landingPages', data);
+            return Promise.resolve({ data: newLandingPage });
+          } catch (error) {
+            console.error('Error creating landing page:', error);
+            // Create a new landing page with a random ID
+            const newLandingPage = {
+              ...data,
+              _id: Math.random().toString(36).substring(2, 9),
+              createdAt: new Date().toISOString(),
+              updatedAt: new Date().toISOString()
+            };
+            return Promise.resolve({ data: newLandingPage });
+          }
+          
+        default:
+          return Promise.resolve({
+            status: 405,
+            data: { message: 'Method not allowed (mock)' }
+          });
+      }
+    } catch (error) {
+      console.error('Error in landing pages handler:', error);
+      return Promise.resolve({
+        status: 500,
+        data: { message: 'Error in mock landing pages handler', error: error.message }
+      });
+    }
+  },
+  
+  /**
+   * Handle courses requests
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock courses data
+   */
+  handleCoursesRequest(method, url, config, data) {
+    try {
+      // Handle pending review courses endpoint
+      if (method === 'GET' && url === '/api/courses/pending-review') {
+        console.log('Mock API: Returning pending review courses');
+        // Filter courses that are pending review
+        const pendingCourses = mockCourses.filter(course => course.status === 'pending_review' || course.status === 'review');
+        
+        return Promise.resolve({
+          data: pendingCourses
+        });
+      }
+      
+      // Extract the ID from the URL if it's a single course request
+      const matches = url.match(/\/api\/courses\/([^/?]+)/);
+      const id = matches ? matches[1] : null;
+      
+      // Handle based on HTTP method
+      switch (method) {
+        case 'GET':
+          // If an ID is provided, return a single course
+          if (id) {
+            const course = mockDataService.getById('courses', id) || mockCourses.find(c => c._id === id);
+            
+            if (!course) {
+              return Promise.reject({
+                response: {
+                  status: 404,
+                  data: { message: 'Course not found (mock)' }
+                }
+              });
+            }
+            
+            return Promise.resolve({ data: course });
+          }
+          
+          // Otherwise, return all courses
+          return Promise.resolve({
+            data: { 
+              courses: mockCourses,
+              pagination: {
+                total: mockCourses.length,
+                page: 1,
+                limit: mockCourses.length,
+                pages: 1
+              }
+            }
+          });
+          
+        default:
+          return Promise.resolve({
+            status: 405,
+            data: { message: 'Method not allowed for courses (mock)' }
+          });
+      }
+    } catch (error) {
+      console.error('Error in courses handler:', error);
+      return Promise.reject({
+        response: {
+          status: 500,
+          data: { message: 'Error in mock courses handler', error: error.message }
+        }
+      });
+    }
+  },
+  
+  /**
+   * Handle funnels requests
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock funnels data
+   */
+  handleFunnelsRequest(method, url, config, data) {
+    // Basic implementation for funnels requests
+    return Promise.resolve({
+      data: { 
+        funnels: mockFunnels,
+        pagination: {
+          total: mockFunnels.length,
+          page: 1,
+          limit: mockFunnels.length,
+          pages: 1
+        }
+      }
+    });
+  },
+  
+  /**
+   * Handle analytics requests
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock analytics data
+   */
+  handleAnalyticsRequest(method, url, config, data) {
+    if (method === 'GET') {
+      if (url === '/api/analytics/dashboard') {
+        return Promise.resolve({ data: mockDataService.getAll('analytics').dashboard });
+      }
+    }
+    
+    return Promise.resolve({ data: { message: 'Mock analytics data' } });
+  },
+  
+  /**
+   * Handle admin requests
+   * @param {string} method - The HTTP method
+   * @param {string} url - The request URL
+   * @param {Object} config - The request configuration
+   * @param {Object} data - The request data
+   * @returns {Promise} - A promise that resolves with mock admin data
+   */
+  handleAdminRequest(method, url, config, data) {
+    // Handle invitations endpoints
+    if (url.includes('/api/admin/invitations')) {
+      // Get all invitations
+      if (method === 'GET' && url === '/api/admin/invitations') {
+        console.log('Mock API: Returning invitations data');
+        return Promise.resolve({ data: mockDataService.getAll('invitations') });
+      }
+      
+      // Get invitation by ID
+      if (method === 'GET' && url.match(/\/api\/admin\/invitations\/[\w\d]+$/)) {
+        const id = url.split('/').pop();
+        const invitation = mockDataService.getById('invitations', id);
+        
+        if (invitation) {
+          return Promise.resolve({ data: invitation });
+        } else {
+          return Promise.reject({
+            response: {
+              status: 404,
+              data: { message: 'Invitation not found' }
+            }
+          });
+        }
+      }
+      
+      // Create new invitation
+      if (method === 'POST' && url === '/api/admin/invitations') {
+        const newInvitation = {
+          ...data,
+          _id: `inv${Math.floor(Math.random() * 1000)}`,
+          status: 'pending',
+          token: Math.random().toString(36).substring(2, 15),
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30 days from now
+        };
+        
+        const invitation = mockDataService.create('invitations', newInvitation);
+        return Promise.resolve({ 
+          data: { 
+            message: 'Invitation created successfully', 
+            invitation 
+          } 
+        });
+      }
+      
+      // Resend invitation
+      if (method === 'POST' && url.match(/\/api\/admin\/invitations\/[\w\d]+\/resend$/)) {
+        const id = url.split('/')[4]; // Extract ID from URL
+        const invitation = mockDataService.getById('invitations', id);
+        
+        if (invitation) {
+          const updatedInvitation = mockDataService.update('invitations', id, {
+            status: 'pending',
+            updatedAt: new Date().toISOString(),
+            expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString() // 30 days from now
+          });
+          
+          return Promise.resolve({ 
+            data: { 
+              message: 'Invitation resent successfully', 
+              invitation: updatedInvitation 
+            } 
+          });
+        } else {
+          return Promise.reject({
+            response: {
+              status: 404,
+              data: { message: 'Invitation not found' }
+            }
+          });
+        }
+      }
+      
+      // Delete invitation
+      if (method === 'DELETE' && url.match(/\/api\/admin\/invitations\/[\w\d]+$/)) {
+        const id = url.split('/').pop();
+        const success = mockDataService.delete('invitations', id);
+        
+        if (success) {
+          return Promise.resolve({ 
+            data: { message: 'Invitation deleted successfully' } 
+          });
+        } else {
+          return Promise.reject({
+            response: {
+              status: 404,
+              data: { message: 'Invitation not found' }
+            }
+          });
+        }
+      }
+    }
+    
+    // Handle roles endpoints
+    if (url.includes('/api/admin/roles')) {
+      // Get all roles
+      if (method === 'GET' && url === '/api/admin/roles') {
+        console.log('Mock API: Returning roles data');
+        return Promise.resolve({ data: mockDataService.getAll('roles') });
+      }
+      
+      // Get role by ID
+      if (method === 'GET' && url.match(/\/api\/admin\/roles\/[\w\d]+$/)) {
+        const id = url.split('/').pop();
+        const role = mockDataService.getById('roles', id);
+        
+        if (role) {
+          return Promise.resolve({ data: role });
+        } else {
+          return Promise.reject({
+            response: {
+              status: 404,
+              data: { message: 'Role not found' }
+            }
+          });
+        }
+      }
+    }
+    
+    // Generic admin response for unhandled endpoints
+    return Promise.resolve({ 
+      data: { 
+        message: 'Mock admin data response',
+        endpoint: url,
+        method: method
+      } 
+    });
+  }
+};
+
+export default MockApiService;

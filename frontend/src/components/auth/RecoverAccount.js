@@ -1,9 +1,14 @@
 import React, {useState, useCallback} from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AuthFooter from './AuthFooter';
 import './RecoverAccount.css';
+ 
+
 
 const RecoverAccount = () => {
+  const { t } = useTranslation('auth');
   const [activeMethod, setActiveMethod] = useState('email');
   const [step, setStep] = useState(1);
   const [loading, setLoading] = useState(false);
@@ -15,9 +20,9 @@ const RecoverAccount = () => {
   const [recoveryEmail, setRecoveryEmail] = useState('');
   const [answers, setAnswers] = useState(['', '', '']);
   const [questions, setQuestions] = useState([
-    'Question 1 will appear here',
-    'Question 2 will appear here',
-    'Question 3 will appear here'
+    t('question1Placeholder'),
+    t('question2Placeholder'),
+    t('question3Placeholder')
   ]);
   
   const handleMethodChange = (method) => {
@@ -31,7 +36,7 @@ const RecoverAccount = () => {
     e.preventDefault();
     
     if (!email) {
-      return setError('Please enter your email address');
+      return setError(t('pleaseEnterEmail'));
     }
     
     setStep(2);
@@ -41,7 +46,7 @@ const RecoverAccount = () => {
     e.preventDefault();
     
     if (!email || !recoveryEmail) {
-      return setError('Please enter both email addresses');
+      return setError(t('enterBothEmails'));
     }
     
     try {
@@ -53,10 +58,10 @@ const RecoverAccount = () => {
         recoveryEmail 
       });
       
-      setSuccess('If the information provided is correct, you will receive password reset instructions via email.');
+      setSuccess(t('recoveryEmailSent'));
       setStep(3);
     } catch (err) {
-      setError(err.response?.data?.message || 'Account recovery failed');
+      setError(err.response?.data?.message || t('accountRecoveryFailed'));
     } finally {
       setLoading(false);
     }
@@ -66,7 +71,7 @@ const RecoverAccount = () => {
     e.preventDefault();
     
     if (!email || answers.some(a => !a)) {
-      return setError('Please answer all security questions');
+      return setError(t('answerAllQuestions'));
     }
     
     try {
@@ -78,10 +83,10 @@ const RecoverAccount = () => {
         answers 
       });
       
-      setSuccess('If the answers are correct, you will receive password reset instructions via email.');
+      setSuccess(t('securityAnswersSubmitted'));
       setStep(3);
     } catch (err) {
-      setError(err.response?.data?.message || 'Account recovery failed');
+      setError(err.response?.data?.message || t('accountRecoveryFailed'));
     } finally {
       setLoading(false);
     }
@@ -96,15 +101,15 @@ const RecoverAccount = () => {
       // For this demo, we'll simulate it with a timeout
       setTimeout(() => {
         setQuestions([
-          'What was the name of your first pet?',
-          'In what city were you born?',
-          'What was your childhood nickname?'
+          t('securityQuestion1'),
+          t('securityQuestion2'),
+          t('securityQuestion3')
         ]);
         setLoading(false);
         setStep(2);
       }, 1000);
     } catch (err) {
-      setError('Failed to retrieve security questions');
+      setError(t('failedToRetrieveQuestions'));
       setLoading(false);
     }
   };
@@ -117,9 +122,9 @@ const RecoverAccount = () => {
   
   return (
     <div className="recover-account-container">
-      <h2>Account Recovery</h2>
+      <h2>{t('accountRecovery')}</h2>
       <p className="recover-intro">
-        Recover access to your account using one of the methods below.
+        {t('recoverAccountIntro')}
       </p>
       
       {error && <div className="alert alert-danger">{error}</div>}
@@ -130,37 +135,37 @@ const RecoverAccount = () => {
           className={`method-btn ${activeMethod === 'email' ? 'active' : ''}`}
           onClick={() => handleMethodChange('email')}
         >
-          Recovery Email
+          {t('recoveryEmail')}
         </button>
         <button 
           className={`method-btn ${activeMethod === 'questions' ? 'active' : ''}`}
           onClick={() => handleMethodChange('questions')}
         >
-          Security Questions
+          {t('securityQuestions')}
         </button>
       </div>
       
       <div className="recovery-content">
         {activeMethod === 'email' && (
           <div className="recovery-method-content">
-            <h3>Recover with Backup Email</h3>
+            <h3>{t('recoverWithBackupEmail')}</h3>
             
             {step === 1 && (
               <form onSubmit={handleEmailSubmit}>
                 <div className="form-group">
-                  <label htmlFor="email">Your Account Email</label>
+                  <label htmlFor="email">{t('yourAccountEmail')}</label>
                   <input
                     type="email"
                     id="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your account email"
+                    placeholder={t('enterAccountEmail')}
                     required
                   />
                 </div>
                 
                 <button type="submit" className="btn btn-primary" disabled={loading}>
-                  {loading ? 'Processing...' : 'Continue'}
+                  {loading ? t('processing') : t('continue')}
                 </button>
               </form>
             )}
@@ -168,22 +173,22 @@ const RecoverAccount = () => {
             {step === 2 && (
               <form onSubmit={handleRecoveryEmailSubmit}>
                 <div className="form-group">
-                  <label htmlFor="recoveryEmail">Your Recovery Email</label>
+                  <label htmlFor="recoveryEmail">{t('yourRecoveryEmail')}</label>
                   <input
                     type="email"
                     id="recoveryEmail"
                     value={recoveryEmail}
                     onChange={(e) => setRecoveryEmail(e.target.value)}
-                    placeholder="Enter your recovery email"
+                    placeholder={t('enterRecoveryEmail')}
                     required
                   />
                   <small className="form-text text-muted">
-                    Enter the recovery email you previously set up for this account.
+                    {t('recoveryEmailHelp')}
                   </small>
                 </div>
                 
                 <button type="submit" className="btn btn-primary" disabled={loading}>
-                  {loading ? 'Recovering...' : 'Recover Account'}
+                  {loading ? t('recovering') : t('recoverAccount')}
                 </button>
                 
                 <button 
@@ -192,7 +197,7 @@ const RecoverAccount = () => {
                   onClick={() => setStep(1)}
                   disabled={loading}
                 >
-                  Back
+                  {t('common.back')}
                 </button>
               </form>
             )}
@@ -200,16 +205,15 @@ const RecoverAccount = () => {
             {step === 3 && (
               <div className="recovery-success">
                 <div className="success-icon">✅</div>
-                <h4>Recovery Email Sent</h4>
+                <h4>{t('recoveryEmailSentTitle')}</h4>
                 <p>
-                  If the information you provided is correct, we've sent instructions 
-                  to both your primary and recovery email addresses.
+                  {t('recoveryEmailSentMessage')}
                 </p>
                 <p>
-                  Please check your inbox and follow the instructions to reset your password.
+                  {t('checkInboxForInstructions')}
                 </p>
                 <Link to="/login" className="btn btn-primary">
-                  Back to Login
+                  {t('backToLogin')}
                 </Link>
               </div>
             )}
@@ -218,7 +222,7 @@ const RecoverAccount = () => {
         
         {activeMethod === 'questions' && (
           <div className="recovery-method-content">
-            <h3>Recover with Security Questions</h3>
+            <h3>{t('recoverWithSecurityQuestions')}</h3>
             
             {step === 1 && (
               <form onSubmit={(e) => {
@@ -226,19 +230,19 @@ const RecoverAccount = () => {
                 fetchSecurityQuestions();
               }}>
                 <div className="form-group">
-                  <label htmlFor="securityEmail">Your Account Email</label>
+                  <label htmlFor="securityEmail">{t('yourAccountEmail')}</label>
                   <input
                     type="email"
                     id="securityEmail"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your account email"
+                    placeholder={t('enterAccountEmail')}
                     required
                   />
                 </div>
                 
                 <button type="submit" className="btn btn-primary" disabled={loading}>
-                  {loading ? 'Processing...' : 'Continue'}
+                  {loading ? t('processing') : t('continue')}
                 </button>
               </form>
             )}
@@ -246,7 +250,7 @@ const RecoverAccount = () => {
             {step === 2 && (
               <form onSubmit={handleQuestionsSubmit}>
                 <p className="questions-intro">
-                  Please answer your security questions below:
+                  {t('answerSecurityQuestions')}
                 </p>
                 
                 {questions.map((question, index) => (
@@ -257,14 +261,14 @@ const RecoverAccount = () => {
                       id={`answer-${index}`}
                       value={answers[index]}
                       onChange={(e) => handleAnswerChange(index, e.target.value)}
-                      placeholder="Your answer"
+                      placeholder={t('yourAnswer')}
                       required
                     />
                   </div>
                 ))}
                 
                 <button type="submit" className="btn btn-primary" disabled={loading}>
-                  {loading ? 'Verifying...' : 'Verify Answers'}
+                  {loading ? t('verifying') : t('verifyAnswers')}
                 </button>
                 
                 <button 
@@ -273,7 +277,7 @@ const RecoverAccount = () => {
                   onClick={() => setStep(1)}
                   disabled={loading}
                 >
-                  Back
+                  {t('common.back')}
                 </button>
               </form>
             )}
@@ -281,16 +285,15 @@ const RecoverAccount = () => {
             {step === 3 && (
               <div className="recovery-success">
                 <div className="success-icon">✅</div>
-                <h4>Recovery Email Sent</h4>
+                <h4>{t('recoveryEmailSentTitle')}</h4>
                 <p>
-                  If your answers were correct, we've sent instructions 
-                  to your email address to reset your password.
+                  {t('securityAnswersSuccessMessage')}
                 </p>
                 <p>
-                  Please check your inbox and follow the instructions.
+                  {t('checkInboxForInstructions')}
                 </p>
                 <Link to="/login" className="btn btn-primary">
-                  Back to Login
+                  {t('backToLogin')}
                 </Link>
               </div>
             )}
@@ -298,14 +301,10 @@ const RecoverAccount = () => {
         )}
       </div>
       
-      <div className="recovery-footer">
-        <p>Remember your password? <Link to="/login">Back to Login</Link></p>
-        <p>
-          <Link to="/forgot-password">Try another recovery method</Link>
-        </p>
-      </div>
+      <AuthFooter />
     </div>
   );
 };
 
 export default RecoverAccount;
+

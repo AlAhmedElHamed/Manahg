@@ -1,4 +1,5 @@
 import React, {useState, useCallback} from 'react';
+import React, { useState } from 'react';
 import { Navbar, Nav, Container, NavDropdown, Button, Image } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -12,7 +13,8 @@ import {
   faTachometerAlt, 
   faChartLine,
   faUsers,
-  faCreditCard
+  faCreditCard,
+  faStore
 } from '@fortawesome/free-solid-svg-icons';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -55,6 +57,10 @@ const MainNavigation = () => {
             
             <Nav.Link as={Link} to="/courses" onClick={closeNavbar}>
               <FontAwesomeIcon icon={faBookOpen} className="me-1" /> Courses
+            </Nav.Link>
+            
+            <Nav.Link as={Link} to="/marketplace" onClick={closeNavbar}>
+              <FontAwesomeIcon icon={faStore} className="me-1" /> Marketplace
             </Nav.Link>
             
             {currentUser && (

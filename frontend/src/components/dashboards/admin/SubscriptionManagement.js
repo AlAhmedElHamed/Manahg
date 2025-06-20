@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import './SubscriptionManagement.css';
+ 
+
 
 const SubscriptionManagement = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [loading, setLoading] = useState(true);
   const [plans, setPlans] = useState([]);
   const [selectedPlan, setSelectedPlan] = useState(null);
@@ -29,207 +31,7 @@ const SubscriptionManagement = () => {
   
 
 const fetchSubscriptionStats = useCallback(async () => { {
-    try {
-      // Mock subscription statistics
-      const mockStats = {
-        totalSubscriptions: 5842,
-        activeSubscriptions: 3450,
-        trialUsers: 235,
-        revenue: 258750,
-        planDistribution: [
-          { plan: 'Free', count: 2392, percentage: 41 },
-          { plan: 'Basic', count: 1845, percentage: 32 },
-          { plan: 'Professional', count: 1258, percentage: 21 },
-          { plan: 'Enterprise', count: 347, percentage: 6 }
-        ]
-      }, []);\n\nconst fetchPlans = useCallback(async () => { {
-    try {
-      setLoading(true);
-      
-      // Mock data for subscription plans
-      const mockPlans = [
-        {
-          id: 1,
-          name: 'Free',
-          price: 0,
-          billingCycle: 'monthly',
-          features: [
-            'Access to basic courses',
-            'Limited storage (500MB)',
-            'Community forum access',
-            'Email support'
-          ],
-          trialDays: 0,
-          active: true,
-          subscriberCount: 2392,
-          revenue: 0
-        },
-        {
-          id: 2,
-          name: 'Basic',
-          price: 39.99,
-          billingCycle: 'monthly',
-          features: [
-            'Access to all courses',
-            'Increased storage (5GB)',
-            'Priority email support',
-            'Course completion certificates',
-            'Download course materials'
-          ],
-          trialDays: 14,
-          active: true,
-          subscriberCount: 1845,
-          revenue: 73800
-        },
-        {
-          id: 3,
-          name: 'Professional',
-          price: 99.99,
-          billingCycle: 'monthly',
-          features: [
-            'Everything in Basic',
-            'Unlimited storage',
-            'Phone support',
-            'Advanced analytics',
-            'White-label options',
-            'API access',
-            'Custom domain'
-          ],
-          trialDays: 14,
-          active: true,
-          subscriberCount: 1258,
-          revenue: 125800
-        },
-        {
-          id: 4,
-          name: 'Enterprise',
-          price: 299.99,
-          billingCycle: 'monthly',
-          features: [
-            'Everything in Professional',
-            'Dedicated account manager',
-            'Custom integrations',
-            'SLA guarantees',
-            'Bulk user management',
-            'Advanced security features',
-            'Custom reporting',
-            'Onboarding training'
-          ],
-          trialDays: 30,
-          active: true,
-          subscriberCount: 347,
-          revenue: 59150
-        }
-      ];
-      
-      setPlans(mockPlans);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching subscription plans:', error);
-      setLoading(false);
-    }
-  }, []);// Fetch subscription plans
-  useEffect(() => {
-    fetchPlans();
-    fetchSubscriptionStats();
-  }, []);
-
-  
-
-  
-      
-      setSubscriptionStats(mockStats);
-    } catch (error) {
-      console.error('Error fetching subscription statistics:', error);
-    }
-  };
-
-  // Handle plan selection
-  const handleSelectPlan = (plan) => {
-    setSelectedPlan(plan);
-    setIsEditing(false);
-  };
-
-  // Handle create new plan
-  const handleCreatePlan = () => {
-    setSelectedPlan(null);
-    setIsEditing(true);
-    setPlanForm({
-      name: '',
-      price: '',
-      billingCycle: 'monthly',
-      features: [],
-      trialDays: 14,
-      active: true
-    });
-  };
-
-  // Handle edit plan
-  const handleEditPlan = () => {
-    if (!selectedPlan) return;
-    
-    setPlanForm({
-      name: selectedPlan.name,
-      price: selectedPlan.price,
-      billingCycle: selectedPlan.billingCycle,
-      features: [...selectedPlan.features],
-      trialDays: selectedPlan.trialDays,
-      active: selectedPlan.active
-    });
-    
-    setIsEditing(true);
-  };
-
-  // Handle form change
-  const handleFormChange = (e) => {
-    const { name, value, type, checked } = e.target;
-    setPlanForm({
-      ...planForm,
-      [name]: type === 'checkbox' ? checked : value
-    });
-  };
-
-  // Handle add feature
-  const handleAddFeature = () => {
-    if (newFeature.trim() === '') return;
-    
-    setPlanForm({
-      ...planForm,
-      features: [...planForm.features, newFeature.trim()]
-    });
-    
-    setNewFeature('');
-  };
-
-  // Handle remove feature
-  const handleRemoveFeature = (index) => {
-    const updatedFeatures = [...planForm.features];
-    updatedFeatures.splice(index, 1);
-    
-    setPlanForm({
-      ...planForm,
-      features: updatedFeatures
-    });
-  };
-
-  // Handle save plan
-  const handleSavePlan = () => {
-    if (planForm.name.trim() === '' || planForm.price === '') {
-      alert(t('admin.subscriptions.formError'));
-      return;
-    }
-    
-    const updatedPlan = {
-      id: selectedPlan ? selectedPlan.id : Date.now(),
-      ...planForm,
-      price: parseFloat(planForm.price),
-      trialDays: parseInt(planForm.trialDays, 10),
-      subscriberCount: selectedPlan ? selectedPlan.subscriberCount : 0,
-      revenue: selectedPlan ? selectedPlan.revenue : 0
-    };
-    
-    if (selectedPlan) {
-      // Update existing plan
+    try {const mockStats = mockData.SubscriptionManagement_mockStats;an
       const updatedPlans = plans.map(plan => 
         plan.id === selectedPlan.id ? updatedPlan : plan
       );
@@ -707,3 +509,4 @@ const fetchSubscriptionStats = useCallback(async () => { {
 };
 
 export default SubscriptionManagement;
+

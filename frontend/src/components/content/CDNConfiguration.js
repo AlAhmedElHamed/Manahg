@@ -12,6 +12,8 @@ import {
   FaExclamationTriangle 
 } from 'react-icons/fa';
 import './CDNConfiguration.css';
+ 
+
 
 const CDNConfiguration = ({ organizationId }) => {
   const [cdnSettings, setCdnSettings] = useState(null);
@@ -25,56 +27,7 @@ const CDNConfiguration = ({ organizationId }) => {
 const fetchCdnSettings = useCallback(async () => { {
       try {
         // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 500));
-        
-        // Mock data
-        const mockSettings = {
-          provider: 'CloudFront',
-          enabled: true,
-          defaultTTL: 86400,
-          maxTTL: 31536000,
-          minTTL: 0,
-          compressionEnabled: true,
-          httpVersion: 'http2',
-          securityHeaders: {
-            contentSecurityPolicy: true,
-            strictTransportSecurity: true,
-            xContentTypeOptions: true,
-            xFrameOptions: true,
-            xXssProtection: true
-          },
-          cacheInvalidationEnabled: true,
-          customDomain: 'cdn.coursefunnels.com',
-          corsSettings: {
-            allowedOrigins: ['https://coursefunnels.com', 'https://*.coursefunnels.com'],
-            allowedMethods: ['GET', 'HEAD'],
-            allowedHeaders: ['*'],
-            maxAgeSeconds: 3600
-          },
-          georestrictions: {
-            enabled: false,
-            restrictionType: 'blacklist',
-            countries: []
-          },
-          httpsRedirect: true,
-          performanceMetrics: {
-            enabled: true,
-            sampleRate: 10
-          }
-        }, []);// Fetch CDN settings
-  useEffect(() => {
-    let isMounted = true;
-    
-    
-        
-        if (isMounted) {
-          setCdnSettings(mockSettings);
-          setLoading(false);
-        }
-      } catch (error) {
-        console.error('Error fetching CDN settings:', error);
-        if (isMounted) {
-          setLoading(false);
+        await new Promise(resolve => setTimeout(resolve, 5const mockSettings = mockData.CDNConfiguration_mockSettings; setLoading(false);
         }
       }
     };
@@ -111,22 +64,7 @@ const fetchCdnSettings = useCallback(async () => { {
     
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
-      // Mock test results
-      const mockResults = {
-        success: true,
-        latency: {
-          us: '45ms',
-          europe: '120ms',
-          asia: '180ms',
-          australia: '210ms'
-        },
-        throughput: '120MB/s',
-        cacheHitRatio: '94.5%',
-        sslValid: true,
-        headerValidation: true,
-        corsValidation: true,
+      await new Promise(resolve => setTimeout(resolve, 2000const mockResults = mockData.CDNConfiguration_mockResults;ue,
         compressionWorking: true
       };
       

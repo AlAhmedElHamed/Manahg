@@ -13,7 +13,7 @@ import './QuizAttemptAIGrading.css';
  * Shows different views for students and instructors
  */
 const QuizAttemptAIGrading = ({ quizAttempt, quiz, isInstructor, onUpdate }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   
@@ -109,3 +109,4 @@ const QuizAttemptAIGrading = ({ quizAttempt, quiz, isInstructor, onUpdate }) => 
 };
 
 export default QuizAttemptAIGrading;
+

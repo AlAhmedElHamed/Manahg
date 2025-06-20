@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaEdit, FaSave, FaUndo, FaPlus, FaTrash, FaCheck, FaTimes, FaChartLine, FaUsers, FaMoneyBillWave, FaExchangeAlt } from 'react-icons/fa';
 import './SubscriptionManagement.css';
+ 
+
 
 const SubscriptionManagement = () => {
   const [subscriptionPlans, setSubscriptionPlans] = useState([]);
@@ -30,148 +32,8 @@ const handleSavePlan = useCallback((planId) => { {
     setIsEditing(true);
   }, []);// Fetch subscription plans and metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockSubscriptionPlans = [
-      {
-        id: 1,
-        name: 'Basic',
-        description: 'Essential features for beginners',
-        price: {
-          monthly: 29.99,
-          annual: 299.99
-        },
-        features: [
-          { id: 1, name: 'Up to 3 courses', included: true },
-          { id: 2, name: 'Basic analytics', included: true },
-          { id: 3, name: 'Email support', included: true },
-          { id: 4, name: 'Custom domain', included: false },
-          { id: 5, name: 'Advanced marketing tools', included: false },
-          { id: 6, name: 'API access', included: false },
-          { id: 7, name: 'White labeling', included: false }
-        ],
-        active: true,
-        subscribers: 1245,
-        mrr: 37349.55,
-        churnRate: 3.2
-      },
-      {
-        id: 2,
-        name: 'Professional',
-        description: 'Advanced features for growing businesses',
-        price: {
-          monthly: 79.99,
-          annual: 799.99
-        },
-        features: [
-          { id: 1, name: 'Unlimited courses', included: true },
-          { id: 2, name: 'Advanced analytics', included: true },
-          { id: 3, name: 'Priority support', included: true },
-          { id: 4, name: 'Custom domain', included: true },
-          { id: 5, name: 'Advanced marketing tools', included: true },
-          { id: 6, name: 'API access', included: false },
-          { id: 7, name: 'White labeling', included: false }
-        ],
-        active: true,
-        subscribers: 842,
-        mrr: 67357.58,
-        churnRate: 2.1
-      },
-      {
-        id: 3,
-        name: 'Enterprise',
-        description: 'Complete solution for large organizations',
-        price: {
-          monthly: 199.99,
-          annual: 1999.99
-        },
-        features: [
-          { id: 1, name: 'Unlimited courses', included: true },
-          { id: 2, name: 'Advanced analytics', included: true },
-          { id: 3, name: 'Dedicated support', included: true },
-          { id: 4, name: 'Custom domain', included: true },
-          { id: 5, name: 'Advanced marketing tools', included: true },
-          { id: 6, name: 'API access', included: true },
-          { id: 7, name: 'White labeling', included: true }
-        ],
-        active: true,
-        subscribers: 328,
-        mrr: 65596.72,
-        churnRate: 0.8
-      },
-      {
-        id: 4,
-        name: 'Starter',
-        description: 'Free tier with limited features',
-        price: {
-          monthly: 0,
-          annual: 0
-        },
-        features: [
-          { id: 1, name: '1 course only', included: true },
-          { id: 2, name: 'Basic analytics', included: true },
-          { id: 3, name: 'Community support', included: true },
-          { id: 4, name: 'Custom domain', included: false },
-          { id: 5, name: 'Advanced marketing tools', included: false },
-          { id: 6, name: 'API access', included: false },
-          { id: 7, name: 'White labeling', included: false }
-        ],
-        active: true,
-        subscribers: 5842,
-        mrr: 0,
-        churnRate: 8.5
-      },
-      {
-        id: 5,
-        name: 'Legacy Pro',
-        description: 'Previous professional tier (deprecated)',
-        price: {
-          monthly: 59.99,
-          annual: 599.99
-        },
-        features: [
-          { id: 1, name: 'Up to 10 courses', included: true },
-          { id: 2, name: 'Advanced analytics', included: true },
-          { id: 3, name: 'Priority support', included: true },
-          { id: 4, name: 'Custom domain', included: true },
-          { id: 5, name: 'Basic marketing tools', included: true },
-          { id: 6, name: 'API access', included: false },
-          { id: 7, name: 'White labeling', included: false }
-        ],
-        active: false,
-        subscribers: 124,
-        mrr: 7438.76,
-        churnRate: 5.7
-      }
-    ];
-    
-    const mockSubscriptionMetrics = {
-      totalSubscribers: 8381,
-      totalMRR: 177742.61,
-      averageChurnRate: 2.8,
-      conversionRate: 4.2,
-      averageLTV: 1245.87,
-      revenueByPlan: [
-        { name: 'Basic', revenue: 37349.55, percentage: 21 },
-        { name: 'Professional', revenue: 67357.58, percentage: 38 },
-        { name: 'Enterprise', revenue: 65596.72, percentage: 37 },
-        { name: 'Legacy Pro', revenue: 7438.76, percentage: 4 }
-      ],
-      subscribersByPlan: [
-        { name: 'Starter', subscribers: 5842, percentage: 69.7 },
-        { name: 'Basic', subscribers: 1245, percentage: 14.9 },
-        { name: 'Professional', subscribers: 842, percentage: 10.0 },
-        { name: 'Enterprise', subscribers: 328, percentage: 3.9 },
-        { name: 'Legacy Pro', subscribers: 124, percentage: 1.5 }
-      ],
-      monthlyGrowth: [
-        { month: 'Jan', subscribers: 7245 },
-        { month: 'Feb', subscribers: 7512 },
-        { month: 'Mar', subscribers: 7684 },
-        { month: 'Apr', subscribers: 7925 },
-        { month: 'May', subscribers: 8381 }
-      ],
-      upgrades: 342,
-      downgrades: 87,
+    // Mocconst mockSubscriptionPlans = mockData.SubscriptionManagement_mockSubscriptionPlans;38.76,
+    const mockSubscriptionMetrics = mockData.SubscriptionManagement_mockSubscriptionMetrics;wngrades: 87,
       cancellations: 156
     };
     
@@ -273,12 +135,7 @@ const handleSavePlan = useCallback((planId) => { {
     }));
   };
   
-  // Add new plan
-  const handleAddPlan = () => {
-    const newPlanWithId = {
-      ...newPlan,
-      id: Date.now(), // In a real app, this would be assigned by the server
-      subscribers: 0,
+  // Add const newPlanWithId = mockData.SubscriptionManagement_newPlanWithId;: 0,
       mrr: 0,
       churnRate: 0
     };

@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaCopy, FaCheck, FaTimes, FaShieldAlt, FaUserShield, FaUserCog, FaSearch, FaFilter } from 'react-icons/fa';
 import './RoleBasedPermissions.css';
+ 
+
 
 const RoleBasedPermissions = () => {
   const [roles, setRoles] = useState([]);
@@ -14,257 +16,7 @@ const RoleBasedPermissions = () => {
   
   // Fetch roles and permissions
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockRoles = [
-      {
-        id: 'super_admin',
-        name: 'Super Administrator',
-        description: 'Complete system access with all permissions',
-        userCount: 2,
-        isSystem: true,
-        permissions: ['all'],
-        createdAt: '2024-10-01T09:00:00'
-      },
-      {
-        id: 'admin',
-        name: 'Administrator',
-        description: 'System administration with limited super admin functions',
-        userCount: 3,
-        isSystem: true,
-        permissions: ['manage_users', 'manage_content', 'manage_settings', 'view_reports', 'manage_billing'],
-        createdAt: '2024-10-01T09:00:00'
-      },
-      {
-        id: 'instructor',
-        name: 'Instructor',
-        description: 'Create and manage courses and content',
-        userCount: 12,
-        isSystem: true,
-        permissions: ['create_courses', 'edit_own_courses', 'view_own_students', 'view_own_reports'],
-        createdAt: '2024-10-01T09:00:00'
-      },
-      {
-        id: 'content_manager',
-        name: 'Content Manager',
-        description: 'Manage all course content across the platform',
-        userCount: 5,
-        isSystem: false,
-        permissions: ['view_all_courses', 'edit_all_courses', 'approve_content', 'manage_categories'],
-        createdAt: '2025-01-15T11:30:00'
-      },
-      {
-        id: 'marketing',
-        name: 'Marketing Specialist',
-        description: 'Manage marketing campaigns and materials',
-        userCount: 4,
-        isSystem: true,
-        permissions: ['view_marketing', 'edit_marketing', 'view_reports'],
-        createdAt: '2024-10-01T09:00:00'
-      },
-      {
-        id: 'support',
-        name: 'Support Agent',
-        description: 'Handle customer support requests',
-        userCount: 8,
-        isSystem: true,
-        permissions: ['view_support', 'respond_tickets', 'view_customers'],
-        createdAt: '2024-10-01T09:00:00'
-      },
-      {
-        id: 'finance',
-        name: 'Finance Manager',
-        description: 'Manage financial aspects and reporting',
-        userCount: 3,
-        isSystem: false,
-        permissions: ['view_finances', 'manage_billing', 'view_reports'],
-        createdAt: '2025-02-10T14:15:00'
-      },
-      {
-        id: 'student',
-        name: 'Student',
-        description: 'Access purchased courses and student features',
-        userCount: 2450,
-        isSystem: true,
-        permissions: ['view_own_courses', 'submit_assignments', 'participate_discussions'],
-        createdAt: '2024-10-01T09:00:00'
-      }
-    ];
-    
-    const mockPermissions = [
-      {
-        id: 'all',
-        name: 'All Permissions',
-        description: 'Grants all system permissions',
-        category: 'system',
-        dependencies: []
-      },
-      {
-        id: 'manage_users',
-        name: 'Manage Users',
-        description: 'Create, edit, and delete user accounts',
-        category: 'users',
-        dependencies: ['view_users']
-      },
-      {
-        id: 'view_users',
-        name: 'View Users',
-        description: 'View user accounts and profiles',
-        category: 'users',
-        dependencies: []
-      },
-      {
-        id: 'manage_content',
-        name: 'Manage Content',
-        description: 'Create, edit, and delete all content',
-        category: 'content',
-        dependencies: ['view_content']
-      },
-      {
-        id: 'view_content',
-        name: 'View Content',
-        description: 'View all content in the system',
-        category: 'content',
-        dependencies: []
-      },
-      {
-        id: 'manage_settings',
-        name: 'Manage Settings',
-        description: 'Configure system settings',
-        category: 'system',
-        dependencies: []
-      },
-      {
-        id: 'view_reports',
-        name: 'View Reports',
-        description: 'Access system reports and analytics',
-        category: 'analytics',
-        dependencies: []
-      },
-      {
-        id: 'manage_billing',
-        name: 'Manage Billing',
-        description: 'Configure billing settings and view transactions',
-        category: 'finance',
-        dependencies: ['view_finances']
-      },
-      {
-        id: 'view_finances',
-        name: 'View Finances',
-        description: 'View financial information and reports',
-        category: 'finance',
-        dependencies: []
-      },
-      {
-        id: 'create_courses',
-        name: 'Create Courses',
-        description: 'Create new courses',
-        category: 'content',
-        dependencies: []
-      },
-      {
-        id: 'edit_own_courses',
-        name: 'Edit Own Courses',
-        description: 'Edit courses created by the user',
-        category: 'content',
-        dependencies: []
-      },
-      {
-        id: 'view_own_students',
-        name: 'View Own Students',
-        description: 'View students enrolled in own courses',
-        category: 'users',
-        dependencies: []
-      },
-      {
-        id: 'view_own_reports',
-        name: 'View Own Reports',
-        description: 'View reports for own courses',
-        category: 'analytics',
-        dependencies: []
-      },
-      {
-        id: 'view_all_courses',
-        name: 'View All Courses',
-        description: 'View all courses in the system',
-        category: 'content',
-        dependencies: []
-      },
-      {
-        id: 'edit_all_courses',
-        name: 'Edit All Courses',
-        description: 'Edit any course in the system',
-        category: 'content',
-        dependencies: ['view_all_courses']
-      },
-      {
-        id: 'approve_content',
-        name: 'Approve Content',
-        description: 'Review and approve content submissions',
-        category: 'content',
-        dependencies: ['view_all_courses']
-      },
-      {
-        id: 'manage_categories',
-        name: 'Manage Categories',
-        description: 'Create and manage course categories',
-        category: 'content',
-        dependencies: []
-      },
-      {
-        id: 'view_marketing',
-        name: 'View Marketing',
-        description: 'View marketing campaigns and materials',
-        category: 'marketing',
-        dependencies: []
-      },
-      {
-        id: 'edit_marketing',
-        name: 'Edit Marketing',
-        description: 'Create and edit marketing campaigns',
-        category: 'marketing',
-        dependencies: ['view_marketing']
-      },
-      {
-        id: 'view_support',
-        name: 'View Support',
-        description: 'View support tickets and requests',
-        category: 'support',
-        dependencies: []
-      },
-      {
-        id: 'respond_tickets',
-        name: 'Respond to Tickets',
-        description: 'Respond to support tickets',
-        category: 'support',
-        dependencies: ['view_support']
-      },
-      {
-        id: 'view_customers',
-        name: 'View Customers',
-        description: 'View customer information',
-        category: 'users',
-        dependencies: []
-      },
-      {
-        id: 'view_own_courses',
-        name: 'View Own Courses',
-        description: 'View courses the user is enrolled in',
-        category: 'content',
-        dependencies: []
-      },
-      {
-        id: 'submit_assignments',
-        name: 'Submit Assignments',
-        description: 'Submit assignments for enrolled courses',
-        category: 'content',
-        dependencies: ['view_own_courses']
-      },
-      {
-        id: 'participate_discussions',
-        name: 'Participate in Discussions',
-        description: 'Participate in course discussions',
-        category: 'content',
-        dependencies: ['view_own_courses']
+    // Mocconst mockRoles = mockData.RoleBasedPermissions_mockRoles;eatedAt: '20const mockPermissions = mockData.RoleBasedPermissions_mockPermissions;ndencies: ['view_own_courses']
       }
     ];
     
@@ -273,7 +25,7 @@ const RoleBasedPermissions = () => {
   }, []);
   
   // Filter permissions based on search term and category
-  const getFilteredPermissions = () => {
+const filtered = mockData.RoleBasedPermissions_filtered;= () => {
     let filtered = [...permissions];
     
     if (searchTerm) {
@@ -315,14 +67,7 @@ const RoleBasedPermissions = () => {
   };
   
   // Create a copy of a role
-  const handleDuplicateRole = (role) => {
-    const newRole = {
-      ...role,
-      id: `${role.id}_copy`,
-      name: `${role.name} (Copy)`,
-      isSystem: false,
-      userCount: 0,
-      createdAt: new Date().toISOString()
+const newRole = mockData.RoleBasedPermissions_newRole;    createdAt: new Date().toISOString()
     };
     
     setRoles(prevRoles => [...prevRoles, newRole]);

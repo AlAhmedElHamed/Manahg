@@ -1,0 +1,72 @@
+.payment-methods-page .page-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.payment-methods-page .payment-methods-table th {
+  font-weight: 600;
+  background-color: #f8f9fa;
+}
+
+.payment-methods-page .payment-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  color: #495057;
+}
+
+.payment-methods-page .payment-icon svg {
+  color: inherit;
+}
+
+/* Payment method specific colors */
+.payment-methods-page .payment-icon.stripe {
+  color: #6772e5;
+}
+
+.payment-methods-page .payment-icon.paypal {
+  color: #0079c1;
+}
+
+.payment-methods-page .payment-icon.apple-pay {
+  color: #000000;
+}
+
+.payment-methods-page .payment-icon.google-pay {
+  color: #4285f4;
+}
+
+/* Card styling */
+.payment-methods-page .card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.payment-methods-page .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem 1.25rem;
+}
+
+/* Form styling */
+.payment-methods-page .form-label {
+  font-weight: 500;
+}
+
+/* Button spacing */
+.payment-methods-page .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .payment-methods-page .btn-sm {
+    margin-bottom: 0.5rem;
+  }
+}

@@ -6,28 +6,11 @@
 const School = require('../models/school.model');
 const Course = require('../models/course.model');
 const User = require('../models/user.model');
+ 
+
 
 /**
- * Permission levels for different roles in the system
- * Higher numbers indicate more access privileges
- */
-const PERMISSION_LEVELS = {
-  // Platform-level roles
-  'admin': 100,
-  'platform_manager': 90,
-  'content_reviewer': 80,
-  
-  // School-level roles
-  'school_admin': 70,
-  'school_manager': 60,
-  
-  // Teaching roles
-  'department_head': 50,
-  'lead_teacher': 40,
-  'teacher': 30,
-  
-  // Student roles
-  'teaching_assistant': 20,
+ * Permission levels for different roles in const PERMISSION_LEVELS = mockData.multiLevelAccess_PERMISSION_LEVELS;_assistant': 20,
   'student': 10,
   
   // Default
@@ -205,26 +188,7 @@ exports.requireSchoolPermission = (permission, getSchoolId) => {
       // Check if user belongs to the school
       if (!req.user.school || req.user.school.toString() !== schoolId.toString()) {
         return res.status(403).json({ message: 'You do not have access to resources from this school' });
-      }
-      
-      // School-specific permission mapping
-      const schoolRolePermissions = {
-        'school_admin': ['*'], // School admin has all school permissions
-        'school_manager': [
-          'manage:school:teachers', 'manage:school:students', 
-          'view:school:analytics', 'manage:school:courses'
-        ],
-        'department_head': [
-          'manage:school:teachers', 'view:school:students', 
-          'view:school:analytics', 'manage:school:courses'
-        ],
-        'lead_teacher': [
-          'view:school:teachers', 'view:school:students', 
-          'manage:school:courses'
-        ],
-        'teacher': [
-          'view:school:teachers', 'view:school:students', 
-          'view:school:courses', 'manage:own:courses'
+const schoolRolePermissions = mockData.multiLevelAccess_schoolRolePermissions;   'view:school:courses', 'manage:own:courses'
         ]
       };
       

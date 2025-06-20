@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './ContentScheduling.css';
+ 
+
 
 const ContentScheduling = ({ instructorId }) => {
   const [scheduledContent, setScheduledContent] = useState([]);
@@ -18,127 +20,10 @@ const fetchContentData = useCallback(async () => { {
       
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock scheduled content data
-      const mockScheduledContent = [
-        {
-          id: 1,
-          title: 'Introduction to React Hooks',
-          type: 'lesson',
-          course: 'Advanced React Patterns',
-          scheduledDate: new Date(Date.now() + 3600000 * 24 * 2), // 2 days from now
-          status: 'scheduled',
-          visibility: 'all-students',
-          duration: '45 minutes',
-          description: 'An in-depth introduction to React Hooks and their use cases.',
-          materials: [
-            { name: 'Hooks Presentation.pdf', size: '2.4 MB' },
-            { name: 'Hooks Demo Code.zip', size: '1.1 MB' }
-          ],
-          prerequisites: ['React Fundamentals Module 3']
-        },
-        {
-          id: 2,
-          title: 'Building Custom Hooks',
-          type: 'workshop',
-          course: 'Advanced React Patterns',
-          scheduledDate: new Date(Date.now() + 3600000 * 24 * 5), // 5 days from now
-          status: 'scheduled',
-          visibility: 'all-students',
-          duration: '90 minutes',
-          description: 'Hands-on workshop for building and implementing custom React hooks.',
-          materials: [
-            { name: 'Workshop Instructions.pdf', size: '1.8 MB' },
-            { name: 'Starter Code.zip', size: '0.9 MB' }
-          ],
-          prerequisites: ['Introduction to React Hooks']
-        },
-        {
-          id: 3,
-          title: 'Node.js Performance Optimization',
-          type: 'lesson',
-          course: 'Node.js Microservices',
-          scheduledDate: new Date(Date.now() + 3600000 * 24 * 3), // 3 days from now
-          status: 'scheduled',
-          visibility: 'all-students',
-          duration: '60 minutes',
-          description: 'Learn techniques for optimizing Node.js application performance.',
-          materials: [
-            { name: 'Performance Guide.pdf', size: '3.2 MB' },
-            { name: 'Benchmark Tools.zip', size: '1.5 MB' }
-          ],
-          prerequisites: ['Node.js Fundamentals']
-        },
-        {
-          id: 4,
-          title: 'Midterm Assessment',
-          type: 'quiz',
-          course: 'Advanced React Patterns',
-          scheduledDate: new Date(Date.now() + 3600000 * 24 * 7), // 7 days from now
-          status: 'scheduled',
-          visibility: 'all-students',
-          duration: '60 minutes',
-          description: 'Midterm assessment covering React hooks, context API, and performance optimization.',
-          materials: [],
-          prerequisites: ['Introduction to React Hooks', 'Building Custom Hooks']
-        },
-        {
-          id: 5,
-          title: 'Live Q&A Session',
-          type: 'webinar',
-          course: 'Node.js Microservices',
-          scheduledDate: new Date(Date.now() + 3600000 * 24 * 4), // 4 days from now
-          status: 'scheduled',
-          visibility: 'all-students',
-          duration: '60 minutes',
-          description: 'Live Q&A session to address questions about microservices architecture.',
-          materials: [
-            { name: 'Session Agenda.pdf', size: '0.5 MB' }
-          ],
-          prerequisites: []
+     const mockScheduledContent = mockData.ContentScheduling_mockScheduledContent;         prerequisites: []
         }
       ];
-      
-      // Mock draft content data
-      const mockDraftContent = [
-        {
-          id: 101,
-          title: 'Advanced State Management',
-          type: 'lesson',
-          course: 'Advanced React Patterns',
-          lastUpdated: new Date(Date.now() - 3600000 * 24 * 2), // 2 days ago
-          status: 'draft',
-          completionStatus: 80,
-          description: 'Deep dive into advanced state management techniques in React.',
-          materials: [
-            { name: 'State Management Draft.pdf', size: '1.9 MB' }
-          ]
-        },
-        {
-          id: 102,
-          title: 'Error Handling Strategies',
-          type: 'lesson',
-          course: 'Node.js Microservices',
-          lastUpdated: new Date(Date.now() - 3600000 * 24 * 1), // 1 day ago
-          status: 'draft',
-          completionStatus: 65,
-          description: 'Comprehensive guide to error handling in Node.js applications.',
-          materials: [
-            { name: 'Error Handling Draft.pdf', size: '1.2 MB' }
-          ]
-        },
-        {
-          id: 103,
-          title: 'Final Project Guidelines',
-          type: 'assignment',
-          course: 'Advanced React Patterns',
-          lastUpdated: new Date(Date.now() - 3600000 * 24 * 5), // 5 days ago
-          status: 'draft',
-          completionStatus: 90,
-          description: 'Guidelines and requirements for the final course project.',
-          materials: [
-            { name: 'Project Guidelines Draft.pdf', size: '2.1 MB' },
-            { name: 'Rubric Draft.pdf', size: '0.8 MB' }
+ const mockDraftContent = mockData.ContentScheduling_mockDraftContent;e: '0.8 MB' }
           ]
         }
       ];
@@ -150,7 +35,7 @@ const fetchContentData = useCallback(async () => { {
       console.error('Error fetching content data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchContentData();
@@ -217,8 +102,7 @@ const fetchContentData = useCallback(async () => { {
     }
   };
   
-  const renderScheduledContentList = () => {
-    let filteredContent = [...scheduledContent];
+  cconst filteredContent = mockData.ContentScheduling_filteredContent;   let filteredContent = [...scheduledContent];
     
     if (activeTab === 'upcoming') {
       filteredContent = filteredContent.filter(content => 
@@ -335,10 +219,7 @@ const fetchContentData = useCallback(async () => { {
     
     const monthNames = [
       'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December'
-    ];
-    
-    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      'July', 'August', 'September', 'Octobconst dayNames = mockData.ContentScheduling_dayNames;un', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     
     const getContentForDate = (date) => {
       return scheduledContent.filter(content => {
@@ -734,3 +615,4 @@ const fetchContentData = useCallback(async () => { {
 };
 
 export default ContentScheduling;
+

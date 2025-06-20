@@ -1,13 +1,15 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
-  Card, Form, Button, Alert, Spinner, 
+  Card, Alert, 
   Tab, Tabs, Badge, Accordion, Row, Col
 } from 'react-bootstrap';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import QuizService from '../../services/quiz.service';
 import AIGradingSettings from './AIGradingSettings';
 import AIGradingCriteria from './AIGradingCriteria';
 import './QuizAIGradingTab.css';
+ 
+
 
 /**
  * Quiz AI Grading Tab Component
@@ -16,7 +18,7 @@ import './QuizAIGradingTab.css';
  * and set up criteria for individual essay questions
  */
 const QuizAIGradingTab = ({ quiz, onSave }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -35,7 +37,8 @@ const QuizAIGradingTab = ({ quiz, onSave }) => {
       setError('');
       setSuccess('');
       
-      const response = await axios.put(`/api/quizzes/${quiz._id}/ai-grading-settings`, settings);
+      // Create a custom method in QuizService for updating AI grading settings
+      const updatedQuiz = await QuizService.updateQuiz(quiz._id, { aiGradingSettings: settings });
       
       setSuccess('AI grading settings saved successfully');
       setSaving(false);
@@ -43,12 +46,12 @@ const QuizAIGradingTab = ({ quiz, onSave }) => {
       if (onSave) {
         onSave({
           ...quiz,
-          aiGradingSettings: response.data.aiGradingSettings
+          aiGradingSettings: updatedQuiz.aiGradingSettings
         });
       }
     } catch (err) {
       console.error('Error saving AI grading settings:', err);
-      setError(err.response?.data?.message || 'Failed to save AI grading settings');
+      setError(err.message || 'Failed to save AI grading settings');
       setSaving(false);
     }
   };
@@ -69,7 +72,7 @@ const QuizAIGradingTab = ({ quiz, onSave }) => {
         return;
       }
       
-      // Create a copy of the quiz questions
+      // Create a copy of the questions array
       const updatedQuestions = [...quiz.questions];
       
       // Update the AI grading criteria for the question
@@ -78,8 +81,8 @@ const QuizAIGradingTab = ({ quiz, onSave }) => {
         aiGradingCriteria: criteria
       };
       
-      // Update the quiz
-      const response = await axios.put(`/api/quizzes/${quiz._id}`, {
+      // Update the quiz using QuizService
+      const updatedQuiz = await QuizService.updateQuiz(quiz._id, {
         questions: updatedQuestions
       });
       
@@ -89,12 +92,12 @@ const QuizAIGradingTab = ({ quiz, onSave }) => {
       if (onSave) {
         onSave({
           ...quiz,
-          questions: response.data.questions
+          questions: updatedQuiz.questions
         });
       }
     } catch (err) {
       console.error('Error saving AI grading criteria:', err);
-      setError(err.response?.data?.message || 'Failed to save AI grading criteria');
+      setError(err.message || 'Failed to save AI grading criteria');
       setSaving(false);
     }
   };
@@ -313,3 +316,4 @@ const QuizAIGradingTab = ({ quiz, onSave }) => {
 };
 
 export default QuizAIGradingTab;
+

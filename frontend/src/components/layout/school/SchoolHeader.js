@@ -2,84 +2,32 @@ import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaBell, FaQuestion, FaUser, FaCog, FaSignOutAlt } from 'react-icons/fa';
 import './SchoolLayout.css';
+ 
+
 
 const SchoolHeader = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [showNotifications, setShowNotifications] = useState(false);
   const [showHelpMenu, setShowHelpMenu] = useState(false);
   const [showUserMenu, setShowUserMenu] = useState(false);
   
+  // Mock data for development
   const notificationItems = [
-    {
-      id: 1,
-      title: t('school.newTeacherRequest', 'New Teacher Request'),
-      message: t('school.teacherInvitationAccepted', 'Teacher invitation accepted by {{email}}', { email: 'john.doe@example.com' }),
-      time: '10 minutes ago',
-      read: false
-    },
-    {
-      id: 2,
-      title: t('school.newStudentEnrollment', 'New Student Enrollment'),
-      message: t('school.newStudentEnrollment', 'New student enrollment in {{course}}', { course: 'Advanced JavaScript' }),
-      time: '1 hour ago',
-      read: false
-    },
-    {
-      id: 3,
-      title: t('school.courseCompletion', 'Course Completion'),
-      message: t('school.courseCompletion', 'Course {{course}} completed by {{student}}', { course: 'React Fundamentals', student: 'Jane Smith' }),
-      time: '2 hours ago',
-      read: true
-    }
+    { id: 1, title: 'New course enrollment', time: '2 hours ago', read: false },
+    { id: 2, title: 'Assignment graded', time: '1 day ago', read: true },
+    { id: 3, title: 'New discussion post', time: '2 days ago', read: false }
   ];
   
   const helpItems = [
-    {
-      id: 1,
-      title: t('school.teacherOnboarding', 'Teacher Onboarding'),
-      link: '/school/help/teacher-onboarding'
-    },
-    {
-      id: 2,
-      title: t('school.studentEnrollmentGuide', 'Student Enrollment Guide'),
-      link: '/school/help/enrollment-guide'
-    },
-    {
-      id: 3,
-      title: t('school.courseCreationTips', 'Course Creation Tips'),
-      link: '/school/help/course-creation'
-    },
-    {
-      id: 4,
-      title: t('school.analyticsExplained', 'Analytics Explained'),
-      link: '/school/help/analytics'
-    },
-    {
-      id: 5,
-      title: t('school.contactSupport', 'Contact Support'),
-      link: '/school/help/support'
-    }
+    { id: 1, title: 'Documentation', icon: 'book' },
+    { id: 2, title: 'FAQ', icon: 'question-circle' },
+    { id: 3, title: 'Contact Support', icon: 'headset' }
   ];
   
   const userMenuItems = [
-    {
-      id: 'profile',
-      label: t('common.profile', 'Profile'),
-      icon: <FaUser />,
-      action: () => console.log('Navigate to profile')
-    },
-    {
-      id: 'settings',
-      label: t('common.settings', 'Settings'),
-      icon: <FaCog />,
-      action: () => console.log('Navigate to settings')
-    },
-    {
-      id: 'logout',
-      label: t('common.logout', 'Logout'),
-      icon: <FaSignOutAlt />,
-      action: () => console.log('Logout user')
-    }
+    { id: 1, title: 'Profile', icon: 'user', action: () => console.log('Navigate to profile') },
+    { id: 2, title: 'Settings', icon: 'cog', action: () => console.log('Navigate to settings') },
+    { id: 3, title: 'Logout', icon: 'sign-out-alt', action: () => console.log('Logout user') }
   ];
   
   const toggleNotifications = () => {
@@ -191,3 +139,4 @@ const SchoolHeader = () => {
 };
 
 export default SchoolHeader;
+

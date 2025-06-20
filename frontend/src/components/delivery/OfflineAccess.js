@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaDownload, FaTrash, FaSync, FaCloudDownloadAlt, FaDatabase, FaMobileAlt, FaInfoCircle, FaEdit, FaSave, FaUndo, FaCheck } from 'react-icons/fa';
 import './OfflineAccess.css';
+ 
+
 
 const OfflineAccess = () => {
   const [offlineSettings, setOfflineSettings] = useState({});
@@ -23,176 +25,9 @@ const handleSettingChange = useCallback((field, value) => { {
           }
         }, []);// Fetch offline settings, downloaded content, and storage metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockOfflineSettings = {
-      offlineAccessEnabled: true,
-      autoDownloadEnabled: true,
-      downloadQuality: 'medium', // low, medium, high
-      downloadNetworkRestriction: 'wifi', // any, wifi
-      maxStorageSpace: 2, // GB
-      autoDeleteAfterDays: 30,
-      autoSyncEnabled: true,
-      syncFrequency: 'daily', // daily, weekly, monthly
-      contentTypes: {
-        videos: true,
-        documents: true,
-        quizzes: false,
-        assignments: false
-      }
-    };
-    
-    const mockDownloadedContent = [
-      {
-        id: 1,
-        title: 'Introduction to JavaScript',
-        type: 'course',
-        size: 345.8, // MB
-        downloadDate: '2025-05-20T14:30:00',
-        lastAccessed: '2025-05-22T10:15:00',
-        progress: 35, // percentage
-        status: 'completed',
-        items: [
-          {
-            id: 101,
-            title: 'JavaScript Basics',
-            type: 'video',
-            size: 120.5,
-            duration: '45:20',
-            status: 'completed'
-          },
-          {
-            id: 102,
-            title: 'Variables and Data Types',
-            type: 'video',
-            size: 98.3,
-            duration: '38:15',
-            status: 'completed'
-          },
-          {
-            id: 103,
-            title: 'Functions and Scope',
-            type: 'video',
-            size: 115.2,
-            duration: '42:30',
-            status: 'completed'
-          },
-          {
-            id: 104,
-            title: 'JavaScript Course Materials',
-            type: 'document',
-            size: 11.8,
-            status: 'completed'
-          }
-        ]
-      },
-      {
-        id: 2,
-        title: 'Advanced CSS Techniques',
-        type: 'course',
-        size: 287.2, // MB
-        downloadDate: '2025-05-18T09:45:00',
-        lastAccessed: '2025-05-21T16:20:00',
-        progress: 75, // percentage
-        status: 'completed',
-        items: [
-          {
-            id: 201,
-            title: 'CSS Grid Layout',
-            type: 'video',
-            size: 105.8,
-            duration: '40:10',
-            status: 'completed'
-          },
-          {
-            id: 202,
-            title: 'Flexbox in Depth',
-            type: 'video',
-            size: 112.4,
-            duration: '43:25',
-            status: 'completed'
-          },
-          {
-            id: 203,
-            title: 'CSS Animations',
-            type: 'video',
-            size: 58.7,
-            duration: '22:15',
-            status: 'completed'
-          },
-          {
-            id: 204,
-            title: 'CSS Reference Guide',
-            type: 'document',
-            size: 10.3,
-            status: 'completed'
-          }
-        ]
-      },
-      {
-        id: 3,
-        title: 'React for Beginners',
-        type: 'course',
-        size: 412.6, // MB
-        downloadDate: '2025-05-15T11:20:00',
-        lastAccessed: '2025-05-22T08:45:00',
-        progress: 15, // percentage
-        status: 'downloading',
-        downloadProgress: 65, // percentage
-        items: [
-          {
-            id: 301,
-            title: 'React Fundamentals',
-            type: 'video',
-            size: 132.7,
-            duration: '50:45',
-            status: 'completed'
-          },
-          {
-            id: 302,
-            title: 'Components and Props',
-            type: 'video',
-            size: 118.9,
-            duration: '45:30',
-            status: 'downloading',
-            downloadProgress: 75
-          },
-          {
-            id: 303,
-            title: 'State and Lifecycle',
-            type: 'video',
-            size: 125.3,
-            duration: '48:15',
-            status: 'queued'
-          },
-          {
-            id: 304,
-            title: 'React Project Files',
-            type: 'document',
-            size: 35.7,
-            status: 'queued'
-          }
-        ]
-      }
-    ];
-    
-    const mockStorageMetrics = {
-      totalSpace: 2048, // MB (2GB)
-      usedSpace: 1045.6, // MB
-      availableSpace: 1002.4, // MB
-      usagePercentage: 51, // percentage
-      contentTypeBreakdown: [
-        { type: 'Videos', size: 987.8, percentage: 94.5 },
-        { type: 'Documents', size: 57.8, percentage: 5.5 },
-        { type: 'Other', size: 0, percentage: 0 }
-      ],
-      downloadActivity: [
-        { date: '2025-05-16', size: 120.5 },
-        { date: '2025-05-17', size: 0 },
-        { date: '2025-05-18', size: 287.2 },
-        { date: '2025-05-19', size: 0 },
-        { date: '2025-05-20', size: 345.8 },
-        { date: '2025-05-21', size: 0 },
-        { date: '2025-05-22', size: 292.1 }
+    // Mocconst mockOfflineSettings = mockData.OfflineAccess_mockOfflineSettings;e,
+        const mockDownloadedContent = mockData.OfflineAccess_mockDownloadedContent;ueued'
+    const mockStorageMetrics = mockData.OfflineAccess_mockStorageMetrics;e: '2025-05-22', size: 292.1 }
       ]
     };
     

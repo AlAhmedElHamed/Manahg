@@ -1,6 +1,8 @@
 import React, {useState, useRef, useCallback} from 'react';
 import axios from 'axios';
 import './MediaUploader.css';
+ 
+
 
 const MediaUploader = ({ onUploadSuccess }) => {
   const [file, setFile] = useState(null);
@@ -17,20 +19,12 @@ const MediaUploader = ({ onUploadSuccess }) => {
   // Handle file selection
   const handleFileChange = (e) => {
     const selectedFile = e.target.files[0];
+    
     if (selectedFile) {
-      // Check file type
       const allowedTypes = [
-        'image/jpeg',
-        'image/png',
-        'image/gif',
-        'image/svg+xml',
-        'image/webp',
-        'video/mp4',
-        'video/webm',
-        'video/ogg',
-        'audio/mpeg',
-        'audio/ogg',
-        'audio/wav',
+        'image/jpeg', 'image/png', 'image/gif', 'image/webp',
+        'video/mp4', 'video/webm', 'video/ogg',
+        'audio/mp3', 'audio/mpeg', 'audio/ogg', 'audio/wav',
         'audio/webm'
       ];
       

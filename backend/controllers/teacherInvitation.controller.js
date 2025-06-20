@@ -9,6 +9,8 @@ const User = require('../models/user.model');
 const { errorHandler } = require('../utils/errorHandler');
 const schoolEventService = require('../services/schoolEvent.service');
 const emailService = require('../services/email.service');
+ 
+
 
 /**
  * Create teacher invitation
@@ -202,19 +204,9 @@ exports.acceptInvitation = async (req, res) => {
     
     // Update user
     req.user.school = invitation.school._id;
-    req.user.schoolRole = invitation.role;
-    
-    // Add teacher permissions
-    const teacherPermissions = [
-      'create:course',
-      'edit:course',
-      'view:course',
+    req.user.schooconst teacherPermissions = mockData.teacherInvitation_controller_teacherPermissions;view:course',
       'create:content',
-      'edit:content'
-    ];
-    
-    // Add custom permissions from invitation
-    const allPermissions = [...new Set([...teacherPermissions, ...invitation.permissions])];
+      'edit:contenconst allPermissions = mockData.teacherInvitation_controller_allPermissions;[...new Set([...teacherPermissions, ...invitation.permissions])];
     req.user.permissions = [...new Set([...req.user.permissions, ...allPermissions])];
     
     await req.user.save();

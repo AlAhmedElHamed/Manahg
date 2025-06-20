@@ -6,320 +6,12 @@ const User = require('../models/user.model');
 const Quiz = require('../models/quiz.model');
 const QuizAttempt = require('../models/quizAttempt.model');
 const Certificate = require('../models/certificate.model');
+ 
+
 
 /**
  * Progress Controller
- * Handles all operations related to student progress tracking
- */
-const progressController = {
-  /**
-   * Initialize progress tracking for a student in a course
-   * @param {Object} req - Request object
-   * @param {Object} res - Response object
-   * @returns {Object} Progress object
-   */
-  initializeProgress: async (req, res) => {
-    try {
-      const { courseId } = req.body;
-      const userId = req.user._id;
-      
-      // Check if course exists
-      const course = await Course.findById(courseId);
-      if (!course) {
-        return res.status(404).json({ message: 'Course not found' });
-      }
-      
-      // Check if user is enrolled in the course
-      const isEnrolled = await Course.findOne({
-        _id: courseId,
-        'enrollments.userId': userId
-      });
-      
-      if (!isEnrolled) {
-        return res.status(403).json({ message: 'User is not enrolled in this course' });
-      }
-      
-      // Check if progress already exists
-      let progress = await Progress.findOne({ userId, courseId });
-      
-      if (progress) {
-        return res.status(200).json(progress);
-      }
-      
-      // Calculate total steps for learning path
-      let totalSteps = 0;
-      let nextAction = '';
-      let nextActionId = null;
-      
-      if (course.modules && course.modules.length > 0) {
-        totalSteps = course.modules.reduce((total, module) => {
-          return total + (module.lessons ? module.lessons.length : 0);
-        }, 0);
-        
-        // Set next action to first lesson of first module
-        if (course.modules[0] && course.modules[0].lessons && course.modules[0].lessons.length > 0) {
-          nextAction = 'lesson';
-          nextActionId = course.modules[0].lessons[0];
-        } else {
-          nextAction = 'module';
-          nextActionId = course.modules[0]._id;
-        }
-      }
-      
-      // Create new progress record
-      progress = new Progress({
-        userId,
-        courseId,
-        enrollmentDate: new Date(),
-        lastAccessDate: new Date(),
-        completedLessons: [],
-        completedModules: [],
-        quizAttempts: [],
-        achievements: [],
-        overallProgress: 0,
-        completionStatus: 'not_started',
-        learningPath: {
-          currentStep: 1,
-          totalSteps,
-          nextAction,
-          nextActionId
-        }
-      });
-      
-      // Add 'course_started' achievement
-      progress.achievements.push({
-        type: 'course_started',
-        title: 'Course Started',
-        description: `You've started the course: ${course.title}`,
-        awardedAt: new Date(),
-        relatedId: courseId,
-        icon: 'fas fa-flag-checkered'
-      });
-      
-      await progress.save();
-      
-      return res.status(201).json(progress);
-    } catch (error) {
-      console.error('Error initializing progress:', error);
-      return res.status(500).json({ message: 'Error initializing progress', error: error.message });
-    }
-  },
-  
-  /**
-   * Get progress for a student in a course
-   * @param {Object} req - Request object
-   * @param {Object} res - Response object
-   * @returns {Object} Progress object
-   */
-  getProgress: async (req, res) => {
-    try {
-      const { courseId } = req.params;
-      const userId = req.user._id;
-      
-      // Check if progress exists
-      const progress = await Progress.findOne({ userId, courseId })
-        .populate('userId', 'firstName lastName email')
-        .populate('courseId', 'title description')
-        .populate('completedLessons.lessonId', 'title')
-        .populate('completedModules.moduleId', 'title')
-        .populate('quizAttempts.quizId', 'title')
-        .populate('certificateId');
-      
-      if (!progress) {
-        return res.status(404).json({ message: 'Progress not found' });
-      }
-      
-      // Update last access date
-      progress.lastAccessDate = new Date();
-      await progress.save();
-      
-      return res.status(200).json(progress);
-    } catch (error) {
-      console.error('Error getting progress:', error);
-      return res.status(500).json({ message: 'Error getting progress', error: error.message });
-    }
-  },
-  
-  /**
-   * Mark a lesson as completed
-   * @param {Object} req - Request object
-   * @param {Object} res - Response object
-   * @returns {Object} Updated progress object
-   */
-  completeLesson: async (req, res) => {
-    try {
-      const { courseId, lessonId } = req.params;
-      const { timeSpent } = req.body;
-      const userId = req.user._id;
-      
-      // Check if course and lesson exist
-      const course = await Course.findById(courseId);
-      if (!course) {
-        return res.status(404).json({ message: 'Course not found' });
-      }
-      
-      const lesson = await Lesson.findById(lessonId);
-      if (!lesson) {
-        return res.status(404).json({ message: 'Lesson not found' });
-      }
-      
-      // Get progress record
-      let progress = await Progress.findOne({ userId, courseId });
-      
-      if (!progress) {
-        // Initialize progress if it doesn't exist
-        progress = await progressController.initializeProgress({
-          body: { courseId },
-          user: { _id: userId },
-          status: () => ({ json: () => ({}) })
-        }, {
-          status: () => ({ json: () => ({}) })
-        });
-      }
-      
-      // Mark lesson as completed
-      await progress.completeLesson(lessonId, timeSpent || 0);
-      
-      // Check if this completes a module
-      const module = await Module.findOne({ 'lessons': lessonId });
-      
-      if (module) {
-        // Get all lessons in this module
-        const moduleLessons = module.lessons || [];
-        
-        // Check if all lessons in the module are completed
-        const completedLessonIds = progress.completedLessons.map(cl => cl.lessonId.toString());
-        const allLessonsCompleted = moduleLessons.every(lessonId => 
-          completedLessonIds.includes(lessonId.toString())
-        );
-        
-        if (allLessonsCompleted) {
-          // Mark module as completed
-          await progress.completeModule(module._id);
-          
-          // Add achievement for completing module
-          await progress.addAchievement({
-            type: 'module_completed',
-            title: 'Module Completed',
-            description: `You've completed the module: ${module.title}`,
-            relatedId: module._id,
-            icon: 'fas fa-book'
-          });
-        }
-      }
-      
-      // Update overall progress
-      await progress.updateOverallProgress(course);
-      
-      // Check if this completes the course
-      if (progress.completionStatus === 'completed') {
-        // Add achievement for completing course
-        await progress.addAchievement({
-          type: 'course_completed',
-          title: 'Course Completed',
-          description: `Congratulations! You've completed the course: ${course.title}`,
-          relatedId: courseId,
-          icon: 'fas fa-graduation-cap'
-        });
-      }
-      
-      // Update learning path
-      const updatedProgress = await Progress.findOne({ userId, courseId })
-        .populate('userId', 'firstName lastName email')
-        .populate('courseId', 'title description')
-        .populate('completedLessons.lessonId', 'title')
-        .populate('completedModules.moduleId', 'title')
-        .populate('quizAttempts.quizId', 'title');
-      
-      // Calculate next action for learning path
-      await progressController.updateLearningPath(updatedProgress, course);
-      
-      return res.status(200).json(updatedProgress);
-    } catch (error) {
-      console.error('Error completing lesson:', error);
-      return res.status(500).json({ message: 'Error completing lesson', error: error.message });
-    }
-  },
-  
-  /**
-   * Update learning path for a student
-   * @param {Object} progress - Progress object
-   * @param {Object} course - Course object
-   * @returns {Object} Updated progress object
-   */
-  updateLearningPath: async (progress, course) => {
-    try {
-      // Get all modules and lessons in order
-      const modules = await Module.find({ _id: { $in: course.modules } })
-        .sort({ order: 1 })
-        .populate({
-          path: 'lessons',
-          options: { sort: { order: 1 } }
-        });
-      
-      // Flatten into a sequence of lessons
-      const lessonSequence = [];
-      modules.forEach(module => {
-        if (module.lessons && module.lessons.length > 0) {
-          module.lessons.forEach(lesson => {
-            lessonSequence.push({
-              type: 'lesson',
-              id: lesson._id,
-              moduleId: module._id,
-              title: lesson.title
-            });
-          });
-        }
-        
-        // Add quizzes at the end of each module if they exist
-        const moduleQuizzes = course.quizzes ? course.quizzes.filter(quiz => 
-          quiz.moduleId && quiz.moduleId.toString() === module._id.toString()
-        ) : [];
-        
-        moduleQuizzes.forEach(quiz => {
-          lessonSequence.push({
-            type: 'quiz',
-            id: quiz._id,
-            moduleId: module._id,
-            title: quiz.title
-          });
-        });
-      });
-      
-      // Find the current position in the sequence
-      const completedLessonIds = progress.completedLessons.map(cl => cl.lessonId.toString());
-      const completedQuizIds = progress.quizAttempts
-        .filter(qa => qa.passed)
-        .map(qa => qa.quizId.toString());
-      
-      let currentStep = 1;
-      let nextItem = null;
-      
-      for (let i = 0; i < lessonSequence.length; i++) {
-        const item = lessonSequence[i];
-        
-        if (item.type === 'lesson' && !completedLessonIds.includes(item.id.toString())) {
-          nextItem = item;
-          currentStep = i + 1;
-          break;
-        } else if (item.type === 'quiz' && !completedQuizIds.includes(item.id.toString())) {
-          nextItem = item;
-          currentStep = i + 1;
-          break;
-        }
-      }
-      
-      // If no next item found, course is completed
-      if (!nextItem && lessonSequence.length > 0) {
-        currentStep = lessonSequence.length;
-        progress.completionStatus = 'completed';
-      }
-      
-      // Update learning path
-      progress.learningPath = {
-        currentStep,
-        totalSteps: lessonSequence.length,
-        nextAction: nextItem ? nextItem.type : null,
+ *const progressController = mockData.progress_controller_progressController;ull,
         nextActionId: nextItem ? nextItem.id : null
       };
       
@@ -420,22 +112,7 @@ const progressController = {
       const recentActivity = await Progress.find({ courseId })
         .sort({ updatedAt: -1 })
         .limit(10)
-        .populate('userId', 'firstName lastName email');
-      
-      const stats = {
-        totalStudents,
-        completedCount,
-        inProgressCount,
-        notStartedCount,
-        completionRate: totalStudents > 0 ? (completedCount / totalStudents) * 100 : 0,
-        averageProgress,
-        moduleStats,
-        quizStats,
-        recentActivity: recentActivity.map(activity => ({
-          userId: activity.userId,
-          lastAccessDate: activity.lastAccessDate,
-          overallProgress: activity.overallProgress,
-          completionStatus: activity.completionStatus
+     const stats = mockData.progress_controller_stats; completionStatus: activity.completionStatus
         }))
       };
       
@@ -666,14 +343,7 @@ const progressController = {
       const learningPath = [];
       
       modules.forEach(module => {
-        const moduleCompleted = completedModuleIds.includes(module._id.toString());
-        
-        const moduleItem = {
-          type: 'module',
-          id: module._id,
-          title: module.title,
-          description: module.description,
-          completed: moduleCompleted,
+        const moduleCompleted = compconst moduleItem = mockData.progress_controller_moduleItem;       completed: moduleCompleted,
           items: []
         };
         
@@ -714,18 +384,7 @@ const progressController = {
         });
         
         learningPath.push(moduleItem);
-      });
-      
-      // Add current position information
-      const response = {
-        learningPath,
-        currentPosition: {
-          currentStep: progress.learningPath.currentStep,
-          totalSteps: progress.learningPath.totalSteps,
-          nextAction: progress.learningPath.nextAction,
-          nextActionId: progress.learningPath.nextActionId
-        },
-        overallProgress: progress.overallProgress,
+const response = mockData.progress_controller_response;ess,
         completionStatus: progress.completionStatus
       };
       
@@ -784,29 +443,7 @@ const progressController = {
         // Check if module is available (previous module completed or first module)
         const moduleAvailable = moduleIndex === 0 || 
           progress.completedModules.some(cm => 
-            cm.moduleId.toString() === course.modules[moduleIndex - 1]._id.toString()
-          );
-        
-        // Create module node
-        const moduleNode = {
-          id: module._id,
-          title: module.title,
-          description: module.description,
-          type: 'module',
-          completed: moduleCompleted,
-          available: moduleAvailable,
-          lessons: module.lessons.map(lesson => ({
-            id: lesson._id,
-            title: lesson.title,
-            type: lesson.type || 'content',
-            duration: lesson.duration || '10 min',
-            completed: completedLessonIds.includes(lesson._id.toString())
-          })),
-          prerequisites: moduleIndex > 0 ? [{
-            id: course.modules[moduleIndex - 1]._id,
-            title: course.modules[moduleIndex - 1].title,
-            completed: progress.completedModules.some(cm => 
-              cm.moduleId.toString() === course.modules[moduleIndex - 1]._id.toString()
+            cm.moduleId.toString() === course.modules[moduleIndex - 1]._id.toStriconst moduleNode = mockData.progress_controller_moduleNode;ex - 1]._id.toString()
             )
           }] : []
         };
@@ -890,38 +527,7 @@ const progressController = {
       // Collect all achievements
       const achievements = [];
       
-      // Define achievement categories and their progress calculation
-      const achievementCategories = {
-        course_completion: {
-          title: 'Course Master',
-          description: 'Complete all courses you are enrolled in',
-          icon: 'fa-graduation-cap',
-          category: 'course_completion',
-          progress: 0,
-          unlocked: false
-        },
-        quiz_master: {
-          title: 'Quiz Master',
-          description: 'Score 100% on 5 quizzes',
-          icon: 'fa-question-circle',
-          category: 'quiz',
-          progress: 0,
-          unlocked: false
-        },
-        learning_streak: {
-          title: 'Learning Streak',
-          description: 'Access courses for 7 consecutive days',
-          icon: 'fa-fire',
-          category: 'streak',
-          progress: 0,
-          unlocked: false
-        },
-        engagement_champion: {
-          title: 'Engagement Champion',
-          description: 'Spend over 10 hours learning',
-          icon: 'fa-comments',
-          category: 'engagement',
-          progress: 0,
+      // Deconst achievementCategories = mockData.progress_controller_achievementCategories;        progress: 0,
           unlocked: false
         }
       };
@@ -1114,31 +720,7 @@ const progressController = {
         .populate('userId', 'firstName lastName email')
         .populate('completedLessons.lessonId', 'title')
         .populate('completedModules.moduleId', 'title')
-        .populate('quizAttempts.quizId', 'title');
-      
-      // Prepare report data
-      const reportData = {
-        userInfo: {
-          id: user._id,
-          name: `${user.firstName} ${user.lastName}`,
-          email: user.email
-        },
-        summary: {
-          coursesCompleted: 0,
-          lessonsCompleted: 0,
-          totalHours: 0,
-          achievementsEarned: 0
-        },
-        courses: [],
-        activityData: {
-          labels: [],
-          values: []
-        },
-        progressData: {
-          labels: [],
-          values: []
-        },
-        recentAchievements: [],
+        .populate('quizAttemconst reportData = mockData.progress_controller_reportData;     recentAchievements: [],
         recommendations: []
       };
       

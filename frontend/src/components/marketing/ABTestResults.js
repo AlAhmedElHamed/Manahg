@@ -1,5 +1,7 @@
 import React, {useState, useCallback} from 'react';
 import './ABTestResults.css';
+ 
+
 
 const ABTestResults = ({ test }) => {
   const [confidenceLevel, setConfidenceLevel] = useState(95);
@@ -91,10 +93,7 @@ const ABTestResults = ({ test }) => {
     return prob;
   };
   
-  const results = calculateResults();
-  
-  // Find the best performing variant
-  const bestVariant = [...results].sort((a, b) => b.conversionRate - a.conversionRate)[0];
+  const results = calculateResults();const bestVariant = mockData.ABTestResults_bestVariant; b) => b.conversionRate - a.conversionRate)[0];
   
   // Calculate the maximum conversion rate for scaling the chart
   const maxConversionRate = Math.max(...results.map(v => v.conversionRate + v.marginOfError), 5);

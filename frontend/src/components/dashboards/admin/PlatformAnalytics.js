@@ -2,8 +2,9 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LineChart, BarChart, PieChart } from '../../common/charts';
 import './PlatformAnalytics.css';
-import { getMockData } from '../../../mock-data/mockDataIntegration';
-import useMockData from '../../../hooks/useMockData';
+import AnalyticsService from '../../../services/analytics.service';
+import DashboardService from '../../../services/dashboard.service';
+import { useAuth } from '../../../contexts/AuthContext';
 
 const PlatformAnalytics = () => {
   const [timeRange, setTimeRange] = useState('30d');
@@ -11,121 +12,40 @@ const PlatformAnalytics = () => {
   const [loading, setLoading] = useState(true);
   const [activeMetric, setActiveMetric] = useState('users');
   
-  const { t } = useTranslation();
-  
-  // Use the mock data hook for platform analytics
-  const { isEnabled } = useMockData('admin');
+  const { t } = useTranslation('courses');
+  const { user } = useAuth();
+  const [error, setError] = useState(null);
 
   // Move fetchAnalyticsData outside useEffect with useCallback
   const fetchAnalyticsData = useCallback(async () => {
     try {
       setLoading(true);
+      setError(null);
         
-        // Get data from our centralized mock data system
-        // In a real implementation, this would be an API call with the timeRange parameter
-        const mockData = isEnabled ? getMockData('platform', { timeRange }) : {
-          users: {
-            total: 12458,
-            active: 8734,
-            growth: 12.4,
-            trend: 'up',
-            newUsers: 876,
-            churnRate: 2.3,
-            timeline: generateTimelineData(timeRange, 'users'),
-            byRole: [
-              { name: 'Students', value: 11245 },
-              { name: 'Instructors', value: 1124 },
-              { name: 'Admins', value: 89 }
-            ],
-            byPlan: [
-              { name: 'Free', value: 8245 },
-              { name: 'Basic', value: 2456 },
-              { name: 'Pro', value: 1568 },
-              { name: 'Enterprise', value: 189 }
-            ],
-            byLocation: [
-              { name: 'North America', value: 5678 },
-              { name: 'Europe', value: 3245 },
-              { name: 'Asia', value: 2134 },
-              { name: 'South America', value: 876 },
-              { name: 'Africa', value: 345 },
-              { name: 'Oceania', value: 180 }
-            ]
-          },
-          revenue: {
-            total: 1245800,
-            growth: 18.7,
-            trend: 'up',
-            mrr: 187500,
-            arr: 2250000,
-            timeline: generateTimelineData(timeRange, 'revenue'),
-            byPlan: [
-              { name: 'Basic', value: 245600 },
-              { name: 'Pro', value: 784500 },
-              { name: 'Enterprise', value: 215700 }
-            ],
-            byPaymentMethod: [
-              { name: 'Credit Card', value: 865400 },
-              { name: 'PayPal', value: 245600 },
-              { name: 'Bank Transfer', value: 134800 }
-            ]
-          },
-          courses: {
-            total: 1876,
-            active: 1543,
-            growth: 8.2,
-            trend: 'up',
-            published: 1245,
-            drafts: 631,
-            timeline: generateTimelineData(timeRange, 'courses'),
-            byCategory: [
-              { name: 'Development', value: 456 },
-              { name: 'Business', value: 345 },
-              { name: 'Design', value: 287 },
-              { name: 'Marketing', value: 245 },
-              { name: 'Photography', value: 187 },
-              { name: 'Music', value: 156 },
-              { name: 'Health', value: 123 },
-              { name: 'Other', value: 77 }
-            ],
-            byRating: [
-              { name: '5 Stars', value: 567 },
-              { name: '4 Stars', value: 456 },
-              { name: '3 Stars', value: 187 },
-              { name: '2 Stars', value: 23 },
-              { name: '1 Star', value: 12 }
-            ]
-          },
-          system: {
-            uptime: 99.98,
-            responseTime: 187, // ms
-            errorRate: 0.05,
-            timeline: generateTimelineData(timeRange, 'system'),
-            byEndpoint: [
-              { name: '/api/courses', value: 245 },
-              { name: '/api/users', value: 187 },
-              { name: '/api/auth', value: 156 },
-              { name: '/api/payments', value: 123 },
-              { name: '/api/analytics', value: 98 }
-            ],
-            byStatus: [
-              { name: '200 OK', value: 95.4 },
-              { name: '201 Created', value: 3.2 },
-              { name: '400 Bad Request', value: 0.8 },
-              { name: '401 Unauthorized', value: 0.4 },
-              { name: '404 Not Found', value: 0.1 },
-              { name: '500 Server Error', value: 0.1 }
-            ]
-          }
-        };
+      // Get analytics data from backend API
+      const [dashboardData, salesData, engagementData] = await Promise.all([
+        DashboardService.getDashboardAnalytics({ timeRange }),
+        AnalyticsService.getSalesData({ timeRange }),
+        AnalyticsService.getEngagementData({ timeRange })
+      ]);
         
-        setAnalyticsData(mockData);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching analytics data', error);
-        setLoading(false);
-      }
-  }, [timeRange, isEnabled]);
+      // Transform API data to component format
+      const analyticsData = {
+        users: dashboardData.users || {},
+        revenue: salesData.revenue || {},
+        courses: dashboardData.courses || {},
+        system: dashboardData.system || {},
+        engagement: engagementData || {}
+      };
+        
+      setAnalyticsData(analyticsData);
+    } catch (error) {
+      console.error('Error fetching analytics data:', error);
+      setError(error.message || 'Failed to fetch analytics data');
+    } finally {
+      setLoading(false);
+    }
+  }, [timeRange, user]);
   
   // Use the memoized fetchAnalyticsData function in useEffect
   useEffect(() => {
@@ -582,3 +502,4 @@ const PlatformAnalytics = () => {
 };
 
 export default PlatformAnalytics;
+

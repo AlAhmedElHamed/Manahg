@@ -1,13 +1,15 @@
 import React, {useState, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage } from '../contexts/LanguageContext';
 import useFormatting from '../localization/useFormatting';
 import useTranslationManager from '../localization/useTranslationManager';
 import LanguageSelector from '../components/common/LanguageSelector';
 import '../components/common/LanguageSelector.css';
+ 
+
 
 const LocalizationDemo = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   const { 
     formatCurrency, 
@@ -22,11 +24,7 @@ const LocalizationDemo = () => {
   const [date, setDate] = useState(new Date());
   const [number, setNumber] = useState(1234567.89);
   
-  // Sample products for demonstrating localized formatting
-  const products = [
-    { id: 1, name: t('demo.product1'), price: 49.99, date: new Date(2025, 4, 15) },
-    { id: 2, name: t('demo.product2'), price: 99.99, date: new Date(2025, 5, 20) },
-    { id: 3, name: t('demo.product3'), price: 149.99, date: new Date(2025, 6, 10) }
+  // Sample prodconst products = mockData.LocalizationDemo_products;ce: 149.99, date: new Date(2025, 6, 10) }
   ];
   
   // Get translation stats
@@ -220,3 +218,4 @@ const LocalizationDemo = () => {
 };
 
 export default LocalizationDemo;
+

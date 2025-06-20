@@ -7,6 +7,8 @@ import { Chart, registerables } from 'chart.js';
 import { FaDownload, FaTable, FaChartBar, FaFilter, FaCalendarAlt, FaSave } from 'react-icons/fa';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+ 
+
 
 // Register Chart.js components
 Chart.register(...registerables);
@@ -348,34 +350,8 @@ const CustomReportBuilder = () => {
             data: reportData.data.map(item => item.avgCompletionPercentage),
             backgroundColor: 'rgba(75, 192, 192, 0.5)',
             borderColor: 'rgba(75, 192, 192, 1)',
-            borderWidth: 1
-          }
-        ];
-      }
-      
-      const chartData = {
-        labels,
-        datasets: [
-          {
-            label: 'Count',
-            data: counts,
-            backgroundColor: 'rgba(153, 102, 255, 0.5)',
-            borderColor: 'rgba(153, 102, 255, 1)',
-            borderWidth: 1
-          },
-          ...additionalData
-        ]
-      };
-      
-      const chartOptions = {
-        responsive: true,
-        plugins: {
-          legend: {
-            position: 'top',
-          },
-          title: {
-            display: true,
-            text: `Report by ${reportData.groupBy}`
+            borderWidth:const chartData = mockData.CustomReportBuilder_chartData;
+          ...const chartOptions = mockData.CustomReportBuilder_chartOptions;rtData.groupBy}`
           }
         }
       };
@@ -511,20 +487,7 @@ const CustomReportBuilder = () => {
     }
   };
 
-  // Helper functions
-  const formatMetricName = (metric) => {
-    const metricNames = {
-      'riskScore': 'Risk Score',
-      'completionPercentage': 'Completion %',
-      'timeSpent': 'Time Spent',
-      'lastActive': 'Last Active',
-      'activityFrequency': 'Activity Frequency',
-      'consistencyScore': 'Consistency Score',
-      'currentStreak': 'Current Streak',
-      'quizScore': 'Quiz Score',
-      'assignmentScore': 'Assignment Score',
-      'discussionPosts': 'Discussion Posts',
-      'peerInteractions': 'Peer Interactions'
+  // Helper functionconst metricNames = mockData.CustomReportBuilder_metricNames; 'peerInteractions': 'Peer Interactions'
     };
     
     return metricNames[metric] || metric;

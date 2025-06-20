@@ -1,14 +1,16 @@
 import React, {useState, useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import AuthService from '../../services/auth.service';
 import api from '../../utils/api';
-import setAuthToken from '../../utils/setAuthToken';
-import mockAuth from '../../utils/mockAuth';
 import { EnvelopeIcon, LockIcon, EyeIcon, EyeSlashIcon } from '../common/icons';
 import ThemeSwitcher from '../common/ThemeSwitcher';
+import { changeLanguage } from '../../localization/i18n';
 import './Login.css';
 
 const Login = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation('auth');
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -36,41 +38,39 @@ const Login = () => {
     
     // Validate form
     if (!email || !password) {
-      return setError('All fields are required');
+      return setError(t('allFieldsRequired'));
     }
     
     try {
       setLoading(true);
       
-      // Use our mockAuth helper for direct login
-      const result = mockAuth.login(email, password);
+      // Use AuthService for login
+      const result = await AuthService.login(email, password);
       
       if (result.success) {
         console.log('Login successful, user role:', result.user.role);
         
-        // Set auth token in axios headers
-        setAuthToken(result.token);
-        
-        // Save user info to localStorage for persistence
+        // Store user info (token is already stored in AuthService)
+        localStorage.setItem('user', JSON.stringify(result.user));
         localStorage.setItem('currentUser', JSON.stringify(result.user));
         
         // Determine the appropriate dashboard URL based on role
         let dashboardUrl = '/dashboard';
         switch (result.user.role) {
           case 'admin':
-            dashboardUrl = '/dashboard/admin';
+            dashboardUrl = '/admin/dashboard';
             break;
           case 'instructor':
-            dashboardUrl = '/dashboard/instructor';
+            dashboardUrl = '/instructor/dashboard';
             break;
           case 'affiliate':
-            dashboardUrl = '/dashboard/affiliate';
+            dashboardUrl = '/affiliate/dashboard';
             break;
           case 'student':
           case 'user':
           case 'demo':
           default:
-            dashboardUrl = '/dashboard/student';
+            dashboardUrl = '/student/dashboard';
             break;
         }
         
@@ -79,12 +79,12 @@ const Login = () => {
         // Navigate to role-specific dashboard after successful login
         navigate(dashboardUrl);
       } else {
-        setError(result.message || 'Invalid credentials');
+        setError(result.message || t('invalidCredentials'));
       }
       
     } catch (err) {
       console.error('Login error:', err);
-      setError('An unexpected error occurred');
+      setError(t('unexpectedError'));
     } finally {
       setLoading(false);
     }
@@ -101,7 +101,7 @@ const Login = () => {
       
       setResendSuccess(true);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to resend verification email');
+      setError(err.response?.data?.message || t('failedResendVerification'));
     } finally {
       setResendLoading(false);
     }
@@ -130,33 +130,33 @@ const Login = () => {
       <div className="login-container">
         <div className="login-card">
           <div className="login-logo">
-            <img src="https://app.lightfunnels.com/assets/images/logo.svg" alt="LightFunnels" />
+            <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="CourseFunnels" />
           </div>
           
-          <h1 className="login-title">Login to your account</h1>
-          <p className="login-subtitle">Please enter your login details to continue</p>
+          <h1 className="login-title">{t('loginToAccount')}</h1>
+          <p className="login-subtitle">{t('enterLoginDetails')}</p>
           
           {error && <div className="alert alert-danger">{error}</div>}
-          {resendSuccess && <div className="alert alert-success">Verification email sent successfully! Please check your inbox.</div>}
+          {resendSuccess && <div className="alert alert-success">{t('verificationEmailSent')}</div>}
           
           {needsVerification ? (
             <div className="verification-required">
               <div className="alert alert-warning">
-                <p>Your email address has not been verified yet. Please check your inbox for the verification email.</p>
-                <p>Didn't receive the email?</p>
+                <p>{t('emailNotVerified')}</p>
+                <p>{t('didntReceiveEmail')}</p>
                 <button 
                   onClick={handleResendVerification} 
                   className="login-button"
                   disabled={resendLoading}
                 >
-                  {resendLoading ? 'Sending...' : 'Resend Verification Email'}
+                  {resendLoading ? t('sending') : t('resendVerificationEmail')}
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={onSubmit}>
               <div className="form-group">
-                <label htmlFor="email">Email</label>
+                <label htmlFor="email">{t('email')}</label>
                 <div className="input-with-icon">
                   <input
                     type="email"
@@ -164,14 +164,14 @@ const Login = () => {
                     name="email"
                     value={email}
                     onChange={onChange}
-                    placeholder="Enter email"
+                    placeholder={t('enterEmail')}
                     required
                   />
                 </div>
               </div>
               
               <div className="form-group">
-                <label htmlFor="password">Password</label>
+                <label htmlFor="password">{t('password')}</label>
                 <div className="input-with-icon">
                   <input
                     type={showPassword ? "text" : "password"}
@@ -179,28 +179,28 @@ const Login = () => {
                     name="password"
                     value={password}
                     onChange={onChange}
-                    placeholder="Enter password"
+                    placeholder={t('enterPassword')}
                     required
                   />
                   <button 
                     type="button" 
                     className="password-toggle" 
                     onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? t('hidePassword') : t('showPassword')}
                   >
                     {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
                   </button>
                 </div>
               </div>
               
-              <Link to="/forgot-password" className="forgot-password">Forgot password?</Link>
+              <Link to="/forgot-password" className="forgot-password">{t('forgotPassword')}?</Link>
               
               <button type="submit" className="login-button" disabled={loading}>
-                {loading ? 'Logging in...' : 'Login'}
+                {loading ? t('loggingIn') : t('login')}
               </button>
               
               <div className="login-divider">
-                <span>Or login with</span>
+                <span>{t('orLoginWith')}</span>
               </div>
               
               <button
@@ -208,12 +208,12 @@ const Login = () => {
                 className="google-login-button"
                 onClick={() => handleSocialLogin('google')}
               >
-                <img src="https://app.lightfunnels.com/assets/images/google.svg" alt="Google" />
-                Login with Google
+                <img src="https://img.icons8.com/?size=100&id=V5cGWnc9R4xj&format=png&color=000000" alt="Google" />
+                {t('loginWithGoogle')}
               </button>
               
               <div className="register-link">
-                Don't have an account yet? <Link to="/register">Sign up now</Link>
+                {t('dontHaveAccount')} <Link to="/register">{t('signUpNow')}</Link>
               </div>
             </form>
           )}
@@ -221,21 +221,21 @@ const Login = () => {
         
         <div className="login-footer">
           <div className="footer-left">
-            © LightFunnels LTD.
+            © {t('copyright', { ns: 'common' })}
           </div>
           
           <div className="footer-right">
             <div className="language-selector">
-              <select>
-                <option value="en">English</option>
-                <option value="ar">العربية</option>
+              <select onChange={(e) => changeLanguage(e.target.value)} value={localStorage.getItem('i18nextLng') || 'en'}>
+                <option value="en">{t('english', { ns: 'common' })}</option>
+                <option value="ar">{t('arabic', { ns: 'common' })}</option>
               </select>
             </div>
             
             <ThemeSwitcher variant="icon" className="login-theme-switcher" />
             
             <div className="privacy-policy">
-              <a href="/privacy-policy">Privacy policy</a>
+              <a href="/privacy-policy">{t('privacyPolicy', { ns: 'common' })}</a>
             </div>
           </div>
         </div>

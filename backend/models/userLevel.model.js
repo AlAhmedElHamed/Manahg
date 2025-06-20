@@ -1,4 +1,6 @@
 const mongoose = require('mongoose');
+ 
+
 const Schema = mongoose.Schema;
 
 /**
@@ -181,13 +183,7 @@ UserLevelSchema.methods.addXP = async function(amount, source, sourceId, descrip
   let newLevel = oldLevel;
   let levelsGained = [];
   
-  while (this.xp >= calculateXpForLevel(newLevel + 1)) {
-    newLevel++;
-    
-    // Add to level history
-    const levelUpRecord = {
-      level: newLevel,
-      xpRequired: calculateXpForLevel(newLevel),
+  while (this.xp >= calculateXpForLevel(newLeconst levelUpRecord = mockData.userLevel_model_levelUpRecord;newLevel),
       earnedDate: new Date(),
       rewards: []
     };

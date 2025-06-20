@@ -9,6 +9,66 @@ const { sendEmail } = require('../config/email');
 const auth = require('../middleware/auth.middleware');
 const { validatePassword, calculatePasswordStrength } = require('../utils/passwordValidator');
 
+// Login user
+router.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    // Check if user exists
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+
+    // Check if password is correct
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ message: 'Invalid credentials' });
+    }
+
+    // Check if user is verified and active
+    if (!user.isVerified) {
+      return res.status(400).json({ message: 'Please verify your email before logging in' });
+    }
+    
+    // Check if user is active - consider undefined as active for backward compatibility
+    if (user.isActive === false) {
+      return res.status(400).json({ message: 'Your account is not active. Please contact support.' });
+    }
+
+    // Create and sign JWT token
+    const payload = {
+      user: {
+        id: user.id,
+        role: user.role
+      }
+    };
+
+    jwt.sign(
+      payload,
+      process.env.JWT_SECRET || 'coursefunnels-secret-key',
+      { expiresIn: '7d' },
+      (err, token) => {
+        if (err) throw err;
+        res.json({ 
+          success: true,
+          token, 
+          user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+            isActive: user.isActive
+          }
+        });
+      }
+    );
+  } catch (err) {
+    console.error(err.message);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 // Register a new user
 router.post('/register', async (req, res) => {
   try {

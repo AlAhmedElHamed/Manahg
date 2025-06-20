@@ -2,9 +2,11 @@ import React, {useState, useCallback} from 'react';
 import { FaSort, FaSortUp, FaSortDown, FaChartLine, FaTag, FaEllipsisH } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import './UpsellsTracker.css';
+ 
+
 
 const UpsellsTracker = ({ upsells }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('dashboard');
   const [sortField, setSortField] = useState('nameKey');
   const [sortDirection, setSortDirection] = useState('asc');
   
@@ -58,16 +60,7 @@ const UpsellsTracker = ({ upsells }) => {
   
   const getSortIcon = (field) => {
     if (sortField !== field) return <FaSort />;
-    return sortDirection === 'asc' ? <FaSortUp /> : <FaSortDown />;
-  };
-  
-  const sortedUpsells = [...upsellsData].sort((a, b) => {
-    let comparison = 0;
-    
-    if (sortField === 'name' || sortField === 'nameKey') {
-      comparison = t(a.nameKey).localeCompare(t(b.nameKey));
-    } else {
-      comparison = a[sortField] - b[sortField];
+    return sortDirection === 'asc'const sortedUpsells = mockData.UpsellsTracker_sortedUpsells;      comparison = a[sortField] - b[sortField];
     }
     
     return sortDirection === 'asc' ? comparison : -comparison;
@@ -165,3 +158,4 @@ const getProgressColor = (rate) => {
 };
 
 export default UpsellsTracker;
+

@@ -2,15 +2,23 @@ import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../contexts/LanguageContext';
 import './LanguageSettings.css';
+ 
+
 
 const LanguageSettings = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { language, changeLanguage } = useLanguage();
-
-  // Define supported languages
+  
+  // Define supported languages directly
   const supportedLanguages = [
-    { code: 'English', name: 'English', flag: '🇺🇸', nativeName: 'English' },
-    { code: 'Arabic', name: 'العربية', flag: '🇸🇦', nativeName: 'العربية' }
+    { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
+    { code: 'es', name: 'Spanish', nativeName: 'Español', flag: '🇪🇸' },
+    { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' },
+    { code: 'de', name: 'German', nativeName: 'Deutsch', flag: '🇩🇪' },
+    { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦' },
+    { code: 'zh', name: 'Chinese', nativeName: '中文', flag: '🇨🇳' },
+    { code: 'ja', name: 'Japanese', nativeName: '日本語', flag: '🇯🇵' },
+    { code: 'pt', name: 'Portuguese', nativeName: 'Português', flag: '🇵🇹' }
   ];
 
   const handleLanguageChange = (languageCode) => {
@@ -20,7 +28,7 @@ const LanguageSettings = () => {
   return (
     <div className="language-settings">
       <div className="settings-header">
-        <h2>{t('settings.language')}</h2>
+        <h2>{t('settings.languageSetting')}</h2>
         <p className="settings-description">
           {t('settings.languageDescription')}
         </p>
@@ -85,3 +93,4 @@ const LanguageSettings = () => {
 };
 
 export default LanguageSettings;
+

@@ -14,9 +14,11 @@ import {
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 import useFormatting from '../../../localization/useFormatting';
+ 
+
 
 const CoursePerformanceChart = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatCurrency, formatNumber } = useFormatting();
   const [sortBy, setSortBy] = useState('revenue');
   const [chartType, setChartType] = useState('bar');
@@ -25,10 +27,21 @@ const CoursePerformanceChart = ({ data }) => {
     return <div>{t('analytics.noCourseData')}</div>;
   }
   
-  // Sort courses based on selected criteria
-  const sortedCourses = [...data].sort((a, b) => b[sortBy] - a[sortBy]).slice(0, 5);
+  // Sort and process the real data based on the selected sort criteria
+  const sortedCourses = [...data].sort((a, b) => {
+    if (sortBy === 'revenue') {
+      return b.revenue - a.revenue;
+    } else if (sortBy === 'enrollments') {
+      return b.enrollments - a.enrollments;
+    } else if (sortBy === 'completionRate') {
+      return b.completionRate - a.completionRate;
+    } else if (sortBy === 'rating') {
+      return b.rating - a.rating;
+    }
+    return 0;
+  }).slice(0, 10); // Limit to top 10 courses
   
-  // Colors for the chart
+  // Define chart colors
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
   
   // Format data for pie chart
@@ -158,3 +171,4 @@ const CoursePerformanceChart = ({ data }) => {
 };
 
 export default CoursePerformanceChart;
+

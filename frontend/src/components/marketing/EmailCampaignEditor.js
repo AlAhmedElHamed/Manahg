@@ -1,13 +1,24 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import { 
+  getEmailCampaignById, 
+  createEmailCampaign, 
+  updateEmailCampaign, 
+  getEmailTemplates, 
+  getEmailTemplateById,
+  getEmailProviders, 
+  getProviderLists, 
+  sendCampaignTestEmail 
+} from '../../services/schoolService';
 import './EmailCampaignEditor.css';
+ 
+
 
 const EmailCampaignEditor = () => {
   const { campaignId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation(['email', 'common']);
   const isEditing = !!campaignId;
   
   const [loading, setLoading] = useState(isEditing);
@@ -43,29 +54,33 @@ const EmailCampaignEditor = () => {
   
   
 
-const fetchTemplates = useCallback(async () => { {
+const fetchTemplates = useCallback(async () => {
     try {
       setLoadingTemplates(true);
-      const response = await axios.get('/api/email-marketing/templates');
-      setTemplates(response.data);
+      const templatesData = await getEmailTemplates();
+      setTemplates(templatesData || []);
     } catch (err) {
       console.error('Error fetching templates:', err);
-      setError('Failed to load email templates. Some features may be limited.');
+      setError(t('email:templatesLoadError', 'Failed to load email templates. Some features may be limited.'));
     } finally {
       setLoadingTemplates(false);
     }
-  }, []);\n\nconst fetchProviders = useCallback(async () => { {
+  }, [t]);
+
+const fetchProviders = useCallback(async () => {
     try {
       setLoadingProviders(true);
-      const response = await axios.get('/api/email-marketing/providers');
-      setProviders(response.data);
+      const providersData = await getEmailProviders();
+      setProviders(providersData || []);
     } catch (err) {
       console.error('Error fetching providers:', err);
-      setError('Failed to load email providers. Some features may be limited.');
+      setError(t('email:providersLoadError', 'Failed to load email providers. Some features may be limited.'));
     } finally {
       setLoadingProviders(false);
     }
-  }, []);\n\n  useEffect(() => {
+  }, [t]);
+
+  useEffect(() => {
     fetchProviders();
     fetchTemplates();
     
@@ -83,17 +98,12 @@ const fetchTemplates = useCallback(async () => { {
     
     try {
       setLoadingLists(true);
-      const response = await axios.get(`/api/email-marketing/providers/${providerId}/lists`);
-      setLists(response.data);
+      const listsData = await getProviderLists(providerId);
+      setLists(listsData || []);
       setError('');
     } catch (err) {
       console.error('Error fetching provider lists:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to load provider lists. Please check your connection settings.');
-      }
+      setError(t('email:listsLoadError', 'Failed to load provider lists. Please check your connection settings.'));
     } finally {
       setLoadingLists(false);
     }
@@ -102,42 +112,38 @@ const fetchTemplates = useCallback(async () => { {
   const fetchCampaign = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`/api/email-marketing/campaigns/${campaignId}`);
+      const campaign = await getEmailCampaignById(campaignId);
       
+      // Update form data with campaign details
       setFormData({
-        name: response.data.name,
-        subject: response.data.subject,
-        description: response.data.description || '',
-        providerId: response.data.providerId || '',
-        templateId: response.data.templateId || '',
-        listIds: response.data.listIds || [],
-        content: response.data.content || '',
-        scheduledAt: response.data.scheduledAt ? new Date(response.data.scheduledAt).toISOString().slice(0, 16) : '',
-        status: response.data.status,
+        name: campaign.name || '',
+        subject: campaign.subject || '',
+        description: campaign.description || '',
+        providerId: campaign.providerId || '',
+        templateId: campaign.templateId || '',
+        listIds: campaign.listIds || [],
+        content: campaign.content || '',
+        scheduledAt: campaign.scheduledAt || '',
+        status: campaign.status || 'draft',
         sendTestTo: '',
         settings: {
-          fromName: response.data.settings?.fromName || '',
-          fromEmail: response.data.settings?.fromEmail || '',
-          replyTo: response.data.settings?.replyTo || '',
-          trackOpens: response.data.settings?.trackOpens !== false,
-          trackClicks: response.data.settings?.trackClicks !== false
+          fromName: campaign.settings?.fromName || '',
+          fromEmail: campaign.settings?.fromEmail || '',
+          replyTo: campaign.settings?.replyTo || '',
+          trackOpens: campaign.settings?.trackOpens !== false,
+          trackClicks: campaign.settings?.trackClicks !== false
         }
       });
       
-      // If provider is selected, fetch lists
-      if (response.data.providerId) {
-        fetchLists(response.data.providerId);
+      // If campaign has a provider, fetch its lists
+      if (campaign.providerId) {
+        fetchLists(campaign.providerId);
       }
       
       setError('');
     } catch (err) {
       console.error('Error fetching campaign:', err);
-      
-      if (err.response && err.response.status === 404) {
-        setError('Email campaign not found.');
-      } else {
-        setError('Failed to load campaign details. Please try again.');
-      }
+      setError(t('email:campaignLoadError', 'Failed to load campaign details. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -214,17 +220,17 @@ const fetchTemplates = useCallback(async () => { {
     }
     
     try {
-      const response = await axios.get(`/api/email-marketing/templates/${templateId}`);
+      const template = await getEmailTemplateById(templateId);
       
       setFormData(prevData => ({
         ...prevData,
         templateId,
-        subject: response.data.subject,
-        content: response.data.content
+        subject: template.subject || prevData.subject,
+        content: template.content || prevData.content
       }));
     } catch (err) {
       console.error('Error fetching template details:', err);
-      setError('Failed to load template content. Please try again.');
+      setError(t('email:templateLoadError', 'Failed to load template content. Please try again.'));
     }
   };
   
@@ -281,36 +287,49 @@ const fetchTemplates = useCallback(async () => { {
   };
   
   const handleSendTest = async () => {
-    if (!formData.sendTestTo.trim()) {
-      setError('Please enter a valid email address for the test.');
+    if (!formData.sendTestTo) {
+      setError(t('email:enterTestEmail', 'Please enter an email address to send the test to.'));
       return;
     }
     
     try {
-      await axios.post(`/api/email-marketing/campaigns/test`, {
-        providerId: formData.providerId,
-        subject: formData.subject,
-        content: formData.content,
-        to: formData.sendTestTo,
-        settings: formData.settings
-      });
+      setSaving(true);
+      setError('');
       
-      alert('Test email sent successfully!');
-      setFormData(prevData => ({ ...prevData, sendTestTo: '' }));
+      // For existing campaigns, use the campaign ID
+      if (isEditing) {
+        await sendCampaignTestEmail(campaignId, {
+          email: formData.sendTestTo
+        });
+      } else {
+        // For new campaigns, we need to create a temporary campaign or use a different endpoint
+        // This depends on the backend implementation
+        const tempCampaign = await createEmailCampaign({
+          ...formData,
+          status: 'draft',
+          isTempForTesting: true // Backend flag to indicate this is just for testing
+        });
+        
+        await sendCampaignTestEmail(tempCampaign.id, {
+          email: formData.sendTestTo
+        });
+      }
+      
+      setError('');
+      alert(t('email:testEmailSent', 'Test email sent successfully!'));
+      setFormData(prev => ({ ...prev, sendTestTo: '' }));
     } catch (err) {
       console.error('Error sending test email:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError('Failed to send test email. Please try again.');
-      }
+      setError(t('email:testEmailError', 'Failed to send test email. Please try again.'));
+    } finally {
+      setSaving(false);
     }
   };
   
   const handleSubmit = async (e, saveAsDraft = true) => {
     e.preventDefault();
     
+    // Validate form data
     if (!validateStep(currentStep)) {
       return;
     }
@@ -324,26 +343,30 @@ const fetchTemplates = useCallback(async () => { {
         status: saveAsDraft ? 'draft' : 'scheduled'
       };
       
+      // Remove the test email field as it's not part of the campaign data
+      delete campaignData.sendTestTo;
+      
+      let savedCampaign;
+      
       if (isEditing) {
-        await axios.put(`/api/email-marketing/campaigns/${campaignId}`, campaignData);
-        navigate(`/email-marketing/campaigns/${campaignId}`, { 
-          state: { success: true, message: 'Campaign updated successfully!' } 
-        });
+        savedCampaign = await updateEmailCampaign(campaignId, campaignData);
       } else {
-        const response = await axios.post('/api/email-marketing/campaigns', campaignData);
-        navigate(`/email-marketing/campaigns/${response.data._id}`, { 
-          state: { success: true, message: 'Campaign created successfully!' } 
-        });
+        savedCampaign = await createEmailCampaign(campaignData);
       }
+      
+      // Redirect to campaigns list with success message
+      navigate('/email-marketing/campaigns', { 
+        state: { 
+          success: true, 
+          message: t('email:campaignSaveSuccess', 'Campaign {{action}} successfully!', {
+            action: isEditing ? t('common:updated', 'updated') : t('common:created', 'created')
+          })
+        } 
+      });
     } catch (err) {
       console.error('Error saving campaign:', err);
-      
-      if (err.response && err.response.data && err.response.data.message) {
-        setError(err.response.data.message);
-      } else {
-        setError(`Failed to ${isEditing ? 'update' : 'create'} campaign. Please try again.`);
-      }
-      
+      setError(t('email:campaignSaveError', 'Failed to save campaign. Please try again.'));
+    } finally {
       setSaving(false);
     }
   };
@@ -482,10 +505,13 @@ const fetchTemplates = useCallback(async () => { {
               </select>
               {providers.length === 0 && (
                 <div className="empty-providers-message">
-                  <p>You don't have any email service providers connected yet.</p>
-                  <Link to="/email-marketing/providers/connect" className="btn btn-sm btn-outline-primary">
-                    Connect a Provider
-                  </Link>
+                  <p>{t('email:noProvidersMessage', 'You don\'t have any email service providers connected yet.')}</p>
+                  <button 
+                    onClick={() => navigate('/email-marketing/providers/connect')} 
+                    className="btn btn-sm btn-outline-primary"
+                  >
+                    {t('email:connectProvider', 'Connect a Provider')}
+                  </button>
                 </div>
               )}
             </div>
@@ -524,10 +550,13 @@ const fetchTemplates = useCallback(async () => { {
               </select>
               {templates.length === 0 && (
                 <div className="empty-templates-message">
-                  <p>You don't have any email templates yet.</p>
-                  <Link to="/email-marketing/templates/create" className="btn btn-sm btn-outline-primary">
-                    Create a Template
-                  </Link>
+                  <p>{t('email:noTemplatesMessage', 'You don\'t have any email templates yet.')}</p>
+                  <button 
+                    onClick={() => navigate('/email-marketing/templates/create')} 
+                    className="btn btn-sm btn-outline-primary"
+                  >
+                    {t('email:createTemplate', 'Create a Template')}
+                  </button>
                 </div>
               )}
             </div>
@@ -889,3 +918,4 @@ const fetchTemplates = useCallback(async () => { {
 };
 
 export default EmailCampaignEditor;
+

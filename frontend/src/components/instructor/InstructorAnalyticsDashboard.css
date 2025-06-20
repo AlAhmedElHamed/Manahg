@@ -1,0 +1,114 @@
+.instructor-analytics-dashboard {
+  padding: 1.5rem;
+}
+
+.instructor-analytics-dashboard h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.instructor-analytics-dashboard .stats-card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  height: 100%;
+}
+
+.instructor-analytics-dashboard .stats-card .card-body {
+  display: flex;
+  align-items: center;
+  padding: 1.25rem;
+}
+
+.instructor-analytics-dashboard .stats-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(78, 115, 223, 0.1);
+  color: #4e73df;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-right: 1rem;
+}
+
+.instructor-analytics-dashboard .stats-icon.active {
+  background-color: rgba(28, 200, 138, 0.1);
+  color: #1cc88a;
+}
+
+.instructor-analytics-dashboard .stats-icon.completion {
+  background-color: rgba(246, 194, 62, 0.1);
+  color: #f6c23e;
+}
+
+.instructor-analytics-dashboard .stats-icon.engagement {
+  background-color: rgba(54, 185, 204, 0.1);
+  color: #36b9cc;
+}
+
+.instructor-analytics-dashboard .stats-content h3 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+  color: #333;
+}
+
+.instructor-analytics-dashboard .stats-content p {
+  margin-bottom: 0;
+  color: #6c757d;
+  font-size: 0.875rem;
+}
+
+.instructor-analytics-dashboard .chart-card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  height: 100%;
+  margin-bottom: 1rem;
+}
+
+.instructor-analytics-dashboard .chart-card .card-header {
+  background-color: #f8f9fc;
+  border-bottom: 1px solid #e3e6f0;
+  padding: 0.75rem 1.25rem;
+}
+
+.instructor-analytics-dashboard .chart-card .card-header h5 {
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.instructor-analytics-dashboard .chart-placeholder {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #d1d3e2;
+  background-color: #f8f9fc;
+  border-radius: 0.35rem;
+}
+
+.instructor-analytics-dashboard .chart-placeholder p {
+  margin-top: 0.5rem;
+  color: #858796;
+}
+
+.instructor-analytics-dashboard .line-chart {
+  color: #4e73df;
+}
+
+.instructor-analytics-dashboard .bar-chart {
+  color: #1cc88a;
+}
+
+.instructor-analytics-dashboard .pie-chart {
+  color: #f6c23e;
+}
+
+.instructor-analytics-dashboard .area-chart {
+  color: #36b9cc;
+}

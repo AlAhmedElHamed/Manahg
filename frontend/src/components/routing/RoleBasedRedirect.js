@@ -5,13 +5,13 @@ import { Navigate } from 'react-router-dom';
 /**
  * RoleBasedRedirect - Redirects users to their appropriate dashboard based on their role
  * 
- * Updated to use the new URL structure:
- * - superadmin → /saas/dashboard (previously /dashboard/superadmin)
- * - admin → /admin/dashboard (previously /dashboard/admin)
- * - instructor → /instructor/dashboard (previously /dashboard/instructor)
- * - affiliate → /affiliate/dashboard (previously /dashboard/affiliate)
- * - student/user → /student/dashboard (previously /dashboard/student)
- * - school → /school/dashboard (new role)
+ * Using URL structure:
+ * - superadmin → /dashboard/superadmin
+ * - admin → /dashboard/admin
+ * - instructor → /dashboard/instructor
+ * - affiliate → /dashboard/affiliate
+ * - student/user → /dashboard/student
+ * - school → /dashboard/school
  */
 const RoleBasedRedirect = () => {
   const { currentUser } = useAuth();
@@ -66,27 +66,27 @@ const RoleBasedRedirect = () => {
     
     console.log('RoleBasedRedirect: Getting dashboard URL for role:', userInfo.role);
     
-    // Determine the appropriate dashboard URL based on role using new URL structure
+    // Determine the appropriate dashboard URL based on role using consistent URL structure
     switch(userInfo.role) {
       case 'superadmin':
         console.log('Redirecting superadmin to SaaS dashboard');
-        return '/saas/dashboard';
+        return '/dashboard/superadmin';
       case 'admin':
-        return '/admin/dashboard';
+        return '/dashboard/admin';
       case 'instructor':
-        return '/instructor/dashboard';
+        return '/dashboard/instructor';
       case 'affiliate':
-        return '/affiliate/dashboard';
+        return '/dashboard/affiliate';
       case 'school':
         console.log('Redirecting school admin to School dashboard');
-        return '/school/dashboard';
+        return '/dashboard/school';
       case 'user':
         console.log('Handling user with "user" role - directing to student dashboard');
-        return '/student/dashboard';
+        return '/dashboard/student';
       case 'student':
       case 'demo':
       default:
-        return '/student/dashboard';
+        return '/dashboard/student';
     }
   };
   

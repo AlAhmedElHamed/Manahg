@@ -5,117 +5,24 @@ import './TablesDemo.css';
 
 const TablesDemo = () => {
   // Sample data for tables and cards
-  const tableData = [
-    { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin', status: 'Active' },
-    { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'Editor', status: 'Active' },
-    { id: 3, name: 'Bob Johnson', email: 'bob@example.com', role: 'Viewer', status: 'Inactive' },
-    { id: 4, name: 'Alice Brown', email: 'alice@example.com', role: 'Editor', status: 'Active' },
-    { id: 5, name: 'Charlie Davis', email: 'charlie@example.com', role: 'Admin', status: 'Active' },
-    { id: 6, name: 'Eva Wilson', email: 'eva@example.com', role: 'Viewer', status: 'Inactive' },
-    { id: 7, name: 'Frank Miller', email: 'frank@example.com', role: 'Editor', status: 'Active' },
-    { id: 8, name: 'Grace Taylor', email: 'grace@example.com', role: 'Viewer', status: 'Active' },
-    { id: 9, name: 'Henry Clark', email: 'henry@example.com', role: 'Admin', status: 'Inactive' },
-    { id: 10, name: 'Ivy Martin', email: 'ivy@example.com', role: 'Editor', status: 'Active' },
-  ];
+  const tableData = mockData.TablesDemo_tableData;
 
-  const courseData = [
-    { id: 1, title: 'Introduction to React', instructor: 'John Doe', students: 120, rating: 4.8, price: 49.99, category: 'Web Development' },
-    { id: 2, title: 'Advanced JavaScript', instructor: 'Jane Smith', students: 85, rating: 4.6, price: 59.99, category: 'Web Development' },
-    { id: 3, title: 'Python for Beginners', instructor: 'Bob Johnson', students: 200, rating: 4.9, price: 39.99, category: 'Programming' },
-    { id: 4, title: 'Data Science Fundamentals', instructor: 'Alice Brown', students: 150, rating: 4.7, price: 69.99, category: 'Data Science' },
-    { id: 5, title: 'UI/UX Design Principles', instructor: 'Charlie Davis', students: 90, rating: 4.5, price: 54.99, category: 'Design' },
-    { id: 6, title: 'Mobile App Development', instructor: 'Eva Wilson', students: 110, rating: 4.4, price: 64.99, category: 'Mobile Development' },
-    { id: 7, title: 'Machine Learning Basics', instructor: 'Frank Miller', students: 75, rating: 4.8, price: 79.99, category: 'Data Science' },
-    { id: 8, title: 'Digital Marketing Strategy', instructor: 'Grace Taylor', students: 180, rating: 4.6, price: 49.99, category: 'Marketing' },
-    { id: 9, title: 'Graphic Design Masterclass', instructor: 'Henry Clark', students: 95, rating: 4.7, price: 59.99, category: 'Design' },
-    { id: 10, title: 'SEO Optimization', instructor: 'Ivy Martin', students: 130, rating: 4.5, price: 44.99, category: 'Marketing' },
-    { id: 11, title: 'Node.js Backend Development', instructor: 'John Doe', students: 100, rating: 4.6, price: 69.99, category: 'Web Development' },
-    { id: 12, title: 'Blockchain Fundamentals', instructor: 'Jane Smith', students: 70, rating: 4.4, price: 89.99, category: 'Blockchain' },
-  ];
+  const courseData = mockData.TablesDemo_courseData;
 
   // Table columns definition
-  const userColumns = [
-    { key: 'id', title: 'ID', sortable: true },
-    { key: 'name', title: 'Name', sortable: true },
-    { key: 'email', title: 'Email', sortable: true },
-    { key: 'role', title: 'Role', sortable: true },
-    { 
-      key: 'status', 
-      title: 'Status', 
-      sortable: true,
-      render: (value) => (
-        <span className={`status-badge ${value.toLowerCase()}`}>
-          {value}
-        </span>
-      )
-    },
-  ];
+  const userColumns = mockData.TablesDemo_userColumns;
 
   // DataGrid columns definition
-  const courseColumns = [
-    { key: 'id', title: 'ID', sortable: true },
-    { key: 'title', title: 'Course Title', sortable: true },
-    { key: 'instructor', title: 'Instructor', sortable: true },
-    { key: 'category', title: 'Category', sortable: true },
-    { key: 'students', title: 'Students', sortable: true },
-    { 
-      key: 'rating', 
-      title: 'Rating', 
-      sortable: true,
-      render: (value) => (
-        <div className="rating">
-          {value} ★
-        </div>
-      )
-    },
-    { 
-      key: 'price', 
-      title: 'Price', 
-      sortable: true,
-      render: (value) => (
-        <div className="price">
-          ${value}
-        </div>
-      )
-    },
-  ];
+  const courseColumns = mockData.TablesDemo_courseColumns;
 
   // Card fields definition
-  const courseCardFields = [
-    { key: 'title', label: 'Course' },
-    { key: 'instructor', label: 'Instructor' },
-    { key: 'category', label: 'Category' },
-    { key: 'students', label: 'Enrolled Students' },
-    { 
-      key: 'rating', 
-      label: 'Rating',
-      render: (value) => (
-        <div className="rating">
-          {value} ★
-        </div>
-      )
-    },
-    { 
-      key: 'price', 
-      label: 'Price',
-      render: (value) => (
-        <div className="price">
-          ${value}
-        </div>
-      )
-    },
-  ];
+  const courseCardFields = mockData.TablesDemo_courseCardFields;
 
   // State for active tab
   const [activeTab, setActiveTab] = useState('basic-table');
 
   // Define tabs
-  const tabs = [
-    { id: 'basic-table', label: 'Basic Table' },
-    { id: 'data-grid', label: 'Data Grid' },
-    { id: 'data-card', label: 'Data Card' },
-    { id: 'card-grid', label: 'Card Grid' },
-  ];
+  const tabs = mockData.TablesDemo_tabs;
 
   // Render card header
   const renderCardHeader = (course) => (
@@ -170,16 +77,9 @@ const TablesDemo = () => {
               <pre>
 {`import { Table } from '../common/tables';
 
-const userColumns = [
-  { key: 'id', title: 'ID', sortable: true },
-  { key: 'name', title: 'Name', sortable: true },
-  // ... other columns
-];
+const userColumns = mockData.TablesDemo_userColumns;
 
-const tableData = [
-  { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin', status: 'Active' },
-  // ... other data
-];
+const tableData = mockData.TablesDemo_tableData;
 
 <Table 
   columns={userColumns} 
@@ -212,16 +112,9 @@ const tableData = [
               <pre>
 {`import { DataGrid } from '../common/tables';
 
-const courseColumns = [
-  { key: 'id', title: 'ID', sortable: true },
-  { key: 'title', title: 'Course Title', sortable: true },
-  // ... other columns
-];
+const courseColumns = mockData.TablesDemo_courseColumns;
 
-const courseData = [
-  { id: 1, title: 'Introduction to React', instructor: 'John Doe', students: 120, rating: 4.8, price: 49.99 },
-  // ... other data
-];
+const courseData = mockData.TablesDemo_courseData;
 
 <DataGrid 
   columns={courseColumns} 
@@ -257,11 +150,7 @@ const courseData = [
               <pre>
 {`import { DataCard } from '../common/tables';
 
-const courseCardFields = [
-  { key: 'title', label: 'Course' },
-  { key: 'instructor', label: 'Instructor' },
-  // ... other fields
-];
+const courseCardFields = mockData.TablesDemo_courseCardFields;
 
 const renderCardHeader = (course) => (
   <div className="course-card-header">
@@ -308,10 +197,7 @@ const renderCardFooter = (course) => (
               <h3>Usage Example</h3>
               <pre>
 {`import { CardGrid } from '../common/tables';
-
-const courseCardFields = [
-  { key: 'title', label: 'Course' },
-  { key: 'instructor', label: 'Instructor' },
+imconst courseCardFields = mockData.TablesDemo_courseCardFields;bel: 'Instructor' },
   // ... other fields
 ];
 

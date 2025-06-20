@@ -2,70 +2,14 @@ import React, { useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import FormattedValue from '../common/FormattedValue';
 import useFormatting from '../../localization/useFormatting';
+import mockData from '../../mockData';
 import './FormatDemo.css';
 
 const FormatDemo = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { locale } = useFormatting();
-  
-  // Sample data
-  const products = [
-    {
-      id: 1,
-      name: 'Advanced Marketing Course',
-      price: 299.99,
-      releaseDate: new Date(2024, 5, 15),
-      sales: 1234
-    },
-    {
-      id: 2,
-      name: 'SEO Fundamentals',
-      price: 149.50,
-      releaseDate: new Date(2024, 2, 10),
-      sales: 2567
-    },
-    {
-      id: 3,
-      name: 'Social Media Strategy',
-      price: 199.99,
-      releaseDate: new Date(2024, 8, 5),
-      sales: 987
-    },
-    {
-      id: 4,
-      name: 'Email Marketing Masterclass',
-      price: 249.00,
-      releaseDate: new Date(2024, 0, 20),
-      sales: 3456
-    }
-  ];
-  
-  const transactions = [
-    {
-      id: 'TX-12345',
-      date: new Date(2024, 4, 5, 14, 30),
-      amount: 299.99,
-      type: 'purchase'
-    },
-    {
-      id: 'TX-12346',
-      date: new Date(2024, 4, 6, 9, 15),
-      amount: 149.50,
-      type: 'purchase'
-    },
-    {
-      id: 'TX-12347',
-      date: new Date(2024, 4, 7, 16, 45),
-      amount: -50.00,
-      type: 'refund'
-    },
-    {
-      id: 'TX-12348',
-      date: new Date(2024, 4, 8, 11, 20),
-      amount: 199.99,
-      type: 'purchase'
-    }
-  ];
+  const products = mockData.FormatDemo_products;
+  const transactions = mockData.FormatDemo_transactions;
   
   return (
     <div className="format-demo">
@@ -235,3 +179,4 @@ const FormatDemo = () => {
 };
 
 export default FormatDemo;
+

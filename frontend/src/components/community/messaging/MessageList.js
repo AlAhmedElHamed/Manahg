@@ -3,138 +3,34 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ListGroup, Badge, Form, InputGroup, Button } from 'react-bootstrap';
 import { FaSearch, FaCircle, FaRegClock, FaTrash, FaArchive } from 'react-icons/fa';
+import axios from 'axios';
 import './MessageList.css';
 
-// Mock data for conversations - in a real app, this would come from an API
-const mockConversations = [
-  {
-    id: 1,
-    participants: [
-      {
-        id: 102,
-        name: 'Sarah Johnson',
-        avatar: 'https://picsum.photos/40',
-        isOnline: true
-      }
-    ],
-    lastMessage: {
-      content: 'Thanks for your help with the project!',
-      timestamp: '2025-05-11T14:30:00',
-      isRead: false,
-      senderId: 102
-    },
-    unreadCount: 1,
-    isStarred: true,
-    isArchived: false
-  },
-  {
-    id: 2,
-    participants: [
-      {
-        id: 103,
-        name: 'Michael Brown',
-        avatar: 'https://picsum.photos/40',
-        isOnline: false
-      }
-    ],
-    lastMessage: {
-      content: 'When is the next study group meeting?',
-      timestamp: '2025-05-10T09:15:00',
-      isRead: true,
-      senderId: 101 // Current user
-    },
-    unreadCount: 0,
-    isStarred: false,
-    isArchived: false
-  },
-  {
-    id: 3,
-    participants: [
-      {
-        id: 104,
-        name: 'David Wilson',
-        avatar: 'https://picsum.photos/40',
-        isOnline: true
-      }
-    ],
-    lastMessage: {
-      content: 'I\'ve shared the resources you asked for.',
-      timestamp: '2025-05-09T16:45:00',
-      isRead: true,
-      senderId: 104
-    },
-    unreadCount: 0,
-    isStarred: true,
-    isArchived: false
-  },
-  {
-    id: 4,
-    participants: [
-      {
-        id: 105,
-        name: 'Emily Davis',
-        avatar: 'https://picsum.photos/40',
-        isOnline: false
-      }
-    ],
-    lastMessage: {
-      content: 'Let me know if you have any questions about the assignment.',
-      timestamp: '2025-05-08T11:20:00',
-      isRead: true,
-      senderId: 105
-    },
-    unreadCount: 0,
-    isStarred: false,
-    isArchived: true
-  },
-  {
-    id: 5,
-    isGroup: true,
-    name: 'Project Team Alpha',
-    participants: [
-      {
-        id: 102,
-        name: 'Sarah Johnson',
-        avatar: 'https://picsum.photos/40',
-        isOnline: true
-      },
-      {
-        id: 103,
-        name: 'Michael Brown',
-        avatar: 'https://picsum.photos/40',
-        isOnline: false
-      },
-      {
-        id: 104,
-        name: 'David Wilson',
-        avatar: 'https://picsum.photos/40',
-        isOnline: true
-      }
-    ],
-    lastMessage: {
-      content: 'Let\'s meet tomorrow to discuss the project timeline.',
-      timestamp: '2025-05-11T10:30:00',
-      isRead: false,
-      senderId: 103
-    },
-    unreadCount: 2,
-    isStarred: false,
-    isArchived: false
-  }
-];
-
 const MessageList = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [conversations, setConversations] = useState([]);
   const [filteredConversations, setFilteredConversations] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [filter, setFilter] = useState('all'); // all, unread, starred, archived
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   
-  // Simulate API call to fetch conversations
+  // Fetch conversations from API
   useEffect(() => {
-    // In a real app, this would be an API call
-    setConversations(mockConversations);
-    setFilteredConversations(mockConversations.filter(conv => !conv.isArchived));
+    const fetchConversations = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get('/api/community/messages/conversations');
+        setConversations(response.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching conversations:', err);
+        setError(err.message || 'Failed to load conversations');
+        setLoading(false);
+      }
+    };
+    
+    fetchConversations();
   }, []);
   
   // Filter conversations based on search term and filter
@@ -144,7 +40,7 @@ const MessageList = () => {
     // Apply filter
     switch (filter) {
       case 'unread':
-        filtered = filtered.filter(conv => conv.unreadCount > 0);
+        filtered = filtered.filter(conv => !conv.lastMessage.isRead);
         break;
       case 'starred':
         filtered = filtered.filter(conv => conv.isStarred);
@@ -154,103 +50,176 @@ const MessageList = () => {
         break;
       default:
         filtered = filtered.filter(conv => !conv.isArchived);
-        break;
     }
     
     // Apply search
     if (searchTerm) {
       filtered = filtered.filter(conv => {
-        // For individual conversations, search in participant name
-        if (!conv.isGroup) {
-          return conv.participants[0].name.toLowerCase().includes(searchTerm.toLowerCase());
-        }
-        // For group conversations, search in group name
-        return conv.name.toLowerCase().includes(searchTerm.toLowerCase());
+        const searchLower = searchTerm.toLowerCase();
+        
+        // Search in participant names
+        const participantMatch = conv.participants.some(p => 
+          p.name.toLowerCase().includes(searchLower)
+        );
+        
+        // Search in last message
+        const messageMatch = conv.lastMessage.content.toLowerCase().includes(searchLower);
+        
+        // Search in conversation name (for group conversations)
+        const nameMatch = conv.isGroup && conv.name.toLowerCase().includes(searchLower);
+        
+        return participantMatch || messageMatch || nameMatch;
       });
     }
     
     setFilteredConversations(filtered);
-  }, [searchTerm, filter, conversations]);
+  }, [conversations, searchTerm, filter]);
   
   // Format date to relative time
   const formatRelativeTime = (dateString) => {
     const date = new Date(dateString);
     const now = new Date();
-    const diffInSeconds = Math.floor((now - date) / 1000);
+    const diffTime = Math.abs(now - date);
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    const diffHours = Math.floor(diffTime / (1000 * 60 * 60));
+    const diffMinutes = Math.floor(diffTime / (1000 * 60));
     
-    if (diffInSeconds < 60) {
+    if (diffMinutes < 1) {
       return t('community.justNow');
-    } else if (diffInSeconds < 3600) {
-      const minutes = Math.floor(diffInSeconds / 60);
-      return t('community.minutesAgo', { count: minutes });
-    } else if (diffInSeconds < 86400) {
-      const hours = Math.floor(diffInSeconds / 3600);
-      return t('community.hoursAgo', { count: hours });
+    } else if (diffMinutes < 60) {
+      return t('community.minutesAgo', { count: diffMinutes });
+    } else if (diffHours < 24) {
+      return t('community.hoursAgo', { count: diffHours });
+    } else if (diffDays === 1) {
+      return t('community.yesterday');
+    } else if (diffDays < 7) {
+      return t('community.daysAgo', { count: diffDays });
     } else {
-      const days = Math.floor(diffInSeconds / 86400);
-      return t('community.daysAgo', { count: days });
+      return date.toLocaleDateString();
     }
   };
   
+  // Handle archiving conversation
+  const handleArchive = async (id) => {
+    const conversation = conversations.find(conv => conv.id === id);
+    if (!conversation) return;
+    
+    try {
+      const action = conversation.archived ? 'unarchive' : 'archive';
+      await axios.put(`/api/community/messages/conversations/${id}/${action}`);
+      
+      setConversations(conversations.map(conv => 
+        conv.id === id ? {...conv, archived: !conv.archived} : conv
+      ));
+    } catch (err) {
+      console.error(`Error ${conversation.archived ? 'unarchiving' : 'archiving'} conversation:`, err);
+      setError(err.message || `Failed to ${conversation.archived ? 'unarchive' : 'archive'} conversation`);
+    }
+  };
+
+  // Handle starring conversation
+  const handleStar = async (id) => {
+    const conversation = conversations.find(conv => conv.id === id);
+    if (!conversation) return;
+    
+    try {
+      const action = conversation.starred ? 'unstar' : 'star';
+      await axios.put(`/api/community/messages/conversations/${id}/${action}`);
+      
+      setConversations(conversations.map(conv => 
+        conv.id === id ? {...conv, starred: !conv.starred} : conv
+      ));
+    } catch (err) {
+      console.error(`Error ${conversation.starred ? 'unstarring' : 'starring'} conversation:`, err);
+      setError(err.message || `Failed to ${conversation.starred ? 'unstar' : 'star'} conversation`);
+    }
+  };
+
+  // Handle conversation deletion
+  const handleDelete = async (conversationId) => {
+    try {
+      await axios.delete(`/api/community/messages/conversations/${conversationId}`);
+      setConversations(prev => prev.filter(conv => conv.id !== conversationId));
+      setFilteredConversations(prev => prev.filter(conv => conv.id !== conversationId));
+    } catch (err) {
+      console.error('Error deleting conversation:', err);
+      setError(err.message || 'Failed to delete conversation');
+    }
+  };
+
+  // Handle conversation read status
+  const handleReadStatus = async (conversationId, isRead) => {
+    try {
+      await axios.put(`/api/community/messages/conversations/${conversationId}/read-status`, { isRead });
+      setConversations(conversations.map(conv => 
+        conv.id === conversationId ? {...conv, lastMessage: {...conv.lastMessage, isRead}} : conv
+      ));
+    } catch (err) {
+      console.error('Error updating conversation read status:', err);
+      setError(err.message || 'Failed to update conversation read status');
+    }
+  };
+
   // Handle conversation actions
   const handleConversationAction = (action, conversationId) => {
     // In a real app, these would be API calls
     switch (action) {
-      case 'star':
-        setConversations(prev => 
-          prev.map(conv => 
-            conv.id === conversationId 
-              ? { ...conv, isStarred: !conv.isStarred }
-              : conv
-          )
-        );
-        break;
-      case 'archive':
-        setConversations(prev => 
-          prev.map(conv => 
-            conv.id === conversationId 
-              ? { ...conv, isArchived: true }
-              : conv
-          )
-        );
-        break;
-      case 'unarchive':
-        setConversations(prev => 
-          prev.map(conv => 
-            conv.id === conversationId 
-              ? { ...conv, isArchived: false }
-              : conv
-          )
-        );
-        break;
       case 'delete':
         if (window.confirm(t('community.confirmDeleteConversation'))) {
-          setConversations(prev => 
-            prev.filter(conv => conv.id !== conversationId)
-          );
+          handleDelete(conversationId);
         }
+        break;
+      case 'archive':
+        handleArchive(conversationId);
+        break;
+      case 'unarchive':
+        handleArchive(conversationId);
+        break;
+      case 'star':
+        handleStar(conversationId);
         break;
       default:
         break;
     }
   };
   
+  if (loading) {
+    return (
+      <div className="message-list-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="message-list-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="message-list-container">
       <div className="message-list-header">
-        <h2>{t('community.messages')}</h2>
-        <Button variant="primary" as={Link} to="/community/messages/new">
-          {t('community.newMessage')}
-        </Button>
+        <h1>{t('community.messages')}</h1>
+        <p>{t('community.messagesDescription')}</p>
       </div>
       
-      <div className="message-filters">
+      <div className="message-list-filters">
         <div className="search-box">
           <InputGroup>
             <InputGroup.Text>
               <FaSearch />
             </InputGroup.Text>
             <Form.Control
+              type="text"
               placeholder={t('community.searchMessages')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -270,11 +239,6 @@ const MessageList = () => {
             onClick={() => setFilter('unread')}
           >
             {t('community.unread')}
-            {conversations.filter(conv => conv.unreadCount > 0).length > 0 && (
-              <Badge bg="danger" className="ms-2">
-                {conversations.reduce((total, conv) => total + conv.unreadCount, 0)}
-              </Badge>
-            )}
           </Button>
           <Button 
             variant={filter === 'starred' ? 'primary' : 'outline-primary'}
@@ -292,122 +256,117 @@ const MessageList = () => {
       </div>
       
       <ListGroup className="conversation-list">
-        {filteredConversations.length > 0 ? (
-          filteredConversations.map(conversation => (
-            <ListGroup.Item 
-              key={conversation.id} 
-              action 
-              as={Link} 
-              to={`/community/messages/${conversation.id}`}
-              className={`conversation-item ${conversation.unreadCount > 0 ? 'unread' : ''} ${conversation.isStarred ? 'starred' : ''}`}
-            >
-              <div className="conversation-avatar">
-                {conversation.isGroup ? (
-                  <div className="group-avatar">
-                    {conversation.participants.slice(0, 3).map((participant, index) => (
-                      <img 
-                        key={participant.id}
-                        src={participant.avatar} 
-                        alt={participant.name}
-                        className="group-avatar-img"
-                        style={{ zIndex: 3 - index }}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <div className="user-avatar">
-                    <img src={conversation.participants[0].avatar} alt={conversation.participants[0].name} />
-                    {conversation.participants[0].isOnline && (
-                      <span className="online-indicator">
-                        <FaCircle />
-                      </span>
+        {filteredConversations.length === 0 ? (
+          <div className="no-conversations">
+            <p>{t('community.noConversations')}</p>
+          </div>
+        ) : (
+          filteredConversations.map(conversation => {
+            const otherParticipant = conversation.isGroup ? null : conversation.participants[0];
+            
+            return (
+              <ListGroup.Item 
+                key={conversation.id} 
+                className={`conversation-item ${!conversation.lastMessage.isRead ? 'unread' : ''}`}
+                action
+              >
+                <Link to={`/community/messages/${conversation.id}`} className="conversation-link">
+                  <div className="conversation-avatar">
+                    {conversation.isGroup ? (
+                      <div className="group-avatar">
+                        {conversation.participants.slice(0, 3).map((participant, index) => (
+                          <img 
+                            key={participant.id}
+                            src={participant.avatar} 
+                            alt={participant.name}
+                            className="group-avatar-img"
+                            style={{ zIndex: 3 - index }}
+                          />
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="user-avatar">
+                        <img src={otherParticipant.avatar} alt={otherParticipant.name} />
+                        {otherParticipant.isOnline && (
+                          <span className="online-indicator">
+                            <FaCircle />
+                          </span>
+                        )}
+                      </div>
                     )}
                   </div>
-                )}
-              </div>
-              
-              <div className="conversation-content">
-                <div className="conversation-header">
-                  <h5 className="conversation-title">
-                    {conversation.isGroup 
-                      ? conversation.name 
-                      : conversation.participants[0].name}
-                  </h5>
-                  <span className="conversation-time">
-                    <FaRegClock className="time-icon" />
-                    {formatRelativeTime(conversation.lastMessage.timestamp)}
-                  </span>
-                </div>
-                
-                <div className="conversation-message">
-                  {conversation.lastMessage.senderId === 101 ? (
-                    <span className="message-prefix">{t('community.you')}: </span>
-                  ) : null}
-                  {conversation.lastMessage.content}
-                </div>
-                
-                <div className="conversation-footer">
-                  {conversation.unreadCount > 0 && (
-                    <Badge bg="primary" pill className="unread-badge">
-                      {conversation.unreadCount}
-                    </Badge>
-                  )}
                   
-                  <div className="conversation-actions" onClick={(e) => e.preventDefault()}>
-                    <Button 
-                      variant="link" 
-                      size="sm" 
-                      className="action-btn star-btn"
-                      onClick={() => handleConversationAction('star', conversation.id)}
-                      title={conversation.isStarred ? t('community.unstar') : t('community.star')}
-                    >
-                      {conversation.isStarred ? '★' : '☆'}
-                    </Button>
+                  <div className="conversation-content">
+                    <div className="conversation-header">
+                      <h5 className="conversation-title">
+                        {conversation.isGroup ? conversation.name : otherParticipant.name}
+                        {conversation.isStarred && (
+                          <span className="star-indicator">★</span>
+                        )}
+                      </h5>
+                      <span className="conversation-time">
+                        {formatRelativeTime(conversation.lastMessage.timestamp)}
+                      </span>
+                    </div>
                     
-                    {conversation.isArchived ? (
+                    <div className="conversation-preview">
+                      <p className="message-preview">
+                        {conversation.lastMessage.senderId === 'current-user' && (
+                          <span className="you-prefix">{t('community.you')}: </span>
+                        )}
+                        {conversation.lastMessage.content}
+                      </p>
+                      
+                      <div className="conversation-indicators">
+                        {!conversation.lastMessage.isRead && (
+                          <Badge bg="primary" pill>
+                            {t('community.new')}
+                          </Badge>
+                        )}
+                        {conversation.lastMessage.attachments > 0 && (
+                          <span className="attachment-indicator">
+                            📎
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+                
+                <div className="conversation-actions">
+                  {conversation.isArchived ? (
+                    <Button 
+                      variant="outline-secondary" 
+                      size="sm"
+                      onClick={() => handleConversationAction('unarchive', conversation.id)}
+                      title={t('community.unarchive')}
+                    >
+                      <FaArchive />
+                    </Button>
+                  ) : (
+                    <>
                       <Button 
-                        variant="link" 
-                        size="sm" 
-                        className="action-btn unarchive-btn"
-                        onClick={() => handleConversationAction('unarchive', conversation.id)}
-                        title={t('community.unarchive')}
-                      >
-                        <FaArchive />
-                      </Button>
-                    ) : (
-                      <Button 
-                        variant="link" 
-                        size="sm" 
-                        className="action-btn archive-btn"
+                        variant="outline-secondary" 
+                        size="sm"
                         onClick={() => handleConversationAction('archive', conversation.id)}
                         title={t('community.archive')}
                       >
                         <FaArchive />
                       </Button>
-                    )}
-                    
-                    <Button 
-                      variant="link" 
-                      size="sm" 
-                      className="action-btn delete-btn"
-                      onClick={() => handleConversationAction('delete', conversation.id)}
-                      title={t('community.delete')}
-                    >
-                      <FaTrash />
-                    </Button>
-                  </div>
+                      <Button 
+                        variant="outline-danger" 
+                        size="sm"
+                        onClick={() => handleConversationAction('delete', conversation.id)}
+                        title={t('community.delete')}
+                      >
+                        <FaTrash />
+                      </Button>
+                    </>
+                  )}
                 </div>
-              </div>
-            </ListGroup.Item>
-          ))
-        ) : (
-          <div className="no-conversations">
-            {filter === 'all' && searchTerm === '' ? (
-              <p>{t('community.noConversations')}</p>
-            ) : (
-              <p>{t('community.noConversationsMatch')}</p>
-            )}
-          </div>
+              </ListGroup.Item>
+            );
+          })
         )}
       </ListGroup>
     </div>

@@ -1,12 +1,12 @@
 import React, { useCallback } from 'react';
 import { Handle, Position } from 'reactflow';
 import { FaEdit, FaTrash } from 'react-icons/fa';
-import { useTranslation } from '../../../hooks/useTranslation';
-import { useLanguage } from '../../../context/LanguageContext';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../../contexts/LanguageContext';
 import './NodeStyles.css';
 
 const ConditionNode = ({ data, isConnectable }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   
   const getConditionTypeText = (type) => {
@@ -91,3 +91,4 @@ const ConditionNode = ({ data, isConnectable }) => {
 };
 
 export default ConditionNode;
+

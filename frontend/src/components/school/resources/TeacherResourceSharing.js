@@ -4,12 +4,20 @@ import {
   FaUpload, FaFileAlt, FaFilePdf, FaFileImage, FaFileVideo, 
   FaFileAudio, FaFileArchive, FaFilePowerpoint, FaFileExcel, 
   FaFileWord, FaPlus, FaTimes, FaGlobe, FaLock, FaUsers,
-  FaUser, FaCalendarAlt, FaTag, FaInfoCircle
+  FaUser, FaCalendarAlt, FaTag, FaInfoCircle, FaSpinner,
+  FaExclamationTriangle
 } from 'react-icons/fa';
+import { 
+  getTeacherResources, 
+  uploadTeacherResource, 
+  deleteTeacherResource, 
+  getUsersForResourceSharing 
+} from '../../../services/schoolService';
 import './resources.css';
 
+
 const TeacherResourceSharing = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [resources, setResources] = useState([]);
   const [isDragging, setIsDragging] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -29,14 +37,34 @@ const TeacherResourceSharing = () => {
   const fileInputRef = useRef(null);
   const tagInputRef = useRef(null);
 
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
-    // Load mock resources and users
-    const mockResources = generateMockResources();
-    const mockUsers = generateMockUsers();
-    setResources(mockResources);
-    setUsers(mockUsers);
-    setFilteredUsers(mockUsers);
-  }, []);
+    // Load resources and users from API
+    const fetchData = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        // Get resources
+        const resourcesData = await getTeacherResources();
+        setResources(Array.isArray(resourcesData) ? resourcesData : []);
+        
+        // Get users for sharing
+        const usersData = await getUsersForResourceSharing();
+        setUsers(Array.isArray(usersData) ? usersData : []);
+        setFilteredUsers(Array.isArray(usersData) ? usersData : []);
+      } catch (err) {
+        console.error('Error fetching resource data:', err);
+        setError(err.message || t('error.fetchingResources'));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    fetchData();
+  }, [t]);
 
   useEffect(() => {
     // Filter users based on search term
@@ -51,147 +79,9 @@ const TeacherResourceSharing = () => {
       setFilteredUsers(users);
     }
   }, [userSearchTerm, users]);
-
-  const generateMockResources = () => {
-    const resourceTypes = ['document', 'pdf', 'image', 'video', 'audio', 'presentation', 'spreadsheet', 'word'];
-    const categories = ['Lesson Plans', 'Worksheets', 'Presentations', 'Assessments', 'Reference Materials'];
-    
-    return Array.from({ length: 5 }, (_, i) => {
-      const type = resourceTypes[Math.floor(Math.random() * resourceTypes.length)];
-      const category = categories[Math.floor(Math.random() * categories.length)];
-      const now = new Date();
-      const pastDate = new Date(now.setDate(now.getDate() - Math.floor(Math.random() * 30)));
-      
-      return {
-        id: `my-resource-${i + 1}`,
-        title: getResourceTitle(category, type, i),
-        description: getResourceDescription(category),
-        type,
-        category,
-        thumbnail: `https://picsum.photos/seed/myresource${i + 1}/300/200`,
-        fileSize: Math.floor(Math.random() * 10000) / 1000 + 0.1, // in MB
-        uploadDate: pastDate.toISOString(),
-        downloads: Math.floor(Math.random() * 50),
-        views: Math.floor(Math.random() * 100),
-        shares: Math.floor(Math.random() * 20),
-        tags: getResourceTags(category, type),
-        access: ['all', 'teachers', 'specific'][Math.floor(Math.random() * 3)],
-        specificUsers: []
-      };
-    });
-  };
-
-  const generateMockUsers = () => {
-    const roles = ['Teacher', 'Administrator', 'Teaching Assistant'];
-    
-    return Array.from({ length: 15 }, (_, i) => ({
-      id: `user-${i + 1}`,
-      name: getRandomName(),
-      email: getRandomEmail(),
-      avatar: `https://picsum.photos/seed/user${i + 1}/100`,
-      role: roles[Math.floor(Math.random() * roles.length)]
-    }));
-  };
-
-  const getRandomName = () => {
-    const firstNames = [
-      'James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 
-      'William', 'Elizabeth', 'David', 'Susan', 'Richard', 'Jessica', 'Joseph', 'Sarah'
-    ];
-    
-    const lastNames = [
-      'Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis', 'Miller', 'Wilson', 
-      'Moore', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin'
-    ];
-    
-    return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
-  };
-
-  const getRandomEmail = () => {
-    const domains = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'example.com', 'school.edu'];
-    const name = getRandomName().toLowerCase().replace(' ', '.') + Math.floor(Math.random() * 100);
-    return `${name}@${domains[Math.floor(Math.random() * domains.length)]}`;
-  };
-
-  const getResourceTitle = (category, type, index) => {
-    const titles = {
-      'Lesson Plans': [
-        'Weekly Math Lesson Plan',
-        'Science Experiment Guide',
-        'History Timeline Activity',
-        'Language Arts Comprehension Plan',
-        'Art Project Instructions'
-      ],
-      'Worksheets': [
-        'Algebra Practice Problems',
-        'Grammar Exercises',
-        'Geography Map Quiz',
-        'Chemistry Formulas Worksheet',
-        'Vocabulary Building Exercise'
-      ],
-      'Presentations': [
-        'Introduction to Photosynthesis',
-        'World War II Overview',
-        'Literary Devices Explained',
-        'Geometry Concepts Slideshow',
-        'Renewable Energy Sources'
-      ],
-      'Assessments': [
-        'Mid-Term Exam Template',
-        'Reading Comprehension Test',
-        'Physics Problem Set',
-        'History Quiz Questions',
-        'Language Proficiency Assessment'
-      ],
-      'Reference Materials': [
-        'Periodic Table Guide',
-        'Grammar Rules Handbook',
-        'Mathematical Formulas Reference',
-        'Historical Dates Cheatsheet',
-        'Scientific Method Explanation'
-      ]
-    };
-    
-    const categoryTitles = titles[category] || titles['Reference Materials'];
-    const titleIndex = index % categoryTitles.length;
-    
-    return `${categoryTitles[titleIndex]} ${index + 1}`;
-  };
-
-  const getResourceDescription = (category) => {
-    const descriptions = {
-      'Lesson Plans': 'Comprehensive lesson plan with objectives, activities, and assessment strategies for effective classroom instruction.',
-      'Worksheets': 'Printable worksheet with exercises and problems for student practice and skill reinforcement.',
-      'Presentations': 'Engaging slideshow presentation with visual aids and key information for classroom instruction.',
-      'Assessments': 'Evaluation tool designed to measure student understanding and knowledge of the subject matter.',
-      'Reference Materials': 'Comprehensive reference guide providing essential information and explanations on the topic.'
-    };
-    
-    return descriptions[category] || 'Educational resource for classroom use and student learning.';
-  };
-
-  const getResourceTags = (category, type) => {
-    const allTags = [
-      'elementary', 'middle school', 'high school', 'math', 'science', 'history',
-      'language arts', 'art', 'music', 'physical education', 'computer science',
-      'printable', 'interactive', 'homework', 'project', 'group activity',
-      'assessment', 'curriculum', 'standards-aligned', 'differentiated instruction'
-    ];
-    
-    // Always include category and type as tags
-    const tags = [category.toLowerCase(), type];
-    
-    // Add 2-4 random tags
-    const tagCount = Math.floor(Math.random() * 3) + 2;
-    while (tags.length < tagCount + 2) {
-      const randomTag = allTags[Math.floor(Math.random() * allTags.length)];
-      if (!tags.includes(randomTag)) {
-        tags.push(randomTag);
-      }
-    }
-    
-    return tags;
-  };
+  
+  // Resource categories for the form
+  const categories = ['Lesson Plans', 'Worksheets', 'Presentations', 'Assessments', 'Reference Materials'];
 
   const handleDragOver = (e) => {
     e.preventDefault();
@@ -301,34 +191,47 @@ const TeacherResourceSharing = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setIsSubmitting(true);
     
-    // In a real application, this would upload the file and save the resource
-    const fileType = selectedFile.type.split('/')[1] || 'document';
-    const fileSize = selectedFile.size / (1024 * 1024); // Convert to MB
-    
-    const newResource = {
-      id: `my-resource-${Date.now()}`,
-      title: resourceForm.title,
-      description: resourceForm.description,
-      type: fileType,
-      category: resourceForm.category,
-      thumbnail: URL.createObjectURL(selectedFile),
-      fileSize,
-      uploadDate: new Date().toISOString(),
-      downloads: 0,
-      views: 0,
-      shares: 0,
-      tags: resourceForm.tags,
-      access: resourceForm.access,
-      specificUsers: resourceForm.specificUsers
-    };
-    
-    setResources([newResource, ...resources]);
-    resetForm();
-    
-    alert(t('Resource uploaded successfully!'));
+    try {
+      // Create FormData object for file upload
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      formData.append('title', resourceForm.title);
+      formData.append('description', resourceForm.description);
+      formData.append('category', resourceForm.category);
+      formData.append('tags', JSON.stringify(resourceForm.tags));
+      formData.append('access', resourceForm.access);
+      
+      if (resourceForm.access === 'specific' && resourceForm.specificUsers.length > 0) {
+        formData.append('specificUsers', JSON.stringify(resourceForm.specificUsers));
+      }
+      
+      // Upload resource to API
+      const newResource = await uploadTeacherResource(formData);
+      
+      // Add the new resource to the list
+      setResources([newResource, ...resources]);
+      
+      // Reset form
+      setSelectedFile(null);
+      setShowUploadForm(false);
+      setResourceForm({
+        title: '',
+        description: '',
+        category: 'Lesson Plans',
+        tags: [],
+        access: 'all',
+        specificUsers: []
+      });
+    } catch (err) {
+      console.error('Error uploading resource:', err);
+      setError(err.message || t('error.uploadingResource'));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const resetForm = () => {
@@ -343,6 +246,19 @@ const TeacherResourceSharing = () => {
       specificUsers: []
     });
     setTagInput('');
+  };
+
+  const handleDeleteResource = async (id) => {
+    try {
+      // Delete resource via API
+      await deleteTeacherResource(id);
+      
+      // Remove from local state
+      setResources(resources.filter(resource => resource.id !== id));
+    } catch (err) {
+      console.error(`Error deleting resource ${id}:`, err);
+      setError(err.message || t('error.deletingResource'));
+    }
   };
 
   const formatDate = (dateString) => {
@@ -608,10 +524,27 @@ const TeacherResourceSharing = () => {
         </div>
       )}
 
-      <div className="my-resources">
-        <h2 className="section-title">{t('My Shared Resources')}</h2>
-        
-        {resources.length > 0 ? (
+      {isLoading ? (
+        <div className="loading-container">
+          <FaSpinner className="loading-spinner" />
+          <p>{t('loading.resources')}</p>
+        </div>
+      ) : error ? (
+        <div className="error-container">
+          <FaExclamationTriangle className="error-icon" />
+          <p>{error}</p>
+          <button 
+            className="btn btn-primary" 
+            onClick={() => window.location.reload()}
+          >
+            {t('retry')}
+          </button>
+        </div>
+      ) : (
+        <div className="my-resources">
+          <h2 className="section-title">{t('My Shared Resources')}</h2>
+          
+          {resources.length > 0 ? (
           <div className="resources-list">
             {resources.map(resource => (
               <div key={resource.id} className="resource-list-item">
@@ -667,7 +600,7 @@ const TeacherResourceSharing = () => {
                       <button className="btn btn-outline">
                         {t('Share')}
                       </button>
-                      <button className="btn btn-danger">
+                      <button className="btn btn-danger" onClick={() => handleDeleteResource(resource.id)}>
                         {t('Delete')}
                       </button>
                     </div>
@@ -677,9 +610,9 @@ const TeacherResourceSharing = () => {
             ))}
           </div>
         ) : (
-          <div className="no-resources">
-            <FaInfoCircle className="icon" />
-            <p>{t('You haven\'t shared any resources yet.')}</p>
+          <div className="empty-state">
+            <FaInfoCircle className="info-icon" />
+            <p>{t('No resources shared yet. Upload your first resource!')}</p>
           </div>
         )}
       </div>

@@ -1,0 +1,127 @@
+/* StudentStudyGroup.css */
+/* Shared styles for StudentStudyGroupList and StudentStudyGroupDetail components */
+
+.study-group-list-container {
+  padding: 20px 0;
+}
+
+.study-group-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.study-group-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.study-group-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 15px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.detail-item {
+  margin-right: 15px;
+}
+
+.filters-container {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+/* Study Group Detail Page */
+.study-group-detail h1 {
+  margin-bottom: 5px;
+}
+
+.member-actions {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.list-group-item:hover .member-actions {
+  opacity: 1;
+}
+
+.study-group-overview .card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: none;
+  margin-bottom: 20px;
+}
+
+/* Discussion and Resource sections */
+.discussion-item, .resource-item {
+  margin-bottom: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.discussion-header, .resource-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+}
+
+.discussion-author, .resource-author {
+  display: flex;
+  align-items: center;
+}
+
+.author-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+}
+
+.discussion-content, .resource-content {
+  margin-bottom: 15px;
+}
+
+.comment-list {
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.comment-item {
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+/* Empty states */
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  margin: 20px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .study-group-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .detail-item {
+    margin-right: 0;
+  }
+  
+  .filters-container .row > div {
+    margin-bottom: 10px;
+  }
+}

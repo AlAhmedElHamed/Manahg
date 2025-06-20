@@ -20,141 +20,9 @@ const TeamCollaboration = ({ organizationId, onUserUpdate }) => {
   useEffect(() => {
     let isMounted = true;
     // Mock data - would be replaced with API calls
-    const mockUsers = [
-      {
-        id: 1,
-        name: 'John Smith',
-        email: 'john.smith@example.com',
-        role: 'admin',
-        status: 'active',
-        lastLogin: '2025-05-20T14:30:00',
-        createdAt: '2024-11-15T09:00:00',
-        permissions: ['view_all', 'edit_all', 'manage_users'],
-        teams: ['Marketing', 'Product']
-      },
-      {
-        id: 2,
-        name: 'Sarah Johnson',
-        email: 'sarah.j@example.com',
-        role: 'instructor',
-        status: 'active',
-        lastLogin: '2025-05-22T10:15:00',
-        createdAt: '2025-01-10T11:30:00',
-        permissions: ['view_own', 'edit_own', 'create_content'],
-        teams: ['Content Creation']
-      },
-      {
-        id: 3,
-        name: 'Michael Brown',
-        email: 'michael.b@example.com',
-        role: 'editor',
-        status: 'active',
-        lastLogin: '2025-05-21T16:45:00',
-        createdAt: '2025-02-05T14:00:00',
-        permissions: ['view_assigned', 'edit_assigned'],
-        teams: ['Content Creation', 'QA']
-      },
-      {
-        id: 4,
-        name: 'Emily Davis',
-        email: 'emily.d@example.com',
-        role: 'support',
-        status: 'inactive',
-        lastLogin: '2025-05-01T09:20:00',
-        createdAt: '2025-03-12T10:00:00',
-        permissions: ['view_support', 'respond_tickets'],
-        teams: ['Customer Support']
-      },
-      {
-        id: 5,
-        name: 'Robert Wilson',
-        email: 'robert.w@example.com',
-        role: 'instructor',
-        status: 'active',
-        lastLogin: '2025-05-22T08:30:00',
-        createdAt: '2025-01-20T13:15:00',
-        permissions: ['view_own', 'edit_own', 'create_content'],
-        teams: ['Content Creation']
-      },
-      {
-        id: 6,
-        name: 'Jennifer Lee',
-        email: 'jennifer.l@example.com',
-        role: 'marketing',
-        status: 'active',
-        lastLogin: '2025-05-22T11:45:00',
-        createdAt: '2025-02-15T09:30:00',
-        permissions: ['view_marketing', 'edit_marketing'],
-        teams: ['Marketing']
-      },
-      {
-        id: 7,
-        name: 'David Miller',
-        email: 'david.m@example.com',
-        role: 'admin',
-        status: 'active',
-        lastLogin: '2025-05-21T15:20:00',
-        createdAt: '2024-12-05T10:45:00',
-        permissions: ['view_all', 'edit_all', 'manage_users'],
-        teams: ['Product', 'Engineering']
-      },
-      {
-        id: 8,
-        name: 'Lisa Anderson',
-        email: 'lisa.a@example.com',
-        role: 'viewer',
-        status: 'pending',
-        lastLogin: null,
-        createdAt: '2025-05-15T16:00:00',
-        permissions: ['view_assigned'],
-        teams: []
-      }
-    ];
+    const mockUsers = mockData.TeamCollaboration_mockUsers;
     
-    const mockRoles = [
-      {
-        id: 'admin',
-        name: 'Administrator',
-        description: 'Full system access and user management',
-        permissions: ['view_all', 'edit_all', 'manage_users', 'manage_settings'],
-        userCount: 2
-      },
-      {
-        id: 'instructor',
-        name: 'Instructor',
-        description: 'Create and manage courses and content',
-        permissions: ['view_own', 'edit_own', 'create_content', 'manage_students'],
-        userCount: 2
-      },
-      {
-        id: 'editor',
-        name: 'Content Editor',
-        description: 'Edit and review course content',
-        permissions: ['view_assigned', 'edit_assigned'],
-        userCount: 1
-      },
-      {
-        id: 'support',
-        name: 'Support Agent',
-        description: 'Handle customer support requests',
-        permissions: ['view_support', 'respond_tickets'],
-        userCount: 1
-      },
-      {
-        id: 'marketing',
-        name: 'Marketing Specialist',
-        description: 'Manage marketing campaigns and materials',
-        permissions: ['view_marketing', 'edit_marketing'],
-        userCount: 1
-      },
-      {
-        id: 'viewer',
-        name: 'Viewer',
-        description: 'View-only access to assigned content',
-        permissions: ['view_assigned'],
-        userCount: 1
-      }
-    ];
+    const mockRoles = mockData.TeamCollaboration_mockRoles;
     
     if (isMounted) {
       setUsers(mockUsers);
@@ -171,7 +39,7 @@ const TeamCollaboration = ({ organizationId, onUserUpdate }) => {
   // Filter users based on search term and role filter
   useEffect(() => {
     let isMounted = true;
-    let filtered = [...users];
+    const filtered = mockData.TeamCollaboration_filtered;
     
     if (searchTerm) {
       filtered = filtered.filter(user => 
@@ -499,6 +367,8 @@ const TeamCollaboration = ({ organizationId, onUserUpdate }) => {
   };
   
   // Render bulk import modal
+ 
+
   const renderBulkImportModal = () => (
     <div className="modal-overlay">
       <div className="modal-content">

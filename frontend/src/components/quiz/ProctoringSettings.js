@@ -13,7 +13,7 @@ import './ProctoringSettings.css';
  * Allows instructors to configure proctoring and anti-cheating settings for quizzes
  */
 const ProctoringSettings = ({ quizId, onSave }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [settings, setSettings] = useState({
     enabled: false,
     webcamRequired: false,
@@ -308,3 +308,4 @@ const ProctoringSettings = ({ quizId, onSave }) => {
 };
 
 export default ProctoringSettings;
+

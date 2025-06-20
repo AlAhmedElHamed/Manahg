@@ -3,12 +3,21 @@ import { useTranslation } from 'react-i18next';
 import { 
   FaUsers, FaUserShield, FaUserClock, FaSearch, 
   FaFilter, FaEdit, FaTimes, FaCheck, FaEye, 
-  FaPen, FaBan, FaCalendarAlt, FaInfoCircle
+  FaPen, FaBan, FaCalendarAlt, FaInfoCircle, FaExclamationTriangle, 
+  FaSpinner, FaTrash, FaPlus, FaUserPlus, FaUserMinus
 } from 'react-icons/fa';
+import { 
+  getResourceAccessControl, 
+  updateResourceAccess, 
+  createUserGroup, 
+  updateUserGroup, 
+  deleteUserGroup, 
+  getResourceAccessLogs
+} from '../../../services/schoolService';
 import './resources.css';
 
 const ResourceAccessControl = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['resources', 'common']);
   const [activeTab, setActiveTab] = useState('users');
   const [resources, setResources] = useState([]);
   const [users, setUsers] = useState([]);
@@ -27,142 +36,37 @@ const ResourceAccessControl = () => {
     members: []
   });
   const [isEditingGroup, setIsEditingGroup] = useState(false);
-
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
+  
   useEffect(() => {
-    // Load mock data
-    const mockResources = generateMockResources();
-    const mockUsers = generateMockUsers();
-    const mockUserGroups = generateMockUserGroups(mockUsers);
-    const mockAccessLogs = generateMockAccessLogs(mockUsers, mockResources);
-    
-    setResources(mockResources);
-    setUsers(mockUsers);
-    setUserGroups(mockUserGroups);
-    setAccessLogs(mockAccessLogs);
-  }, []);
-
-  const generateMockResources = () => {
-    const resourceTypes = ['document', 'pdf', 'image', 'video', 'presentation'];
-    const categories = ['Lesson Plans', 'Worksheets', 'Presentations', 'Assessments', 'Reference Materials'];
-    
-    return Array.from({ length: 10 }, (_, i) => {
-      const type = resourceTypes[Math.floor(Math.random() * resourceTypes.length)];
-      const category = categories[Math.floor(Math.random() * categories.length)];
-      
-      return {
-        id: `resource-${i + 1}`,
-        title: `${category} - ${type.charAt(0).toUpperCase() + type.slice(1)} ${i + 1}`,
-        type,
-        category
-      };
-    });
-  };
-
-  const generateMockUsers = () => {
-    const roles = ['Teacher', 'Administrator', 'Student', 'Teaching Assistant'];
-    
-    return Array.from({ length: 20 }, (_, i) => {
-      const role = roles[Math.floor(Math.random() * roles.length)];
-      const name = getRandomName();
-      
-      return {
-        id: `user-${i + 1}`,
-        name,
-        email: `${name.toLowerCase().replace(' ', '.')}@example.com`,
-        role,
-        avatar: `https://picsum.photos/seed/user${i + 1}/100`
-      };
-    });
-  };
-
-  const generateMockUserGroups = (users) => {
-    const groups = [
-      {
-        id: 'group-1',
-        name: 'Science Department',
-        description: 'All science teachers and teaching assistants',
-        members: []
-      },
-      {
-        id: 'group-2',
-        name: 'Math Department',
-        description: 'All math teachers and teaching assistants',
-        members: []
-      },
-      {
-        id: 'group-3',
-        name: 'Administrators',
-        description: 'School administrators and department heads',
-        members: []
-      },
-      {
-        id: 'group-4',
-        name: 'Senior Students',
-        description: 'All senior year students',
-        members: []
+    // Load data from API
+    const fetchData = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const accessControlData = await getResourceAccessControl();
+        
+        setResources(accessControlData.resources || []);
+        setUsers(accessControlData.users || []);
+        setUserGroups(accessControlData.userGroups || []);
+        
+        // Get access logs separately
+        const logsData = await getResourceAccessLogs();
+        setAccessLogs(logsData || []);
+        
+      } catch (err) {
+        console.error('Error fetching resource access data:', err);
+        setError(t('resources:loadError', 'Failed to load resource access control data'));
+      } finally {
+        setIsLoading(false);
       }
-    ];
+    };
     
-    // Assign random users to groups
-    users.forEach(user => {
-      const randomGroupCount = Math.floor(Math.random() * 2) + 1; // 1-2 groups per user
-      
-      for (let i = 0; i < randomGroupCount; i++) {
-        const randomGroupIndex = Math.floor(Math.random() * groups.length);
-        if (!groups[randomGroupIndex].members.includes(user.id)) {
-          groups[randomGroupIndex].members.push(user.id);
-        }
-      }
-    });
-    
-    return groups;
-  };
-
-  const generateMockAccessLogs = (users, resources) => {
-    const actions = ['viewed', 'downloaded', 'shared', 'edited'];
-    const logs = [];
-    
-    // Generate 50 random access logs
-    for (let i = 0; i < 50; i++) {
-      const user = users[Math.floor(Math.random() * users.length)];
-      const resource = resources[Math.floor(Math.random() * resources.length)];
-      const action = actions[Math.floor(Math.random() * actions.length)];
-      
-      // Random date within the last 30 days
-      const date = new Date();
-      date.setDate(date.getDate() - Math.floor(Math.random() * 30));
-      
-      logs.push({
-        id: `log-${i + 1}`,
-        userId: user.id,
-        userName: user.name,
-        userRole: user.role,
-        resourceId: resource.id,
-        resourceTitle: resource.title,
-        action,
-        timestamp: date.toISOString(),
-        ipAddress: `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`
-      });
-    }
-    
-    // Sort logs by timestamp (newest first)
-    return logs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-  };
-
-  const getRandomName = () => {
-    const firstNames = [
-      'James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 
-      'William', 'Elizabeth', 'David', 'Susan', 'Richard', 'Jessica', 'Joseph', 'Sarah'
-    ];
-    
-    const lastNames = [
-      'Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis', 'Miller', 'Wilson', 
-      'Moore', 'Taylor', 'Anderson', 'Thomas', 'Jackson', 'White', 'Harris', 'Martin'
-    ];
-    
-    return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
-  };
-
+    fetchData();
+  }, [t]);
+  
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
   };
@@ -171,28 +75,21 @@ const ResourceAccessControl = () => {
     setFilterRole(e.target.value);
   };
 
-  const handleEditAccess = (user) => {
+  const handleEditAccess = async (user) => {
     setSelectedUser(user);
+    setIsSaving(true);
     
-    // Generate mock access settings for the user
-    const userAccess = resources.map(resource => {
-      const randomAccess = ['none', 'view', 'edit', 'admin'][Math.floor(Math.random() * 4)];
-      const hasExpiry = Math.random() > 0.7;
-      
-      // Random expiry date within the next 90 days
-      const expiryDate = new Date();
-      expiryDate.setDate(expiryDate.getDate() + Math.floor(Math.random() * 90) + 1);
-      
-      return {
-        resourceId: resource.id,
-        resourceTitle: resource.title,
-        accessLevel: randomAccess,
-        expiryDate: hasExpiry ? expiryDate.toISOString().split('T')[0] : null
-      };
-    });
-    
-    setSelectedUserAccess(userAccess);
-    setShowEditModal(true);
+    try {
+      // Get user's resource access settings from API
+      const userAccess = await getResourceAccessControl(user.id);
+      setSelectedUserAccess(userAccess || []);
+    } catch (err) {
+      console.error('Error fetching user access data:', err);
+      setError(t('resources:userAccessError', 'Failed to load access settings for this user'));
+    } finally {
+      setIsSaving(false);
+      setShowEditModal(true);
+    }
   };
 
   const handleAccessLevelChange = (resourceId, level) => {
@@ -211,12 +108,23 @@ const ResourceAccessControl = () => {
     );
   };
 
-  const handleSaveAccess = () => {
-    // In a real application, this would save the access settings to the backend
-    alert(t('Access settings saved successfully for {{name}}', { name: selectedUser.name }));
-    setShowEditModal(false);
-    setSelectedUser(null);
-    setSelectedUserAccess([]);
+  const handleSaveAccess = async () => {
+    if (!selectedUser) return;
+    
+    setIsSaving(true);
+    setError(null);
+    
+    try {
+      await updateResourceAccess(selectedUser.id, selectedUserAccess);
+      setShowEditModal(false);
+      setSelectedUser(null);
+      setSelectedUserAccess([]);
+    } catch (err) {
+      console.error('Error saving access settings:', err);
+      setError(t('resources:saveAccessError', 'Failed to save access settings'));
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleAddGroup = () => {
@@ -267,60 +175,103 @@ const ResourceAccessControl = () => {
     });
   };
 
-  const handleSaveGroup = () => {
-    if (isEditingGroup) {
-      // Update existing group
-      setUserGroups(prev => 
-        prev.map(group => 
-          group.id === groupForm.id ? { ...groupForm } : group
-        )
-      );
-    } else {
-      // Add new group
-      const newGroup = {
-        ...groupForm,
-        id: `group-${Date.now()}`
-      };
-      setUserGroups([...userGroups, newGroup]);
+  const handleSaveGroup = async () => {
+    if (!groupForm.name) {
+      setError(t('resources:groupNameRequired', 'Group name is required'));
+      return;
     }
     
-    setShowGroupModal(false);
+    setIsSaving(true);
+    setError(null);
+    
+    try {
+      if (isEditingGroup) {
+        await updateUserGroup(groupForm);
+      } else {
+        await createUserGroup(groupForm);
+      }
+      
+      // Refresh user groups
+      const accessControlData = await getResourceAccessControl();
+      setUserGroups(accessControlData.userGroups || []);
+      
+      setShowGroupModal(false);
+      setGroupForm({
+        id: '',
+        name: '',
+        description: '',
+        members: []
+      });
+    } catch (err) {
+      console.error('Error saving group:', err);
+      setError(t('resources:saveGroupError', 'Failed to save user group'));
+    } finally {
+      setIsSaving(false);
+    }
   };
 
-  const handleDeleteGroup = (groupId) => {
-    if (window.confirm(t('Are you sure you want to delete this group?'))) {
-      setUserGroups(prev => prev.filter(group => group.id !== groupId));
+  const handleDeleteGroup = async (groupId) => {
+    if (!window.confirm(t('resources:confirmDeleteGroup', 'Are you sure you want to delete this group?'))) {
+      return;
+    }
+    
+    setIsSaving(true);
+    setError(null);
+    
+    try {
+      await deleteUserGroup(groupId);
+      
+      // Refresh user groups
+      const accessControlData = await getResourceAccessControl();
+      setUserGroups(accessControlData.userGroups || []);
+    } catch (err) {
+      console.error('Error deleting group:', err);
+      setError(t('resources:deleteGroupError', 'Failed to delete user group'));
+    } finally {
+      setIsSaving(false);
     }
   };
 
   const formatDate = (dateString) => {
+    if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    return date.toLocaleDateString();
   };
 
   const formatTime = (dateString) => {
+    if (!dateString) return '';
     const date = new Date(dateString);
-    return date.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+    return date.toLocaleTimeString();
   };
 
   const getAccessLevelClass = (level) => {
     switch (level) {
-      case 'admin': return 'access-level-admin';
-      case 'edit': return 'access-level-edit';
-      case 'view': return 'access-level-view';
-      case 'none': return 'access-level-none';
-      default: return '';
+      case 'view':
+        return 'access-view';
+      case 'edit':
+        return 'access-edit';
+      case 'admin':
+        return 'access-admin';
+      default:
+        return 'access-none';
     }
   };
 
   const getAccessLevelIcon = (level) => {
     switch (level) {
-      case 'admin': return <FaUserShield />;
-      case 'edit': return <FaPen />;
-      case 'view': return <FaEye />;
-      case 'none': return <FaBan />;
-      default: return null;
+      case 'view':
+        return <FaEye />;
+      case 'edit':
+        return <FaPen />;
+      case 'admin':
+        return <FaUserShield />;
+      default:
+        return <FaBan />;
     }
+  };
+
+  const getUserById = (userId) => {
+    return users.find(user => user.id === userId) || { name: 'Unknown User' };
   };
 
   const filteredUsers = users.filter(user => {
@@ -333,82 +284,463 @@ const ResourceAccessControl = () => {
     return matchesSearch && matchesRole;
   });
 
-  const getUserById = (userId) => {
-    return users.find(user => user.id === userId) || { name: 'Unknown User' };
-  };
-
   const renderUsersTab = () => {
+    if (isLoading) {
+      return (
+        <div className="loading-container">
+          <FaSpinner className="spinner" />
+          <p>{t('common:loading', 'Loading...')}</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="error-container">
+          <FaExclamationTriangle />
+          <p>{error}</p>
+          <button 
+            className="btn btn-primary" 
+            onClick={() => window.location.reload()}
+          >
+            {t('common:retry', 'Retry')}
+          </button>
+        </div>
+      );
+    }
+
     return (
-      <div className="access-users-tab">
-        <div className="tab-actions">
-          <div className="search-filter-container">
-            <div className="search-input-container">
-              <FaSearch className="search-icon" />
-              <input 
-                type="text" 
-                className="form-control search-input"
-                placeholder={t('Search users...')}
-                value={searchTerm}
-                onChange={handleSearch}
-              />
-            </div>
-            
-            <select 
-              className="form-control filter-dropdown"
-              value={filterRole}
-              onChange={handleRoleFilter}
-            >
-              <option value="all">{t('All Roles')}</option>
-              <option value="Teacher">{t('Teachers')}</option>
-              <option value="Administrator">{t('Administrators')}</option>
-              <option value="Student">{t('Students')}</option>
-              <option value="Teaching Assistant">{t('Teaching Assistants')}</option>
+      <div className="users-tab">
+        <div className="filters">
+          <div className="search-box">
+            <FaSearch />
+            <input 
+              type="text" 
+              placeholder={t('resources:searchUsers', 'Search users...')} 
+              value={searchTerm} 
+              onChange={handleSearch} 
+            />
+          </div>
+          <div className="role-filter">
+            <FaFilter />
+            <select value={filterRole} onChange={handleRoleFilter}>
+              <option value="all">{t('resources:allRoles', 'All Roles')}</option>
+              <option value="Teacher">{t('resources:teacher', 'Teacher')}</option>
+              <option value="Administrator">{t('resources:admin', 'Administrator')}</option>
+              <option value="Student">{t('resources:student', 'Student')}</option>
+              <option value="Teaching Assistant">{t('resources:ta', 'Teaching Assistant')}</option>
             </select>
           </div>
         </div>
-        
-        <table className="access-table">
+
+        <table className="users-table">
           <thead>
             <tr>
-              <th>{t('User')}</th>
-              <th>{t('Email')}</th>
-              <th>{t('Role')}</th>
-              <th>{t('Actions')}</th>
+              <th>{t('resources:name', 'Name')}</th>
+              <th>{t('resources:email', 'Email')}</th>
+              <th>{t('resources:role', 'Role')}</th>
+              <th>{t('resources:actions', 'Actions')}</th>
             </tr>
           </thead>
           <tbody>
-            {filteredUsers.length > 0 ? (
+            {filteredUsers.length === 0 ? (
+              <tr>
+                <td colSpan="4" className="no-results">
+                  {t('resources:noUsersFound', 'No users found matching your criteria')}
+                </td>
+              </tr>
+            ) : (
               filteredUsers.map(user => (
                 <tr key={user.id}>
                   <td>
                     <div className="user-info">
-                      <div className="user-avatar">
-                        <img src={user.avatar} alt={user.name} />
-                      </div>
-                      <span className="user-name">{user.name}</span>
+                      <img src={user.avatar || 'https://via.placeholder.com/40'} alt={user.name} />
+                      <span>{user.name}</span>
                     </div>
                   </td>
                   <td>{user.email}</td>
                   <td>{user.role}</td>
                   <td>
-                    <div className="access-actions">
-                      <button 
-                        className="btn btn-outline" 
-                        onClick={() => handleEditAccess(user)}
-                      >
-                        <FaEdit className="icon" /> {t('Edit Access')}
-                      </button>
-                    </div>
+                    <button 
+                      className="btn btn-sm btn-primary" 
+                      onClick={() => handleEditAccess(user)}
+                      disabled={isSaving}
+                    >
+                      <FaEdit /> {t('resources:manageAccess', 'Manage Access')}
+                    </button>
                   </td>
                 </tr>
               ))
-            ) : (
+            )}
+          </tbody>
+        </table>
+
+        {showEditModal && (
+          <div className="modal">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h3>
+                  {t('resources:manageAccessFor', 'Manage Access for')} {selectedUser?.name}
+                </h3>
+                <button className="close-btn" onClick={() => setShowEditModal(false)} disabled={isSaving}>
+                  <FaTimes />
+                </button>
+              </div>
+              <div className="modal-body">
+                {error && <div className="error-message">{error}</div>}
+                
+                {isSaving ? (
+                  <div className="loading-container">
+                    <FaSpinner className="spinner" />
+                    <p>{t('common:loading', 'Loading...')}</p>
+                  </div>
+                ) : (
+                  <table className="resource-access-table">
+                    <thead>
+                      <tr>
+                        <th>{t('resources:resource', 'Resource')}</th>
+                        <th>{t('resources:accessLevel', 'Access Level')}</th>
+                        <th>{t('resources:expiry', 'Expiry Date')}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {selectedUserAccess.length === 0 ? (
+                        <tr>
+                          <td colSpan="3" className="no-results">
+                            {t('resources:noResourcesAssigned', 'No resources assigned to this user')}
+                          </td>
+                        </tr>
+                      ) : (
+                        selectedUserAccess.map(access => (
+                          <tr key={access.resourceId}>
+                            <td>{access.resourceTitle}</td>
+                            <td>
+                              <select 
+                                value={access.accessLevel} 
+                                onChange={(e) => handleAccessLevelChange(access.resourceId, e.target.value)}
+                                className={getAccessLevelClass(access.accessLevel)}
+                              >
+                                <option value="none">{t('resources:noAccess', 'No Access')}</option>
+                                <option value="view">{t('resources:viewAccess', 'View')}</option>
+                                <option value="edit">{t('resources:editAccess', 'Edit')}</option>
+                                <option value="admin">{t('resources:adminAccess', 'Admin')}</option>
+                              </select>
+                            </td>
+                            <td>
+                              <input 
+                                type="date" 
+                                value={access.expiryDate || ''} 
+                                onChange={(e) => handleExpiryDateChange(access.resourceId, e.target.value)}
+                              />
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                )}
+              </div>
+              <div className="modal-footer">
+                <button 
+                  className="btn btn-secondary" 
+                  onClick={() => setShowEditModal(false)}
+                  disabled={isSaving}
+                >
+                  {t('common:cancel', 'Cancel')}
+                </button>
+                <button 
+                  className="btn btn-primary" 
+                  onClick={handleSaveAccess}
+                  disabled={isSaving}
+                >
+                  {isSaving ? (
+                    <>
+                      <FaSpinner className="spinner" />
+                      {t('common:saving', 'Saving...')}
+                    </>
+                  ) : (
+                    <>
+                      <FaCheck />
+                      {t('common:save', 'Save')}
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderGroupsTab = () => {
+    if (isLoading) {
+      return (
+        <div className="loading-container">
+          <FaSpinner className="spinner" />
+          <p>{t('common:loading', 'Loading...')}</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="error-container">
+          <FaExclamationTriangle />
+          <p>{error}</p>
+          <button 
+            className="btn btn-primary" 
+            onClick={() => window.location.reload()}
+          >
+            {t('common:retry', 'Retry')}
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="groups-tab">
+        <div className="tab-actions">
+          <button className="btn btn-primary" onClick={handleAddGroup} disabled={isSaving}>
+            <FaPlus /> {t('resources:addGroup', 'Add Group')}
+          </button>
+        </div>
+
+        <div className="groups-grid">
+          {userGroups.length === 0 ? (
+            <div className="no-groups">
+              <p>{t('resources:noGroups', 'No user groups defined')}</p>
+              <button className="btn btn-primary" onClick={handleAddGroup} disabled={isSaving}>
+                <FaPlus /> {t('resources:createFirstGroup', 'Create your first group')}
+              </button>
+            </div>
+          ) : (
+            userGroups.map(group => (
+              <div className="group-card" key={group.id}>
+                <div className="group-header">
+                  <h3>{group.name}</h3>
+                  <div className="group-actions">
+                    <button 
+                      className="btn btn-sm btn-secondary" 
+                      onClick={() => handleEditGroup(group)}
+                      disabled={isSaving}
+                    >
+                      <FaEdit />
+                    </button>
+                    <button 
+                      className="btn btn-sm btn-danger" 
+                      onClick={() => handleDeleteGroup(group.id)}
+                      disabled={isSaving}
+                    >
+                      <FaTrash />
+                    </button>
+                  </div>
+                </div>
+                <p className="group-description">{group.description || t('resources:noDescription', 'No description')}</p>
+                <div className="group-members">
+                  <h4>
+                    <FaUsers /> 
+                    {t('resources:members', 'Members')} ({group.members.length})
+                  </h4>
+                  <ul>
+                    {group.members.length === 0 ? (
+                      <li className="no-members">{t('resources:noMembers', 'No members in this group')}</li>
+                    ) : (
+                      group.members.slice(0, 5).map(userId => {
+                        const user = getUserById(userId);
+                        return (
+                          <li key={userId}>
+                            <img src={user.avatar || 'https://via.placeholder.com/30'} alt={user.name} />
+                            <span>{user.name}</span>
+                          </li>
+                        );
+                      })
+                    )}
+                    {group.members.length > 5 && (
+                      <li className="more-members">
+                        +{group.members.length - 5} {t('resources:moreMembers', 'more')}
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {showGroupModal && (
+          <div className="modal">
+            <div className="modal-content">
+              <div className="modal-header">
+                <h3>
+                  {isEditingGroup 
+                    ? t('resources:editGroup', 'Edit Group') 
+                    : t('resources:addGroup', 'Add Group')}
+                </h3>
+                <button className="close-btn" onClick={() => setShowGroupModal(false)} disabled={isSaving}>
+                  <FaTimes />
+                </button>
+              </div>
+              <div className="modal-body">
+                {error && <div className="error-message">{error}</div>}
+                
+                <div className="form-group">
+                  <label htmlFor="name">{t('resources:groupName', 'Group Name')}*</label>
+                  <input 
+                    type="text" 
+                    id="name" 
+                    name="name" 
+                    value={groupForm.name} 
+                    onChange={handleGroupInputChange} 
+                    required 
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label htmlFor="description">{t('resources:groupDescription', 'Description')}</label>
+                  <textarea 
+                    id="description" 
+                    name="description" 
+                    value={groupForm.description} 
+                    onChange={handleGroupInputChange} 
+                  />
+                </div>
+                
+                <div className="form-group">
+                  <label>{t('resources:members', 'Members')}</label>
+                  <div className="members-selector">
+                    {users.map(user => (
+                      <div 
+                        key={user.id} 
+                        className={`member-item ${groupForm.members.includes(user.id) ? 'selected' : ''}`}
+                        onClick={() => toggleGroupMember(user.id)}
+                      >
+                        <img src={user.avatar || 'https://via.placeholder.com/30'} alt={user.name} />
+                        <span>{user.name}</span>
+                        <span className="role-badge">{user.role}</span>
+                        {groupForm.members.includes(user.id) ? (
+                          <FaUserMinus className="member-action" />
+                        ) : (
+                          <FaUserPlus className="member-action" />
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button 
+                  className="btn btn-secondary" 
+                  onClick={() => setShowGroupModal(false)}
+                  disabled={isSaving}
+                >
+                  {t('common:cancel', 'Cancel')}
+                </button>
+                <button 
+                  className="btn btn-primary" 
+                  onClick={handleSaveGroup}
+                  disabled={isSaving}
+                >
+                  {isSaving ? (
+                    <>
+                      <FaSpinner className="spinner" />
+                      {t('common:saving', 'Saving...')}
+                    </>
+                  ) : (
+                    <>
+                      <FaCheck />
+                      {t('common:save', 'Save')}
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  };
+
+  const renderLogsTab = () => {
+    if (isLoading) {
+      return (
+        <div className="loading-container">
+          <FaSpinner className="spinner" />
+          <p>{t('common:loading', 'Loading...')}</p>
+        </div>
+      );
+    }
+
+    if (error) {
+      return (
+        <div className="error-container">
+          <FaExclamationTriangle />
+          <p>{error}</p>
+          <button 
+            className="btn btn-primary" 
+            onClick={() => window.location.reload()}
+          >
+            {t('common:retry', 'Retry')}
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div className="logs-tab">
+        <div className="filters">
+          <div className="search-box">
+            <FaSearch />
+            <input 
+              type="text" 
+              placeholder={t('resources:searchLogs', 'Search logs...')} 
+              value={searchTerm} 
+              onChange={handleSearch} 
+            />
+          </div>
+        </div>
+
+        <table className="logs-table">
+          <thead>
+            <tr>
+              <th>{t('resources:timestamp', 'Timestamp')}</th>
+              <th>{t('resources:user', 'User')}</th>
+              <th>{t('resources:resource', 'Resource')}</th>
+              <th>{t('resources:action', 'Action')}</th>
+              <th>{t('resources:ipAddress', 'IP Address')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {accessLogs.length === 0 ? (
               <tr>
-                <td colSpan="4" className="no-results">
-                  <FaInfoCircle className="icon" />
-                  <p>{t('No users found matching your criteria.')}</p>
+                <td colSpan="5" className="no-results">
+                  {t('resources:noLogsFound', 'No access logs found')}
                 </td>
               </tr>
+            ) : (
+              accessLogs.map(log => (
+                <tr key={log.id}>
+                  <td>
+                    <div className="timestamp">
+                      <div className="date">{formatDate(log.timestamp)}</div>
+                      <div className="time">{formatTime(log.timestamp)}</div>
+                    </div>
+                  </td>
+                  <td>
+                    <div className="user-info">
+                      <span>{log.userName}</span>
+                      <span className="role-badge">{log.userRole}</span>
+                    </div>
+                  </td>
+                  <td>{log.resourceTitle}</td>
+                  <td>
+                    <span className={`action-badge action-${log.action}`}>
+                      {log.action}
+                    </span>
+                  </td>
+                  <td>{log.ipAddress}</td>
+                </tr>
+              ))
             )}
           </tbody>
         </table>
@@ -416,336 +748,44 @@ const ResourceAccessControl = () => {
     );
   };
 
-  const renderGroupsTab = () => {
-    return (
-      <div className="access-groups-tab">
-        <div className="tab-actions">
-          <button 
-            className="btn btn-primary" 
-            onClick={handleAddGroup}
-          >
-            <FaUsers className="icon" /> {t('Add User Group')}
-          </button>
-        </div>
-        
-        <div className="groups-container">
-          {userGroups.length > 0 ? (
-            userGroups.map(group => (
-              <div key={group.id} className="group-card">
-                <div className="group-header">
-                  <h3 className="group-name">{group.name}</h3>
-                  <div className="group-actions">
-                    <button 
-                      className="btn btn-icon" 
-                      onClick={() => handleEditGroup(group)}
-                    >
-                      <FaEdit />
-                    </button>
-                    <button 
-                      className="btn btn-icon" 
-                      onClick={() => handleDeleteGroup(group.id)}
-                    >
-                      <FaTimes />
-                    </button>
-                  </div>
-                </div>
-                <p className="group-description">{group.description}</p>
-                <div className="group-members">
-                  <h4>{t('Members')} ({group.members.length})</h4>
-                  <div className="members-list">
-                    {group.members.slice(0, 5).map(memberId => {
-                      const user = getUserById(memberId);
-                      return (
-                        <div key={memberId} className="member-item">
-                          <div className="member-avatar">
-                            <img src={user.avatar} alt={user.name} />
-                          </div>
-                          <span className="member-name">{user.name}</span>
-                        </div>
-                      );
-                    })}
-                    {group.members.length > 5 && (
-                      <div className="more-members">
-                        +{group.members.length - 5} {t('more')}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="no-groups">
-              <FaInfoCircle className="icon" />
-              <p>{t('No user groups have been created yet.')}</p>
-            </div>
-          )}
-        </div>
-      </div>
-    );
-  };
-
-  const renderLogsTab = () => {
-    return (
-      <div className="access-logs-tab">
-        <div className="tab-actions">
-          <div className="search-filter-container">
-            <div className="search-input-container">
-              <FaSearch className="search-icon" />
-              <input 
-                type="text" 
-                className="form-control search-input"
-                placeholder={t('Search logs...')}
-              />
-            </div>
-            
-            <select className="form-control filter-dropdown">
-              <option value="all">{t('All Actions')}</option>
-              <option value="viewed">{t('Viewed')}</option>
-              <option value="downloaded">{t('Downloaded')}</option>
-              <option value="shared">{t('Shared')}</option>
-              <option value="edited">{t('Edited')}</option>
-            </select>
-            
-            <input 
-              type="date" 
-              className="form-control date-filter"
-              placeholder={t('Filter by date')}
-            />
-          </div>
-        </div>
-        
-        <table className="access-table">
-          <thead>
-            <tr>
-              <th>{t('User')}</th>
-              <th>{t('Resource')}</th>
-              <th>{t('Action')}</th>
-              <th>{t('Date & Time')}</th>
-              <th>{t('IP Address')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {accessLogs.slice(0, 10).map(log => (
-              <tr key={log.id}>
-                <td>
-                  <div className="user-info">
-                    <span className="user-name">{log.userName}</span>
-                    <span className="user-role">({log.userRole})</span>
-                  </div>
-                </td>
-                <td>{log.resourceTitle}</td>
-                <td>
-                  <span className={`action-${log.action}`}>{log.action}</span>
-                </td>
-                <td>
-                  <div className="log-timestamp">
-                    <div>{formatDate(log.timestamp)}</div>
-                    <div>{formatTime(log.timestamp)}</div>
-                  </div>
-                </td>
-                <td>{log.ipAddress}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    );
-  };
-
   return (
-    <div className="resources-container">
-      <div className="page-header">
-        <h1 className="page-title">{t('Resource Access Control')}</h1>
-        <p className="page-description">
-          {t('Manage access permissions for resources and track resource usage.')}
-        </p>
+    <div className="resource-access-control">
+      <h2 className="page-title">
+        <FaUserShield /> {t('resources:resourceAccessControl', 'Resource Access Control')}
+      </h2>
+      
+      {error && !isLoading && (
+        <div className="alert alert-danger">
+          <FaExclamationTriangle /> {error}
+        </div>
+      )}
+
+      <div className="tabs">
+        <div 
+          className={`tab ${activeTab === 'users' ? 'active' : ''}`}
+          onClick={() => setActiveTab('users')}
+        >
+          <FaUsers /> {t('resources:users', 'Users')}
+        </div>
+        <div 
+          className={`tab ${activeTab === 'groups' ? 'active' : ''}`}
+          onClick={() => setActiveTab('groups')}
+        >
+          <FaUserShield /> {t('resources:groups', 'Groups')}
+        </div>
+        <div 
+          className={`tab ${activeTab === 'logs' ? 'active' : ''}`}
+          onClick={() => setActiveTab('logs')}
+        >
+          <FaUserClock /> {t('resources:accessLogs', 'Access Logs')}
+        </div>
       </div>
 
-      <div className="access-control-container">
-        <div className="access-control-tabs">
-          <div 
-            className={`access-tab ${activeTab === 'users' ? 'active' : ''}`}
-            onClick={() => setActiveTab('users')}
-          >
-            <FaUsers className="icon" /> {t('User Access')}
-          </div>
-          <div 
-            className={`access-tab ${activeTab === 'groups' ? 'active' : ''}`}
-            onClick={() => setActiveTab('groups')}
-          >
-            <FaUserShield className="icon" /> {t('User Groups')}
-          </div>
-          <div 
-            className={`access-tab ${activeTab === 'logs' ? 'active' : ''}`}
-            onClick={() => setActiveTab('logs')}
-          >
-            <FaUserClock className="icon" /> {t('Access Logs')}
-          </div>
-        </div>
-
+      <div className="tab-content">
         {activeTab === 'users' && renderUsersTab()}
         {activeTab === 'groups' && renderGroupsTab()}
         {activeTab === 'logs' && renderLogsTab()}
       </div>
-
-      {/* Edit User Access Modal */}
-      {showEditModal && selectedUser && (
-        <div className="modal-overlay" onClick={() => setShowEditModal(false)}>
-          <div className="modal-container" onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2>{t('Edit Access for {{name}}', { name: selectedUser.name })}</h2>
-              <button className="close-button" onClick={() => setShowEditModal(false)}>&times;</button>
-            </div>
-            <div className="modal-body">
-              <div className="user-detail">
-                <div className="user-avatar">
-                  <img src={selectedUser.avatar} alt={selectedUser.name} />
-                </div>
-                <div className="user-info">
-                  <h3 className="user-name">{selectedUser.name}</h3>
-                  <div className="user-meta">
-                    <div>{selectedUser.email}</div>
-                    <div>{selectedUser.role}</div>
-                  </div>
-                </div>
-              </div>
-              
-              <table className="access-table">
-                <thead>
-                  <tr>
-                    <th>{t('Resource')}</th>
-                    <th>{t('Access Level')}</th>
-                    <th>{t('Expiry Date')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {selectedUserAccess.map(access => (
-                    <tr key={access.resourceId}>
-                      <td>{access.resourceTitle}</td>
-                      <td>
-                        <select 
-                          className="form-control"
-                          value={access.accessLevel}
-                          onChange={(e) => handleAccessLevelChange(access.resourceId, e.target.value)}
-                        >
-                          <option value="none">{t('No Access')}</option>
-                          <option value="view">{t('View Only')}</option>
-                          <option value="edit">{t('Edit')}</option>
-                          <option value="admin">{t('Admin')}</option>
-                        </select>
-                      </td>
-                      <td>
-                        <input 
-                          type="date" 
-                          className="form-control"
-                          value={access.expiryDate || ''}
-                          onChange={(e) => handleExpiryDateChange(access.resourceId, e.target.value)}
-                        />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="modal-footer">
-              <button 
-                className="btn btn-secondary" 
-                onClick={() => setShowEditModal(false)}
-              >
-                {t('Cancel')}
-              </button>
-              <button 
-                className="btn btn-primary" 
-                onClick={handleSaveAccess}
-              >
-                <FaCheck className="icon" /> {t('Save Access Settings')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Add/Edit Group Modal */}
-      {showGroupModal && (
-        <div className="modal-overlay" onClick={() => setShowGroupModal(false)}>
-          <div className="modal-container" onClick={e => e.stopPropagation()}>
-            <div className="modal-header">
-              <h2>{isEditingGroup ? t('Edit User Group') : t('Add User Group')}</h2>
-              <button className="close-button" onClick={() => setShowGroupModal(false)}>&times;</button>
-            </div>
-            <div className="modal-body">
-              <div className="form-group">
-                <label className="form-label">{t('Group Name')}:</label>
-                <input 
-                  type="text" 
-                  className="form-control"
-                  name="name"
-                  value={groupForm.name}
-                  onChange={handleGroupInputChange}
-                  placeholder={t('Enter group name')}
-                  required
-                />
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Description')}:</label>
-                <textarea 
-                  className="form-control"
-                  name="description"
-                  value={groupForm.description}
-                  onChange={handleGroupInputChange}
-                  placeholder={t('Enter group description')}
-                  rows="2"
-                ></textarea>
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Group Members')}:</label>
-                <div className="search-input-container">
-                  <FaSearch className="search-icon" />
-                  <input 
-                    type="text" 
-                    className="form-control search-input"
-                    placeholder={t('Search users to add...')}
-                  />
-                </div>
-              </div>
-              
-              <div className="users-list">
-                {users.map(user => (
-                  <div key={user.id} className="user-item">
-                    <div className="user-avatar">
-                      <img src={user.avatar} alt={user.name} />
-                    </div>
-                    <div className="user-name">{user.name}</div>
-                    <div className="user-role">{user.role}</div>
-                    <input 
-                      type="checkbox" 
-                      className="user-checkbox"
-                      checked={groupForm.members.includes(user.id)}
-                      onChange={() => toggleGroupMember(user.id)}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="modal-footer">
-              <button 
-                className="btn btn-secondary" 
-                onClick={() => setShowGroupModal(false)}
-              >
-                {t('Cancel')}
-              </button>
-              <button 
-                className="btn btn-primary" 
-                onClick={handleSaveGroup}
-              >
-                <FaCheck className="icon" /> {isEditingGroup ? t('Update Group') : t('Create Group')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

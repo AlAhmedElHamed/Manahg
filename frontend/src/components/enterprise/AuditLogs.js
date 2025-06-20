@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaSearch, FaFilter, FaDownload, FaCalendarAlt, FaUser, FaDatabase, FaFileAlt, FaCloudDownloadAlt, FaCloudUploadAlt, FaHistory, FaChartBar } from 'react-icons/fa';
 import './AuditLogs.css';
+ 
+
 
 const AuditLogs = () => {
   const [activeTab, setActiveTab] = useState('activity');
@@ -16,142 +18,8 @@ const AuditLogs = () => {
   
   // Fetch logs, backups, and reports
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockLogs = [
-      {
-        id: 1,
-        timestamp: '2025-05-22T15:30:22',
-        user: 'John Smith',
-        userId: 1,
-        action: 'login',
-        resource: 'system',
-        resourceId: null,
-        details: 'User logged in successfully',
-        ipAddress: '192.168.1.1',
-        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
-      },
-      {
-        id: 2,
-        timestamp: '2025-05-22T15:35:47',
-        user: 'John Smith',
-        userId: 1,
-        action: 'create',
-        resource: 'course',
-        resourceId: 101,
-        details: 'Created new course "Advanced JavaScript"',
-        ipAddress: '192.168.1.1',
-        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
-      },
-      {
-        id: 3,
-        timestamp: '2025-05-22T16:12:33',
-        user: 'Sarah Johnson',
-        userId: 2,
-        action: 'update',
-        resource: 'user',
-        resourceId: 5,
-        details: 'Updated user profile for Michael Brown',
-        ipAddress: '192.168.1.2',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'
-      },
-      {
-        id: 4,
-        timestamp: '2025-05-22T16:45:10',
-        user: 'David Miller',
-        userId: 7,
-        action: 'delete',
-        resource: 'lesson',
-        resourceId: 203,
-        details: 'Deleted lesson "Introduction to APIs"',
-        ipAddress: '192.168.1.3',
-        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'
-      },
-      {
-        id: 5,
-        timestamp: '2025-05-22T17:20:55',
-        user: 'Emily Davis',
-        userId: 4,
-        action: 'view',
-        resource: 'report',
-        resourceId: 15,
-        details: 'Viewed financial report for Q2 2025',
-        ipAddress: '192.168.1.4',
-        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X)'
-      }
-    ];
-    
-    const mockBackups = [
-      {
-        id: 1,
-        name: 'Full System Backup',
-        date: '2025-05-22T01:00:00',
-        size: '2.4 GB',
-        status: 'completed',
-        type: 'automatic',
-        location: 'Amazon S3',
-        retention: '90 days'
-      },
-      {
-        id: 2,
-        name: 'User Data Backup',
-        date: '2025-05-21T01:00:00',
-        size: '1.1 GB',
-        status: 'completed',
-        type: 'automatic',
-        location: 'Amazon S3',
-        retention: '90 days'
-      },
-      {
-        id: 3,
-        name: 'Course Content Backup',
-        date: '2025-05-20T01:00:00',
-        size: '1.8 GB',
-        status: 'completed',
-        type: 'automatic',
-        location: 'Amazon S3',
-        retention: '90 days'
-      },
-      {
-        id: 4,
-        name: 'Pre-Update Backup',
-        date: '2025-05-15T14:30:00',
-        size: '2.3 GB',
-        status: 'completed',
-        type: 'manual',
-        location: 'Amazon S3',
-        retention: '180 days'
-      }
-    ];
-    
-    const mockReports = [
-      {
-        id: 1,
-        name: 'GDPR Compliance Report',
-        date: '2025-05-01T10:00:00',
-        type: 'compliance',
-        status: 'generated',
-        format: 'PDF',
-        size: '1.2 MB',
-        schedule: 'Monthly'
-      },
-      {
-        id: 2,
-        name: 'User Data Access Report',
-        date: '2025-05-15T11:30:00',
-        type: 'audit',
-        status: 'generated',
-        format: 'PDF',
-        size: '0.8 MB',
-        schedule: 'Bi-weekly'
-      },
-      {
-        id: 3,
-        name: 'Security Incident Report',
-        date: '2025-04-28T09:15:00',
-        type: 'security',
-        status: 'generated',
-        format: 'PDF',
-        size: '1.5 MB',
+    // Mocconst mockLogs = mockData.AuditLogs_mockLogs;iPhone OS 15const mockBackups = mockData.AuditLogs_mockBackups;
+        retconst mockReports = mockData.AuditLogs_mockReports;
         schedule: 'On-demand'
       }
     ];
@@ -162,8 +30,7 @@ const AuditLogs = () => {
     setReports(mockReports);
   }, []);
   
-  // Filter logs based on date range, user, and action
-  useEffect(() => {
+  // Filter logs based on date ranconst filtered = mockData.AuditLogs_filtered;seEffect(() => {
     let filtered = [...logs];
     
     if (dateRange.start && dateRange.end) {

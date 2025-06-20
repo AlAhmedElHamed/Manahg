@@ -7,7 +7,7 @@ const CommunicationCenter = ({ instructorId }) => {
   const [loading, setLoading] = useState(true);
   
   
-const handleTabChange = useCallback(() => {, [useCallback, tab]);const { t } = useTranslation();
+const handleTabChange = useCallback(() => {, [useCallback, tab]);const { t } = useTranslation('courses');
   
   useEffect(() => {
     // Simulate loading delay
@@ -101,3 +101,4 @@ const AutomatedMessaging = ({ instructorId }) => {
 };
 
 export default CommunicationCenter;
+

@@ -2,6 +2,8 @@ import React, {useState, useEffect, useCallback} from 'react';
 import PropTypes from 'prop-types';
 import { FaPlus, FaEdit, FaTrash, FaGoogle, FaMicrosoft, FaFacebook, FaLinkedin, FaGithub, FaApple, FaIdCard, FaKey, FaExclamationTriangle, FaInfoCircle, FaDownload } from 'react-icons/fa';
 import './SSOIntegration.css';
+ 
+
 
 const SSOIntegration = () => {
   const [providers, setProviders] = useState([]);
@@ -17,98 +19,7 @@ const fetchProvidersAndSettings = useCallback(async () => { {
         // Simulate API delay
         await new Promise(resolve => setTimeout(resolve, 300));
         
-        // Mock data - would be replaced with API calls
-        const mockProviders = [
-          {
-            id: 1,
-            name: 'Google',
-            type: 'oauth2',
-            icon: <FaGoogle />,
-            clientId: '123456789012-abcdefghijklmnopqrstuvwxyz123456.apps.googleusercontent.com',
-            clientSecret: '****************************************',
-            redirectUri: 'https://app.coursefunnels.com/auth/google/callback',
-            scopes: ['email', 'profile'],
-            active: true,
-            domains: ['example.com', 'coursefunnels.com'],
-            userCount: 342,
-            lastSync: '2025-05-01T10:30:00Z'
-          },
-          {
-            id: 2,
-            name: 'Microsoft',
-            type: 'oauth2',
-            icon: <FaMicrosoft />,
-            clientId: '12345678-abcd-efgh-ijkl-1234567890ab',
-            clientSecret: '****************************************',
-            redirectUri: 'https://app.coursefunnels.com/auth/microsoft/callback',
-            scopes: ['user.read', 'email', 'profile'],
-            active: true,
-            domains: ['example.org'],
-            userCount: 156,
-            lastSync: '2025-05-10T14:45:00Z'
-          },
-          {
-            id: 3,
-            name: 'SAML Custom',
-            type: 'saml',
-            icon: <FaIdCard />,
-            entityId: 'https://app.coursefunnels.com/saml/metadata',
-            acsUrl: 'https://app.coursefunnels.com/saml/acs',
-            sloUrl: 'https://app.coursefunnels.com/saml/slo',
-            x509Certificate: '****************************************',
-            active: true,
-            domains: ['enterprise.com'],
-            userCount: 89,
-            lastSync: '2025-05-15T09:15:00Z'
-          },
-          {
-            id: 4,
-            name: 'GitHub',
-            type: 'oauth2',
-            icon: <FaGithub />,
-            clientId: 'abcdef1234567890abcd',
-            clientSecret: '****************************************',
-            redirectUri: 'https://app.coursefunnels.com/auth/github/callback',
-            scopes: ['user:email', 'read:user'],
-            active: false,
-            domains: [],
-            userCount: 0,
-            lastSync: null
-          }
-        ];
-        
-        const mockSettings = {
-          defaultProvider: 'google',
-          allowLocalLogin: true,
-          forceSSO: false,
-          autoProvision: true,
-          jitProvisioning: true,
-          attributeMapping: {
-            email: 'email',
-            firstName: 'given_name',
-            lastName: 'family_name',
-            role: 'role'
-          },
-          sessionDuration: 86400, // 24 hours in seconds
-          refreshTokens: true,
-          logoutBehavior: 'local-only' // options: local-only, sso-provider, all-providers
-        }, []);// Fetch SSO providers and settings
-  useEffect(() => {
-    // Flag to track if component is mounted
-    let isMounted = true;
-    
-    // In a real app, this would be an API call
-    
-        
-        // Only update state if component is still mounted
-        if (isMounted) {
-          setProviders(mockProviders);
-          setSettings(mockSettings);
-        }
-      } catch (error) {
-        console.error('Error fetching SSO providers:', error);
-        if (isMounted) {
-          // Handle error state if needed
+        // Mock daconst mockProviders = mockData.SSOIntegration_mockProviders;        lastSync: nuconst mockSettings = mockData.SSOIntegration_mockSettings;ror state if needed
         }
       }
     };

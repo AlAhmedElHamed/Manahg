@@ -2,6 +2,8 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './LandingPageEditor.css';
+ 
+
 
 const LandingPageEditor = () => {
   const { id } = useParams();
@@ -97,18 +99,23 @@ const LandingPageEditor = () => {
   const saveLandingPage = async () => {
     try {
       setSaving(true);
-      setError('');
       
       const data = {
         title: pageSettings.title,
-        description: pageSettings.description,
         slug: pageSettings.slug,
-        html: htmlContent,
-        css: cssContent,
-        js: jsContent,
-        seo: pageSettings.seo,
-        customDomain: pageSettings.customDomain,
-        analytics: pageSettings.analytics
+        content: pageContent,
+        styles: pageStyles,
+        scripts: pageScripts,
+        settings: {
+          seo: {
+            metaTitle: pageSettings.seo?.metaTitle || pageSettings.title,
+            metaDescription: pageSettings.seo?.metaDescription || '',
+            ogImage: pageSettings.seo?.ogImage || ''
+          },
+          theme: pageSettings.theme,
+          layout: pageSettings.layout,
+          analytics: pageSettings.analytics
+        }
       };
       
       await axios.put(`/api/landing-pages/${id}`, data);

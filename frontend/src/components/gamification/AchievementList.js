@@ -6,6 +6,8 @@ import {
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './Gamification.css';
+ 
+
 
 /**
  * AchievementList Component
@@ -110,11 +112,12 @@ const AchievementList = () => {
   // Get category badge
   const getCategoryBadge = (category) => {
     const categoryMap = {
-      'learning': { bg: 'primary', icon: 'book' },
-      'engagement': { bg: 'success', icon: 'comments' },
-      'community': { bg: 'info', icon: 'users' },
-      'milestone': { bg: 'warning', icon: 'flag' },
-      'skill': { bg: 'secondary', icon: 'tools' },
+      'course': { bg: 'primary', icon: 'graduation-cap' },
+      'quiz': { bg: 'info', icon: 'question-circle' },
+      'assignment': { bg: 'success', icon: 'tasks' },
+      'discussion': { bg: 'warning', icon: 'comments' },
+      'engagement': { bg: 'danger', icon: 'users' },
+      'milestone': { bg: 'secondary', icon: 'flag-checkered' },
       'custom': { bg: 'dark', icon: 'star' }
     };
     

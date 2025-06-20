@@ -1,4 +1,6 @@
 const nodemailer = require('nodemailer');
+ 
+
 
 // Create a test account for development
 const createTestAccount = async () => {
@@ -50,7 +52,7 @@ const sendEmail = async (options) => {
     const transporter = await createTransporter();
     
     const mailOptions = {
-      from: `"CourseFunnels" <${process.env.EMAIL_FROM || 'noreply@coursefunnels.com'}>`,
+      from: options.from || process.env.EMAIL_FROM || 'noreply@coursefunnels.com',
       to: options.to,
       subject: options.subject,
       text: options.text,

@@ -1,5 +1,4 @@
 import axios from 'axios';
-import setupMockInterceptor from './interceptors/mockDataInterceptor';
 
 /**
  * Create and configure an Axios instance for API requests
@@ -51,8 +50,7 @@ const createApiService = () => {
     }
   );
 
-  // Setup mock data interceptor
-  setupMockInterceptor(instance);
+
 
   return {
     // Users

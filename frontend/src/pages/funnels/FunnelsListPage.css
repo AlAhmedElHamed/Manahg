@@ -1,0 +1,62 @@
+.funnels-list-page .page-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.funnels-list-page .funnels-table th {
+  font-weight: 600;
+  background-color: #f8f9fa;
+}
+
+.funnels-list-page .btn-icon {
+  padding: 0.25rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.funnels-list-page .hotspot-area {
+  position: relative;
+}
+
+.funnels-list-page .hotspot-area.selected {
+  border-color: #0d6efd !important;
+  z-index: 10;
+}
+
+.funnels-list-page .hotspot-label {
+  position: absolute;
+  top: -20px;
+  left: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.funnels-list-page .table-responsive {
+  overflow-x: auto;
+}
+
+/* Hover effect for table rows */
+.funnels-list-page .funnels-table tbody tr:hover {
+  background-color: rgba(13, 110, 253, 0.05);
+}
+
+/* Style for the dropdown toggle button */
+.funnels-list-page .dropdown-toggle.btn-icon::after {
+  display: none;
+}
+
+/* Pagination styling */
+.funnels-list-page .pagination {
+  margin-bottom: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .funnels-list-page .table-responsive {
+    font-size: 0.875rem;
+  }
+}

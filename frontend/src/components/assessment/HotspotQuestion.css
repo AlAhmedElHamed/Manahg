@@ -1,0 +1,91 @@
+.hotspot-question {
+  margin-bottom: 20px;
+}
+
+.hotspot-container {
+  position: relative;
+  margin-top: 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hotspot-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.hotspot {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: rgba(0, 123, 255, 0.5);
+  border: 2px solid #007bff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.hotspot:hover {
+  transform: scale(1.1);
+  background-color: rgba(0, 123, 255, 0.7);
+}
+
+.hotspot.correct {
+  background-color: rgba(40, 167, 69, 0.5);
+  border-color: #28a745;
+}
+
+.hotspot.incorrect {
+  background-color: rgba(220, 53, 69, 0.5);
+  border-color: #dc3545;
+}
+
+.hotspot-editor-controls {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.hotspot-feedback {
+  position: absolute;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  max-width: 250px;
+}
+
+.hotspot-instructions {
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-left: 4px solid #007bff;
+}
+
+.hotspot-areas-list {
+  margin-top: 15px;
+}
+
+.hotspot-area-item {
+  padding: 8px;
+  margin-bottom: 5px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hotspot-area-controls {
+  display: flex;
+  gap: 5px;
+}

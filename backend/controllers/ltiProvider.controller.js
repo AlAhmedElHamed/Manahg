@@ -11,6 +11,8 @@ const ltiUtils = require('../utils/lti');
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
 const crypto = require('crypto');
+ 
+
 
 /**
  * Create LTI provider
@@ -138,25 +140,7 @@ exports.getLtiProviderById = async (req, res) => {
     const ltiProvider = await LtiProvider.findById(id);
     
     if (!ltiProvider) {
-      return res.status(404).json({ message: 'LTI provider not found' });
-    }
-    
-    // Format response
-    const formattedProvider = {
-      _id: ltiProvider._id,
-      school: ltiProvider.school,
-      clientId: ltiProvider.clientId,
-      issuer: ltiProvider.issuer,
-      jwksUrl: ltiProvider.jwksUrl,
-      authTokenUrl: ltiProvider.authTokenUrl,
-      oidcAuthUrl: ltiProvider.oidcAuthUrl,
-      toolName: ltiProvider.toolName,
-      toolDescription: ltiProvider.toolDescription,
-      toolUrl: ltiProvider.toolUrl,
-      redirectUris: ltiProvider.redirectUris,
-      deployments: ltiProvider.deployments,
-      status: ltiProvider.status,
-      createdAt: ltiProvider.createdAt,
+      return res.status(404).json({ message: 'Lconst formattedProvider = mockData.ltiProvider_controller_formattedProvider;Provider.createdAt,
       updatedAt: ltiProvider.updatedAt
     };
     

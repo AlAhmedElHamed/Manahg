@@ -1,0 +1,187 @@
+.student-certificates {
+  padding: 1.5rem;
+}
+
+.student-certificates h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-certificates .search-input-wrapper {
+  position: relative;
+}
+
+.student-certificates .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.student-certificates .certificate-card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  overflow: hidden;
+}
+
+.student-certificates .certificate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.student-certificates .certificate-preview {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  background-color: #f8f9fc;
+}
+
+.student-certificates .certificate-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.student-certificates .certificate-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.student-certificates .certificate-card:hover .certificate-overlay {
+  opacity: 1;
+}
+
+.student-certificates .view-btn {
+  padding: 0.5rem 1.5rem;
+  font-weight: 500;
+}
+
+.student-certificates .certificate-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+  line-height: 1.4;
+  height: 3em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.student-certificates .certificate-instructor {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.student-certificates .certificate-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.student-certificates .certificate-meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.student-certificates .meta-icon {
+  margin-right: 0.5rem;
+  width: 16px;
+}
+
+.student-certificates .certificate-id {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+}
+
+.student-certificates .certificate-id .badge {
+  font-family: monospace;
+  font-size: 0.8rem;
+  padding: 0.35rem 0.5rem;
+  margin-left: 0.25rem;
+}
+
+.student-certificates .card-footer {
+  background-color: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+}
+
+.student-certificates .certificate-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.student-certificates .certificate-actions button:last-child {
+  margin-left: auto;
+}
+
+/* Certificate Modal Styles */
+.certificate-modal .modal-header {
+  border-bottom: 1px solid #e3e6f0;
+}
+
+.certificate-modal .modal-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.certificate-modal .certificate-image-container {
+  background-color: #f8f9fc;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.certificate-modal .certificate-image {
+  max-height: 400px;
+  object-fit: contain;
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.certificate-modal .certificate-details {
+  font-size: 0.9rem;
+}
+
+.certificate-modal .certificate-details p {
+  margin-bottom: 0.5rem;
+}
+
+.certificate-modal .modal-footer {
+  border-top: 1px solid #e3e6f0;
+}
+
+@media (max-width: 768px) {
+  .student-certificates .certificate-actions {
+    flex-wrap: wrap;
+  }
+  
+  .student-certificates .certificate-actions button {
+    flex: 1;
+  }
+  
+  .student-certificates .certificate-actions button:last-child {
+    flex: 100%;
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+}

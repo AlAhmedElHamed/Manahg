@@ -2,40 +2,11 @@ import React, {useState, useEffect, useCallback} from 'react';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import './RichTextEditor.css';
+ 
 
-const RichTextEditor = ({ value, onChange, placeholder }) => {
-  // Quill modules configuration
-  const modules = {
-    toolbar: [
-      [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-      ['bold', 'italic', 'underline', 'strike'],
-      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-      [{ 'script': 'sub'}, { 'script': 'super' }],
-      [{ 'indent': '-1'}, { 'indent': '+1' }],
-      [{ 'direction': 'rtl' }],
-      [{ 'color': [] }, { 'background': [] }],
-      [{ 'font': [] }],
-      [{ 'align': [] }],
-      ['link', 'image', 'video'],
-      ['blockquote', 'code-block'],
-      ['clean']
-    ],
-    clipboard: {
-      // Toggle to add extra line breaks when pasting HTML:
-      matchVisual: false,
-    }
-  };
 
-  // Quill formats
-  const formats = [
-    'header',
-    'bold', 'italic', 'underline', 'strike',
-    'list', 'bullet',
-    'script',
-    'indent', 'direction',
-    'color', 'background',
-    'font', 'align',
-    'link', 'image', 'video',
+const RichTextEditor = ({ value, onChange, placeholdeconst modules = mockData.RichTextEditor_modules;g HTML:
+      matchVisualconst formats = mockData.RichTextEditor_formats; 'video',
     'blockquote', 'code-block'
   ];
 

@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaSearch, FaPlus, FaFilter, FaSortAmountDown, FaEllipsisV, FaUserGraduate, FaBook, FaEnvelope, FaPhone } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { generateMockStudents } from '../../../utils/mockDataIntegration';
+import { getStudents } from '../../../services/schoolService';
 
 const StudentManagement = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('users');
   const [students, setStudents] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -14,31 +14,30 @@ const StudentManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Fetch students data (using mock data for now)
+    // Fetch students data from API
     const fetchStudents = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call
-        const mockStudents = generateMockStudents(30).map(student => ({
-          ...student,
-          status: ['active', 'inactive', 'pending'][Math.floor(Math.random() * 3)],
-          enrollmentDate: getRandomDate(new Date(2022, 0, 1), new Date()),
-          courses: Math.floor(Math.random() * 5) + 1,
-          lastActive: getRandomDate(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), new Date(), true),
-          phone: getRandomPhone()
-        }));
-        setStudents(mockStudents);
+        // Pass search and filter parameters to the API
+        const studentsData = await getStudents({
+          search: searchQuery || undefined,
+          status: filterStatus !== 'all' ? filterStatus : undefined
+        });
+        setStudents(studentsData || []);
       } catch (error) {
         console.error('Error fetching students:', error);
+        setError('Failed to load students. Please try again later.');
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchStudents();
-  }, []);
+  }, [searchQuery, filterStatus]);
 
   // Filter students based on search query and status
   const filteredStudents = students.filter(student => {
@@ -109,6 +108,33 @@ const StudentManagement = () => {
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <button 
+          className="retry-button" 
+          onClick={() => {
+            setError(null);
+            setStudents([]);
+            setIsLoading(true);
+            getStudents().then(data => {
+              setStudents(data || []);
+              setIsLoading(false);
+            }).catch(err => {
+              console.error('Error retrying student fetch:', err);
+              setError('Failed to load students. Please try again later.');
+              setIsLoading(false);
+            });
+          }}
+        >
+          {t('common.retry', 'Retry')}
+        </button>
       </div>
     );
   }
@@ -362,32 +388,6 @@ const StudentManagement = () => {
   );
 };
 
-// Helper functions for generating random data
-function getRandomDate(start, end, includeTime = false) {
-  const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-  
-  if (includeTime) {
-    const now = new Date();
-    const diff = now - date;
-    
-    // If less than a day
-    if (diff < 24 * 60 * 60 * 1000) {
-      const hours = Math.floor(diff / (60 * 60 * 1000));
-      return hours <= 1 ? 'Just now' : `${hours} hours ago`;
-    }
-    
-    // If less than a week
-    if (diff < 7 * 24 * 60 * 60 * 1000) {
-      const days = Math.floor(diff / (24 * 60 * 60 * 1000));
-      return `${days} days ago`;
-    }
-  }
-  
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
 
-function getRandomPhone() {
-  return `+1 (${Math.floor(Math.random() * 900) + 100}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`;
-}
 
 export default StudentManagement;

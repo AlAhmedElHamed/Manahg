@@ -1,0 +1,34 @@
+.admin-system-settings-container {
+  padding: 1.5rem;
+}
+
+.admin-system-settings-header {
+  margin-bottom: 2rem;
+}
+
+.admin-system-settings-header h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+/* Override styles for the system settings component when used in admin context */
+.admin-system-settings-container .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  margin-bottom: 1.5rem;
+}
+
+.admin-system-settings-container .nav-pills .nav-link.active {
+  background-color: #4e73df;
+}
+
+.admin-system-settings-container .btn-primary {
+  background-color: #4e73df;
+  border-color: #4e73df;
+}
+
+.admin-system-settings-container .btn-primary:hover {
+  background-color: #2e59d9;
+  border-color: #2653d4;
+}

@@ -7,6 +7,8 @@ import {
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './ResourceList.css';
+ 
+
 
 /**
  * ResourceList Component
@@ -251,7 +253,7 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
     return resource.likes && resource.likes.includes(currentUser._id);
   };
   
-  // Filter resources based on search term and type
+  // Filter resources based on search term and types
   const getFilteredResources = () => {
     let filtered = [...resources];
     
@@ -318,18 +320,25 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
   
-  if (loading && resources.length === 0) {
-    return (
-      <div className="text-center my-5">
-        <Spinner animation="border" variant="primary" />
-        <p className="mt-3">Loading resources...</p>
-      </div>
-    );
-  }
+  // Show loading spinner when loading resources
+  const renderLoading = () => {
+    if (loading && resources.length === 0) {
+      return (
+        <div className="text-center my-5">
+          <Spinner animation="border" variant="primary" />
+          <p className="mt-3">Loading resources...</p>
+        </div>
+      );
+    }
+    return null;
+  };
   
   const filteredResources = getFilteredResources();
   
-  return (
+  // Return the component JSX
+  return loading && resources.length === 0 ? (
+    renderLoading()
+  ) : (
     <div className="resource-list">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h4 className="mb-0">Resources</h4>

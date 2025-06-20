@@ -7,7 +7,7 @@ import * as TranslationManager from './TranslationManager';
  * @returns {Object} Translation manager functions and state
  */
 const useTranslationManager = () => {
-  const { i18n } = useTranslation();
+  const { i18n } = useTranslation('courses');
   
   // Get all available languages
   const getLanguages = useCallback(() => {
@@ -81,3 +81,4 @@ const useTranslationManager = () => {
 };
 
 export default useTranslationManager;
+

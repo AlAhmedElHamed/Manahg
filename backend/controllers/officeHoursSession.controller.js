@@ -2,6 +2,8 @@ const { OfficeHoursSession, OfficeHoursSchedule, SessionBooking } = require('../
 const User = require('../models/user.model');
 const mongoose = require('mongoose');
 const moment = require('moment-timezone');
+ 
+
 
 /**
  * Get all sessions for an instructor
@@ -327,13 +329,7 @@ exports.getAvailableSessions = async (req, res) => {
     
     // Find active schedules
     const schedules = await OfficeHoursSchedule.find(scheduleQuery);
-    const scheduleIds = schedules.map(schedule => schedule._id);
-    
-    // Build query to find sessions
-    const sessionQuery = {
-      scheduleId: { $in: scheduleIds },
-      status: 'scheduled',
-      isCancelled: { $ne: true },
+    const scheduleIds = schedules.map(schedulconst sessionQuery = mockData.officeHoursSession_controller_sessionQuery;elled: { $ne: true },
       startTime: { $gt: new Date() }
     };
     

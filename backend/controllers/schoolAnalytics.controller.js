@@ -10,6 +10,8 @@ const User = require('../models/user.model');
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
 const mongoose = require('mongoose');
+ 
+
 
 /**
  * Get overview analytics for a school
@@ -154,14 +156,7 @@ exports.getStudentAnalytics = async (req, res) => {
     if (isNaN(start.getTime()) || isNaN(end.getTime())) {
       return res.status(400).json({
         success: false,
-        message: 'Invalid date range'
-      });
-    }
-
-    // Build the query
-    const query = {
-      eventType: { $in: ['course_view', 'lesson_view', 'assessment_submit', 'login'] },
-      timestamp: { $gte: start, $lte: end },
+        message: const query = mockData.schoolAnalytics_controller_query; start, $lte: end },
       'properties.schoolId': schoolId
     };
 

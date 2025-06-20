@@ -15,7 +15,7 @@ import './ProctoringSessions.css';
  * Allows instructors to view and manage proctoring sessions for a quiz
  */
 const ProctoringSessions = ({ quizId }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -709,3 +709,4 @@ const ProctoringSessions = ({ quizId }) => {
 };
 
 export default ProctoringSessions;
+

@@ -13,29 +13,40 @@ import {
   FaCalendarAlt,
   FaChartLine
 } from 'react-icons/fa';
-import { getMockTeacherById, getMockCoursesByTeacherId } from '../../../utils/mockDataIntegration';
+import { getTeacherById, getCoursesByTeacherId } from '../../../services/schoolService';
 
 const TeacherDetail = () => {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [teacher, setTeacher] = useState(null);
   const [courses, setCourses] = useState([]);
   const [activeTab, setActiveTab] = useState('overview');
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     // Fetch teacher data
     const fetchTeacherData = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call
-        const teacherData = getMockTeacherById(parseInt(id));
-        const teacherCourses = getMockCoursesByTeacherId(parseInt(id));
+        // Fetch teacher data from API
+        const teacherData = await getTeacherById(id);
+        
+        if (!teacherData) {
+          setError('Teacher not found');
+          setIsLoading(false);
+          return;
+        }
+        
+        // Fetch courses taught by this teacher
+        const teacherCourses = await getCoursesByTeacherId(id);
         
         setTeacher(teacherData);
-        setCourses(teacherCourses);
+        setCourses(teacherCourses || []);
       } catch (error) {
         console.error('Error fetching teacher data:', error);
+        setError('Failed to load teacher data. Please try again later.');
       } finally {
         setIsLoading(false);
       }
@@ -49,6 +60,19 @@ const TeacherDetail = () => {
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <Link to="/school/teachers" className="back-link">
+          <FaArrowLeft />
+          <span>{t('common.backToTeachers', 'Back to Teachers')}</span>
+        </Link>
       </div>
     );
   }
@@ -446,3 +470,4 @@ const TeacherDetail = () => {
 };
 
 export default TeacherDetail;
+

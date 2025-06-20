@@ -9,93 +9,18 @@ import {
   FileUpload
 } from './index';
 import './FormsDemo.css';
+ 
+
 
 const FormsDemo = () => {
   const [activeTab, setActiveTab] = useState('basic-form');
   const [formValues, setFormValues] = useState({});
-  const [submittedValues, setSubmittedValues] = useState(null);
-
-  // Basic form validation schema
-  const basicValidationSchema = {
-    firstName: {
-      required: 'First name is required',
-      minLength: { value: 2, message: 'First name must be at least 2 characters' }
-    },
-    lastName: {
-      required: 'Last name is required',
-      minLength: { value: 2, message: 'Last name must be at least 2 characters' }
-    },
-    email: {
-      required: 'Email is required',
-      pattern: {
-        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-        message: 'Invalid email address'
-      }
-    },
-    password: {
-      required: 'Password is required',
-      minLength: { value: 8, message: 'Password must be at least 8 characters' },
-      validate: (value) => {
-        if (!/[A-Z]/.test(value)) return 'Password must contain at least one uppercase letter';
-        if (!/[a-z]/.test(value)) return 'Password must contain at least one lowercase letter';
-        if (!/[0-9]/.test(value)) return 'Password must contain at least one number';
-        return undefined;
-      }
-    },
-    confirmPassword: {
-      required: 'Please confirm your password',
-      validate: (value, values) => {
-        if (value !== values.password) return 'Passwords do not match';
-        return undefined;
-      }
-    },
-    agreeTerms: {
-      required: 'You must agree to the terms and conditions'
+  const [submittedValues, setSubmittedValues] = useState(const basicValidationSchema = mockData.FormsDemo_basicValidationSchema;agree to the terms and conditions'
     }
-  };
-
-  // Contact form validation schema
-  const contactValidationSchema = {
-    name: {
-      required: 'Name is required'
-    },
-    email: {
-      required: 'Email is required',
-      pattern: {
-        value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-        message: 'Invalid email address'
-      }
-    },
-    subject: {
-      required: 'Subject is required'
-    },
-    message: {
-      required: 'Message is required',
-      minLength: { value: 10, message: 'Message must be at least 10 characters' }
+const contactValidationSchema = mockData.FormsDemo_contactValidationSchema;haracters' }
     },
     attachments: {}
-  };
-
-  // Profile form validation schema
-  const profileValidationSchema = {
-    fullName: {
-      required: 'Full name is required'
-    },
-    username: {
-      required: 'Username is required',
-      pattern: {
-        value: /^[a-zA-Z0-9_]{3,20}$/,
-        message: 'Username must be 3-20 characters and can only contain letters, numbers, and underscores'
-      }
-    },
-    bio: {
-      maxLength: { value: 200, message: 'Bio cannot exceed 200 characters' }
-    },
-    country: {
-      required: 'Country is required'
-    },
-    gender: {},
-    interests: {},
+const profileValidationSchema = mockData.FormsDemo_profileValidationSchema;    interests: {},
     notifications: {}
   };
 

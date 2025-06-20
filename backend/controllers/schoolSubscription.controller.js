@@ -3,6 +3,8 @@ const SchoolSubscriptionTier = require('../models/schoolSubscriptionTier.model')
 const School = require('../models/school.model');
 const { errorHandler } = require('../utils/errorHandler');
 const schoolEventService = require('../services/schoolEvent.service');
+ 
+
 
 /**
  * Get all subscription tiers
@@ -370,25 +372,7 @@ exports.generateInvoice = async (req, res) => {
     
     // Set due date (15 days from now)
     const dueDate = new Date();
-    dueDate.setDate(dueDate.getDate() + 15);
-    
-    // Create invoice
-    const invoice = {
-      invoiceNumber,
-      amount: subscription.price,
-      currency: subscription.currency,
-      status: 'unpaid',
-      issuedDate: new Date(),
-      dueDate,
-      items: [
-        {
-          description: `${subscription.tier.name} Subscription (${subscription.billingCycle})`,
-          quantity: 1,
-          unitPrice: subscription.price,
-          amount: subscription.price
-        }
-      ],
-      notes: `Payment due by ${dueDate.toLocaleDateString()}`
+    dueDateconst invoice = mockData.schoolSubscription_controller_invoice;   notes: `Payment due by ${dueDate.toLocaleDateString()}`
     };
     
     // Add invoice to subscription

@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaCheck, FaTimes, FaCreditCard, FaHistory } from 'react-icons/fa';
 import './SubscriptionManager.css';
+ 
+
 
 const SubscriptionManager = () => {
   const [subscriptions, setSubscriptions] = useState([]);
@@ -27,173 +29,9 @@ const handleBundleSubmit = useCallback((e) => { {
     setEditingTier(null);
   }, []);// Fetch subscriptions, tiers, bundles and invoices
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockSubscriptions = [
-      {
-        id: 1,
-        userId: 101,
-        userName: 'John Smith',
-        tierName: 'Professional',
-        status: 'active',
-        startDate: '2025-01-15',
-        endDate: '2026-01-15',
-        autoRenew: true,
-        price: 199.99,
-        paymentMethod: 'Credit Card',
-        lastPayment: '2025-04-15'
-      },
-      {
-        id: 2,
-        userId: 102,
-        userName: 'Sarah Johnson',
-        tierName: 'Enterprise',
-        status: 'active',
-        startDate: '2025-02-10',
-        endDate: '2026-02-10',
-        autoRenew: true,
-        price: 499.99,
-        paymentMethod: 'Bank Transfer',
-        lastPayment: '2025-04-10'
-      },
-      {
-        id: 3,
-        userId: 103,
-        userName: 'Michael Brown',
-        tierName: 'Basic',
-        status: 'expired',
-        startDate: '2024-11-05',
-        endDate: '2025-04-05',
-        autoRenew: false,
-        price: 99.99,
-        paymentMethod: 'PayPal',
-        lastPayment: '2024-11-05'
-      }
-    ];
-    
-    const mockTiers = [
-      {
-        id: 1,
-        name: 'Basic',
-        price: 99.99,
-        billingCycle: 'monthly',
-        features: [
-          'Up to 5 courses',
-          'Basic analytics',
-          'Email support',
-          'Standard video hosting'
-        ],
-        isPopular: false,
-        maxStudents: 100,
-        maxInstructors: 1,
-        maxStorage: '10GB'
-      },
-      {
-        id: 2,
-        name: 'Professional',
-        price: 199.99,
-        billingCycle: 'monthly',
-        features: [
-          'Up to 20 courses',
-          'Advanced analytics',
-          'Priority support',
-          'HD video hosting',
-          'Custom domain'
-        ],
-        isPopular: true,
-        maxStudents: 500,
-        maxInstructors: 5,
-        maxStorage: '50GB'
-      },
-      {
-        id: 3,
-        name: 'Enterprise',
-        price: 499.99,
-        billingCycle: 'monthly',
-        features: [
-          'Unlimited courses',
-          'Enterprise analytics',
-          'Dedicated support',
-          '4K video hosting',
-          'Custom domain',
-          'White labeling',
-          'API access'
-        ],
-        isPopular: false,
-        maxStudents: 'Unlimited',
-        maxInstructors: 'Unlimited',
-        maxStorage: '500GB'
-      }
-    ];
-    
-    const mockBundles = [
-      {
-        id: 1,
-        name: 'Starter Bundle',
-        description: 'Perfect for new course creators',
-        includedTiers: ['Basic'],
-        additionalFeatures: [
-          'Course creation workshop',
-          'Marketing starter kit'
-        ],
-        price: 89.99,
-        regularPrice: 99.99,
-        duration: '3 months'
-      },
-      {
-        id: 2,
-        name: 'Growth Bundle',
-        description: 'Ideal for expanding your course offerings',
-        includedTiers: ['Professional'],
-        additionalFeatures: [
-          'Advanced marketing tools',
-          'Student engagement toolkit',
-          '1-on-1 onboarding call'
-        ],
-        price: 179.99,
-        regularPrice: 199.99,
-        duration: '6 months'
-      }
-    ];
-    
-    const mockInvoices = [
-      {
-        id: 1,
-        userId: 101,
-        userName: 'John Smith',
-        amount: 199.99,
-        status: 'paid',
-        date: '2025-04-15',
-        dueDate: '2025-04-15',
-        items: [
-          { description: 'Professional Plan - Monthly', amount: 199.99 }
-        ],
-        paymentMethod: 'Credit Card'
-      },
-      {
-        id: 2,
-        userId: 102,
-        userName: 'Sarah Johnson',
-        amount: 499.99,
-        status: 'paid',
-        date: '2025-04-10',
-        dueDate: '2025-04-10',
-        items: [
-          { description: 'Enterprise Plan - Monthly', amount: 499.99 }
-        ],
-        paymentMethod: 'Bank Transfer'
-      },
-      {
-        id: 3,
-        userId: 104,
-        userName: 'David Wilson',
-        amount: 199.99,
-        status: 'overdue',
-        date: '2025-03-15',
-        dueDate: '2025-03-25',
-        items: [
-          { description: 'Professional Plan - Monthly', amount: 199.99 }
-        ],
-        paymentMethod: 'Credit Card'
+    // Mocconst mockSubscriptions = mockData.SubscriptionManager_mockSubscriptions;     lastPayconst mockTiers = mockData.SubscriptionManager_mockTiers;,
+        mconst mockBundles = mockData.SubscriptionManager_mockBundles;
+        duconst mockInvoices = mockData.SubscriptionManager_mockInvoices;  paymentMethod: 'Credit Card'
       }
     ];
     

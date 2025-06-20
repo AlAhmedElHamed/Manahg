@@ -1,9 +1,12 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AuthFooter from './AuthFooter';
 import './InvitationRegister.css';
 
 const InvitationRegister = () => {
+  const { t, i18n } = useTranslation('auth');
   const { token } = useParams();
   const navigate = useNavigate();
   
@@ -23,7 +26,7 @@ const verifyToken = useCallback(async () => {
       const response = await axios.get(`/api/admin/invitations/verify/${token}`);
       setInvitation(response.data);
     } catch (err) {
-      setError('Invalid or expired invitation link');
+      setError(t('invalidOrExpiredInvitation'));
     }
   }, [token]);
   
@@ -36,7 +39,7 @@ const verifyToken = useCallback(async () => {
     if (token) {
       verifyToken();
     } else {
-      setError('Invalid invitation link');
+      setError(t('invalidInvitationLink'));
       setLoading(false);
     }
   }, [token, verifyToken]);
@@ -56,11 +59,11 @@ const verifyToken = useCallback(async () => {
     
     // Validate form
     if (password !== confirmPassword) {
-      return setError('Passwords do not match');
+      return setError(t('passwordsDoNotMatch'));
     }
     
     if (password.length < 6) {
-      return setError('Password must be at least 6 characters');
+      return setError(t('passwordMinLength'));
     }
     
     try {
@@ -80,7 +83,7 @@ const verifyToken = useCallback(async () => {
       }, 3000);
       
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to create account');
+      setError(err.response?.data?.message || t('failedToCreateAccount'));
     } finally {
       setLoading(false);
     }
@@ -91,7 +94,7 @@ const verifyToken = useCallback(async () => {
       <div className="invitation-register-container">
         <div className="loading-spinner">
           <div className="spinner"></div>
-          <p>Verifying invitation...</p>
+          <p>{t('verifyingInvitation')}</p>
         </div>
       </div>
     );
@@ -108,11 +111,11 @@ const verifyToken = useCallback(async () => {
               <line x1="12" y1="16" x2="12.01" y2="16"></line>
             </svg>
           </div>
-          <h2>Invitation Error</h2>
+          <h2>{t('invitationError')}</h2>
           <p>{error}</p>
-          <p>Please contact the person who invited you or try again with a valid invitation link.</p>
+          <p>{t('contactInviter')}</p>
           <Link to="/login" className="btn btn-primary">
-            Go to Login
+            {t('goToLogin')}
           </Link>
         </div>
       </div>
@@ -129,9 +132,9 @@ const verifyToken = useCallback(async () => {
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
-          <h2>Account Created Successfully!</h2>
-          <p>Your account has been created and you can now log in to CourseFunnels.</p>
-          <p>Redirecting to login page...</p>
+          <h2>{t('accountCreatedSuccessfully')}</h2>
+          <p>{t('accountCreatedMessage')}</p>
+          <p>{t('redirectingToLogin')}</p>
         </div>
       </div>
     );
@@ -141,30 +144,30 @@ const verifyToken = useCallback(async () => {
     <div className="invitation-register-container">
       <div className="invitation-register-card">
         <div className="invitation-header">
-          <h2>Accept Invitation</h2>
-          <p>You've been invited to join CourseFunnels as a <strong>{invitation?.role}</strong>.</p>
+          <h2>{t('acceptInvitation')}</h2>
+          <p>{t('invitedToJoinAs', { role: invitation?.role })}</p>
         </div>
         
         <div className="invitation-details">
           <div className="detail-item">
-            <span className="detail-label">Name:</span>
+            <span className="detail-label">{t('name')}:</span>
             <span className="detail-value">{invitation?.name}</span>
           </div>
           <div className="detail-item">
-            <span className="detail-label">Email:</span>
+            <span className="detail-label">{t('email')}:</span>
             <span className="detail-value">{invitation?.email}</span>
           </div>
           <div className="detail-item">
-            <span className="detail-label">Role:</span>
+            <span className="detail-label">{t('role')}:</span>
             <span className="detail-value role-badge role-{invitation?.role}">{invitation?.role}</span>
           </div>
         </div>
         
         <form className="invitation-form" onSubmit={handleSubmit}>
-          <p className="form-instruction">Create a password to complete your registration:</p>
+          <p className="form-instruction">{t('createPasswordToComplete')}</p>
           
           <div className="form-group">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">{t('password')}</label>
             <input
               type="password"
               id="password"
@@ -172,14 +175,14 @@ const verifyToken = useCallback(async () => {
               value={password}
               onChange={handleChange}
               className="form-control"
-              placeholder="Enter a secure password"
+              placeholder={t('enterSecurePassword')}
               required
             />
-            <small className="form-text text-muted">Password must be at least 6 characters</small>
+            <small className="form-text text-muted">{t('passwordMinLengthHint')}</small>
           </div>
           
           <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
+            <label htmlFor="confirmPassword">{t('confirmPassword')}</label>
             <input
               type="password"
               id="confirmPassword"
@@ -187,7 +190,7 @@ const verifyToken = useCallback(async () => {
               value={confirmPassword}
               onChange={handleChange}
               className="form-control"
-              placeholder="Confirm your password"
+              placeholder={t('confirmYourPassword')}
               required
             />
           </div>
@@ -197,16 +200,15 @@ const verifyToken = useCallback(async () => {
             className="btn btn-primary btn-block"
             disabled={loading}
           >
-            {loading ? 'Creating Account...' : 'Create Account'}
+            {loading ? t('creatingAccount') : t('createAccount')}
           </button>
         </form>
         
-        <div className="invitation-footer">
-          <p>Already have an account? <Link to="/login">Login</Link></p>
-        </div>
+        <AuthFooter />
       </div>
     </div>
   );
 };
 
 export default InvitationRegister;
+

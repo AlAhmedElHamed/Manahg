@@ -2,7 +2,7 @@
 
 /* Font settings for Arabic */
 .rtl-layout {
-  font-family: 'Tajawal', 'Noto Sans Arabic', 'Cairo', sans-serif;
+  font-family: var(--font-family-primary);
   font-weight: 400;
   letter-spacing: 0;
 }

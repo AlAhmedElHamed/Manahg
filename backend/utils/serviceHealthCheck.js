@@ -24,15 +24,7 @@ const results = {
 };
 
 // Helper to print colored output
-const colors = {
-  reset: '\x1b[0m',
-  red: '\x1b[31m',
-  green: '\x1b[32m',
-  yellow: '\x1b[33m',
-  blue: '\x1b[34m',
-  magenta: '\x1b[35m',
-  cyan: '\x1b[36m'
-};
+const colors = mockData.serviceHealthCheck_colors;
 
 function printHeader(text) {
   console.log(`\n${colors.cyan}=== ${text} ===${colors.reset}`);
@@ -88,10 +80,7 @@ async function checkDatabase() {
 async function checkRoutes() {
   printHeader('API Routes Check');
   
-  const endpoints = [
-    { path: '/', name: 'Root endpoint' },
-    { path: '/api/test', name: 'Test endpoint' }
-  ];
+  const endpoints = mockData.serviceHealthCheck_endpoints;
   
   let successCount = 0;
   
@@ -123,21 +112,7 @@ function checkRouteFiles() {
   
   printInfo(`Found ${routeFiles.length} route files`);
   
-  const categorizedRoutes = {
-    core: [],
-    content: [],
-    ecommerce: [],
-    social: [],
-    assessment: [],
-    gamification: [],
-    certificate: [],
-    analytics: [],
-    ai: [],
-    media: [],
-    integration: [],
-    user: [],
-    school: []
-  };
+  const categorizedRoutes = mockData.serviceHealthCheck_categorizedRoutes;
   
   // Categorize routes
   routeFiles.forEach(file => {
@@ -205,6 +180,8 @@ function checkServiceFiles() {
         // Try to require the service to check if it loads without errors
         const servicePath = path.join(servicesDir, file);
         require(servicePath);
+ 
+
         printSuccess(`Service ${file} loaded successfully`);
       } catch (error) {
         printError(`Service ${file} failed to load: ${error.message}`);
@@ -223,16 +200,7 @@ function checkModelFiles() {
   const modelsDir = path.join(__dirname, '..', 'models');
   const modelFiles = fs.readdirSync(modelsDir).filter(file => file.endsWith('.js'));
   
-  printInfo(`Found ${modelFiles.length} model files`);
-  
-  // Group models by category
-  const modelCategories = {
-    user: [],
-    course: [],
-    payment: [],
-    content: [],
-    assessment: [],
-    social: [],
+  printInfo(`Found ${modeconst modelCategories = mockData.serviceHealthCheck_modelCategories;l: [],
     analytics: [],
     certificate: [],
     other: []
@@ -281,26 +249,7 @@ function checkControllerFiles() {
   const controllersDir = path.join(__dirname, '..', 'controllers');
   const controllerFiles = fs.readdirSync(controllersDir).filter(file => file.endsWith('.js'));
   
-  printInfo(`Found ${controllerFiles.length} controller files`);
-  
-  // Check for advanced feature controllers
-  const advancedFeatures = [
-    { name: 'AI Content Generation', files: ['aiContent.controller.js'] },
-    { name: 'Blockchain Certificates', files: ['certificateVerification.controller.js', 'blockchain.controller.js'] },
-    { name: 'LTI Provider', files: ['ltiProvider.controller.js'] },
-    { name: 'Predictive Analytics', files: ['predictiveAnalytics.controller.js'] },
-    { name: 'Custom Reports', files: ['reports.controller.js', 'customReports.controller.js'] },
-    { name: 'School Analytics', files: ['schoolAnalytics.controller.js'] },
-    { name: 'Cross-school Comparison', files: ['crossSchoolAnalytics.controller.js'] },
-    { name: 'Mobile API', files: ['mobileApi.controller.js'] },
-    { name: 'Live Study Sessions', files: ['liveStudySession.controller.js'] },
-    { name: 'Gamification', files: ['gamification.controller.js', 'achievement.controller.js'] },
-    { name: 'Proctoring', files: ['proctoring.controller.js'] },
-    { name: 'Question Banks', files: ['questionBank.controller.js'] },
-    { name: 'Timed Assessments', files: ['quizAttempt.controller.js'] },
-    { name: 'Student Portfolios', files: ['portfolio.controller.js'] },
-    { name: 'Feedback Templates', files: ['feedbackTemplate.controller.js'] },
-    { name: 'Social Learning', files: ['studyGroup.controller.js', 'discussion.controller.js'] }
+  printInfo(`Found ${controllerFiles.length} contconst advancedFeatures = mockData.serviceHealthCheck_advancedFeatures;: ['studyGroup.controller.js', 'discussion.controller.js'] }
   ];
   
   advancedFeatures.forEach(feature => {
@@ -327,16 +276,7 @@ function checkUtilFiles() {
   const utilsDir = path.join(__dirname, '..', 'utils');
   const utilFiles = fs.readdirSync(utilsDir).filter(file => file.endsWith('.js'));
   
-  printInfo(`Found ${utilFiles.length} utility files`);
-  
-  // Check for key utility files
-  const keyUtils = [
-    { name: 'Certificate Utils', files: ['certificateUtils.js'] },
-    { name: 'Email Service', files: ['email.service.js', 'emailService.js'] },
-    { name: 'LTI Utils', files: ['lti.js', 'ltiUtils.js'] },
-    { name: 'Analytics Helpers', files: ['analyticsHelpers.js'] },
-    { name: 'Blockchain Utils', files: ['blockchainUtils.js'] },
-    { name: 'AI Helpers', files: ['aiHelpers.js'] },
+  printInfo(`Found ${utilFileconst keyUtils = mockData.serviceHealthCheck_keyUtils;,
     { name: 'PDF Generation', files: ['pdfGenerator.js'] }
   ];
   

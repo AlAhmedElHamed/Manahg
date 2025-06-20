@@ -1,75 +1,39 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import './GroupList.css';
 
+
 const GroupList = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [sortBy, setSortBy] = useState('popular');
-
-  // Mock data for groups
-  const mockGroups = [
-    {
-      id: 1,
-      name: 'JavaScript Enthusiasts',
-      description: 'A group for JavaScript developers to share knowledge and best practices',
-      memberCount: 128,
-      category: 'programming',
-      tags: ['javascript', 'web development', 'frontend'],
-      lastActivity: '2025-05-10T14:30:00',
-      coverImage: 'https://picsum.photos/800/200',
-      isPopular: true
-    },
-    {
-      id: 2,
-      name: 'UI/UX Design Group',
-      description: 'Discuss UI/UX design principles, share work, and get feedback',
-      memberCount: 95,
-      category: 'design',
-      tags: ['ui', 'ux', 'design', 'user experience'],
-      lastActivity: '2025-05-09T10:15:00',
-      coverImage: 'https://picsum.photos/800/200',
-      isPopular: true
-    },
-    {
-      id: 3,
-      name: 'Data Science Study Group',
-      description: 'Collaborate on data science projects and share learning resources',
-      memberCount: 76,
-      category: 'data',
-      tags: ['data science', 'machine learning', 'python'],
-      lastActivity: '2025-05-08T16:45:00',
-      coverImage: 'https://picsum.photos/800/200',
-      isPopular: false
-    },
-    {
-      id: 4,
-      name: 'Mobile App Development',
-      description: 'For mobile developers to discuss cross-platform and native app development',
-      memberCount: 112,
-      category: 'programming',
-      tags: ['mobile', 'android', 'ios', 'react native'],
-      lastActivity: '2025-05-07T09:30:00',
-      coverImage: 'https://picsum.photos/800/200',
-      isPopular: true
-    },
-    {
-      id: 5,
-      name: 'Cloud Computing Experts',
-      description: 'Discussion about cloud platforms, serverless architecture, and DevOps',
-      memberCount: 84,
-      category: 'devops',
-      tags: ['aws', 'azure', 'cloud', 'devops'],
-      lastActivity: '2025-05-06T13:20:00',
-      coverImage: 'https://picsum.photos/800/200',
-      isPopular: false
-    }
-  ];
+  const [groups, setGroups] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  // Fetch groups data from API
+  useEffect(() => {
+    const fetchGroups = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get('/api/community/groups');
+        setGroups(response.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching groups:', err);
+        setError(err.message || 'Failed to load groups');
+        setLoading(false);
+      }
+    };
+    
+    fetchGroups();
+  }, []);
 
   // Filter groups based on search query and category
-  const filteredGroups = mockGroups.filter(group => {
+  const filteredGroups = groups.filter(group => {
     const matchesSearch = group.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           group.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           group.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
@@ -109,6 +73,28 @@ const GroupList = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="group-list-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="group-list-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="group-list-container">
       <div className="group-list-header">
@@ -191,3 +177,4 @@ const GroupList = () => {
 };
 
 export default GroupList;
+

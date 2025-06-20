@@ -14,7 +14,7 @@ import './StudentAIGradingView.css';
  * Allows students to view AI-graded essays and submit appeals
  */
 const StudentAIGradingView = ({ quizAttempt, onAppealSubmitted }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [selectedQuestion, setSelectedQuestion] = useState(null);
   const [showAppealModal, setShowAppealModal] = useState(false);
   const [appealReason, setAppealReason] = useState('');
@@ -275,3 +275,4 @@ const StudentAIGradingView = ({ quizAttempt, onAppealSubmitted }) => {
 };
 
 export default StudentAIGradingView;
+

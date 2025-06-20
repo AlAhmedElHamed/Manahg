@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './StudentProgressTracking.css';
+ 
+
 
 const StudentProgressTracking = ({ instructorId }) => {
   const [students, setStudents] = useState([]);
@@ -33,25 +35,14 @@ const fetchData = useCallback(async () => { {
       console.error('Error fetching data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
   }, [instructorId, fetchData]);
   
   
-  
-  const generateMockStudents = () => {
-    const studentNames = [
-      'Emma Thompson', 'James Wilson', 'Sophia Martinez', 'Noah Johnson', 
-      'Olivia Davis', 'William Brown', 'Ava Miller', 'Liam Garcia', 
-      'Isabella Rodriguez', 'Mason Anderson', 'Mia Thomas', 'Ethan Jackson',
-      'Charlotte White', 'Alexander Harris', 'Amelia Martin', 'Benjamin Moore'
-    ];
-    
-    const courses = [
-      'React Fundamentals', 'Advanced JavaScript', 'Node.js Microservices', 
-      'Full Stack Development', 'Web Design Principles'
+ const studentNames = mockData.StudentProgressTracking_studentNames;ris', 'Ameliconst courses = mockData.StudentProgressTracking_courses;k Development', 'Web Design Principles'
     ];
     
     return Array.from({ length: 16 }, (_, i) => {
@@ -212,8 +203,7 @@ const fetchData = useCallback(async () => { {
     };
   };
   
-  // Filter and search functions
-  const getFilteredStudents = () => {
+  // Filter and search functioconst filtered = mockData.StudentProgressTracking_filtered;ts = () => {
     let filtered = [...students];
     
     // Filter by course
@@ -869,3 +859,4 @@ const fetchData = useCallback(async () => { {
 };
 
 export default StudentProgressTracking;
+

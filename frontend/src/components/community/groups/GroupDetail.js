@@ -1,152 +1,35 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import './GroupDetail.css';
 
 const GroupDetail = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { groupId } = useParams();
   const [activeTab, setActiveTab] = useState('discussions');
   const [newPostContent, setNewPostContent] = useState('');
+  const [groupDetails, setGroupDetails] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for a specific group
-  const mockGroupDetails = {
-    id: 1,
-    name: 'JavaScript Enthusiasts',
-    description: 'A group for JavaScript developers to share knowledge, discuss best practices, and help each other with coding challenges. We welcome developers of all skill levels, from beginners to experts.',
-    memberCount: 128,
-    category: 'programming',
-    tags: ['javascript', 'web development', 'frontend'],
-    createdAt: '2025-01-15T10:00:00',
-    lastActivity: '2025-05-10T14:30:00',
-    coverImage: 'https://picsum.photos/1200/300',
-    isPopular: true,
-    isJoined: true,
-    admin: {
-      id: 101,
-      name: 'John Doe',
-      avatar: 'https://picsum.photos/50',
-      role: 'Group Admin'
-    },
-    members: [
-      {
-        id: 102,
-        name: 'Sarah Johnson',
-        avatar: 'https://picsum.photos/50',
-        role: 'Moderator',
-        isOnline: true
-      },
-      {
-        id: 103,
-        name: 'Michael Chen',
-        avatar: 'https://picsum.photos/50',
-        role: 'Member',
-        isOnline: false
-      },
-      {
-        id: 104,
-        name: 'Emily Rodriguez',
-        avatar: 'https://picsum.photos/50',
-        role: 'Member',
-        isOnline: true
-      },
-      {
-        id: 105,
-        name: 'David Kim',
-        avatar: 'https://picsum.photos/50',
-        role: 'Member',
-        isOnline: false
+  // Fetch group details from API
+  useEffect(() => {
+    const fetchGroupDetails = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get(`/api/community/groups/${groupId}`);
+        setGroupDetails(response.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching group details:', err);
+        setError(err.message || 'Failed to load group details');
+        setLoading(false);
       }
-    ],
-    discussions: [
-      {
-        id: 201,
-        title: 'Best practices for React hooks',
-        content: 'I\'ve been using React hooks for a while now and wanted to share some best practices I\'ve learned...',
-        author: {
-          id: 102,
-          name: 'Sarah Johnson',
-          avatar: 'https://picsum.photos/50'
-        },
-        createdAt: '2025-05-09T09:15:00',
-        commentCount: 12,
-        likeCount: 24,
-        isPinned: true
-      },
-      {
-        id: 202,
-        title: 'Understanding JavaScript Promises',
-        content: 'Can someone explain how Promises work in JavaScript? I\'m having trouble understanding the concept...',
-        author: {
-          id: 104,
-          name: 'Emily Rodriguez',
-          avatar: 'https://picsum.photos/50'
-        },
-        createdAt: '2025-05-08T14:30:00',
-        commentCount: 8,
-        likeCount: 15,
-        isPinned: false
-      },
-      {
-        id: 203,
-        title: 'TypeScript vs JavaScript - When to use which?',
-        content: 'I\'m starting a new project and trying to decide between TypeScript and JavaScript...',
-        author: {
-          id: 103,
-          name: 'Michael Chen',
-          avatar: 'https://picsum.photos/50'
-        },
-        createdAt: '2025-05-07T11:45:00',
-        commentCount: 20,
-        likeCount: 32,
-        isPinned: false
-      }
-    ],
-    resources: [
-      {
-        id: 301,
-        title: 'JavaScript: The Good Parts',
-        type: 'book',
-        link: 'https://example.com/js-good-parts',
-        addedBy: 'John Doe',
-        addedAt: '2025-04-15T10:30:00'
-      },
-      {
-        id: 302,
-        title: 'Modern JavaScript Tutorial',
-        type: 'website',
-        link: 'https://example.com/modern-js',
-        addedBy: 'Sarah Johnson',
-        addedAt: '2025-04-20T14:15:00'
-      },
-      {
-        id: 303,
-        title: 'JavaScript: Understanding the Weird Parts',
-        type: 'video',
-        link: 'https://example.com/js-weird-parts',
-        addedBy: 'Michael Chen',
-        addedAt: '2025-04-25T09:45:00'
-      }
-    ],
-    events: [
-      {
-        id: 401,
-        title: 'JavaScript Meetup',
-        description: 'Monthly meetup to discuss JavaScript topics and network with other developers',
-        date: '2025-05-20T18:00:00',
-        location: 'Online',
-        attendees: 45
-      },
-      {
-        id: 402,
-        title: 'React Workshop',
-        description: 'Hands-on workshop to learn React fundamentals and build a small project',
-        date: '2025-06-05T14:00:00',
-        location: 'Online',
-        attendees: 32
-      }
-    ]
-  };
+    };
+    
+    fetchGroupDetails();
+  }, [groupId]);
 
   // Format date for display
   const formatDate = (dateString) => {
@@ -166,15 +49,82 @@ const GroupDetail = () => {
     }
   };
 
-  const handleSubmitPost = (e) => {
-    e.preventDefault();
-    if (newPostContent.trim() === '') return;
+  // Handle join/leave group
+  const handleJoinLeave = async () => {
+    if (!groupDetails) return;
     
-    // Here you would normally send the post to the server
-    alert('Post submitted: ' + newPostContent);
-    setNewPostContent('');
+    try {
+      const action = groupDetails.isMember ? 'leave' : 'join';
+      await axios.post(`/api/community/groups/${groupId}/${action}`);
+      
+      // Update membership status
+      setGroupDetails(prev => ({
+        ...prev,
+        isMember: !prev.isMember,
+        memberCount: prev.isMember ? prev.memberCount - 1 : prev.memberCount + 1
+      }));
+    } catch (err) {
+      console.error(`Error ${groupDetails.isMember ? 'leaving' : 'joining'} group:`, err);
+      setError(err.message || `Failed to ${groupDetails.isMember ? 'leave' : 'join'} group`);
+    }
   };
 
+  // Handle post submission
+  const handlePostSubmit = async (e) => {
+    e.preventDefault();
+    if (!newPostContent.trim()) return;
+    
+    try {
+      const response = await axios.post(`/api/community/groups/${groupId}/posts`, {
+        content: newPostContent
+      });
+      
+      // Update group details with new post
+      setGroupDetails(prev => ({
+        ...prev,
+        discussions: [response.data, ...prev.discussions]
+      }));
+      
+      setNewPostContent('');
+    } catch (err) {
+      console.error('Error submitting post:', err);
+      setError(err.message || 'Failed to submit post');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="group-detail-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="group-detail-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
+  if (!groupDetails) {
+    return (
+      <div className="group-detail-container not-found">
+        <div className="not-found-message">
+          <h2>{t('community.groupNotFound')}</h2>
+          <Link to="/community/groups">{t('common:actions.backToGroups')}</Link>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="group-detail-container">
       <div className="group-header" style={{ backgroundImage: `url(${mockGroupDetails.coverImage})` }}>
@@ -333,18 +283,20 @@ const GroupDetail = () => {
                       {resource.type === 'book' && '📚'}
                       {resource.type === 'website' && '🌐'}
                       {resource.type === 'video' && '🎬'}
+                      {resource.type === 'document' && '📄'}
+                      {resource.type === 'other' && '📁'}
                     </div>
-                    <div className="resource-info">
+                    <div className="resource-content">
                       <h4>{resource.title}</h4>
-                      <div className="resource-meta">
-                        <span className="resource-type">{resource.type}</span>
-                        <span className="resource-added-by">{t('community.addedBy')} {resource.addedBy}</span>
-                        <span className="resource-date">{formatDate(resource.addedAt)}</span>
-                      </div>
+                      <p>{resource.description}</p>
+                      <a href={resource.url} target="_blank" rel="noopener noreferrer" className="resource-link">
+                        {t('community.viewResource')}
+                      </a>
                     </div>
-                    <a href={resource.link} target="_blank" rel="noopener noreferrer" className="resource-link-btn">
-                      {t('community.view')}
-                    </a>
+                    <div className="resource-meta">
+                      <span className="resource-author">{t('community.addedBy')}: {resource.addedBy}</span>
+                      <span className="resource-date">{formatDate(resource.addedAt)}</span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -360,27 +312,26 @@ const GroupDetail = () => {
               <div className="events-list">
                 {mockGroupDetails.events.map(event => (
                   <div key={event.id} className="event-card">
-                    <div className="event-date-badge">
-                      <span className="event-month">{new Date(event.date).toLocaleString('default', { month: 'short' })}</span>
-                      <span className="event-day">{new Date(event.date).getDate()}</span>
+                    <div className="event-date">
+                      <div className="event-month">{new Date(event.date).toLocaleString('default', { month: 'short' })}</div>
+                      <div className="event-day">{new Date(event.date).getDate()}</div>
                     </div>
-                    <div className="event-info">
+                    <div className="event-content">
                       <h4>{event.title}</h4>
-                      <p className="event-description">{event.description}</p>
-                      <div className="event-meta">
+                      <p>{event.description}</p>
+                      <div className="event-details">
                         <span className="event-time">
-                          <i className="time-icon">🕒</i> 
-                          {new Date(event.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                          <i className="time-icon">🕒</i> {new Date(event.date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </span>
                         <span className="event-location">
                           <i className="location-icon">📍</i> {event.location}
                         </span>
-                        <span className="event-attendees">
-                          <i className="attendees-icon">👥</i> {event.attendees} {t('community.attending')}
-                        </span>
                       </div>
                     </div>
-                    <button className="attend-event-btn">{t('community.attend')}</button>
+                    <div className="event-actions">
+                      <button className="attend-btn">{t('community.attend')}</button>
+                      <span className="attendee-count">{event.attendeeCount} {t('community.attending')}</span>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -389,21 +340,23 @@ const GroupDetail = () => {
 
           {activeTab === 'about' && (
             <div className="about-tab">
-              <h3>{t('community.aboutGroup')}</h3>
-              <div className="about-content">
-                <p className="group-description">{mockGroupDetails.description}</p>
-                <div className="group-creation-info">
-                  <p>{t('community.createdOn')} {new Date(mockGroupDetails.createdAt).toLocaleDateString()}</p>
-                  <p>{t('community.createdBy')} {mockGroupDetails.admin.name}</p>
-                </div>
-                <div className="group-rules">
-                  <h4>{t('community.groupRules')}</h4>
-                  <ol>
-                    <li>{t('community.rule1')}</li>
-                    <li>{t('community.rule2')}</li>
-                    <li>{t('community.rule3')}</li>
-                  </ol>
-                </div>
+              <div className="about-section">
+                <h3>{t('community.aboutGroup')}</h3>
+                <p>{mockGroupDetails.description}</p>
+              </div>
+              <div className="rules-section">
+                <h3>{t('community.groupRules')}</h3>
+                <ul className="rules-list">
+                  {mockGroupDetails.rules.map((rule, index) => (
+                    <li key={index} className="rule-item">
+                      <h4>{rule.title}</h4>
+                      <p>{rule.description}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="creation-info">
+                <p>{t('community.groupCreated')}: {formatDate(mockGroupDetails.createdAt)}</p>
               </div>
             </div>
           )}

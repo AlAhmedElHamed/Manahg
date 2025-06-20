@@ -20,7 +20,7 @@ import {
 import { Link } from 'react-router-dom';
 
 const SuperAdminDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['dashboard', 'courses', 'saas', 'common']);
 
   // Sample SaaS platform stats
   const [saasStats, setSaasStats] = useState({
@@ -67,9 +67,9 @@ const SuperAdminDashboard = () => {
     <div className="dashboard-container">
       <div className="dashboard-header superadmin-dashboard-header">
         <div>
-          <div className="dashboard-role-indicator superadmin-role">{t('dashboard.platformManagement')}</div>
-          <h1>{t('dashboard.saasAdminDashboard')}</h1>
-          <p className="dashboard-subtitle">{t('dashboard.welcomeSuperAdmin')}</p>
+          <div className="dashboard-role-indicator superadmin-role">{t('saas:platformManagement')}</div>
+          <h1>{t('saas:saasAdminDashboard')}</h1>
+          <p className="dashboard-subtitle">{t('saas:welcomeSuperAdmin')}</p>
         </div>
         <div className="dashboard-stats">
           <div className="stat-card">
@@ -77,7 +77,7 @@ const SuperAdminDashboard = () => {
               <FaBuilding />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.totalTenants')}</h3>
+              <h3>{t('saas:totalTenants')}</h3>
               <p className="stat-value">{saasStats.totalTenants}</p>
               <p className="stat-trend positive">+3 this month</p>
             </div>
@@ -97,7 +97,7 @@ const SuperAdminDashboard = () => {
               <FaCreditCard />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.monthlyRevenue')}</h3>
+              <h3>{t('saas:monthlyRevenue')}</h3>
               <p className="stat-value">EGP{saasStats.monthlyRevenue.toLocaleString()}</p>
               <p className="stat-trend positive">+12% YoY</p>
             </div>
@@ -121,7 +121,7 @@ const SuperAdminDashboard = () => {
           <div className="dashboard-column">
             <div className="dashboard-section">
               <div className="dashboard-section-header">
-                <h2 className="dashboard-section-title">{t('dashboard.platformManagement')}</h2>
+                <h2 className="dashboard-section-title">{t('saas:platformManagement')}</h2>
               </div>
               <div className="quick-actions-grid">
                 <Link to="/saas/tenants" className="quick-action-card">
@@ -129,8 +129,8 @@ const SuperAdminDashboard = () => {
                     <FaBuilding />
                   </div>
                   <div className="quick-action-content">
-                    <h3>{t('dashboard.tenantManagement')}</h3>
-                    <p>{t('dashboard.tenantManagementDesc')}</p>
+                    <h3>{t('saas:tenantManagement')}</h3>
+                    <p>{t('saas:tenantManagementDesc')}</p>
                   </div>
                 </Link>
                 <Link to="/saas/subscriptions" className="quick-action-card">
@@ -138,8 +138,8 @@ const SuperAdminDashboard = () => {
                     <FaCreditCard />
                   </div>
                   <div className="quick-action-content">
-                    <h3>{t('dashboard.subscriptionPlans')}</h3>
-                    <p>{t('dashboard.subscriptionPlansDesc')}</p>
+                    <h3>{t('saas:subscriptionPlans')}</h3>
+                    <p>{t('saas:subscriptionPlansDesc')}</p>
                   </div>
                 </Link>
                 <Link to="/saas/access" className="quick-action-card">
@@ -147,8 +147,8 @@ const SuperAdminDashboard = () => {
                     <FaLock />
                   </div>
                   <div className="quick-action-content">
-                    <h3>{t('dashboard.accessManagement')}</h3>
-                    <p>{t('dashboard.accessManagementDesc')}</p>
+                    <h3>{t('saas:accessManagement')}</h3>
+                    <p>{t('saas:accessManagementDesc')}</p>
                   </div>
                 </Link>
                 <Link to="/saas/settings" className="quick-action-card">
@@ -156,8 +156,8 @@ const SuperAdminDashboard = () => {
                     <FaCog />
                   </div>
                   <div className="quick-action-content">
-                    <h3>{t('dashboard.systemSettings')}</h3>
-                    <p>{t('dashboard.systemSettingsDesc')}</p>
+                    <h3>{t('saas:systemSettings')}</h3>
+                    <p>{t('saas:systemSettingsDesc')}</p>
                   </div>
                 </Link>
               </div>
@@ -213,12 +213,12 @@ const SuperAdminDashboard = () => {
           <div className="dashboard-column">
             <div className="dashboard-section">
               <div className="dashboard-section-header">
-                <h2 className="dashboard-section-title">{t('dashboard.platformAnalytics')}</h2>
+                <h2 className="dashboard-section-title">{t('saas:platformAnalytics')}</h2>
                 <Link to="/saas/analytics" className="view-all-link">Full Report</Link>
               </div>
               
               <div className="analytics-card tenant-distribution">
-                <h3>{t('dashboard.tenantGrowth')}</h3>
+                <h3>{t('saas:tenantGrowth')}</h3>
                 <div className="tenant-distribution-chart">
                   <div className="plan-bar">
                     <div className="plan-label">Enterprise</div>
@@ -239,7 +239,7 @@ const SuperAdminDashboard = () => {
               </div>
               
               <div className="analytics-card api-usage">
-                <h3>{t('dashboard.revenueByPlan')}</h3>
+                <h3>{t('saas:revenueByPlan')}</h3>
                 <div className="api-chart">
                   <div className="api-stats">
                     <div className="api-stat">
@@ -315,3 +315,4 @@ const SuperAdminDashboard = () => {
 };
 
 export default SuperAdminDashboard;
+

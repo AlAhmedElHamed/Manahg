@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Table, Button, Badge, Spinner, Modal, Form } from 'react-bootstrap';
 import { format } from 'date-fns';
 import ScheduleForm from './ScheduleForm';
+ 
+
 
 const ScheduleList = ({ schedules, loading, onUpdate, onDelete }) => {
   const [showEditModal, setShowEditModal] = useState(false);
@@ -53,8 +55,8 @@ const ScheduleList = ({ schedules, loading, onUpdate, onDelete }) => {
     }
 
     // Add days of week if available
-    if (daysOfWeek && daysOfWeek.length > 0) {
-      const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    if (schedule.recurrence && schedule.recurrence.daysOfWeek) {
       const selectedDays = daysOfWeek.map(day => days[day]).join(', ');
       recurrenceText += ` (${selectedDays})`;
     }

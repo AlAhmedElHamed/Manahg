@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaCheck, FaChartLine, FaCalendarAlt, FaUsers, FaGlobe, FaPercent } from 'react-icons/fa';
 import './DynamicPricing.css';
+ 
+
 
 const DynamicPricing = () => {
   const [pricingRules, setPricingRules] = useState([]);
@@ -18,106 +20,8 @@ const handleRuleSubmit = useCallback((e) => { {
     setEditingRule(null);
   }, []);// Fetch pricing rules, courses, and analytics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockPricingRules = [
-      {
-        id: 1,
-        name: 'Early Bird Discount',
-        type: 'time-limited',
-        courseIds: ['all'],
-        discountType: 'percentage',
-        discountValue: 25,
-        startDate: '2025-05-01',
-        endDate: '2025-06-01',
-        active: true,
-        conditions: {
-          newCustomersOnly: false,
-          maxUsage: 0, // 0 means unlimited
-          minCartValue: 0
-        },
-        priority: 1
-      },
-      {
-        id: 2,
-        name: 'Bulk Purchase Discount',
-        type: 'quantity',
-        courseIds: ['all'],
-        discountType: 'percentage',
-        discountValue: 15,
-        active: true,
-        conditions: {
-          minQuantity: 3,
-          maxUsage: 0,
-          newCustomersOnly: false
-        },
-        priority: 2
-      },
-      {
-        id: 3,
-        name: 'Geographic Pricing - India',
-        type: 'geographic',
-        courseIds: [1, 2, 3],
-        discountType: 'percentage',
-        discountValue: 40,
-        active: true,
-        conditions: {
-          countries: ['IN'],
-          maxUsage: 0
-        },
-        priority: 3
-      },
-      {
-        id: 4,
-        name: 'Returning Customer Loyalty',
-        type: 'customer',
-        courseIds: ['all'],
-        discountType: 'percentage',
-        discountValue: 10,
-        active: true,
-        conditions: {
-          minPreviousPurchases: 1,
-          maxUsage: 0
-        },
-        priority: 4
-      }
-    ];
-    
-    const mockCourses = [
-      { id: 1, title: 'Advanced Web Development', basePrice: 129.99 },
-      { id: 2, title: 'Data Science Fundamentals', basePrice: 149.99 },
-      { id: 3, title: 'Mobile App Development', basePrice: 119.99 },
-      { id: 4, title: 'UI/UX Design Principles', basePrice: 99.99 }
-    ];
-    
-    const mockPricingAnalytics = {
-      conversionRates: [
-        { name: 'No Discount', value: 2.4 },
-        { name: 'Early Bird', value: 4.8 },
-        { name: 'Bulk Purchase', value: 5.2 },
-        { name: 'Geographic', value: 7.1 },
-        { name: 'Loyalty', value: 6.3 }
-      ],
-      revenueImpact: [
-        { name: 'No Discount', value: 100 },
-        { name: 'Early Bird', value: 135 },
-        { name: 'Bulk Purchase', value: 128 },
-        { name: 'Geographic', value: 145 },
-        { name: 'Loyalty', value: 118 }
-      ],
-      geographicPerformance: [
-        { country: 'United States', conversionRate: 3.2, revenue: 52000 },
-        { country: 'India', conversionRate: 7.8, revenue: 28000 },
-        { country: 'United Kingdom', conversionRate: 4.1, revenue: 19000 },
-        { country: 'Germany', conversionRate: 3.9, revenue: 17000 },
-        { country: 'Brazil', conversionRate: 5.2, revenue: 12000 }
-      ],
-      priceElasticity: {
-        elasticityScore: -1.8,
-        optimalPricePoints: [
-          { course: 'Advanced Web Development', currentPrice: 129.99, optimalPrice: 119.99 },
-          { course: 'Data Science Fundamentals', currentPrice: 149.99, optimalPrice: 159.99 },
-          { course: 'Mobile App Development', currentPrice: 119.99, optimalPrice: 109.99 },
-          { course: 'UI/UX Design Principles', currentPrice: 99.99, optimalPrice: 89.99 }
+    // Mocconst mockPricingRules = mockData.DynamicPricing_mockPricingRules;       },
+ const mockCourses = mockData.DynamicPricing_mockCourses; Design Princonst mockPricingAnalytics = mockData.DynamicPricing_mockPricingAnalytics;timalPrice: 89.99 }
         ]
       }
     };

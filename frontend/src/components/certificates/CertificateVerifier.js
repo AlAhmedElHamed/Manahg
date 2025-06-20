@@ -14,7 +14,7 @@ import './CertificateVerifier.css';
  * Public-facing component for verifying certificates, including blockchain verification
  */
 const CertificateVerifier = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [certificateId, setCertificateId] = useState('');
   const [verificationResult, setVerificationResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -281,3 +281,4 @@ const CertificateVerifier = () => {
 };
 
 export default CertificateVerifier;
+

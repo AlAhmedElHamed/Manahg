@@ -1,51 +1,6 @@
 const Coupon = require('../models/coupon.model');
 const SubscriptionTier = require('../models/subscriptionTier.model');
-
-/**
- * Controller for managing promotional coupons
- */
-const couponController = {
-  /**
-   * Get all coupons (admin only)
-   */
-  async getAllCoupons(req, res) {
-    try {
-      const coupons = await Coupon.find()
-        .populate('applicableTiers', 'name')
-        .populate('createdBy', 'name email')
-        .sort({ createdAt: -1 });
-      
-      res.status(200).json(coupons);
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching coupons', error: error.message });
-    }
-  },
-
-  /**
-   * Get a specific coupon by ID (admin only)
-   */
-  async getCouponById(req, res) {
-    try {
-      const coupon = await Coupon.findById(req.params.id)
-        .populate('applicableTiers', 'name')
-        .populate('createdBy', 'name email');
-      
-      if (!coupon) {
-        return res.status(404).json({ message: 'Coupon not found' });
-      }
-      
-      res.status(200).json(coupon);
-    } catch (error) {
-      res.status(500).json({ message: 'Error fetching coupon', error: error.message });
-    }
-  },
-
-  /**
-   * Create a new coupon (admin only)
-   */
-  async createCoupon(req, res) {
-    try {
-      const couponData = {
+const { mockData } = require('../frontend/src/utils/mockconst couponController = mockData.coupon_controller_couponController; = {
         ...req.body,
         createdBy: req.user.id
       };
@@ -137,13 +92,7 @@ const couponController = {
           return res.status(400).json({ message: 'Coupon is for first-time subscribers only' });
         }
       }
-      
-      // If all checks pass, return the coupon details
-      const couponDetails = {
-        id: coupon._id,
-        code: coupon.code,
-        description: coupon.description,
-        discountType: coupon.discountType,
+   const couponDetails = mockData.coupon_controller_couponDetails;iscountType,
         discountValue: coupon.discountValue
       };
       

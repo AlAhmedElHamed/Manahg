@@ -1,13 +1,15 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import QuizService from '../../services/quiz.service';
 import './QuizResults.css';
+ 
+
 
 const QuizResults = () => {
   const { courseId, quizId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [quiz, setQuiz] = useState(null);
   const [attempts, setAttempts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -30,21 +32,20 @@ const fetchData = useCallback(async () => {
       try {
         setLoading(true);
         
-        // Fetch quiz details
-        const quizResponse = await axios.get(`/api/quizzes/${quizId}`);
-        const quizData = quizResponse.data;
+        // Fetch quiz details using QuizService
+        const quizData = await QuizService.getQuiz(quizId);
         setQuiz(quizData);
         
-        // Fetch quiz attempts
-        const attemptsResponse = await axios.get(`/api/quiz-attempts/quiz/${quizId}`);
-        const attemptsData = attemptsResponse.data;
+        // Fetch quiz attempts using QuizService
+        const attemptsData = await QuizService.getQuizResults(quizId);
         setAttempts(attemptsData);
         
         // Calculate statistics
         calculateStats(attemptsData, quizData);
         
       } catch (err) {
-        setError(err.response?.data?.message || 'Failed to load quiz data');
+        console.error('Error loading quiz results:', err);
+        setError(err.message || 'Failed to load quiz data');
       } finally {
         setLoading(false);
       }
@@ -149,12 +150,11 @@ const fetchData = useCallback(async () => {
     return date.toLocaleDateString() + ' ' + date.toLocaleTimeString();
   };
 
-  const getQuestionTypeLabel = (type) => {
+  const formatQuestionType = (type) => {
     const types = {
       'multiple_choice': 'Multiple Choice',
       'single_choice': 'Single Choice',
       'true_false': 'True/False',
-      'short_answer': 'Short Answer',
       'essay': 'Essay',
       'matching': 'Matching',
       'fill_in_blanks': 'Fill in Blanks'

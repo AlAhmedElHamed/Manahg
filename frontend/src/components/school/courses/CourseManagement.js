@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaSearch, FaPlus, FaFilter, FaSortAmountDown, FaEllipsisV, FaEye, FaEdit, FaTrash, FaCheck, FaTimes } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
-import { generateMockCourses } from '../../../utils/mockDataIntegration';
+import { getCourses, deleteCourse, approveCourse, rejectCourse } from '../../../services/schoolService';
 
 const CourseManagement = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [courses, setCourses] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
@@ -14,24 +14,31 @@ const CourseManagement = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(8);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [actionInProgress, setActionInProgress] = useState(false);
 
   useEffect(() => {
-    // Fetch courses data (using mock data for now)
+    // Fetch courses data from API
     const fetchCourses = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call
-        const mockCourses = generateMockCourses(20);
-        setCourses(mockCourses);
+        // Pass search and filter parameters to the API
+        const coursesData = await getCourses({
+          search: searchQuery || undefined,
+          status: filterStatus !== 'all' ? filterStatus : undefined
+        });
+        setCourses(coursesData || []);
       } catch (error) {
         console.error('Error fetching courses:', error);
+        setError('Failed to load courses. Please try again later.');
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchCourses();
-  }, []);
+  }, [searchQuery, filterStatus]);
 
   // Filter courses based on search query and status
   const filteredCourses = courses.filter(course => {
@@ -71,6 +78,24 @@ const CourseManagement = () => {
   // Handle pagination
   const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
+  // Handle course deletion
+  const handleDeleteCourse = async (courseId) => {
+    setActionInProgress(true);
+    try {
+      const success = await deleteCourse(courseId);
+      if (success) {
+        setCourses(courses.filter(course => course.id !== courseId));
+      } else {
+        setError('Failed to delete course. Please try again.');
+      }
+    } catch (error) {
+      console.error('Error deleting course:', error);
+      setError('Failed to delete course. Please try again later.');
+    } finally {
+      setActionInProgress(false);
+    }
+  };
+
   // Handle sort
   const handleSort = (column) => {
     if (sortBy === column) {
@@ -102,6 +127,33 @@ const CourseManagement = () => {
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <button 
+          className="retry-button" 
+          onClick={() => {
+            setError(null);
+            setCourses([]);
+            setIsLoading(true);
+            getCourses().then(data => {
+              setCourses(data || []);
+              setIsLoading(false);
+            }).catch(err => {
+              console.error('Error retrying course fetch:', err);
+              setError('Failed to load courses. Please try again later.');
+              setIsLoading(false);
+            });
+          }}
+        >
+          {t('common.retry', 'Retry')}
+        </button>
       </div>
     );
   }

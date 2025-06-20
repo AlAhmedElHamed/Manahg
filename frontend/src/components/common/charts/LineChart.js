@@ -1,6 +1,8 @@
 import React, { useCallback } from 'react';
 import PropTypes from 'prop-types';
 import Chart from './Chart';
+ 
+
 
 /**
  * Line Chart component
@@ -22,34 +24,10 @@ const LineChart = ({
   width = '100%',
   fill = false,
   className = '',
-  ...rest
-}) => {
-  // Format data for Chart.js
-  const data = {
-    labels,
-    datasets: datasets.map(dataset => ({
-      borderColor: dataset.borderColor || 'var(--primary)',
-      backgroundColor: dataset.backgroundColor || 'rgba(var(--primary-rgb), 0.1)',
-      borderWidth: dataset.borderWidth || 2,
-      pointBackgroundColor: dataset.pointBackgroundColor || 'var(--primary)',
-      pointBorderColor: dataset.pointBorderColor || '#fff',
-      pointRadius: dataset.pointRadius || 4,
-      pointHoverRadius: dataset.pointHoverRadius || 6,
-      tension: dataset.tension || 0.4,
-      fill: dataset.fill !== undefined ? dataset.fill : fill,
+  ...rconst data = mockData.LineChart_data;t.fill : fill,
       ...dataset
     }))
-  };
-
-  // Default options for line charts
-  const defaultOptions = {
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    },
-    elements: {
-      line: {
+ const defaultOptions = mockData.LineChart_defaultOptions;: {
         tension: 0.4
       }
     }

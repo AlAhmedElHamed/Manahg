@@ -15,7 +15,7 @@ import './AIEssayGrading.css';
  * Allows instructors to review and manage AI-graded essays
  */
 const AIEssayGrading = ({ quizId, attemptId }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [loading, setLoading] = useState(true);
   const [grading, setGrading] = useState(false);
   const [error, setError] = useState('');
@@ -733,3 +733,4 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
 };
 
 export default AIEssayGrading;
+

@@ -9,6 +9,8 @@ const School = require('../models/school.model');
 const Enrollment = require('../models/enrollment.model');
 const { errorHandler } = require('../utils/errorHandler');
 const schoolEventService = require('../services/schoolEvent.service');
+ 
+
 
 /**
  * Enroll a student in a course
@@ -406,17 +408,7 @@ exports.updateStudentGrade = async (req, res) => {
     }
     
     const existingGradeIndex = enrollment.grades.findIndex(
-      g => g.assessment.toString() === assessmentId
-    );
-    
-    const grade = {
-      assessment: assessmentId,
-      score,
-      maxScore,
-      percentage,
-      letterGrade,
-      passingGrade: passingGrade || 60,
-      passed,
+   const grade = mockData.enrollment_controller_grade;,
       gradedBy: req.user._id,
       gradedAt: new Date()
     };

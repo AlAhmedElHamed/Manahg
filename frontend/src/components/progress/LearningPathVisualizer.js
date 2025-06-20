@@ -7,7 +7,7 @@ import './LearningPathVisualizer.css';
 const LearningPathVisualizer = () => {
   const { courseId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [pathData, setPathData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -269,3 +269,4 @@ const fetchLearningPath = useCallback(async () => {
 };
 
 export default LearningPathVisualizer;
+

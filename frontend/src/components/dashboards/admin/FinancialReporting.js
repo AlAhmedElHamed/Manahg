@@ -1,67 +1,11 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './FinancialReporting.css';
-
-// Mock data for financial reports
-const mockRevenueData = {
-  monthly: [
-    { month: 'Jan', revenue: 32500, expenses: 18750, profit: 13750 },
-    { month: 'Feb', revenue: 35000, expenses: 19200, profit: 15800 },
-    { month: 'Mar', revenue: 36800, expenses: 20100, profit: 16700 },
-    { month: 'Apr', revenue: 38750, expenses: 21300, profit: 17450 },
-    { month: 'May', revenue: 42500, expenses: 22800, profit: 19700 },
-    { month: 'Jun', revenue: 45000, expenses: 23500, profit: 21500 }
-  ],
-  quarterly: [
-    { quarter: 'Q1', revenue: 104300, expenses: 58050, profit: 46250 },
-    { quarter: 'Q2', revenue: 126250, expenses: 67600, profit: 58650 }
-  ],
-  yearly: [
-    { year: '2023', revenue: 385000, expenses: 210000, profit: 175000 },
-    { year: '2024', revenue: 230550, expenses: 125650, profit: 104900 }
-  ]
-};
-
-const mockRevenueBySource = [
-  { source: 'Course Sales', amount: 156000, percentage: 60 },
-  { source: 'Subscription Fees', amount: 78000, percentage: 30 },
-  { source: 'Affiliate Commissions', amount: 15600, percentage: 6 },
-  { source: 'Consulting Services', amount: 7800, percentage: 3 },
-  { source: 'Other', amount: 2600, percentage: 1 }
-];
-
-const mockRevenueByCountry = [
-  { country: 'United States', amount: 130000, percentage: 50 },
-  { country: 'Canada', amount: 39000, percentage: 15 },
-  { country: 'United Kingdom', amount: 26000, percentage: 10 },
-  { country: 'Australia', amount: 20800, percentage: 8 },
-  { country: 'Germany', amount: 15600, percentage: 6 },
-  { country: 'France', amount: 10400, percentage: 4 },
-  { country: 'Other', amount: 18200, percentage: 7 }
-];
-
-const mockTaxes = [
-  { type: 'Sales Tax', amount: 15600, rate: '6%' },
-  { type: 'VAT (EU)', amount: 7800, rate: '20%' },
-  { type: 'GST (Australia)', amount: 2080, rate: '10%' },
-  { type: 'Income Tax', amount: 52000, rate: '20%' }
-];
-
-const mockTransactions = [
-  { id: 'TRX-001', date: '2024-05-20', customer: 'John Smith', amount: 99.99, type: 'Subscription', status: 'completed' },
-  { id: 'TRX-002', date: '2024-05-19', customer: 'Sarah Johnson', amount: 299.99, type: 'Course Purchase', status: 'completed' },
-  { id: 'TRX-003', date: '2024-05-18', customer: 'Michael Brown', amount: 39.99, type: 'Subscription', status: 'completed' },
-  { id: 'TRX-004', date: '2024-05-17', customer: 'Emily Davis', amount: 149.99, type: 'Course Purchase', status: 'completed' },
-  { id: 'TRX-005', date: '2024-05-16', customer: 'David Wilson', amount: 99.99, type: 'Subscription', status: 'completed' },
-  { id: 'TRX-006', date: '2024-05-15', customer: 'Jennifer Miller', amount: 199.99, type: 'Course Purchase', status: 'refunded' },
-  { id: 'TRX-007', date: '2024-05-14', customer: 'Robert Taylor', amount: 39.99, type: 'Subscription', status: 'completed' },
-  { id: 'TRX-008', date: '2024-05-13', customer: 'Lisa Anderson', amount: 299.99, type: 'Course Purchase', status: 'completed' },
-  { id: 'TRX-009', date: '2024-05-12', customer: 'James Thomas', amount: 99.99, type: 'Subscription', status: 'failed' },
-  { id: 'TRX-010', date: '2024-05-11', customer: 'Patricia Jackson', amount: 149.99, type: 'Course Purchase', status: 'completed' }
+import { mockData } from '../utils/mocconst mockRevenueData = mockData.FinancialReporting_mockRevenueData;50, const mockRevenueBySource = mockData.FinancialReporting_mockRevenueBySource;rce:const mockRevenueByCountry = mockData.FinancialReporting_mockRevenueByCountry;ry: const mockTaxes = mockData.FinancialReporting_mockTaxes; 'Inconst mockTransactions = mockData.FinancialReporting_mockTransactions;e: 'Course Purchase', status: 'completed' }
 ];
 
 const FinancialReporting = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [timeRange, setTimeRange] = useState('monthly');
   const [activeTab, setActiveTab] = useState('revenue');
   const [reportType, setReportType] = useState('revenue');
@@ -1109,3 +1053,4 @@ const handleTimeRangeChange = useCallback(() => {, [useCallback, range]);const f
 };
 
 export default FinancialReporting;
+

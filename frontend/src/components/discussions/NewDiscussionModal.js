@@ -6,6 +6,8 @@ import {
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './NewDiscussionModal.css';
+ 
+
 
 /**
  * New Discussion Modal Component
@@ -51,15 +53,15 @@ const NewDiscussionModal = ({ show, onHide, courseId, onDiscussionCreated }) => 
         .split(',')
         .map(tag => tag.trim())
         .filter(tag => tag);
-      
-      // Create discussion data
+        
+      // Create discussion data object
       const discussionData = {
         title: formData.title,
         description: formData.description,
-        courseId,
+        courseId: courseId,
+        tags: parsedTags,
         isAnnouncement: formData.isAnnouncement,
         isPinned: formData.isPinned,
-        tags: parsedTags,
         allowReplies: formData.allowReplies
       };
       

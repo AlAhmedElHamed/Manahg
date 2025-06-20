@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaSave, FaUndo, FaUpload, FaEye, FaPalette, FaBuilding, FaImage, FaFont, FaGlobe, FaEnvelope, FaCheck } from 'react-icons/fa';
 import './WhiteLabeling.css';
+ 
+
 
 const WhiteLabeling = () => {
   const [activeTab, setActiveTab] = useState('branding');
@@ -12,109 +14,8 @@ const WhiteLabeling = () => {
   
   // Fetch settings and organizations
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockSettings = {
-      global: {
-        branding: {
-          siteName: 'CourseFunnels',
-          logo: '/assets/images/logo.png',
-          favicon: '/assets/images/favicon.ico',
-          primaryColor: '#3f51b5',
-          secondaryColor: '#f50057',
-          accentColor: '#00bcd4',
-          fontFamily: 'Roboto, sans-serif',
-          customCSS: ''
-        },
-        customization: {
-          loginPage: {
-            backgroundImage: '/assets/images/login-bg.jpg',
-            welcomeMessage: 'Welcome to CourseFunnels',
-            showLogo: true,
-            showSocialLogin: true
-          },
-          emails: {
-            headerLogo: '/assets/images/email-logo.png',
-            footerText: '© 2025 CourseFunnels. All rights reserved.',
-            primaryColor: '#3f51b5',
-            useCustomTemplates: false
-          },
-          domains: {
-            customDomain: '',
-            sslEnabled: true,
-            redirects: []
-          }
-        }
-      },
-      org1: {
-        branding: {
-          siteName: 'TechAcademy',
-          logo: '/assets/images/org1-logo.png',
-          favicon: '/assets/images/org1-favicon.ico',
-          primaryColor: '#2196f3',
-          secondaryColor: '#ff9800',
-          accentColor: '#4caf50',
-          fontFamily: 'Montserrat, sans-serif',
-          customCSS: '.header { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }'
-        },
-        customization: {
-          loginPage: {
-            backgroundImage: '/assets/images/org1-login-bg.jpg',
-            welcomeMessage: 'Welcome to TechAcademy',
-            showLogo: true,
-            showSocialLogin: true
-          },
-          emails: {
-            headerLogo: '/assets/images/org1-email-logo.png',
-            footerText: '© 2025 TechAcademy. All rights reserved.',
-            primaryColor: '#2196f3',
-            useCustomTemplates: true
-          },
-          domains: {
-            customDomain: 'learn.techacademy.com',
-            sslEnabled: true,
-            redirects: [
-              { from: 'courses.techacademy.com', to: 'learn.techacademy.com' }
-            ]
-          }
-        }
-      },
-      org2: {
-        branding: {
-          siteName: 'Business School Pro',
-          logo: '/assets/images/org2-logo.png',
-          favicon: '/assets/images/org2-favicon.ico',
-          primaryColor: '#673ab7',
-          secondaryColor: '#ffc107',
-          accentColor: '#009688',
-          fontFamily: 'Poppins, sans-serif',
-          customCSS: ''
-        },
-        customization: {
-          loginPage: {
-            backgroundImage: '/assets/images/org2-login-bg.jpg',
-            welcomeMessage: 'Welcome to Business School Pro',
-            showLogo: true,
-            showSocialLogin: false
-          },
-          emails: {
-            headerLogo: '/assets/images/org2-email-logo.png',
-            footerText: '© 2025 Business School Pro. All rights reserved.',
-            primaryColor: '#673ab7',
-            useCustomTemplates: true
-          },
-          domains: {
-            customDomain: 'learn.bizschoolpro.com',
-            sslEnabled: true,
-            redirects: []
-          }
-        }
-      }
-    };
-    
-    const mockOrganizations = [
-      { id: 'global', name: 'Global Settings' },
-      { id: 'org1', name: 'TechAcademy' },
-      { id: 'org2', name: 'Business School Pro' }
+    // Mocconst mockSettings = mockData.WhiteLabeling_mockSettings;ts: []
+    const mockOrganizations = mockData.WhiteLabeling_mockOrganizations;: 'org2', name: 'Business School Pro' }
     ];
     
     setSettings(mockSettings);

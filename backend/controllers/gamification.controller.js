@@ -4,6 +4,8 @@ const UserPoints = require('../models/userPoints.model');
 const User = require('../models/user.model');
 const Course = require('../models/course.model');
 const Notification = require('../models/notification.model');
+ 
+
 
 /**
  * Gamification Controller
@@ -347,42 +349,7 @@ exports.getUserPoints = async (req, res) => {
  */
 exports.getLeaderboard = async (req, res) => {
   try {
-    const { courseId, limit = 10 } = req.query;
-    
-    // Build aggregation pipeline
-    const pipeline = [
-      {
-        $match: courseId ? { courseId: mongoose.Types.ObjectId(courseId) } : {}
-      },
-      {
-        $group: {
-          _id: '$userId',
-          totalPoints: { $sum: '$points' }
-        }
-      },
-      {
-        $sort: { totalPoints: -1 }
-      },
-      {
-        $limit: parseInt(limit)
-      },
-      {
-        $lookup: {
-          from: 'users',
-          localField: '_id',
-          foreignField: '_id',
-          as: 'user'
-        }
-      },
-      {
-        $unwind: '$user'
-      },
-      {
-        $project: {
-          _id: 0,
-          userId: '$_id',
-          name: '$user.name',
-          avatar: '$user.avatar',
+    const { courseId, limiconst pipeline = mockData.gamification_controller_pipeline;'$user.avatar',
           totalPoints: 1
         }
       }

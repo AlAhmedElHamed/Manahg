@@ -43,9 +43,9 @@ const colors = {
 };
 
 // Project paths
-const PROJECT_ROOT = path.dirname(__dirname);
-const BACKEND_PATH = path.join(PROJECT_ROOT, 'coursefunnels', 'backend');
-const FRONTEND_PATH = path.join(PROJECT_ROOT, 'coursefunnels', 'frontend');
+const PROJECT_ROOT = path.resolve(path.join(__dirname, '..', '..', '..'));
+const BACKEND_PATH = path.join(PROJECT_ROOT, 'backend');
+const FRONTEND_PATH = path.join(PROJECT_ROOT, 'frontend');
 const TEST_PATH = path.join(PROJECT_ROOT, 'test');
 
 // Check if required directories exist
@@ -131,8 +131,8 @@ function startCourseFunnels() {
     process.chdir(BACKEND_PATH);
     execSync('npm install', { stdio: 'inherit' });
     
-    // Install additional backend dependencies
-    execSync('npm install passport express-session passport-google-oauth20 passport-facebook nodemailer mongoose pg cors dotenv express bcryptjs jsonwebtoken multer uuid helmet express-rate-limit --save', { stdio: 'inherit' });
+    console.log(`\n${colors.cyan}Installing additional backend dependencies...${colors.reset}`);
+    execSync('npm install archiver axios bcryptjs cors csv-parser csv-writer dotenv ethers exceljs express express-rate-limit express-session express-validator extract-zip fluent-ffmpeg google-auth-library handlebars helmet jsonwebtoken jwk-to-pem moment-timezone mongoose morgan multer node-cache nodemailer passport passport-facebook passport-google-oauth20 pdfkit pg qrcode rate-limit-redis saml2-js sharp slugify speakeasy uuid winston --save', { stdio: 'inherit' });
     
     console.log(`${colors.green}Backend dependencies installed successfully.${colors.reset}`);
   } catch (error) {
@@ -143,14 +143,21 @@ function startCourseFunnels() {
     return;
   }
   
-  // Create server-dev.js with security enhancements
-  console.log(`\n${colors.cyan}Creating server-dev.js with security enhancements...${colors.reset}`);
-  fs.copyFileSync(path.join(PROJECT_ROOT, 'common', 'server-dev-fixed.js'), path.join(BACKEND_PATH, 'server-dev.js'));
-  console.log(`${colors.green}Server file created successfully.${colors.reset}`);
+  // Check if server.js exists
+  console.log(`\n${colors.cyan}Checking server.js configuration...${colors.reset}`);
+  if (fs.existsSync(path.join(BACKEND_PATH, 'server.js'))) {
+    console.log(`${colors.green}Server file exists and will be used.${colors.reset}`);
+  } else {
+    console.error(`${colors.red}ERROR: server.js not found in backend directory.${colors.reset}`);
+    rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
+      showMainMenu();
+    });
+    return;
+  }
   
   // Start backend server
   console.log(`\n${colors.cyan}Starting Backend server...${colors.reset}`);
-  const backendProcess = runCommand('node', ['server-dev.js'], BACKEND_PATH);
+  const backendProcess = runCommand('node', ['server.js'], BACKEND_PATH);
   
   // Wait a bit before starting frontend
   setTimeout(() => {
@@ -183,14 +190,21 @@ function startBackend() {
     return;
   }
   
-  // Create server-dev.js with security enhancements
-  console.log(`\n${colors.cyan}Creating server-dev.js with security enhancements...${colors.reset}`);
-  fs.copyFileSync(path.join(PROJECT_ROOT, 'common', 'server-dev-fixed.js'), path.join(BACKEND_PATH, 'server-dev.js'));
-  console.log(`${colors.green}Server file created successfully.${colors.reset}`);
+  // Check if server.js exists
+  console.log(`\n${colors.cyan}Checking server.js configuration...${colors.reset}`);
+  if (fs.existsSync(path.join(BACKEND_PATH, 'server.js'))) {
+    console.log(`${colors.green}Server file exists and will be used.${colors.reset}`);
+  } else {
+    console.error(`${colors.red}ERROR: server.js not found in backend directory.${colors.reset}`);
+    rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
+      showMainMenu();
+    });
+    return;
+  }
   
   // Start backend server
   console.log(`\n${colors.cyan}Starting Backend server...${colors.reset}`);
-  const backendProcess = runCommand('node', ['server-dev.js'], BACKEND_PATH);
+  const backendProcess = runCommand('node', ['server.js'], BACKEND_PATH);
   
   console.log(`\n${colors.green}Backend server is now running!${colors.reset}`);
   console.log(`${colors.cyan}Backend: http://localhost:5000${colors.reset}`);
@@ -240,55 +254,40 @@ function runTests() {
     return;
   }
   
-  // Create test directory if it doesn't exist
-  if (!fs.existsSync(TEST_PATH)) {
-    fs.mkdirSync(TEST_PATH, { recursive: true });
+  // Run backend tests
+  console.log(`\n${colors.cyan}Running Backend tests...${colors.reset}`);
+  try {
+    execSync('npm test', { cwd: BACKEND_PATH, stdio: 'inherit' });
+    console.log(`${colors.green}Backend tests completed.${colors.reset}`);
+  } catch (error) {
+    console.error(`${colors.red}ERROR: Backend tests failed.${colors.reset}`);
+    console.error(`${colors.red}${error.message}${colors.reset}`);
   }
   
-  // Display test menu
-  console.log(`\n${colors.cyan}Select test type:${colors.reset}`);
-  console.log(`${colors.white}1. Run Backend Tests${colors.reset}`);
-  console.log(`${colors.white}2. Run Frontend Tests${colors.reset}`);
-  console.log(`${colors.white}3. Run All Tests${colors.reset}`);
-  console.log(`${colors.white}4. Return to Main Menu${colors.reset}`);
+  // Run frontend tests
+  console.log(`\n${colors.cyan}Running Frontend tests...${colors.reset}`);
+  try {
+    execSync('npm test', { cwd: FRONTEND_PATH, stdio: 'inherit' });
+    console.log(`${colors.green}Frontend tests completed.${colors.reset}`);
+  } catch (error) {
+    console.error(`${colors.red}ERROR: Frontend tests failed.${colors.reset}`);
+    console.error(`${colors.red}${error.message}${colors.reset}`);
+  }
   
-  rl.question(`\n${colors.yellow}Enter your choice (1-4): ${colors.reset}`, (choice) => {
-    switch (choice) {
-      case '1':
-        console.log(`\n${colors.cyan}Running Backend Tests...${colors.reset}`);
-        runCommand('npm', ['test'], BACKEND_PATH, null, null, (code) => {
-          console.log(`\n${colors.green}Backend Tests completed with code ${code}${colors.reset}`);
-          rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
-            showMainMenu();
-          });
-        });
-        break;
-      case '2':
-        console.log(`\n${colors.cyan}Running Frontend Tests...${colors.reset}`);
-        runCommand('npm', ['test'], FRONTEND_PATH, null, null, (code) => {
-          console.log(`\n${colors.green}Frontend Tests completed with code ${code}${colors.reset}`);
-          rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
-            showMainMenu();
-          });
-        });
-        break;
-      case '3':
-        console.log(`\n${colors.cyan}Running All Tests...${colors.reset}`);
-        runCommand('npm', ['test'], BACKEND_PATH, null, null, (backendCode) => {
-          console.log(`\n${colors.green}Backend Tests completed with code ${backendCode}${colors.reset}`);
-          runCommand('npm', ['test'], FRONTEND_PATH, null, null, (frontendCode) => {
-            console.log(`\n${colors.green}Frontend Tests completed with code ${frontendCode}${colors.reset}`);
-            rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
-              showMainMenu();
-            });
-          });
-        });
-        break;
-      case '4':
-      default:
-        showMainMenu();
-        break;
+  // Run integration tests if they exist
+  if (fs.existsSync(TEST_PATH)) {
+    console.log(`\n${colors.cyan}Running Integration tests...${colors.reset}`);
+    try {
+      execSync('npm test', { cwd: TEST_PATH, stdio: 'inherit' });
+      console.log(`${colors.green}Integration tests completed.${colors.reset}`);
+    } catch (error) {
+      console.error(`${colors.red}ERROR: Integration tests failed.${colors.reset}`);
+      console.error(`${colors.red}${error.message}${colors.reset}`);
     }
+  }
+  
+  rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
+    showMainMenu();
   });
 }
 
@@ -296,51 +295,54 @@ function runTests() {
 function checkProjectStructure() {
   console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} CHECKING PROJECT STRUCTURE ${colors.reset}\n`);
   
-  let issues = 0;
-  
-  // Check backend directory
+  // Check backend
+  console.log(`\n${colors.cyan}Checking Backend structure...${colors.reset}`);
   if (!fs.existsSync(BACKEND_PATH)) {
-    console.log(`${colors.red}✗ Backend directory not found at ${BACKEND_PATH}${colors.reset}`);
-    issues++;
+    console.error(`${colors.red}✗ Backend directory not found${colors.reset}`);
   } else {
     console.log(`${colors.green}✓ Backend directory found${colors.reset}`);
     
     // Check for essential backend files
     const backendFiles = ['package.json', 'server.js'];
     backendFiles.forEach(file => {
-      if (!fs.existsSync(path.join(BACKEND_PATH, file))) {
-        console.log(`${colors.yellow}⚠ Missing backend file: ${file}${colors.reset}`);
-        issues++;
+      if (fs.existsSync(path.join(BACKEND_PATH, file))) {
+        console.log(`${colors.green}✓ ${file} found${colors.reset}`);
       } else {
-        console.log(`${colors.green}✓ Backend file found: ${file}${colors.reset}`);
+        console.error(`${colors.red}✗ ${file} not found${colors.reset}`);
       }
     });
+    
+    // Check backend dependencies
+    if (fs.existsSync(path.join(BACKEND_PATH, 'node_modules'))) {
+      console.log(`${colors.green}✓ Backend dependencies installed${colors.reset}`);
+    } else {
+      console.error(`${colors.red}✗ Backend dependencies not installed${colors.reset}`);
+    }
   }
   
-  // Check frontend directory
+  // Check frontend
+  console.log(`\n${colors.cyan}Checking Frontend structure...${colors.reset}`);
   if (!fs.existsSync(FRONTEND_PATH)) {
-    console.log(`${colors.red}✗ Frontend directory not found at ${FRONTEND_PATH}${colors.reset}`);
-    issues++;
+    console.error(`${colors.red}✗ Frontend directory not found${colors.reset}`);
   } else {
     console.log(`${colors.green}✓ Frontend directory found${colors.reset}`);
     
     // Check for essential frontend files
     const frontendFiles = ['package.json', 'src', 'public'];
     frontendFiles.forEach(file => {
-      if (!fs.existsSync(path.join(FRONTEND_PATH, file))) {
-        console.log(`${colors.yellow}⚠ Missing frontend file/directory: ${file}${colors.reset}`);
-        issues++;
+      if (fs.existsSync(path.join(FRONTEND_PATH, file))) {
+        console.log(`${colors.green}✓ ${file} found${colors.reset}`);
       } else {
-        console.log(`${colors.green}✓ Frontend file/directory found: ${file}${colors.reset}`);
+        console.error(`${colors.red}✗ ${file} not found${colors.reset}`);
       }
     });
-  }
-  
-  // Summary
-  if (issues === 0) {
-    console.log(`\n${colors.green}✓ Project structure looks good! No issues found.${colors.reset}`);
-  } else {
-    console.log(`\n${colors.yellow}⚠ Found ${issues} issue(s) with the project structure.${colors.reset}`);
+    
+    // Check frontend dependencies
+    if (fs.existsSync(path.join(FRONTEND_PATH, 'node_modules'))) {
+      console.log(`${colors.green}✓ Frontend dependencies installed${colors.reset}`);
+    } else {
+      console.error(`${colors.red}✗ Frontend dependencies not installed${colors.reset}`);
+    }
   }
   
   rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
@@ -351,16 +353,16 @@ function checkProjectStructure() {
 // Main menu
 function showMainMenu() {
   console.clear();
-  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} COURSEFUNNELS CLI - MAC VERSION ${colors.reset}\n`);
-  console.log(`${colors.cyan}Select an option:${colors.reset}`);
-  console.log(`${colors.white}1. Start CourseFunnels (Frontend + Backend)${colors.reset}`);
-  console.log(`${colors.white}2. Start Backend Only${colors.reset}`);
-  console.log(`${colors.white}3. Start Frontend Only${colors.reset}`);
-  console.log(`${colors.white}4. Run Tests${colors.reset}`);
-  console.log(`${colors.white}5. Check Project Structure${colors.reset}`);
-  console.log(`${colors.white}6. Exit${colors.reset}`);
+  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} COURSEFUNNELS CLI ${colors.reset}\n`);
+  console.log(`${colors.cyan}Please select an option:${colors.reset}\n`);
+  console.log(`${colors.green}1.${colors.reset} Start CourseFunnels (Frontend + Backend)`);
+  console.log(`${colors.green}2.${colors.reset} Start Backend Only`);
+  console.log(`${colors.green}3.${colors.reset} Start Frontend Only`);
+  console.log(`${colors.green}4.${colors.reset} Run Tests`);
+  console.log(`${colors.green}5.${colors.reset} Check Project Structure`);
+  console.log(`${colors.green}0.${colors.reset} Exit\n`);
   
-  rl.question(`\n${colors.yellow}Enter your choice (1-6): ${colors.reset}`, (choice) => {
+  rl.question(`${colors.cyan}Enter your choice: ${colors.reset}`, (choice) => {
     switch (choice) {
       case '1':
         startCourseFunnels();
@@ -377,8 +379,8 @@ function showMainMenu() {
       case '5':
         checkProjectStructure();
         break;
-      case '6':
-        console.log(`\n${colors.green}Exiting CourseFunnels CLI. Goodbye!${colors.reset}`);
+      case '0':
+        console.log(`\n${colors.green}Goodbye!${colors.reset}`);
         rl.close();
         process.exit(0);
         break;

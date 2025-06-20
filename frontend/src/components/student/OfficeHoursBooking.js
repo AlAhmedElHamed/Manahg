@@ -4,6 +4,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { format } from 'date-fns';
 import { useAuth } from '../../contexts/AuthContext';
+ 
+
 
 const OfficeHoursBooking = () => {
   const [sessions, setSessions] = useState([]);
@@ -81,25 +83,26 @@ const OfficeHoursBooking = () => {
     const { name, value } = e.target;
     setFilters(prev => ({ ...prev, [name]: value }));
   };
-
-  const applyFilters = () => {
-    let filtered = [...sessions];
+  
+  const filterSessions = () => {
+    // Start with a copy of the sessions array
+    let filteredSessions = [...sessions];
     
     if (filters.courseId) {
-      filtered = filtered.filter(session => 
+      filteredSessions = filteredSessions.filter(session => 
         session.scheduleId?.courseId?._id === filters.courseId
       );
     }
     
     if (filters.instructorId) {
-      filtered = filtered.filter(session => 
+      filteredSessions = filteredSessions.filter(session => 
         session.instructorId?._id === filters.instructorId
       );
     }
     
     if (filters.startDate) {
       const startDate = new Date(filters.startDate);
-      filtered = filtered.filter(session => 
+      filteredSessions = filteredSessions.filter(session => 
         new Date(session.startTime) >= startDate
       );
     }
@@ -107,12 +110,12 @@ const OfficeHoursBooking = () => {
     if (filters.endDate) {
       const endDate = new Date(filters.endDate);
       endDate.setHours(23, 59, 59);
-      filtered = filtered.filter(session => 
+      filteredSessions = filteredSessions.filter(session => 
         new Date(session.startTime) <= endDate
       );
     }
     
-    setFilteredSessions(filtered);
+    setFilteredSessions(filteredSessions);
   };
 
   const resetFilters = () => {

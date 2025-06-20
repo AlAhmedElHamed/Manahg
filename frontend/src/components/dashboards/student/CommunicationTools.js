@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './CommunicationTools.css';
+ 
+
 
 const CommunicationTools = ({ studentId }) => {
   const [activeTab, setActiveTab] = useState('messages');
@@ -18,195 +20,17 @@ const fetchCommunicationData = useCallback(async () => { {
       
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock data for messages
-      const mockMessages = [
-        {
-          id: 1,
-          sender: {
-            id: 101,
-            name: 'Dr. Sarah Johnson',
-            avatar: '/assets/images/avatars/instructor1.jpg',
-            role: 'instructor'
-          },
-          subject: 'Feedback on your latest assignment',
-          content: 'Hi there, I've reviewed your latest assignment submission and wanted to provide some feedback. Overall, great work! There are a few areas where you could improve...',
-          timestamp: new Date(Date.now() - 3600000 * 2),
-          read: true,
-          course: 'Advanced React Patterns',
-          attachments: []
-        },
-        {
-          id: 2,
-          sender: {
-            id: 102,
-            name: 'Michael Chen',
-            avatar: '/assets/images/avatars/instructor2.jpg',
-            role: 'instructor'
-          },
-          subject: 'Important course update',
-          content: 'Hello students, I wanted to inform you about some important updates to our course schedule. Due to popular demand, I've added an extra live session next week covering advanced topics...',
-          timestamp: new Date(Date.now() - 3600000 * 24),
-          read: false,
-          course: 'Node.js Microservices',
-          attachments: [
-            { name: 'updated_schedule.pdf', size: '245 KB', type: 'pdf' }
-          ]
-        },
-        {
-          id: 3,
-          sender: {
-            id: 103,
-            name: 'CourseFunnels Support',
-            avatar: '/assets/images/avatars/support.jpg',
-            role: 'support'
-          },
-          subject: 'Response to your inquiry',
-          content: 'Thank you for contacting CourseFunnels support. Regarding your question about certificate generation, you can download your course completion certificate once you've completed all required modules...',
-          timestamp: new Date(Date.now() - 3600000 * 48),
-          read: true,
-          course: null,
+const mockMessages = mockData.CommunicationTools_mockMessages;
           attachments: []
         }
       ];
       
-      // Mock data for discussion forums
-      const mockDiscussions = [
-        {
-          id: 1,
-          title: 'Week 3 Discussion: Component Architecture',
-          course: 'Advanced React Patterns',
-          lastActivity: new Date(Date.now() - 3600000 * 5),
-          unreadPosts: 3,
-          totalPosts: 28,
-          participants: 12,
-          posts: [
-            {
-              id: 101,
-              author: {
-                id: 201,
-                name: 'Emily Rodriguez',
-                avatar: '/assets/images/avatars/student1.jpg',
-                role: 'student'
-              },
-              content: 'I'm struggling to understand when to use compound components vs render props. Can someone explain the key differences and use cases?',
-              timestamp: new Date(Date.now() - 3600000 * 48),
-              likes: 5,
-              replies: 8
-            },
-            {
-              id: 102,
-              author: {
-                id: 101,
-                name: 'Dr. Sarah Johnson',
-                avatar: '/assets/images/avatars/instructor1.jpg',
-                role: 'instructor'
-              },
-              content: 'Great question Emily! Compound components are useful when you have a set of components that work together and share implicit state. Render props, on the other hand, provide more flexibility by allowing you to control exactly what gets rendered...',
-              timestamp: new Date(Date.now() - 3600000 * 36),
-              likes: 12,
-              replies: 3
-            }
-          ]
-        },
-        {
-          id: 2,
-          title: 'Project Showcase: Share Your Microservices Architecture',
-          course: 'Node.js Microservices',
-          lastActivity: new Date(Date.now() - 3600000 * 12),
-          unreadPosts: 5,
-          totalPosts: 42,
-          participants: 18,
-          posts: [
-            {
-              id: 201,
-              author: {
-                id: 202,
-                name: 'David Wilson',
-                avatar: '/assets/images/avatars/student2.jpg',
-                role: 'student'
-              },
-              content: 'I've implemented a microservices architecture for my e-commerce project using Node.js, Express, and MongoDB. Here's how I structured the services...',
-              timestamp: new Date(Date.now() - 3600000 * 72),
-              likes: 15,
-              replies: 10
-            }
+ const mockDiscussions = mockData.CommunicationTools_mockDiscussions;            }
           ]
         }
       ];
       
-      // Mock data for support tickets
-      const mockSupport = [
-        {
-          id: 1,
-          subject: 'Technical issue with video playback',
-          status: 'open',
-          priority: 'medium',
-          createdAt: new Date(Date.now() - 3600000 * 24),
-          updatedAt: new Date(Date.now() - 3600000 * 12),
-          category: 'technical',
-          messages: [
-            {
-              id: 301,
-              sender: {
-                id: 301,
-                name: 'You',
-                avatar: '/assets/images/avatars/you.jpg',
-                role: 'student'
-              },
-              content: 'I'm experiencing issues with video playback in the Advanced React Patterns course. Videos keep buffering every few seconds even though my internet connection is stable.',
-              timestamp: new Date(Date.now() - 3600000 * 24),
-              attachments: [
-                { name: 'error_screenshot.png', size: '1.2 MB', type: 'image' }
-              ]
-            },
-            {
-              id: 302,
-              sender: {
-                id: 103,
-                name: 'CourseFunnels Support',
-                avatar: '/assets/images/avatars/support.jpg',
-                role: 'support'
-              },
-              content: 'Thank you for reporting this issue. Could you please provide more details about your browser and operating system? Also, have you tried clearing your browser cache?',
-              timestamp: new Date(Date.now() - 3600000 * 12),
-              attachments: []
-            }
-          ]
-        },
-        {
-          id: 2,
-          subject: 'Request for course extension',
-          status: 'closed',
-          priority: 'low',
-          createdAt: new Date(Date.now() - 3600000 * 168),
-          updatedAt: new Date(Date.now() - 3600000 * 144),
-          category: 'administrative',
-          messages: [
-            {
-              id: 401,
-              sender: {
-                id: 301,
-                name: 'You',
-                avatar: '/assets/images/avatars/you.jpg',
-                role: 'student'
-              },
-              content: 'Due to unexpected work commitments, I'm unable to complete the Node.js Microservices course within the allotted time. Would it be possible to get a 2-week extension?',
-              timestamp: new Date(Date.now() - 3600000 * 168),
-              attachments: []
-            },
-            {
-              id: 402,
-              sender: {
-                id: 103,
-                name: 'CourseFunnels Support',
-                avatar: '/assets/images/avatars/support.jpg',
-                role: 'support'
-              },
-              content: 'We've reviewed your request and have granted a 2-week extension for the Node.js Microservices course. The new completion deadline is now reflected in your course dashboard.',
-              timestamp: new Date(Date.now() - 3600000 * 144),
-              attachments: []
-            }
+const mockSupport = mockData.CommunicationTools_mockSupport;            }
           ]
         }
       ];
@@ -219,7 +43,7 @@ const fetchCommunicationData = useCallback(async () => { {
       console.error('Error fetching communication data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchCommunicationData();
@@ -253,9 +77,7 @@ const fetchCommunicationData = useCallback(async () => { {
       return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     }
     
-    // Less than 7 days
-    if (diff < 604800000) {
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    // Less tconst days = mockData.CommunicationTools_days;'Wednesday', 'Thursday', 'Friday', 'Saturday'];
       return days[date.getDay()];
     }
     
@@ -817,3 +639,4 @@ const fetchCommunicationData = useCallback(async () => { {
 };
 
 export default CommunicationTools;
+

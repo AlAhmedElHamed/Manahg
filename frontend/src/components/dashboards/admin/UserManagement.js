@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import './UserManagement.css';
+ 
+
 
 const UserManagement = () => {
   const [users, setUsers] = useState([]);
@@ -32,193 +34,16 @@ const UserManagement = () => {
   
   
 
-const paginate = useCallback(() => {, [useCallback, pageNumber, handleSearchChange, e, target, value]);const fetchUsers = useCallback(async () => { {
+const paginate = (pageNumber) => {
+    setCurrentPage(pageNumber);
+  };
+  
+  const fetchUsers = useCallback(async () => {
     try {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock users data
-      const mockUsers = [
-        {
-          id: 'user-1',
-          firstName: 'John',
-          lastName: 'Smith',
-          email: 'john.smith@example.com',
-          role: 'student',
-          status: 'active',
-          createdAt: '2025-01-15T10:30:00',
-          lastLogin: '2025-05-20T14:25:00',
-          courses: ['React Fundamentals', 'Advanced JavaScript'],
-          profileImage: 'https://i.pravatar.cc/150?img=1',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'basic',
-          billingInfo: {
-            address: '123 Main St, City, Country',
-            paymentMethod: 'Credit Card'
-          }
-        },
-        {
-          id: 'user-2',
-          firstName: 'Sarah',
-          lastName: 'Johnson',
-          email: 'sarah.johnson@example.com',
-          role: 'instructor',
-          status: 'active',
-          createdAt: '2024-11-05T09:15:00',
-          lastLogin: '2025-05-21T11:10:00',
-          courses: ['UI/UX Design Fundamentals', 'Web Design Principles'],
-          profileImage: 'https://i.pravatar.cc/150?img=5',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'pro',
-          billingInfo: {
-            address: '456 Oak Ave, Town, Country',
-            paymentMethod: 'PayPal'
-          }
-        },
-        {
-          id: 'user-3',
-          firstName: 'Michael',
-          lastName: 'Chen',
-          email: 'michael.chen@example.com',
-          role: 'student',
-          status: 'inactive',
-          createdAt: '2025-03-20T16:45:00',
-          lastLogin: '2025-04-15T08:30:00',
-          courses: ['Node.js Microservices'],
-          profileImage: 'https://i.pravatar.cc/150?img=3',
-          verificationStatus: 'pending',
-          subscriptionPlan: 'basic',
-          billingInfo: {
-            address: '789 Pine Rd, Village, Country',
-            paymentMethod: 'Credit Card'
-          }
-        },
-        {
-          id: 'user-4',
-          firstName: 'Emily',
-          lastName: 'Rodriguez',
-          email: 'emily.rodriguez@example.com',
-          role: 'student',
-          status: 'active',
-          createdAt: '2025-02-10T13:20:00',
-          lastLogin: '2025-05-19T17:45:00',
-          courses: ['Full Stack Development', 'Database Design'],
-          profileImage: 'https://i.pravatar.cc/150?img=9',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'premium',
-          billingInfo: {
-            address: '321 Elm St, City, Country',
-            paymentMethod: 'Credit Card'
-          }
-        },
-        {
-          id: 'user-5',
-          firstName: 'David',
-          lastName: 'Kim',
-          email: 'david.kim@example.com',
-          role: 'admin',
-          status: 'active',
-          createdAt: '2024-10-01T08:00:00',
-          lastLogin: '2025-05-22T09:05:00',
-          courses: [],
-          profileImage: 'https://i.pravatar.cc/150?img=7',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'enterprise',
-          billingInfo: {
-            address: '555 Maple Dr, City, Country',
-            paymentMethod: 'Bank Transfer'
-          }
-        },
-        {
-          id: 'user-6',
-          firstName: 'Jessica',
-          lastName: 'Taylor',
-          email: 'jessica.taylor@example.com',
-          role: 'instructor',
-          status: 'active',
-          createdAt: '2025-01-05T11:30:00',
-          lastLogin: '2025-05-21T16:20:00',
-          courses: ['Mobile App Development', 'iOS Development with Swift'],
-          profileImage: 'https://i.pravatar.cc/150?img=6',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'pro',
-          billingInfo: {
-            address: '777 Cedar Ln, Town, Country',
-            paymentMethod: 'Credit Card'
-          }
-        },
-        {
-          id: 'user-7',
-          firstName: 'Robert',
-          lastName: 'Wilson',
-          email: 'robert.wilson@example.com',
-          role: 'student',
-          status: 'suspended',
-          createdAt: '2025-02-15T14:10:00',
-          lastLogin: '2025-04-01T10:45:00',
-          courses: ['Python Programming'],
-          profileImage: 'https://i.pravatar.cc/150?img=4',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'basic',
-          billingInfo: {
-            address: '888 Birch St, Village, Country',
-            paymentMethod: 'PayPal'
-          }
-        },
-        {
-          id: 'user-8',
-          firstName: 'Amanda',
-          lastName: 'Lee',
-          email: 'amanda.lee@example.com',
-          role: 'student',
-          status: 'active',
-          createdAt: '2025-03-10T09:45:00',
-          lastLogin: '2025-05-20T13:15:00',
-          courses: ['Data Science Fundamentals', 'Machine Learning Basics'],
-          profileImage: 'https://i.pravatar.cc/150?img=10',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'premium',
-          billingInfo: {
-            address: '999 Aspen Ave, City, Country',
-            paymentMethod: 'Credit Card'
-          }
-        },
-        {
-          id: 'user-9',
-          firstName: 'Thomas',
-          lastName: 'Brown',
-          email: 'thomas.brown@example.com',
-          role: 'instructor',
-          status: 'inactive',
-          createdAt: '2024-12-20T15:30:00',
-          lastLogin: '2025-03-15T11:20:00',
-          courses: ['Graphic Design Masterclass'],
-          profileImage: 'https://i.pravatar.cc/150?img=8',
-          verificationStatus: 'verified',
-          subscriptionPlan: 'pro',
-          billingInfo: {
-            address: '111 Walnut Rd, Town, Country',
-            paymentMethod: 'Credit Card'
-          }
-        },
-        {
-          id: 'user-10',
-          firstName: 'Lisa',
-          lastName: 'Garcia',
-          email: 'lisa.garcia@example.com',
-          role: 'student',
-          status: 'pending',
-          createdAt: '2025-04-05T10:15:00',
-          lastLogin: null,
-          courses: [],
-          profileImage: 'https://i.pravatar.cc/150?img=2',
-          verificationStatus: 'pending',
-          subscriptionPlan: 'basic',
-          billingInfo: {
-            address: '222 Spruce St, Village, Country',
-            paymentMethod: 'Credit Card'
+      await new Promise(resolve => setTimeout(resolveconst mockUsers = mockData.UserManagement_mockUsers;d: 'Credit Card'
           }
         }
       ];
@@ -230,7 +55,9 @@ const paginate = useCallback(() => {, [useCallback, pageNumber, handleSearchChan
       console.error('Error fetching users:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);
+
+const { t } = useTranslation('users');
   
   useEffect(() => {
     fetchUsers();
@@ -412,25 +239,7 @@ const paginate = useCallback(() => {, [useCallback, pageNumber, handleSearchChan
   
   const handleSaveNewUser = () => {
     if (!userForm.firstName || !userForm.lastName || !userForm.email) {
-      alert(t('admin.users.validationError'));
-      return;
-    }
-    
-    const newUser = {
-      id: `user-${Date.now()}`,
-      firstName: userForm.firstName,
-      lastName: userForm.lastName,
-      email: userForm.email,
-      role: userForm.role,
-      status: userForm.status,
-      createdAt: new Date().toISOString(),
-      lastLogin: null,
-      courses: [],
-      profileImage: 'https://i.pravatar.cc/150?img=11',
-      verificationStatus: 'pending',
-      subscriptionPlan: 'basic',
-      billingInfo: {
-        address: '',
+      alert(t('admin.users.vaconst newUser = mockData.UserManagement_newUser; '',
         paymentMethod: ''
       }
     };
@@ -470,9 +279,7 @@ const paginate = useCallback(() => {, [useCallback, pageNumber, handleSearchChan
   
   const handleBulkAction = (action) => {
     if (selectedUsers.length === 0) {
-      alert(t('admin.users.noUsersSelected'));
-      return;
-    }
+      alert(t('admin.users.noUserconst updatedUsers = mockData.UserManagement_updatedUsers;    }
     
     let updatedUsers = [...users];
     

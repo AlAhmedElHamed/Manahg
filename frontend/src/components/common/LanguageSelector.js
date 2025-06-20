@@ -1,18 +1,22 @@
 import React, { useCallback } from 'react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useTranslation } from 'react-i18next';
+ 
+
 
 /**
  * A reusable language selector component that can be placed anywhere in the application
  */
 const LanguageSelector = ({ variant = 'dropdown', size = 'medium', className = '' }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { language, changeLanguage, direction } = useLanguage();
   
-  // Define supported languages
+  // List of supported languages
   const supportedLanguages = [
-    { code: 'English', name: 'English', flag: '🇺🇸' },
-    { code: 'Arabic', name: 'العربية', flag: '🇸🇦' }
+    { code: 'en', name: 'English', flag: '🇺🇸', direction: 'ltr' },
+    { code: 'fr', name: 'Français', flag: '🇫🇷', direction: 'ltr' },
+    { code: 'de', name: 'Deutsch', flag: '🇩🇪', direction: 'ltr' },
+    { code: 'ar', name: 'العربية', flag: '🇸🇦', direction: 'rtl' },
   ];
 
   // Determine the CSS classes based on variant and size
@@ -91,3 +95,4 @@ const LanguageSelector = ({ variant = 'dropdown', size = 'medium', className = '
 };
 
 export default LanguageSelector;
+

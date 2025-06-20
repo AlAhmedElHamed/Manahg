@@ -129,8 +129,6 @@ const InteractiveVideoPlayer = ({
   
   // Add a note at the current time
   const addNote = () => {
-    if (!newNoteText.trim()) return;
-    
     const newNote = {
       id: Date.now(),
       time: currentTime,

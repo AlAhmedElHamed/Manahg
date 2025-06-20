@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import axios from 'axios';
 import PaymentSettings from '../components/payments/PaymentSettings';
 import './PaymentMethodsPage.css';
+ 
+
 
 const PaymentMethodsPage = () => {
   const [activeTab, setActiveTab] = useState('settings');
@@ -29,36 +31,30 @@ const PaymentMethodsPage = () => {
       // Mock payment methods data
       const mockPaymentMethods = [
         {
-          _id: 'pm_123456',
+          id: 'card_1',
           type: 'card',
+          brand: 'visa',
+          last4: '4242',
+          expMonth: 12,
+          expYear: 2025,
           isDefault: true,
-          card: {
-            brand: 'Visa',
-            last4: '4242',
-            expMonth: 12,
-            expYear: 2025
-          },
-          createdAt: '2023-01-15T00:00:00.000Z'
+          createdAt: '2023-05-15T00:00:00.000Z'
         },
         {
-          _id: 'pm_234567',
+          id: 'card_2',
           type: 'card',
+          brand: 'mastercard',
+          last4: '5555',
+          expMonth: 8,
+          expYear: 2024,
           isDefault: false,
-          card: {
-            brand: 'Mastercard',
-            last4: '5555',
-            expMonth: 10,
-            expYear: 2024
-          },
-          createdAt: '2023-02-20T00:00:00.000Z'
+          createdAt: '2023-04-20T00:00:00.000Z'
         },
         {
-          _id: 'pm_345678',
+          id: 'paypal_1',
           type: 'paypal',
+          email: 'user@example.com',
           isDefault: false,
-          paypal: {
-            email: 'user@example.com'
-          },
           createdAt: '2023-03-10T00:00:00.000Z'
         }
       ];
@@ -66,6 +62,7 @@ const PaymentMethodsPage = () => {
       setPaymentMethods(mockPaymentMethods);
       setLoading(false);
     } catch (err) {
+      console.error('Error fetching payment methods:', err);
       setError('Failed to load payment methods');
       setLoading(false);
     }

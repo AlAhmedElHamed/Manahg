@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaGlobe, FaServer, FaClock, FaChartLine, FaCheck, FaTimes, FaEdit, FaSave, FaUndo } from 'react-icons/fa';
 import './CDNConfiguration.css';
+ 
+
 
 const CDNConfiguration = () => {
   const [cdnSettings, setCdnSettings] = useState({});
@@ -20,86 +22,8 @@ const formatTTL = useCallback((seconds) => { {
     return `${Math.floor(seconds / 31536000)} years`;
   }, []);// Fetch CDN settings, edge locations, and performance metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockCdnSettings = {
-      provider: 'CloudFront',
-      enabled: true,
-      defaultTTL: 86400, // 24 hours in seconds
-      maxTTL: 31536000, // 1 year in seconds
-      minTTL: 0,
-      compressionEnabled: true,
-      httpVersion: 'http2',
-      originShieldEnabled: true,
-      geoRestrictions: {
-        enabled: false,
-        restrictionType: 'blacklist',
-        countries: []
-      },
-      cacheSettings: {
-        queryStringForwarding: true,
-        cookieForwarding: false,
-        headerForwarding: ['Origin', 'Access-Control-Request-Headers', 'Access-Control-Request-Method']
-      }
-    };
-    
-    const mockEdgeLocations = [
-      {
-        id: 'na-east-1',
-        name: 'North America (East)',
-        status: 'active',
-        latency: 28, // ms
-        requestVolume: 42.5, // percentage
-        cacheHitRate: 94.2 // percentage
-      },
-      {
-        id: 'na-west-1',
-        name: 'North America (West)',
-        status: 'active',
-        latency: 35,
-        requestVolume: 18.7,
-        cacheHitRate: 92.8
-      },
-      {
-        id: 'eu-central-1',
-        name: 'Europe (Central)',
-        status: 'active',
-        latency: 45,
-        requestVolume: 24.3,
-        cacheHitRate: 91.5
-      },
-      {
-        id: 'ap-southeast-1',
-        name: 'Asia Pacific (Southeast)',
-        status: 'active',
-        latency: 78,
-        requestVolume: 10.2,
-        cacheHitRate: 89.7
-      },
-      {
-        id: 'sa-east-1',
-        name: 'South America (East)',
-        status: 'active',
-        latency: 92,
-        requestVolume: 4.3,
-        cacheHitRate: 87.2
-      }
-    ];
-    
-    const mockPerformanceMetrics = {
-      globalCacheHitRate: 92.5,
-      averageLatency: 48, // ms
-      bandwidthSavings: 78.3, // percentage
-      errorRate: 0.12, // percentage
-      totalRequests: 15782435,
-      totalBandwidth: 42.7, // TB
-      timeSeriesData: [
-        { date: '2025-05-16', requests: 2245678, bandwidth: 6.2, cacheHitRate: 91.8 },
-        { date: '2025-05-17', requests: 2102345, bandwidth: 5.8, cacheHitRate: 92.1 },
-        { date: '2025-05-18', requests: 1987654, bandwidth: 5.5, cacheHitRate: 92.3 },
-        { date: '2025-05-19', requests: 2356789, bandwidth: 6.5, cacheHitRate: 92.7 },
-        { date: '2025-05-20', requests: 2456789, bandwidth: 6.8, cacheHitRate: 92.9 },
-        { date: '2025-05-21', requests: 2345678, bandwidth: 6.4, cacheHitRate: 92.4 },
-        { date: '2025-05-22', requests: 2287502, bandwidth: 6.3, cacheHitRate: 92.5 }
+    // Mocconst mockCdnSettings = mockData.CDNConfiguration_mockCdnSettings;ccess-Controconst mockEdgeLocations = mockData.CDNConfiguration_mockEdgeLocations;3,
+        const mockPerformanceMetrics = mockData.CDNConfiguration_mockPerformanceMetrics;dth: 6.3, cacheHitRate: 92.5 }
       ]
     };
     

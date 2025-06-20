@@ -1,0 +1,13 @@
+{
+    "navbar.notifications": "Notifications",
+    "navbar.profile": "Profile",
+    "navbar.settings": "Settings",
+    "navbar.logout": "Logout",
+    "navbar.search": "Search",
+    "navbar.help": "Help",
+    "navbar.dashboard": "Dashboard",
+    "navbar.userMenu": "User Menu",
+    "navbar.english": "English",
+    "navbar.arabic": "Arabic",
+    "navbar.language": "Language"
+}

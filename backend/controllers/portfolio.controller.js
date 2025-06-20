@@ -5,6 +5,8 @@ const mongoose = require('mongoose');
 const multer = require('multer');
 const path = require('path');
 const fs = require('fs');
+ 
+
 
 // Set up multer storage for portfolio media uploads
 const storage = multer.diskStorage({
@@ -165,20 +167,7 @@ exports.addPortfolioItem = async (req, res) => {
       portfolio = new Portfolio({
         userId,
         title: 'My Portfolio',
-        items: []
-      });
-    }
-    
-    // Create new portfolio item
-    const newItem = {
-      title: req.body.title,
-      description: req.body.description,
-      type: req.body.type || 'project',
-      mediaType: req.body.mediaType,
-      tags: req.body.tags || [],
-      skills: req.body.skills || [],
-      featured: req.body.featured || false,
-      visibility: req.body.visibility || 'public',
+        iteconst newItem = mockData.portfolio_controller_newItem;.visibility || 'public',
       courseId: req.body.courseId
     };
     

@@ -1,157 +1,35 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import './ContentDetail.css';
 
 const ContentDetail = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { contentId } = useParams();
+  const [contentDetails, setContentDetails] = useState(null);
   const [newCommentContent, setNewCommentContent] = useState('');
   const [showCommentForm, setShowCommentForm] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for a specific content item
-  const mockContentDetails = {
-    id: 1,
-    title: 'Complete React Project Structure Guide',
-    description: 'A comprehensive guide to organizing your React projects for scalability and maintainability.',
-    type: 'article',
-    content: `
-      <h2>Introduction</h2>
-      <p>When starting a new React project, one of the first decisions you'll need to make is how to structure your files and folders. A well-organized project structure can make your codebase more maintainable, scalable, and easier to navigate.</p>
-      
-      <p>In this guide, I'll share a project structure that has worked well for me in medium to large-scale React applications.</p>
-      
-      <h2>The Structure</h2>
-      <pre><code>
-src/
-  ├── assets/            # Static assets like images, fonts, etc.
-  ├── components/        # Reusable components
-  │   ├── common/        # Very reusable components (buttons, inputs, etc.)
-  │   ├── layout/        # Layout components (header, footer, etc.)
-  │   └── feature/       # Feature-specific components
-  ├── config/            # Configuration files
-  ├── contexts/          # React context providers
-  ├── hooks/             # Custom React hooks
-  ├── pages/             # Components that represent pages/routes
-  ├── services/          # API services, external integrations
-  ├── styles/            # Global styles, themes, variables
-  ├── utils/             # Utility functions
-  ├── App.js             # Main App component
-  └── index.js           # Entry point
-      </code></pre>
-      
-      <h2>Components Organization</h2>
-      <p>The components directory is further organized into subdirectories:</p>
-      
-      <ul>
-        <li><strong>common/</strong>: These are highly reusable components that could potentially be extracted into a component library. Examples include buttons, form inputs, modals, etc.</li>
-        <li><strong>layout/</strong>: Components that define the layout of your application, such as headers, footers, sidebars, etc.</li>
-        <li><strong>feature/</strong>: Components that are specific to a feature or domain in your application. For example, if you have a dashboard feature, you might have a <code>feature/dashboard/</code> directory.</li>
-      </ul>
-      
-      <h2>Feature-Based Organization</h2>
-      <p>For larger applications, you might want to consider a feature-based organization, where each feature has its own directory containing all related components, hooks, services, etc.</p>
-      
-      <pre><code>
-src/
-  ├── features/
-  │   ├── auth/
-  │   │   ├── components/
-  │   │   ├── hooks/
-  │   │   ├── services/
-  │   │   └── index.js
-  │   ├── dashboard/
-  │   │   ├── components/
-  │   │   ├── hooks/
-  │   │   ├── services/
-  │   │   └── index.js
-  │   └── ...
-      </code></pre>
-      
-      <h2>Best Practices</h2>
-      <ol>
-        <li><strong>Keep components small and focused</strong>: Each component should do one thing well.</li>
-        <li><strong>Use index.js files for cleaner imports</strong>: This allows you to import from the directory rather than specific files.</li>
-        <li><strong>Co-locate related files</strong>: Keep related files (e.g., a component and its styles) close together.</li>
-        <li><strong>Be consistent</strong>: Whatever structure you choose, be consistent with it throughout your project.</li>
-      </ol>
-      
-      <h2>Conclusion</h2>
-      <p>There's no one-size-fits-all approach to structuring React projects. The best structure depends on the size and complexity of your project, your team's preferences, and your specific requirements.</p>
-      
-      <p>The structure outlined in this guide is a good starting point, but don't be afraid to adapt it to your needs as your project evolves.</p>
-    `,
-    thumbnail: 'https://picsum.photos/800/400',
-    author: {
-      id: 101,
-      name: 'John Doe',
-      avatar: 'https://picsum.photos/50',
-      role: 'Senior React Developer',
-      bio: 'Frontend developer with 5+ years of experience in React and modern JavaScript.',
-      joinDate: '2024-05-15T10:00:00'
-    },
-    createdAt: '2025-05-10T14:30:00',
-    updatedAt: null,
-    likes: 45,
-    hasLiked: false,
-    comments: [
-      {
-        id: 301,
-        content: 'Great article! I\'ve been struggling with organizing my React projects, and this guide is exactly what I needed.',
-        author: {
-          id: 102,
-          name: 'Sarah Johnson',
-          avatar: 'https://picsum.photos/40'
-        },
-        createdAt: '2025-05-10T15:45:00',
-        likes: 8
-      },
-      {
-        id: 302,
-        content: 'I would also recommend considering a monorepo structure for larger projects with multiple related apps.',
-        author: {
-          id: 103,
-          name: 'Michael Chen',
-          avatar: 'https://picsum.photos/40'
-        },
-        createdAt: '2025-05-10T16:30:00',
-        likes: 5
-      },
-      {
-        id: 303,
-        content: 'Do you have any recommendations for state management in larger React applications?',
-        author: {
-          id: 104,
-          name: 'Emily Rodriguez',
-          avatar: 'https://picsum.photos/40'
-        },
-        createdAt: '2025-05-11T09:15:00',
-        likes: 3
+  // Fetch content details from API
+  useEffect(() => {
+    const fetchContentDetails = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get(`/api/community/sharing/content/${contentId}`);
+        setContentDetails(response.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching content details:', err);
+        setError(err.message || 'Failed to load content details');
+        setLoading(false);
       }
-    ],
-    shares: 8,
-    tags: ['react', 'project-structure', 'best-practices'],
-    relatedContent: [
-      {
-        id: 2,
-        title: 'JavaScript Array Methods Cheat Sheet',
-        type: 'resource',
-        thumbnail: 'https://picsum.photos/300/200'
-      },
-      {
-        id: 6,
-        title: 'React Hooks Diagram',
-        type: 'resource',
-        thumbnail: 'https://picsum.photos/300/200'
-      },
-      {
-        id: 4,
-        title: 'CSS Grid Layout Examples',
-        type: 'code',
-        thumbnail: 'https://picsum.photos/300/200'
-      }
-    ]
-  };
+    };
+    
+    fetchContentDetails();
+  }, [contentId]);
 
   // Format date for display
   const formatDate = (dateString) => {
@@ -187,16 +65,83 @@ src/
     }
   };
 
-  const handleSubmitComment = (e) => {
-    e.preventDefault();
-    if (newCommentContent.trim() === '') return;
+  // Handle like/unlike
+  const handleLikeToggle = async () => {
+    if (!contentDetails) return;
     
-    // Here you would normally send the comment to the server
-    alert('Comment submitted: ' + newCommentContent);
-    setNewCommentContent('');
-    setShowCommentForm(false);
+    try {
+      const action = contentDetails.isLiked ? 'unlike' : 'like';
+      await axios.post(`/api/community/sharing/content/${contentId}/${action}`);
+      
+      // Update content details with new like status
+      setContentDetails(prev => ({
+        ...prev,
+        isLiked: !prev.isLiked,
+        likeCount: prev.isLiked ? prev.likeCount - 1 : prev.likeCount + 1
+      }));
+    } catch (err) {
+      console.error(`Error ${contentDetails.isLiked ? 'unliking' : 'liking'} content:`, err);
+      setError(err.message || `Failed to ${contentDetails.isLiked ? 'unlike' : 'like'} content`);
+    }
   };
 
+  // Handle comment submission
+  const handleCommentSubmit = async (e) => {
+    e.preventDefault();
+    if (!newCommentContent.trim()) return;
+    
+    try {
+      const response = await axios.post(`/api/community/sharing/content/${contentId}/comments`, {
+        content: newCommentContent
+      });
+      
+      // Update content details with new comment
+      setContentDetails(prev => ({
+        ...prev,
+        comments: [...prev.comments, response.data]
+      }));
+      
+      setNewCommentContent('');
+      setShowCommentForm(false);
+    } catch (err) {
+      console.error('Error submitting comment:', err);
+      setError(err.message || 'Failed to submit comment');
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="content-detail-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="content-detail-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
+  if (!contentDetails) {
+    return (
+      <div className="content-detail-container not-found">
+        <div className="not-found-message">
+          <h2>{t('community.contentNotFound')}</h2>
+          <Link to="/community/sharing">{t('common:actions.backToSharedContent')}</Link>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="content-detail-container">
       <div className="content-detail-header">
@@ -204,34 +149,34 @@ src/
           <Link to="/community/sharing">{t('community.sharedContent')}</Link> / {t('community.contentDetail')}
         </div>
         <div className="content-type-badge">
-          {getContentTypeIcon(mockContentDetails.type)} {t(`community.${mockContentDetails.type}`)}
+          {getContentTypeIcon(contentDetails.type)} {t(`community.${contentDetails.type}`)}
         </div>
-        <h1>{mockContentDetails.title}</h1>
+        <h1>{contentDetails.title}</h1>
         <div className="content-meta-info">
           <div className="author-info">
-            <img src={mockContentDetails.author.avatar} alt={mockContentDetails.author.name} />
+            <img src={contentDetails.author.avatar} alt={contentDetails.author.name} />
             <div>
-              <span className="author-name">{mockContentDetails.author.name}</span>
-              <span className="author-role">{mockContentDetails.author.role}</span>
+              <span className="author-name">{contentDetails.author.name}</span>
+              <span className="author-role">{contentDetails.author.role}</span>
             </div>
           </div>
           <div className="content-stats">
             <span className="stat">
-              <i className="like-icon">👍</i> {mockContentDetails.likes}
+              <i className="like-icon">👍</i> {contentDetails.likeCount || 0}
             </span>
             <span className="stat">
-              <i className="comment-icon">💬</i> {mockContentDetails.comments.length}
+              <i className="comment-icon">💬</i> {contentDetails.comments.length}
             </span>
             <span className="stat">
-              <i className="share-icon">🔄</i> {mockContentDetails.shares}
+              <i className="share-icon">🔄</i> {contentDetails.shareCount || 0}
             </span>
             <span className="publish-date">
-              {t('community.publishedOn')} {formatDate(mockContentDetails.createdAt)}
+              {t('community.publishedOn')} {formatDate(contentDetails.createdAt)}
             </span>
           </div>
         </div>
         <div className="content-tags">
-          {mockContentDetails.tags.map(tag => (
+          {contentDetails.tags.map(tag => (
             <span key={tag} className="tag">{tag}</span>
           ))}
         </div>
@@ -239,21 +184,21 @@ src/
 
       <div className="content-detail-body">
         <div className="content-main">
-          {mockContentDetails.thumbnail && (
+          {contentDetails.thumbnail && (
             <div className="content-thumbnail">
-              <img src={mockContentDetails.thumbnail} alt={mockContentDetails.title} />
+              <img src={contentDetails.thumbnail} alt={contentDetails.title} />
             </div>
           )}
           
           <div className="content-description">
-            <p>{mockContentDetails.description}</p>
+            <p>{contentDetails.description}</p>
           </div>
           
-          <div className="content-body" dangerouslySetInnerHTML={{ __html: mockContentDetails.content }}></div>
+          <div className="content-body" dangerouslySetInnerHTML={{ __html: contentDetails.content }}></div>
           
           <div className="content-actions">
-            <button className={`action-btn like-btn ${mockContentDetails.hasLiked ? 'liked' : ''}`}>
-              <i className="like-icon">👍</i> {mockContentDetails.hasLiked ? t('community.liked') : t('community.like')}
+            <button className={`action-btn like-btn ${contentDetails.isLiked ? 'liked' : ''}`} onClick={handleLikeToggle}>
+              <i className="like-icon">👍</i> {contentDetails.isLiked ? t('community.liked') : t('community.like')}
             </button>
             <button className="action-btn" onClick={() => setShowCommentForm(!showCommentForm)}>
               <i className="comment-icon">💬</i> {t('community.comment')}
@@ -337,15 +282,14 @@ src/
             <div className="related-items">
               {mockContentDetails.relatedContent.map(item => (
                 <Link to={`/community/sharing/${item.id}`} key={item.id} className="related-item">
-                  <div className="related-thumbnail">
+                  <div className="related-item-thumbnail">
                     <img src={item.thumbnail} alt={item.title} />
-                    <span className="content-type-badge small">
-                      {getContentTypeIcon(item.type)}
-                    </span>
                   </div>
-                  <div className="related-info">
+                  <div className="related-item-info">
                     <h4>{item.title}</h4>
-                    <span className="content-type">{t(`community.${item.type}`)}</span>
+                    <span className="related-item-type">
+                      {getContentTypeIcon(item.type)} {t(`community.${item.type}`)}
+                    </span>
                   </div>
                 </Link>
               ))}

@@ -277,11 +277,7 @@ const auditLogController = {
       const logs = await AuditLog.find(filter)
         .sort({ timestamp: -1 })
         .populate('user', 'name email')
-        .populate('targetUser', 'name email');
-      
-      // Format logs for CSV
-      const csvData = [
-        ['Timestamp', 'User', 'Target User', 'Action', 'Details', 'IP Address']
+        .populate('targeconst csvData = mockData.auditLog_controller_csvData;User', 'Target User', 'Action', 'Details', 'IP Address']
       ];
       
       logs.forEach(log => {

@@ -5,71 +5,11 @@
 
 const User = require('../models/user.model');
 const { multiLevelAccess } = require('./index');
+ 
+
 
 /**
- * API endpoint access control matrix
- * Maps API endpoints to roles that can access them
- */
-const API_ACCESS_MATRIX = {
-  // School endpoints
-  '/api/schools': {
-    GET: ['admin', 'platform_manager'],
-    POST: ['admin', 'platform_manager']
-  },
-  '/api/schools/:id': {
-    GET: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head', 'lead_teacher', 'teacher'],
-    PUT: ['admin', 'platform_manager', 'school_admin'],
-    DELETE: ['admin', 'platform_manager']
-  },
-  
-  // School teachers endpoints
-  '/api/schools/:id/teachers': {
-    GET: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head', 'lead_teacher', 'teacher'],
-    POST: ['admin', 'platform_manager', 'school_admin', 'school_manager'],
-    DELETE: ['admin', 'platform_manager', 'school_admin']
-  },
-  
-  // School students endpoints
-  '/api/schools/:id/students': {
-    GET: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head', 'lead_teacher', 'teacher']
-  },
-  
-  // School courses endpoints
-  '/api/schools/:id/courses': {
-    GET: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head', 'lead_teacher', 'teacher', 'student']
-  },
-  
-  // School analytics endpoints
-  '/api/schools/:id/analytics': {
-    GET: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head']
-  },
-  
-  // School subscription endpoints
-  '/api/schools/:id/subscription': {
-    GET: ['admin', 'platform_manager', 'school_admin'],
-    POST: ['admin', 'platform_manager', 'school_admin']
-  },
-  
-  // Course endpoints
-  '/api/courses': {
-    GET: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head', 'lead_teacher', 'teacher', 'student'],
-    POST: ['admin', 'platform_manager', 'school_admin', 'school_manager', 'department_head', 'lead_teacher', 'teacher']
-  },
-  
-  // User endpoints
-  '/api/users': {
-    GET: ['admin', 'platform_manager'],
-    POST: ['admin', 'platform_manager']
-  },
-  
-  // Analytics endpoints
-  '/api/analytics': {
-    GET: ['admin', 'platform_manager']
-  },
-  
-  // Webhook endpoints
-  '/api/webhooks': {
-    GET: ['admin', 'platform_manager', 'school_admin'],
+ * API endpoint access controconst API_ACCESS_MATRIX = mockData.roleBasedAccess_API_ACCESS_MATRIX;],
     POST: ['admin', 'platform_manager', 'school_admin']
   }
 };
@@ -205,18 +145,7 @@ exports.enforceRoleLimits = () => {
         res.set('X-Rate-Limit-Remaining', '60');
         return next();
       }
-      
-      // Role-based rate limits (requests per minute)
-      const roleLimits = {
-        'admin': 1000,
-        'platform_manager': 500,
-        'content_reviewer': 300,
-        'school_admin': 200,
-        'school_manager': 150,
-        'department_head': 120,
-        'lead_teacher': 100,
-        'teacher': 80,
-        'teaching_assistant': 60,
+  const roleLimits = mockData.roleBasedAccess_roleLimits;sistant': 60,
         'student': 40,
         'guest': 20
       };

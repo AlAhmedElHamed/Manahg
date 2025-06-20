@@ -8,7 +8,7 @@ import './FunnelsListPage.css';
 
 const FunnelsListPage = () => {
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('dashboard');
   const { direction } = useLanguage();
   
   const [funnels, setFunnels] = useState([]);
@@ -16,70 +16,76 @@ const FunnelsListPage = () => {
   const [error, setError] = useState(null);
   const [showWizard, setShowWizard] = useState(false);
 
-  
-const fetchFunnels = useCallback(async () => {
+  const fetchFunnels = useCallback(async () => {
+    try {
+      setLoading(true);
+      // Use mock data for development
+      const defaultMockFunnels = [
+        {
+          _id: 'funnel-1',
+          name: 'Course Launch Funnel',
+          description: 'A funnel for launching your online course',
+          status: 'active',
+          createdAt: '2023-01-15T10:30:00Z',
+          updatedAt: '2023-04-20T14:45:00Z',
+          steps: 4,
+          conversionRate: 3.2,
+          revenue: 12500,
+          visitors: 1200
+        },
+        {
+          _id: 'funnel-2',
+          name: 'Webinar Registration',
+          description: 'Funnel for webinar registrations and attendance',
+          status: 'active',
+          createdAt: '2023-02-10T09:15:00Z',
+          updatedAt: '2023-04-18T11:20:00Z',
+          steps: 3,
+          conversionRate: 4.8,
+          revenue: 8750,
+          visitors: 950
+        },
+        {
+          _id: 'funnel-3',
+          name: 'Free Mini-Course',
+          description: 'Lead generation funnel with free mini-course',
+          status: 'draft',
+          createdAt: '2023-03-05T16:45:00Z',
+          updatedAt: '2023-03-05T16:45:00Z',
+          steps: 2,
+          conversionRate: 2.5,
+          revenue: 3200,
+          visitors: 500
+        }
+      ];
+
+      // Get any user-created mock funnels from localStorage
+      const userMockFunnelsStr = localStorage.getItem('userMockFunnels') || '[]';
+      const userMockFunnels = JSON.parse(userMockFunnelsStr);
+      
+      const allMockFunnels = [...defaultMockFunnels, ...userMockFunnels];
+      
+      // Try to fetch from API, fall back to mock data if it fails
       try {
-        setLoading(true);
-        // Use mock data for development until backend is fully connected
-        const defaultMockFunnels = [
-          {
-            _id: '1',
-            name: 'Product Launch Funnel',
-            description: 'Main product launch sales funnel',
-            pages: [
-              { type: 'product', name: 'Product Page' },
-              { type: 'checkout', name: 'Checkout Page' },
-              { type: 'upsell', name: 'Upsell Page' },
-              { type: 'thankyou', name: 'Thank You Page' }
-            ],
-            isActive: true,
-            createdAt: new Date('2025-04-15'),
-            conversionRate: 3.2,
-            conversions: 32,
-            visitors: 1000
-          },
-          {
-            _id: '2',
-            name: 'Webinar Funnel',
-            description: 'Webinar registration and replay funnel',
-            pages: [
-              { type: 'landing', name: 'Registration Page' },
-              { type: 'thankyou', name: 'Confirmation Page' },
-              { type: 'product', name: 'Replay Page' },
-              { type: 'checkout', name: 'Offer Page' }
-            ],
-            isActive: false,
-            createdAt: new Date('2025-05-01'),
-            conversionRate: 2.8,
-            conversions: 14,
-            visitors: 500
-          }
-        ];
-
-        // Get any user-created mock funnels from localStorage
-        const userMockFunnels = JSON.parse(localStorage.getItem('mockFunnels') || '[]');
-        const allMockFunnels = [...defaultMockFunnels, ...userMockFunnels];
-
-        // Try to fetch from API, fall back to mock data if it fails
-        try {
-          const response = await axios.get('/api/funnels');
-          if (Array.isArray(response.data) && response.data.length > 0) {
-            setFunnels(response.data);
-          } else {
-            console.log('No funnels found in API, using mock data');
-            setFunnels(allMockFunnels);
-          }
-        } catch (apiError) {
-          console.log('API error, using mock data:', apiError);
+        const response = await axios.get('/api/funnels');
+        if (Array.isArray(response.data) && response.data.length > 0) {
+          setFunnels(response.data);
+        } else {
+          console.log('No funnels found in API, using mock data');
           setFunnels(allMockFunnels);
         }
-        
-        setLoading(false);
-      } catch (err) {
-        setError('Failed to load funnels');
-        setLoading(false);
+      } catch (apiError) {
+        console.log('API error, using mock data:', apiError);
+        setFunnels(allMockFunnels);
       }
-    }, []);
+      
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching funnels:', err);
+      setError('Failed to load funnels');
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetchFunnels();
@@ -120,14 +126,15 @@ const fetchFunnels = useCallback(async () => {
         return;
       }
       
-      // Create a duplicate with a new ID and name
+      // Create a duplicate funnel with a new ID
       const duplicatedFunnel = {
         ...funnelToDuplicate,
         _id: `mock-${Date.now()}`,
         name: `${funnelToDuplicate.name} (Copy)`,
-        isActive: false,
-        createdAt: new Date(),
-        conversionRate: 0,
+        status: 'draft',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+        revenue: 0,
         conversions: 0,
         visitors: 0
       };

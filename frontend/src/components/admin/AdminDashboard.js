@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import { useTranslation } from 'react-i18next';
 import PropTypes from 'prop-types';
 import AdminDashboardNavigation from './AdminDashboardNavigation';
 import EnterpriseUserManagement from '../enterprise/EnterpriseUserManagement';
@@ -11,6 +12,8 @@ import OfflineAccess from '../content/OfflineAccess';
 import BandwidthOptimization from '../content/BandwidthOptimization';
 import CachingStrategies from '../content/CachingStrategies';
 import './AdminDashboard.css';
+ 
+
 
 /**
  * AdminDashboard component
@@ -18,49 +21,48 @@ import './AdminDashboard.css';
  * This component serves as the main admin dashboard for the application.
  */
 const AdminDashboard = ({ userId, userRole }) => {
+  const { t } = useTranslation('dashboard');
   const [activeSection, setActiveSection] = useState('dashboard');
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
   
+  const fetchUserData = useCallback(async () => {
+    try {
+      // Simulate API call
+      await new Promise(resolve => setTimeout(resolve, const mockUserData = mockData.AdminDashboard_mockUserData;
+        organizationId: 'org_12345'
+      };
+      return mockUserData;
+    } catch (error) {
+      console.error('Error fetching user data:', error);
+      throw error;
+    }
+  }, [userId, userRole]);
   
-const fetchUserData = useCallback(async () => { {
-      try {
-        // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 500));
-        
-        // Mock user data
-        const mockUserData = {
-          id: userId || '12345',
-          name: 'Admin User',
-          email: 'admin@example.com',
-          role: userRole || 'admin',
-          permissions: ['view_all', 'edit_all', 'manage_users', 'manage_settings'],
-          lastLogin: new Date().toISOString(),
-          organizationId: 'org_12345'
-        }, []);// Fetch user data
   useEffect(() => {
     let isMounted = true;
     
-    
-        
+    const loadUserData = async () => {
+      try {
+        const data = await fetchUserData();
         if (isMounted) {
-          setUserData(mockUserData);
+          setUserData(data);
           setLoading(false);
         }
       } catch (error) {
-        console.error('Error fetching user data:', error);
+        console.error('Error loading user data:', error);
         if (isMounted) {
           setLoading(false);
         }
       }
     };
     
-    fetchUserData();
+    loadUserData();
     
     return () => {
       isMounted = false;
     };
-  }, [userId, userRole, fetchUserData]);
+  }, [fetchUserData]);
   
   // Handle section change
   const handleSectionChange = (sectionId) => {
@@ -70,38 +72,38 @@ const fetchUserData = useCallback(async () => { {
   // Render content based on active section
   const renderContent = () => {
     if (loading) {
-      return <div className="admin-loading">Loading dashboard...</div>;
+      return <div className="admin-loading">{t('admin.dashboardUI.loadingDashboard')}</div>;
     }
     
     if (!userData) {
-      return <div className="admin-error">Error loading user data</div>;
+      return <div className="admin-error">{t('admin.dashboardUI.errorLoadingData')}</div>;
     }
     
     switch (activeSection) {
       case 'dashboard':
         return (
           <div className="admin-dashboard-overview">
-            <h1>Welcome, {userData.name}</h1>
+            <h1>{t('admin.dashboardUI.welcome', { name: userData.name })}</h1>
             <div className="admin-dashboard-stats">
               <div className="stat-card">
-                <h3>Users</h3>
+                <h3>{t('admin.dashboardUI.users')}</h3>
                 <p className="stat-value">1,245</p>
-                <p className="stat-change positive">+12% from last month</p>
+                <p className="stat-change positive">{t('admin.dashboardUI.fromLastMonth', { value: '+12%' })}</p>
               </div>
               <div className="stat-card">
-                <h3>Courses</h3>
+                <h3>{t('admin.dashboardUI.coursesCount')}</h3>
                 <p className="stat-value">87</p>
-                <p className="stat-change positive">+5% from last month</p>
+                <p className="stat-change positive">{t('admin.dashboardUI.fromLastMonth', { value: '+5%' })}</p>
               </div>
               <div className="stat-card">
-                <h3>Revenue</h3>
+                <h3>{t('admin.dashboardUI.revenue')}</h3>
                 <p className="stat-value">$45,678</p>
-                <p className="stat-change positive">+18% from last month</p>
+                <p className="stat-change positive">{t('admin.dashboardUI.fromLastMonth', { value: '+18%' })}</p>
               </div>
               <div className="stat-card">
-                <h3>Engagement</h3>
+                <h3>{t('admin.dashboardUI.engagement')}</h3>
                 <p className="stat-value">76%</p>
-                <p className="stat-change negative">-2% from last month</p>
+                <p className="stat-change negative">{t('admin.dashboardUI.fromLastMonth', { value: '-2%' })}</p>
               </div>
             </div>
           </div>
@@ -138,7 +140,7 @@ const fetchUserData = useCallback(async () => { {
         return (
           <div className="admin-section-placeholder">
             <h2>{activeSection.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</h2>
-            <p>This section is under development</p>
+            <p>{t('admin.dashboardUI.sectionUnderDevelopment')}</p>
           </div>
         );
     }
@@ -172,3 +174,4 @@ AdminDashboard.defaultProps = {
 };
 
 export default AdminDashboard;
+

@@ -2,11 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FaArrowLeft, FaSearch, FaFilter, FaCheckCircle } from 'react-icons/fa';
-import { getMockStudentById, generateMockCourses } from '../../../utils/mockDataIntegration';
+import { getStudentById, getCourses, enrollStudentsInCourse } from '../../../services/schoolService';
 
 const StudentEnrollment = () => {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const navigate = useNavigate();
   
   const [student, setStudent] = useState(null);
@@ -16,43 +16,58 @@ const StudentEnrollment = () => {
   const [filterCategory, setFilterCategory] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
   const [enrollmentSuccess, setEnrollmentSuccess] = useState(false);
+  const [error, setError] = useState(null);
+  const [categories, setCategories] = useState([]);
+  const [enrollmentInProgress, setEnrollmentInProgress] = useState(false);
 
-  // Categories for filtering
-  const categories = [
-    'Web Development',
-    'Digital Marketing',
-    'Graphic Design',
-    'Business',
-    'Data Science',
-    'Mobile Development'
-  ];
+  // Categories will be populated from API data
 
   useEffect(() => {
     // Fetch student and available courses
     const fetchData = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, these would be API calls
-        const studentData = id ? getMockStudentById(parseInt(id)) : null;
+        // Fetch student data from API
+        const studentData = await getStudentById(id);
+        
+        if (!studentData) {
+          setError('Student not found');
+          setIsLoading(false);
+          return;
+        }
+        
         setStudent(studentData);
         
-        // Generate mock courses
-        const mockCourses = generateMockCourses(20).map(course => ({
-          ...course,
-          category: categories[Math.floor(Math.random() * categories.length)],
-          selected: false
-        }));
+        // Fetch available courses from API
+        const coursesData = await getCourses();
         
-        setAvailableCourses(mockCourses);
+        if (coursesData && coursesData.length > 0) {
+          // Extract unique categories from courses
+          const uniqueCategories = [...new Set(coursesData.map(course => course.category))];
+          setCategories(uniqueCategories);
+          
+          // Mark courses as not selected initially
+          const formattedCourses = coursesData.map(course => ({
+            ...course,
+            selected: false
+          }));
+          
+          setAvailableCourses(formattedCourses);
+        } else {
+          setAvailableCourses([]);
+          setCategories([]);
+        }
       } catch (error) {
         console.error('Error fetching data:', error);
+        setError('Failed to load data. Please try again later.');
       } finally {
         setIsLoading(false);
       }
     };
 
     fetchData();
-  }, [id, categories]);
+  }, [id]);
 
   // Filter courses based on search query and category
   const filteredCourses = availableCourses.filter(course => {
@@ -90,41 +105,66 @@ const StudentEnrollment = () => {
   // Handle enrollment submission
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
     if (selectedCourses.length === 0) {
-      alert(t('school.selectAtLeastOneCourse', 'Please select at least one course'));
       return;
     }
     
-    setIsLoading(true);
+    setEnrollmentInProgress(true);
+    setError(null);
     
     try {
-      // In a real application, this would be an API call to enroll the student
-      await new Promise(resolve => setTimeout(resolve, 1500)); // Simulate API call
+      // Call API to enroll student in selected courses
+      const courseIds = selectedCourses.map(course => course.id);
       
+      // Enroll student in each selected course
+      const enrollmentPromises = courseIds.map(courseId => 
+        enrollStudentsInCourse(courseId, [student.id])
+      );
+      
+      await Promise.all(enrollmentPromises);
+      
+      // Show success message
       setEnrollmentSuccess(true);
       
-      // Reset form after success
+      // Reset selected courses
+      setSelectedCourses([]);
+      
+      // Update available courses to remove selected status
+      setAvailableCourses(availableCourses.map(course => ({
+        ...course,
+        selected: false
+      })));
+      
+      // After a delay, hide the success message
       setTimeout(() => {
-        if (id) {
-          navigate(`/school/students/${id}`);
-        } else {
-          navigate('/school/students');
-        }
-      }, 2000);
+        setEnrollmentSuccess(false);
+      }, 3000);
     } catch (error) {
-      console.error('Error enrolling student:', error);
-      alert(t('common.errorOccurred', 'An error occurred. Please try again.'));
+      console.error('Error enrolling student in courses:', error);
+      setError('Failed to enroll student in courses. Please try again.');
     } finally {
-      setIsLoading(false);
+      setEnrollmentInProgress(false);
     }
   };
 
-  if (isLoading && !enrollmentSuccess) {
+  if (isLoading) {
     return (
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <Link to="/school/students" className="back-link">
+          <FaArrowLeft />
+          <span>{t('common.backToStudents', 'Back to Students')}</span>
+        </Link>
       </div>
     );
   }
@@ -305,3 +345,4 @@ function truncateText(text, maxLength) {
 }
 
 export default StudentEnrollment;
+

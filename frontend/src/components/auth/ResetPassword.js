@@ -1,9 +1,13 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AuthFooter from './AuthFooter';
 import './ResetPassword.css';
 
 const ResetPassword = () => {
+  const { t, i18n } = useTranslation('auth');
+  
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
@@ -16,7 +20,7 @@ const ResetPassword = () => {
   const [email, setEmail] = useState('');
   const [passwordStrength, setPasswordStrength] = useState({
     score: 0,
-    level: 'Very Weak',
+    level: t('passwordStrength.veryWeak'),
     color: '#dc3545'
   });
   
@@ -28,7 +32,7 @@ const validateToken = useCallback(async () => {
       setEmail(response.data.email);
       setTokenValid(true);
     } catch (err) {
-      setError('Invalid or expired token');
+      setError(t('invalidOrExpiredToken'));
       setTokenValid(false);
     }
   }, [token]);
@@ -39,7 +43,7 @@ const validateToken = useCallback(async () => {
     
     // Check if passwords match
     if (password !== confirmPassword) {
-      setError('Passwords do not match');
+      setError(t('passwordsDoNotMatch'));
       return false;
     }
     
@@ -74,19 +78,19 @@ const validateToken = useCallback(async () => {
       // Set strength level based on score
       let level, color;
       if (score < 30) {
-        level = 'Very Weak';
+        level = t('passwordStrength.veryWeak');
         color = '#dc3545'; // Red
       } else if (score < 50) {
-        level = 'Weak';
+        level = t('passwordStrength.weak');
         color = '#fd7e14'; // Orange
       } else if (score < 70) {
-        level = 'Moderate';
+        level = t('passwordStrength.moderate');
         color = '#ffc107'; // Yellow
       } else if (score < 90) {
-        level = 'Strong';
+        level = t('passwordStrength.strong');
         color = '#28a745'; // Green
       } else {
-        level = 'Very Strong';
+        level = t('passwordStrength.veryStrong');
         color = '#20c997'; // Teal
       }
       
@@ -94,7 +98,7 @@ const validateToken = useCallback(async () => {
     } else {
       setPasswordStrength({
         score: 0,
-        level: 'Very Weak',
+        level: t('passwordStrength.veryWeak'),
         color: '#dc3545'
       });
     }
@@ -149,7 +153,7 @@ const validateToken = useCallback(async () => {
       if (err.response?.data?.errors) {
         setErrors(err.response.data.errors);
       } else {
-        setError(err.response?.data?.message || 'Failed to reset password');
+        setError(err.response?.data?.message || t('failedToResetPassword'));
       }
     } finally {
       setLoading(false);
@@ -162,7 +166,7 @@ const validateToken = useCallback(async () => {
       <div className="reset-password-container">
         <div className="loading-spinner">
           <div className="spinner"></div>
-          <p>Validating reset link...</p>
+          <p>{t('validatingResetLink')}</p>
         </div>
       </div>
     );
@@ -174,11 +178,11 @@ const validateToken = useCallback(async () => {
       <div className="reset-password-container">
         <div className="reset-error">
           <div className="error-icon">❌</div>
-          <h2>Invalid or Expired Link</h2>
+          <h2>{t('invalidOrExpiredLink')}</h2>
           <p>{error}</p>
-          <p>Please request a new password reset link.</p>
+          <p>{t('requestNewResetLink')}</p>
           <Link to="/forgot-password" className="btn btn-primary">
-            Back to Forgot Password
+            {t('backToForgotPassword')}
           </Link>
         </div>
       </div>
@@ -191,11 +195,11 @@ const validateToken = useCallback(async () => {
       <div className="reset-password-container">
         <div className="reset-success">
           <div className="success-icon">✅</div>
-          <h2>Password Reset Successful!</h2>
-          <p>Your password has been successfully reset.</p>
-          <p>You will be redirected to the login page in a few seconds...</p>
+          <h2>{t('passwordResetSuccessful')}</h2>
+          <p>{t('passwordResetSuccess')}</p>
+          <p>{t('redirectToLogin')}</p>
           <Link to="/login" className="btn btn-primary">
-            Go to Login
+            {t('goToLogin')}
           </Link>
         </div>
       </div>
@@ -205,13 +209,13 @@ const validateToken = useCallback(async () => {
   return (
     <div className="reset-password-container">
       <div className="reset-password-card">
-        <h2>Reset Your Password</h2>
+        <h2>{t('resetPassword')}</h2>
         
         {error && <div className="alert alert-danger">{error}</div>}
         
         {errors.length > 0 && (
           <div className="alert alert-danger">
-            <p>Password does not meet the following requirements:</p>
+            <p>{t('passwordRequirements')}</p>
             <ul>
               {errors.map((err, index) => (
                 <li key={index}>{err}</li>
@@ -221,19 +225,19 @@ const validateToken = useCallback(async () => {
         )}
         
         <div className="reset-info">
-          <p>Setting a new password for: <strong>{userEmail}</strong></p>
+          <p>{t('settingNewPasswordFor')} <strong>{userEmail}</strong></p>
         </div>
         
         <form onSubmit={onSubmit}>
           <div className="form-group">
-            <label htmlFor="password">New Password</label>
+            <label htmlFor="password">{t('newPassword')}</label>
             <input
               type="password"
               id="password"
               name="password"
               value={password}
               onChange={onChange}
-              placeholder="Enter new password"
+              placeholder={t('enterNewPassword')}
               required
             />
             
@@ -250,38 +254,39 @@ const validateToken = useCallback(async () => {
                   ></div>
                 </div>
                 <div className="strength-text" style={{ color: passwordStrength.color }}>
-                  Password Strength: {passwordStrength.level}
+                  {t('passwordStrength.label')}: {passwordStrength.level}
                 </div>
               </div>
             )}
             
             <small className="form-text text-muted">
-              Password must be at least 8 characters long, include uppercase and lowercase letters, 
-              numbers, and special characters.
+              {t('passwordRequirementsHint')}
             </small>
           </div>
           
           <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
+            <label htmlFor="confirmPassword">{t('confirmPassword')}</label>
             <input
               type="password"
               id="confirmPassword"
               name="confirmPassword"
               value={confirmPassword}
               onChange={onChange}
-              placeholder="Confirm new password"
+              placeholder={t('confirmNewPassword')}
               required
             />
           </div>
           
           <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
-            {loading ? 'Resetting...' : 'Reset Password'}
+            {loading ? t('resetting') : t('resetPassword')}
           </button>
         </form>
         
-        <div className="reset-footer">
-          <Link to="/login">Back to Login</Link>
+        <div className="reset-links">
+          <Link to="/login">{t('backToLogin')}</Link>
         </div>
+        
+        <AuthFooter />
       </div>
     </div>
   );

@@ -1,0 +1,243 @@
+.student-peer-reviews {
+  padding: 1.5rem;
+}
+
+.student-peer-reviews h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-reviews .search-input-wrapper {
+  position: relative;
+}
+
+.student-peer-reviews .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.student-peer-reviews .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.student-peer-reviews .nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.student-peer-reviews .nav-tabs .nav-link.active {
+  color: #4e73df;
+  font-weight: 600;
+}
+
+.student-peer-reviews .badge {
+  font-size: 0.7rem;
+  padding: 0.35rem 0.65rem;
+  font-weight: 500;
+}
+
+.student-peer-reviews .review-card {
+  border: 1px solid #e3e6f0;
+  border-radius: 0.5rem;
+  transition: box-shadow 0.2s;
+  margin-bottom: 1rem;
+}
+
+.student-peer-reviews .review-card:hover {
+  box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.student-peer-reviews .review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #e3e6f0;
+  background-color: #f8f9fc;
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+}
+
+.student-peer-reviews .review-title {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0;
+}
+
+.student-peer-reviews .review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.student-peer-reviews .review-meta-item {
+  display: flex;
+  align-items: center;
+}
+
+.student-peer-reviews .meta-icon {
+  margin-right: 0.5rem;
+  width: 14px;
+}
+
+.student-peer-reviews .review-rating {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: #f6c23e;
+}
+
+.student-peer-reviews .rating-icon {
+  margin-right: 0.25rem;
+}
+
+.student-peer-reviews .review-body {
+  padding: 1rem;
+}
+
+.student-peer-reviews .review-section {
+  margin-bottom: 1rem;
+}
+
+.student-peer-reviews .review-section:last-child {
+  margin-bottom: 0;
+}
+
+.student-peer-reviews .review-section-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-reviews .review-section-content {
+  font-size: 0.9rem;
+  color: #5a5c69;
+}
+
+.student-peer-reviews .review-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid #e3e6f0;
+  background-color: #f8f9fc;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+}
+
+.student-peer-reviews .review-toggle {
+  background: none;
+  border: none;
+  color: #4e73df;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+}
+
+.student-peer-reviews .review-toggle:hover {
+  color: #2e59d9;
+}
+
+.student-peer-reviews .toggle-icon {
+  margin-left: 0.5rem;
+}
+
+.student-peer-reviews .ratings-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.student-peer-reviews .rating-item {
+  background-color: #f8f9fc;
+  border-radius: 0.35rem;
+  padding: 0.5rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.student-peer-reviews .rating-label {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.student-peer-reviews .rating-value {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #f6c23e;
+}
+
+.student-peer-reviews .star-rating {
+  display: flex;
+  gap: 0.1rem;
+}
+
+.student-peer-reviews .star {
+  font-size: 0.85rem;
+  color: #e3e6f0;
+}
+
+.student-peer-reviews .star.active {
+  color: #f6c23e;
+}
+
+.student-peer-reviews .empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.student-peer-reviews .empty-icon {
+  font-size: 3rem;
+  color: #d1d3e2;
+  margin-bottom: 1rem;
+}
+
+.student-peer-reviews .empty-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #5a5c69;
+  margin-bottom: 0.5rem;
+}
+
+.student-peer-reviews .empty-message {
+  color: #858796;
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .student-peer-reviews .review-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .student-peer-reviews .review-meta {
+    margin-top: 0.5rem;
+  }
+  
+  .student-peer-reviews .review-rating {
+    margin-top: 0.5rem;
+  }
+  
+  .student-peer-reviews .ratings-breakdown {
+    justify-content: space-between;
+  }
+  
+  .student-peer-reviews .rating-item {
+    min-width: 70px;
+  }
+}

@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaFileUpload, FaCheck, FaExclamationTriangle, FaDownload, FaInfoCircle, FaUsers, FaBook, FaSearch } from 'react-icons/fa';
-import { generateMockStudents, generateMockCourses } from '../../../utils/mockDataIntegration';
+import { FaFileUpload, FaCheck, FaExclamationTriangle, FaDownload, FaInfoCircle, FaUsers, FaBook, FaSearch, FaSpinner, FaTimes } from 'react-icons/fa';
 import '../students/school-students.css';
+import { getStudents, getCourses, enrollStudentsInCourse, processBulkEnrollmentCsv } from '../../../services/schoolService';
 
 const BulkCourseEnrollment = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation(['courses', 'common']);
   const [showModal, setShowModal] = useState(false);
   const [csvFile, setCsvFile] = useState(null);
   const [isProcessing, setIsProcessing] = useState(false);
@@ -21,51 +21,131 @@ const BulkCourseEnrollment = () => {
   const [selectedStudents, setSelectedStudents] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [studentFilter, setStudentFilter] = useState('all');
+  const [error, setError] = useState(null);
+  const [isLoadingStudents, setIsLoadingStudents] = useState(true);
+  const [isLoadingCourses, setIsLoadingCourses] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [downloadUrl, setDownloadUrl] = useState('');
 
+  // Auto-dismiss success message after 3 seconds
   useEffect(() => {
-    // Load mock data
-    const mockStudents = generateMockStudents(50);
-    const mockCourses = generateMockCourses(15);
-    setStudents(mockStudents);
-    setCourses(mockCourses);
-  }, []);
+    if (successMessage) {
+      const timer = setTimeout(() => {
+        setSuccessMessage('');
+      }, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [successMessage]);
+
+  // Load data from API
+  useEffect(() => {
+    const fetchData = async () => {
+      setError(null);
+      
+      try {
+        // Fetch students
+        setIsLoadingStudents(true);
+        const studentsData = await getStudents();
+        setStudents(studentsData || []);
+        setIsLoadingStudents(false);
+        
+        // Fetch courses
+        setIsLoadingCourses(true);
+        const coursesData = await getCourses();
+        setCourses(coursesData || []);
+        setIsLoadingCourses(false);
+      } catch (err) {
+        console.error('Error fetching data for bulk enrollment:', err);
+        setError(t('errors.loadFailed', 'Failed to load necessary data. Please try again.', { ns: 'common' }));
+        setIsLoadingStudents(false);
+        setIsLoadingCourses(false);
+      }
+    };
+    
+    fetchData();
+  }, [t]);
 
   const handleFileChange = (e) => {
     if (e.target.files[0]) {
       setCsvFile(e.target.files[0]);
+      setError(null); // Clear any previous errors
     }
   };
 
-  const handleUpload = () => {
+  const handleUpload = async () => {
     if (!csvFile) return;
 
     setIsProcessing(true);
+    setError(null);
     
-    // Simulate processing time
-    setTimeout(() => {
-      // Mock CSV processing
-      const mockResults = {
-        success: Math.floor(Math.random() * 30) + 10,
-        errors: Math.floor(Math.random() * 5),
+    try {
+      // Create a FormData object to send the file
+      const formData = new FormData();
+      formData.append('file', csvFile);
+      
+      // Process the CSV file through the API
+      const results = await processBulkEnrollmentCsv(formData);
+      
+      setProcessResults(results || {
+        success: 0,
+        errors: 0,
         errorDetails: []
-      };
-
-      // Generate some mock error details if there are errors
-      if (mockResults.errors > 0) {
-        for (let i = 0; i < mockResults.errors; i++) {
-          mockResults.errorDetails.push({
-            row: Math.floor(Math.random() * 20) + 1,
-            email: `student${Math.floor(Math.random() * 100)}@example.com`,
-            error: i % 2 === 0 ? 'Email not found' : 'Invalid course ID'
-          });
-        }
-      }
-
-      setProcessResults(mockResults);
-      setIsProcessing(false);
+      });
       setProcessComplete(true);
-    }, 2000);
+      
+      // Show success message if there were successful enrollments
+      if (results && results.success > 0) {
+        setSuccessMessage(t('enrollment.csvSuccess', '{{count}} students successfully enrolled from CSV', { 
+          count: results.success,
+          ns: 'courses' 
+        }));
+      }
+    } catch (err) {
+      console.error('Error processing CSV file:', err);
+      setError(t('errors.csvProcessFailed', 'Failed to process the CSV file. Please check the format and try again.', { ns: 'common' }));
+    } finally {
+      setIsProcessing(false);
+    }
   };
+
+  // Generate and download CSV template
+  const downloadTemplate = useCallback(() => {
+    try {
+      // Create CSV content with headers
+      const headers = ['Student Email', 'Course ID', 'Notes'];
+      const csvContent = headers.join(',') + '\n' + 
+                        'student@example.com,COURSE123,Optional notes' + '\n' +
+                        'another@example.com,COURSE456,More notes';
+      
+      // Create a blob and download link
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      setDownloadUrl(url);
+      
+      // Create temporary link and trigger download
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'bulk_enrollment_template.csv');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      setSuccessMessage(t('enrollment.templateDownloaded', 'CSV template downloaded successfully', { ns: 'courses' }));
+    } catch (error) {
+      console.error('Error generating template:', error);
+      setError(t('errors.templateFailed', 'Failed to generate CSV template', { ns: 'common' }));
+    }
+  }, [t]);
+
+  // Clean up object URL when component unmounts or URL changes
+  useEffect(() => {
+    return () => {
+      if (downloadUrl) {
+        URL.revokeObjectURL(downloadUrl);
+      }
+    };
+  }, [downloadUrl]);
 
   const resetUpload = () => {
     setCsvFile(null);
@@ -82,23 +162,19 @@ const BulkCourseEnrollment = () => {
     resetUpload();
   };
 
-  const downloadTemplate = () => {
-    // In a real implementation, this would generate and download a CSV template
-    console.log('Downloading CSV template');
-  };
-
   const filteredStudents = students.filter(student => {
-    const matchesSearch = student.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                         student.email.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesSearch = 
+      (student.name?.toLowerCase().includes(searchTerm.toLowerCase()) || 
+       student.email?.toLowerCase().includes(searchTerm.toLowerCase()));
     
     if (studentFilter === 'all') return matchesSearch;
-    if (studentFilter === 'enrolled') return matchesSearch && student.enrolledCourses.length > 0;
-    if (studentFilter === 'not-enrolled') return matchesSearch && student.enrolledCourses.length === 0;
+    if (studentFilter === 'enrolled') return matchesSearch && (student.enrolledCourses?.length > 0);
+    if (studentFilter === 'not-enrolled') return matchesSearch && (!student.enrolledCourses || student.enrolledCourses.length === 0);
     
     return matchesSearch;
   });
 
-  const toggleStudentSelection = (studentId) => {
+  const toggleStudentSelection = useCallback((studentId) => {
     setSelectedStudents(prev => {
       if (prev.includes(studentId)) {
         return prev.filter(id => id !== studentId);
@@ -106,9 +182,9 @@ const BulkCourseEnrollment = () => {
         return [...prev, studentId];
       }
     });
-  };
+  }, []);
 
-  const toggleCourseSelection = (courseId) => {
+  const toggleCourseSelection = useCallback((courseId) => {
     setSelectedCourses(prev => {
       if (prev.includes(courseId)) {
         return prev.filter(id => id !== courseId);
@@ -116,77 +192,212 @@ const BulkCourseEnrollment = () => {
         return [...prev, courseId];
       }
     });
-  };
+  }, []);
 
-  const handleBulkEnroll = () => {
+  const handleBulkEnroll = async () => {
     if (selectedStudents.length === 0 || selectedCourses.length === 0) {
-      alert(t('Please select at least one student and one course'));
+      setError(t('enrollment.selectRequired', 'Please select at least one student and one course', { ns: 'courses' }));
       return;
     }
 
-    // In a real implementation, this would call an API to enroll students in courses
-    console.log(`Enrolling ${selectedStudents.length} students in ${selectedCourses.length} courses`);
+    setIsSubmitting(true);
+    setError(null);
+    setSuccessMessage('');
     
-    // Show success message
-    alert(t('Students successfully enrolled in selected courses'));
-    
-    // Reset selections
-    setSelectedStudents([]);
-    setSelectedCourses([]);
+    try {
+      // Enroll students in each selected course
+      const enrollmentPromises = selectedCourses.map(courseId => 
+        enrollStudentsInCourse(courseId, selectedStudents)
+      );
+      
+      await Promise.all(enrollmentPromises);
+      
+      // Show success message
+      setSuccessMessage(
+        t('enrollment.success', 'Successfully enrolled {{studentCount}} students in {{courseCount}} courses', { 
+          studentCount: selectedStudents.length,
+          courseCount: selectedCourses.length,
+          ns: 'courses' 
+        })
+      );
+      
+      // Reset selections
+      setSelectedStudents([]);
+      setSelectedCourses([]);
+      
+      // Refresh student and course data
+      const [updatedStudents, updatedCourses] = await Promise.all([
+        getStudents(),
+        getCourses()
+      ]);
+      
+      setStudents(updatedStudents || []);
+      setCourses(updatedCourses || []);
+    } catch (err) {
+      console.error('Error enrolling students:', err);
+      setError(t('errors.enrollFailed', 'Failed to enroll students. Please try again.', { ns: 'common' }));
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  if (isLoadingStudents || isLoadingCourses) {
+    return (
+      <div className="loading-container" role="status" aria-live="polite">
+        <FaSpinner className="spinner" aria-hidden="true" />
+        <p>{t('status.loading', 'Loading data...', { ns: 'common' })}</p>
+      </div>
+    );
+  }
+  
+  if (error && !students.length && !courses.length) {
+    return (
+      <div className="error-container" role="alert">
+        <FaExclamationTriangle className="error-icon" aria-hidden="true" />
+        <h2>{t('status.error', 'Error', { ns: 'common' })}</h2>
+        <p>{error}</p>
+        <button 
+          className="retry-button" 
+          onClick={() => {
+            window.location.reload();
+          }}
+          aria-label={t('actions.retry', 'Retry loading data', { ns: 'common' })}
+        >
+          {t('actions.retry', 'Retry', { ns: 'common' })}
+        </button>
+      </div>
+    );
+  }
+  
+  if (isProcessing) {
+    return (
+      <div className="loading-container" role="status" aria-live="polite">
+        <FaSpinner className="spinner" aria-hidden="true" />
+        <p>{t('status.processing', 'Processing your request...', { ns: 'common' })}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="school-enrollment-system">
       <div className="page-header">
-        <h1 className="page-title">{t('Bulk Course Enrollment')}</h1>
+        <h1 className="page-title">{t('enrollment.title', 'Bulk Course Enrollment', { ns: 'courses' })}</h1>
         <p className="page-description">
-          {t('Enroll multiple students in courses at once or import enrollments from a CSV file.')}
+          {t('enrollment.description', 'Enroll multiple students in courses at once or import enrollments from a CSV file.', { ns: 'courses' })}
         </p>
       </div>
+      
+      {/* Success Message */}
+      {successMessage && (
+        <div className="success-message" role="status" aria-live="polite">
+          <FaCheck className="success-icon" aria-hidden="true" />
+          <span>{successMessage}</span>
+          <button 
+            className="close-button" 
+            onClick={() => setSuccessMessage('')}
+            aria-label={t('actions.dismiss', 'Dismiss message', { ns: 'common' })}
+          >
+            <FaTimes aria-hidden="true" />
+            <span className="sr-only">{t('actions.dismiss', 'Dismiss', { ns: 'common' })}</span>
+          </button>
+        </div>
+      )}
+      
+      {/* Error Message (inline) */}
+      {error && (students.length > 0 || courses.length > 0) && (
+        <div className="error-message" role="alert">
+          <FaExclamationTriangle className="error-icon" aria-hidden="true" />
+          <span>{error}</span>
+          <button 
+            className="close-button" 
+            onClick={() => setError(null)}
+            aria-label={t('actions.dismiss', 'Dismiss error message', { ns: 'common' })}
+          >
+            <FaTimes aria-hidden="true" />
+            <span className="sr-only">{t('actions.dismiss', 'Dismiss', { ns: 'common' })}</span>
+          </button>
+        </div>
+      )}
 
       <div className="enrollment-actions">
         <div className="action-buttons">
           <button 
             className="btn btn-primary" 
             onClick={() => setShowModal(true)}
+            disabled={isSubmitting}
+            aria-label={t('enrollment.importCsv', 'Import enrollments from CSV file', { ns: 'courses' })}
           >
-            <FaFileUpload className="icon" /> {t('Import from CSV')}
+            {isSubmitting ? (
+              <>
+                <FaSpinner className="icon spinner" aria-hidden="true" /> 
+                {t('status.processing', 'Processing...', { ns: 'common' })}
+              </>
+            ) : (
+              <>
+                <FaFileUpload className="icon" aria-hidden="true" /> 
+                {t('enrollment.importCsv', 'Import from CSV', { ns: 'courses' })}
+              </>
+            )}
           </button>
           <button 
             className="btn btn-success"
             onClick={handleBulkEnroll}
-            disabled={selectedStudents.length === 0 || selectedCourses.length === 0}
+            disabled={isSubmitting || selectedStudents.length === 0 || selectedCourses.length === 0}
+            aria-label={t('enrollment.enrollSelected', 'Enroll selected students in selected courses', { ns: 'courses' })}
           >
-            <FaUsers className="icon" /> {t('Enroll Selected')}
+            {isSubmitting ? (
+              <>
+                <FaSpinner className="icon spinner" aria-hidden="true" /> 
+                {t('status.processing', 'Processing...', { ns: 'common' })}
+              </>
+            ) : (
+              <>
+                <FaUsers className="icon" aria-hidden="true" /> 
+                {t('enrollment.enrollSelected', 'Enroll Selected', { ns: 'courses' })}
+              </>
+            )}
           </button>
           <button 
             className="btn btn-outline"
             onClick={downloadTemplate}
+            disabled={isSubmitting}
+            aria-label={t('enrollment.downloadTemplate', 'Download CSV template file', { ns: 'courses' })}
           >
-            <FaDownload className="icon" /> {t('Download Template')}
+            <FaDownload className="icon" aria-hidden="true" /> 
+            {t('enrollment.downloadTemplate', 'Download Template', { ns: 'courses' })}
           </button>
         </div>
 
         <div className="search-filter-container">
           <div className="search-box">
-            <FaSearch className="search-icon" />
+            <label htmlFor="student-search" className="sr-only">
+              {t('enrollment.searchStudents', 'Search students', { ns: 'courses' })}
+            </label>
+            <FaSearch className="search-icon" aria-hidden="true" />
             <input
+              id="student-search"
               type="text"
               className="search-input"
-              placeholder={t('Search students...')}
+              placeholder={t('enrollment.searchPlaceholder', 'Search students...', { ns: 'courses' })}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
+              aria-label={t('enrollment.searchStudents', 'Search students by name or email', { ns: 'courses' })}
             />
           </div>
           <div className="filter-dropdown">
+            <label htmlFor="student-filter" className="sr-only">
+              {t('enrollment.filterStudents', 'Filter students', { ns: 'courses' })}
+            </label>
             <select 
+              id="student-filter"
               className="filter-select"
               value={studentFilter}
               onChange={(e) => setStudentFilter(e.target.value)}
+              aria-label={t('enrollment.filterStudents', 'Filter students by enrollment status', { ns: 'courses' })}
             >
-              <option value="all">{t('All Students')}</option>
-              <option value="enrolled">{t('Enrolled')}</option>
-              <option value="not-enrolled">{t('Not Enrolled')}</option>
+              <option value="all">{t('enrollment.filterAll', 'All Students', { ns: 'courses' })}</option>
+              <option value="enrolled">{t('enrollment.filterEnrolled', 'Enrolled', { ns: 'courses' })}</option>
+              <option value="not-enrolled">{t('enrollment.filterNotEnrolled', 'Not Enrolled', { ns: 'courses' })}</option>
             </select>
           </div>
         </div>
@@ -207,152 +418,202 @@ const BulkCourseEnrollment = () => {
       )}
 
       <div className="enrollment-grid">
-        <div className="students-section">
-          <h2 className="section-title">
-            <FaUsers className="section-icon" /> {t('Students')}
-          </h2>
-          <div className="students-table-container">
-            <table className="students-table">
-              <thead>
-                <tr>
-                  <th>
-                    <input 
-                      type="checkbox" 
-                      checked={selectedStudents.length === filteredStudents.length && filteredStudents.length > 0}
-                      onChange={() => {
-                        if (selectedStudents.length === filteredStudents.length) {
-                          setSelectedStudents([]);
-                        } else {
-                          setSelectedStudents(filteredStudents.map(s => s.id));
-                        }
-                      }}
-                    />
-                  </th>
-                  <th>{t('Name')}</th>
-                  <th>{t('Email')}</th>
-                  <th>{t('Enrolled Courses')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredStudents.length > 0 ? (
-                  filteredStudents.map(student => (
-                    <tr key={student.id}>
-                      <td>
-                        <input 
-                          type="checkbox" 
-                          checked={selectedStudents.includes(student.id)}
-                          onChange={() => toggleStudentSelection(student.id)}
-                        />
-                      </td>
-                      <td>{student.name}</td>
-                      <td>{student.email}</td>
-                      <td>{student.enrolledCourses?.length || 0}</td>
-                    </tr>
-                  ))
-                ) : (
+        <div className="enrollment-tables">
+          <div className="students-table">
+            <h2 className="table-title">
+              {t('enrollment.students', 'Students', { ns: 'courses' })} 
+              <span className="count-badge" aria-label={t('enrollment.studentCount', '{{count}} students', { count: filteredStudents.length, ns: 'courses' })}>
+                ({filteredStudents.length})
+              </span>
+            </h2>
+            <div className="table-container">
+              <table aria-label={t('enrollment.studentsTable', 'Students available for enrollment', { ns: 'courses' })}>
+                <thead>
                   <tr>
-                    <td colSpan="4" className="no-results">
-                      <FaInfoCircle className="icon" />
-                      <p>{t('No students found')}</p>
-                    </td>
+                    <th className="checkbox-column">
+                      <input 
+                        type="checkbox" 
+                        id="select-all-students"
+                        checked={filteredStudents.length > 0 && selectedStudents.length === filteredStudents.length}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedStudents(filteredStudents.map(student => student.id));
+                          } else {
+                            setSelectedStudents([]);
+                          }
+                        }}
+                        aria-label={t('enrollment.selectAllStudents', 'Select all students', { ns: 'courses' })}
+                      />
+                      <label htmlFor="select-all-students" className="sr-only">
+                        {t('enrollment.selectAllStudents', 'Select all students', { ns: 'courses' })}
+                      </label>
+                    </th>
+                    <th>{t('enrollment.name', 'Name', { ns: 'courses' })}</th>
+                    <th>{t('enrollment.email', 'Email', { ns: 'courses' })}</th>
+                    <th>{t('enrollment.enrolledCourses', 'Enrolled Courses', { ns: 'courses' })}</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {filteredStudents.length === 0 ? (
+                    <tr>
+                      <td colSpan="4" className="empty-message">
+                        {searchTerm ? 
+                          t('enrollment.noStudentsFound', 'No students match your search.', { ns: 'courses' }) : 
+                          t('enrollment.noStudents', 'No students found.', { ns: 'courses' })
+                        }
+                      </td>
+                    </tr>
+                  ) : (
+                    filteredStudents.map(student => (
+                      <tr key={student.id}>
+                        <td className="checkbox-column">
+                          <input 
+                            type="checkbox" 
+                            id={`student-${student.id}`}
+                            checked={selectedStudents.includes(student.id)}
+                            onChange={() => toggleStudentSelection(student.id)}
+                            aria-label={t('enrollment.selectStudent', 'Select {{name}}', { name: student.name, ns: 'courses' })}
+                          />
+                          <label htmlFor={`student-${student.id}`} className="sr-only">
+                            {t('enrollment.selectStudent', 'Select {{name}}', { name: student.name, ns: 'courses' })}
+                          </label>
+                        </td>
+                        <td>{student.name}</td>
+                        <td>{student.email}</td>
+                        <td>{student.enrolledCourses?.length || 0}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
 
-        <div className="courses-section">
-          <h2 className="section-title">
-            <FaBook className="section-icon" /> {t('Courses')}
-          </h2>
-          <div className="courses-table-container">
-            <table className="students-table">
-              <thead>
-                <tr>
-                  <th>
-                    <input 
-                      type="checkbox" 
-                      checked={selectedCourses.length === courses.length && courses.length > 0}
-                      onChange={() => {
-                        if (selectedCourses.length === courses.length) {
-                          setSelectedCourses([]);
-                        } else {
-                          setSelectedCourses(courses.map(c => c.id));
-                        }
-                      }}
-                    />
-                  </th>
-                  <th>{t('Course Name')}</th>
-                  <th>{t('Instructor')}</th>
-                  <th>{t('Enrolled')}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {courses.length > 0 ? (
-                  courses.map(course => (
-                    <tr key={course.id}>
-                      <td>
-                        <input 
-                          type="checkbox" 
-                          checked={selectedCourses.includes(course.id)}
-                          onChange={() => toggleCourseSelection(course.id)}
-                        />
-                      </td>
-                      <td>{course.title}</td>
-                      <td>{course.instructor}</td>
-                      <td>{course.enrolledCount || 0}</td>
-                    </tr>
-                  ))
-                ) : (
+          <div className="courses-table">
+            <h2 className="table-title">
+              {t('enrollment.courses', 'Courses', { ns: 'courses' })} 
+              <span className="count-badge" aria-label={t('enrollment.courseCount', '{{count}} courses', { count: courses.length, ns: 'courses' })}>
+                ({courses.length})
+              </span>
+            </h2>
+            <div className="table-container">
+              <table aria-label={t('enrollment.coursesTable', 'Courses available for enrollment', { ns: 'courses' })}>
+                <thead>
                   <tr>
-                    <td colSpan="4" className="no-results">
-                      <FaInfoCircle className="icon" />
-                      <p>{t('No courses found')}</p>
-                    </td>
+                    <th className="checkbox-column">
+                      <input 
+                        type="checkbox" 
+                        id="select-all-courses"
+                        checked={courses.length > 0 && selectedCourses.length === courses.length}
+                        onChange={(e) => {
+                          if (e.target.checked) {
+                            setSelectedCourses(courses.map(course => course.id));
+                          } else {
+                            setSelectedCourses([]);
+                          }
+                        }}
+                        aria-label={t('enrollment.selectAllCourses', 'Select all courses', { ns: 'courses' })}
+                      />
+                      <label htmlFor="select-all-courses" className="sr-only">
+                        {t('enrollment.selectAllCourses', 'Select all courses', { ns: 'courses' })}
+                      </label>
+                    </th>
+                    <th>{t('enrollment.title', 'Title', { ns: 'courses' })}</th>
+                    <th>{t('enrollment.id', 'ID', { ns: 'courses' })}</th>
+                    <th>{t('enrollment.enrolledStudents', 'Enrolled Students', { ns: 'courses' })}</th>
                   </tr>
-                )}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {courses.length === 0 ? (
+                    <tr>
+                      <td colSpan="4" className="empty-message">
+                        {t('enrollment.noCourses', 'No courses found.', { ns: 'courses' })}
+                      </td>
+                    </tr>
+                  ) : (
+                    courses.map(course => (
+                      <tr key={course.id}>
+                        <td className="checkbox-column">
+                          <input 
+                            type="checkbox" 
+                            id={`course-${course.id}`}
+                            checked={selectedCourses.includes(course.id)}
+                            onChange={() => toggleCourseSelection(course.id)}
+                            aria-label={t('enrollment.selectCourse', 'Select {{title}}', { title: course.title, ns: 'courses' })}
+                          />
+                          <label htmlFor={`course-${course.id}`} className="sr-only">
+                            {t('enrollment.selectCourse', 'Select {{title}}', { title: course.title, ns: 'courses' })}
+                          </label>
+                        </td>
+                        <td>{course.title}</td>
+                        <td>{course.courseId}</td>
+                        <td>{course.enrolledStudents || 0}</td>
+                      </tr>
+                    ))
+                  )}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
 
       {/* CSV Upload Modal */}
       {showModal && (
-        <div className="modal-overlay">
+        <div 
+          className="modal-overlay" 
+          role="dialog" 
+          aria-labelledby="csv-modal-title" 
+          aria-modal="true"
+        >
           <div className="modal-container">
             <div className="modal-header">
-              <h2>{processComplete ? t('Import Results') : t('Import Students from CSV')}</h2>
-              <button className="close-button" onClick={closeModal}>&times;</button>
+              <h2 id="csv-modal-title">
+                {processComplete 
+                  ? t('enrollment.importResults', 'Import Results', { ns: 'courses' }) 
+                  : t('enrollment.importFromCsv', 'Import Students from CSV', { ns: 'courses' })}
+              </h2>
+              <button 
+                className="close-button" 
+                onClick={closeModal}
+                aria-label={t('actions.close', 'Close modal', { ns: 'common' })}
+              >
+                <FaTimes aria-hidden="true" />
+                <span className="sr-only">{t('actions.close', 'Close', { ns: 'common' })}</span>
+              </button>
             </div>
             <div className="modal-body">
               {!isProcessing && !processComplete && (
                 <div className="upload-instructions">
                   <div className="instruction-item">
-                    <div className="instruction-icon">1</div>
+                    <div className="instruction-icon" aria-hidden="true">1</div>
                     <div className="instruction-text">
-                      <h3>{t('Download Template')}</h3>
-                      <p>{t('Start by downloading our CSV template with the correct format.')}</p>
-                      <button className="btn btn-outline btn-sm" onClick={downloadTemplate}>
-                        <FaDownload className="icon" /> {t('Download Template')}
+                      <h3>{t('enrollment.downloadTemplateTitle', 'Download Template', { ns: 'courses' })}</h3>
+                      <p>{t('enrollment.downloadTemplateDesc', 'Start by downloading our CSV template with the correct format.', { ns: 'courses' })}</p>
+                      <button 
+                        className="btn btn-outline btn-sm" 
+                        onClick={downloadTemplate}
+                        aria-label={t('enrollment.downloadTemplate', 'Download CSV template file', { ns: 'courses' })}
+                      >
+                        <FaDownload className="icon" aria-hidden="true" /> 
+                        {t('enrollment.downloadTemplate', 'Download Template', { ns: 'courses' })}
                       </button>
                     </div>
                   </div>
                   
                   <div className="instruction-item">
-                    <div className="instruction-icon">2</div>
+                    <div className="instruction-icon" aria-hidden="true">2</div>
                     <div className="instruction-text">
-                      <h3>{t('Fill in Your Data')}</h3>
-                      <p>{t('Add your student and course information to the template. Required fields: Student Email, Course ID.')}</p>
+                      <h3>{t('enrollment.fillDataTitle', 'Fill in Your Data', { ns: 'courses' })}</h3>
+                      <p>{t('enrollment.fillDataDesc', 'Add your student and course information to the template. Required fields: Student Email, Course ID.', { ns: 'courses' })}</p>
                     </div>
                   </div>
                   
                   <div className="instruction-item">
-                    <div className="instruction-icon">3</div>
+                    <div className="instruction-icon" aria-hidden="true">3</div>
                     <div className="instruction-text">
-                      <h3>{t('Upload Your File')}</h3>
-                      <p>{t('Select your completed CSV file and click Upload to process the enrollments.')}</p>
+                      <h3>{t('enrollment.uploadFileTitle', 'Upload Your File', { ns: 'courses' })}</h3>
+                      <p>{t('enrollment.uploadFileDesc', 'Select your completed CSV file and click Upload to process the enrollments.', { ns: 'courses' })}</p>
                       <div className="file-upload-container">
                         <input 
                           type="file" 
@@ -360,9 +621,10 @@ const BulkCourseEnrollment = () => {
                           className="file-input" 
                           accept=".csv" 
                           onChange={handleFileChange}
+                          aria-label={t('enrollment.selectCsvFile', 'Select CSV file for bulk enrollment', { ns: 'courses' })}
                         />
                         <label htmlFor="csv-file" className="file-upload-label">
-                          {csvFile ? csvFile.name : t('Select CSV File')}
+                          {csvFile ? csvFile.name : t('enrollment.selectCsvFile', 'Select CSV File', { ns: 'courses' })}
                         </label>
                       </div>
                     </div>
@@ -371,9 +633,9 @@ const BulkCourseEnrollment = () => {
               )}
 
               {isProcessing && (
-                <div className="processing-state">
-                  <div className="spinner"></div>
-                  <p>{t('Processing your file...')}</p>
+                <div className="processing-state" role="status" aria-live="polite">
+                  <FaSpinner className="spinner" aria-hidden="true" />
+                  <p>{t('status.processingFile', 'Processing your file...', { ns: 'common' })}</p>
                 </div>
               )}
 
@@ -381,31 +643,31 @@ const BulkCourseEnrollment = () => {
                 <div className="upload-results">
                   <div className="result-summary">
                     <div className="result-item success">
-                      <FaCheck className="icon" />
+                      <FaCheck className="icon" aria-hidden="true" />
                       <div className="result-text">
-                        <h3>{t('Successfully Enrolled')}</h3>
-                        <p>{processResults.success}</p>
+                        <h3>{t('enrollment.successfullyEnrolled', 'Successfully Enrolled', { ns: 'courses' })}</h3>
+                        <p aria-live="polite">{processResults.success}</p>
                       </div>
                     </div>
                     
                     <div className="result-item error">
-                      <FaExclamationTriangle className="icon" />
+                      <FaExclamationTriangle className="icon" aria-hidden="true" />
                       <div className="result-text">
-                        <h3>{t('Errors')}</h3>
-                        <p>{processResults.errors}</p>
+                        <h3>{t('enrollment.errors', 'Errors', { ns: 'courses' })}</h3>
+                        <p aria-live="polite">{processResults.errors}</p>
                       </div>
                     </div>
                   </div>
 
                   {processResults.errors > 0 && (
-                    <div className="error-details">
-                      <h3>{t('Error Details')}</h3>
-                      <table className="error-table">
+                    <div className="error-details" role="region" aria-label={t('enrollment.errorDetails', 'Error details', { ns: 'courses' })}>
+                      <h3 id="error-details-title">{t('enrollment.errorDetails', 'Error Details', { ns: 'courses' })}</h3>
+                      <table className="error-table" aria-labelledby="error-details-title">
                         <thead>
                           <tr>
-                            <th>{t('Row')}</th>
-                            <th>{t('Email')}</th>
-                            <th>{t('Error')}</th>
+                            <th scope="col">{t('enrollment.row', 'Row', { ns: 'courses' })}</th>
+                            <th scope="col">{t('enrollment.email', 'Email', { ns: 'courses' })}</th>
+                            <th scope="col">{t('enrollment.error', 'Error', { ns: 'courses' })}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -429,15 +691,17 @@ const BulkCourseEnrollment = () => {
                   <button 
                     className="btn btn-secondary" 
                     onClick={closeModal}
+                    aria-label={t('actions.cancel', 'Cancel upload', { ns: 'common' })}
                   >
-                    {t('Cancel')}
+                    {t('actions.cancel', 'Cancel', { ns: 'common' })}
                   </button>
                   <button 
                     className="btn btn-primary" 
                     onClick={handleUpload}
                     disabled={!csvFile}
+                    aria-label={t('enrollment.uploadAndProcess', 'Upload and process CSV file', { ns: 'courses' })}
                   >
-                    {t('Upload & Process')}
+                    {t('enrollment.uploadAndProcess', 'Upload & Process', { ns: 'courses' })}
                   </button>
                 </>
               )}
@@ -447,14 +711,16 @@ const BulkCourseEnrollment = () => {
                   <button 
                     className="btn btn-secondary" 
                     onClick={closeModal}
+                    aria-label={t('actions.close', 'Close dialog', { ns: 'common' })}
                   >
-                    {t('Close')}
+                    {t('actions.close', 'Close', { ns: 'common' })}
                   </button>
                   <button 
                     className="btn btn-primary" 
                     onClick={resetUpload}
+                    aria-label={t('enrollment.uploadAnother', 'Upload another CSV file', { ns: 'courses' })}
                   >
-                    {t('Upload Another File')}
+                    {t('enrollment.uploadAnother', 'Upload Another File', { ns: 'courses' })}
                   </button>
                 </>
               )}
@@ -467,3 +733,4 @@ const BulkCourseEnrollment = () => {
 };
 
 export default BulkCourseEnrollment;
+

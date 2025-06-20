@@ -5,6 +5,8 @@ import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement
 import axios from 'axios';
 import { FaExclamationTriangle, FaChartLine, FaChartBar, FaChartPie } from 'react-icons/fa';
 import './APIManagement.css';
+ 
+
 
 // Register ChartJS components
 ChartJS.register(
@@ -39,53 +41,20 @@ const APIUsageStats = () => {
     } finally {
       setLoading(false);
     }
-  };
-
-  const getRandomColor = (index) => {
-    const colors = [
-      'rgba(75, 192, 192, 0.6)',
-      'rgba(54, 162, 235, 0.6)',
-      'rgba(255, 206, 86, 0.6)',
-      'rgba(255, 99, 132, 0.6)',
-      'rgba(153, 102, 255, 0.6)',
-      'rgba(255, 159, 64, 0.6)',
-      'rgba(199, 199, 199, 0.6)',
-      'rgba(83, 102, 255, 0.6)',
-      'rgba(40, 159, 64, 0.6)',
+ const colors = mockData.APIUsageStats_colors; 0.6)',
       'rgba(210, 199, 199, 0.6)'
     ];
     return colors[index % colors.length];
   };
 
-  const getRandomBorderColor = (index) => {
-    const colors = [
-      'rgba(75, 192, 192, 1)',
-      'rgba(54, 162, 235, 1)',
-      'rgba(255, 206, 86, 1)',
-      'rgba(255, 99, 132, 1)',
-      'rgba(153, 102, 255, 1)',
-      'rgba(255, 159, 64, 1)',
-      'rgba(199, 199, 199, 1)',
-      'rgba(83, 102, 255, 1)',
-      'rgba(40, 159, 64, 1)',
+ const colors = mockData.APIUsageStats_colors; 64, 1)',
       'rgba(210, 199, 199, 1)'
     ];
     return colors[index % colors.length];
   };
 
   const renderRequestsOverTimeChart = () => {
-    if (!stats || !stats.requestsOverTime) return null;
-
-    const data = {
-      labels: stats.requestsOverTime.map(item => item.date),
-      datasets: [
-        {
-          label: 'API Requests',
-          data: stats.requestsOverTime.map(item => item.requests),
-          fill: false,
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          borderColor: 'rgba(75, 192, 192, 1)',
-          tension: 0.1
+    if (!statsconst data = mockData.APIUsageStats_data;          tension: 0.1
         }
       ]
     };
@@ -134,17 +103,7 @@ const APIUsageStats = () => {
     if (!stats || !stats.requestsByEndpoint) return null;
 
     const endpoints = Object.keys(stats.requestsByEndpoint);
-    const requestCounts = Object.values(stats.requestsByEndpoint);
-
-    const data = {
-      labels: endpoints,
-      datasets: [
-        {
-          label: 'Requests by Endpoint',
-          data: requestCounts,
-          backgroundColor: endpoints.map((_, index) => getRandomColor(index)),
-          borderColor: endpoints.map((_, index) => getRandomBorderColor(index)),
-          borderWidth: 1
+    const requestCounts =const data = mockData.APIUsageStats_data;        borderWidth: 1
         }
       ]
     };
@@ -193,17 +152,7 @@ const APIUsageStats = () => {
     if (!stats || !stats.requestsByMethod) return null;
 
     const methods = Object.keys(stats.requestsByMethod);
-    const requestCounts = Object.values(stats.requestsByMethod);
-
-    const data = {
-      labels: methods,
-      datasets: [
-        {
-          label: 'Requests by Method',
-          data: requestCounts,
-          backgroundColor: methods.map((_, index) => getRandomColor(index)),
-          borderColor: methods.map((_, index) => getRandomBorderColor(index)),
-          borderWidth: 1
+    const requestCountsconst data = mockData.APIUsageStats_data;        borderWidth: 1
         }
       ]
     };

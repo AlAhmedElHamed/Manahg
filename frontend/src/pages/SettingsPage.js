@@ -3,18 +3,19 @@ import { useTranslation } from 'react-i18next';
 import LanguageSettings from '../components/settings/LanguageSettings';
 import FormatSettings from '../components/settings/FormatSettings';
 import './SettingsPage.css';
+ 
+
 
 const SettingsPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('language');
-
+  
+  // Define settings tabs
   const tabs = [
-    { id: 'profile', label: t('settings.profile') },
-    { id: 'account', label: t('settings.account') },
     { id: 'language', label: t('settings.language') },
-    { id: 'format', label: t('settings.formatSettings') },
+    { id: 'format', label: t('settings.format') },
+    { id: 'profile', label: t('settings.profile') },
     { id: 'notifications', label: t('settings.notifications') },
-    { id: 'security', label: t('settings.security') },
     { id: 'privacy', label: t('settings.privacy') }
   ];
 
@@ -65,3 +66,4 @@ const SettingsPage = () => {
 };
 
 export default SettingsPage;
+

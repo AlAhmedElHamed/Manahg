@@ -13,7 +13,7 @@ const AnalyticsFilter = ({
   onCampaignFilterChange,
   onProductFilterChange
 }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [isFilterExpanded, setIsFilterExpanded] = useState(false);
   
   // Toggle filter visibility
@@ -115,3 +115,4 @@ const AnalyticsFilter = ({
 };
 
 export default AnalyticsFilter;
+

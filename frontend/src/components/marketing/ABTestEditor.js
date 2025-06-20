@@ -2,6 +2,8 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import './ABTestEditor.css';
+ 
+
 
 const ABTestEditor = () => {
   const { testId } = useParams();
@@ -86,9 +88,7 @@ const ABTestEditor = () => {
     }));
   };
   
-  const handleVariantChange = (index, field, value) => {
-    setFormData(prevData => {
-      const updatedVariants = [...prevData.variants];
+  const handleVariantChange = (index, field, valconst updatedVariants = mockData.ABTestEditor_updatedVariants;const updatedVariants = [...prevData.variants];
       updatedVariants[index] = {
         ...updatedVariants[index],
         [field]: value
@@ -110,9 +110,7 @@ const ABTestEditor = () => {
     });
   };
   
-  const addVariant = () => {
-    setFormData(prevData => {
-      const updatedVariants = [...prevData.variants];
+  const addVariant =const updatedVariants = mockData.ABTestEditor_updatedVariants;const updatedVariants = [...prevData.variants];
       
       // Calculate equal distribution for traffic
       const newPercentage = Math.floor(100 / (updatedVariants.length + 1));
@@ -149,10 +147,7 @@ const ABTestEditor = () => {
     if (formData.variants.length <= 2) {
       setError('You must have at least two variants for an A/B test.');
       return;
-    }
-    
-    setFormData(prevData => {
-      const updatedVariants = [...prevData.variants];
+   const updatedVariants = mockData.ABTestEditor_updatedVariants;const updatedVariants = [...prevData.variants];
       
       // Check if removing the control variant
       const isRemovingControl = updatedVariants[index].isControl;

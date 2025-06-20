@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaVideo, FaCog, FaNetworkWired, FaDesktop, FaMobileAlt, FaTabletAlt, FaChartLine, FaEdit, FaSave, FaUndo } from 'react-icons/fa';
 import './AdaptiveStreaming.css';
+ 
+
 
 const AdaptiveStreaming = () => {
   const [streamingSettings, setStreamingSettings] = useState({});
@@ -24,113 +26,8 @@ const handleSettingChange = useCallback((field, value) => { {
           }
         }, []);// Fetch streaming settings, quality profiles, and streaming metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockStreamingSettings = {
-      adaptiveStreamingEnabled: true,
-      defaultQualityProfile: 'auto',
-      autoQualitySwitching: true,
-      bufferSize: 30, // seconds
-      startupBufferSize: 5, // seconds
-      maxBitrateForMobile: 2500, // kbps
-      maxBitrateForTablet: 4000, // kbps
-      maxBitrateForDesktop: 8000, // kbps
-      preloadStrategy: 'metadata',
-      lowBandwidthMode: {
-        enabled: true,
-        threshold: 1000, // kbps
-        targetQuality: '480p'
-      },
-      hlsSettings: {
-        segmentDuration: 6, // seconds
-        playlistSize: 5 // segments
-      }
-    };
-    
-    const mockQualityProfiles = [
-      {
-        id: 1,
-        name: '4K',
-        resolution: '3840x2160',
-        bitrate: 16000, // kbps
-        framerate: 60,
-        active: true,
-        default: false
-      },
-      {
-        id: 2,
-        name: '1080p',
-        resolution: '1920x1080',
-        bitrate: 6000, // kbps
-        framerate: 60,
-        active: true,
-        default: false
-      },
-      {
-        id: 3,
-        name: '720p',
-        resolution: '1280x720',
-        bitrate: 2500, // kbps
-        framerate: 60,
-        active: true,
-        default: true
-      },
-      {
-        id: 4,
-        name: '480p',
-        resolution: '854x480',
-        bitrate: 1000, // kbps
-        framerate: 30,
-        active: true,
-        default: false
-      },
-      {
-        id: 5,
-        name: '360p',
-        resolution: '640x360',
-        bitrate: 600, // kbps
-        framerate: 30,
-        active: true,
-        default: false
-      },
-      {
-        id: 6,
-        name: '240p',
-        resolution: '426x240',
-        bitrate: 300, // kbps
-        framerate: 30,
-        active: true,
-        default: false
-      }
-    ];
-    
-    const mockStreamingMetrics = {
-      averageBitrate: 3245, // kbps
-      averageBufferingTime: 0.8, // seconds
-      qualityDistribution: [
-        { name: '4K', percentage: 12 },
-        { name: '1080p', percentage: 35 },
-        { name: '720p', percentage: 28 },
-        { name: '480p', percentage: 15 },
-        { name: '360p', percentage: 7 },
-        { name: '240p', percentage: 3 }
-      ],
-      deviceDistribution: [
-        { name: 'Desktop', percentage: 65 },
-        { name: 'Mobile', percentage: 25 },
-        { name: 'Tablet', percentage: 10 }
-      ],
-      bandwidthDistribution: [
-        { range: '0-1 Mbps', percentage: 5 },
-        { range: '1-3 Mbps', percentage: 15 },
-        { range: '3-5 Mbps', percentage: 25 },
-        { range: '5-10 Mbps', percentage: 30 },
-        { range: '10+ Mbps', percentage: 25 }
-      ],
-      bufferingEvents: {
-        total: 12543,
-        perSession: 0.32,
-        averageDuration: 1.2 // seconds
-      },
+    // Mocconst mockStreamingSettings = mockData.AdaptiveStreaming_mockStreamingSettings;   playlistSconst mockQualityProfiles = mockData.AdaptiveStreaming_mockQualityProfiles; true,
+    const mockStreamingMetrics = mockData.AdaptiveStreaming_mockStreamingMetrics;
       timeToFirstFrame: 1.8 // seconds
     };
     

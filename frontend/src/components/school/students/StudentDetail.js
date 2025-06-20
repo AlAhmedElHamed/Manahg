@@ -15,11 +15,11 @@ import {
   FaExclamationCircle,
   FaPlus
 } from 'react-icons/fa';
-import { getMockStudentById } from '../../../utils/mockDataIntegration';
+import { getStudentById, getCoursesByStudentId } from '../../../services/schoolService';
 
 const StudentDetail = () => {
   const { id } = useParams();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [student, setStudent] = useState(null);
   const [activeTab, setActiveTab] = useState('overview');
   const [isLoading, setIsLoading] = useState(true);
@@ -27,77 +27,56 @@ const StudentDetail = () => {
   const [completedCourses, setCompletedCourses] = useState([]);
   const [certificates, setCertificates] = useState([]);
   const [activityLog, setActivityLog] = useState([]);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
     // Fetch student data
     const fetchStudentData = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call
-        const studentData = getMockStudentById(parseInt(id));
+        // Fetch student data from API
+        const studentData = await getStudentById(id);
         
-        if (studentData) {
-          // Add additional student data
-          const enhancedStudent = {
-            ...studentData,
-            status: ['active', 'inactive', 'pending'][Math.floor(Math.random() * 3)],
-            enrollmentDate: getRandomDate(new Date(2022, 0, 1), new Date()),
-            phone: getRandomPhone(),
-            address: getRandomAddress(),
-            totalCourses: Math.floor(Math.random() * 10) + 1,
-            completedCourses: Math.floor(Math.random() * 5),
-            averageProgress: Math.floor(Math.random() * 100),
-            totalQuizzes: Math.floor(Math.random() * 20) + 5,
-            passedQuizzes: Math.floor(Math.random() * 15) + 3,
-            lastActive: getRandomDate(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), new Date(), true)
-          };
+        if (!studentData) {
+          setError('Student not found');
+          setIsLoading(false);
+          return;
+        }
+        
+        setStudent(studentData);
+        
+        // Fetch courses the student is enrolled in
+        const studentCourses = await getCoursesByStudentId(id);
+        
+        if (studentCourses && studentCourses.length > 0) {
+          // Filter enrolled vs completed courses
+          const enrolled = studentCourses.filter(course => course.progress < 100);
+          const completed = studentCourses.filter(course => course.progress === 100);
+          setEnrolledCourses(enrolled);
+          setCompletedCourses(completed);
           
-          setStudent(enhancedStudent);
-          
-          // Generate enrolled courses
-          const courses = [];
-          for (let i = 0; i < enhancedStudent.totalCourses; i++) {
-            courses.push({
-              id: i + 1,
-              title: getRandomCourseTitle(),
-              progress: Math.floor(Math.random() * 100),
-              enrollmentDate: getRandomDate(new Date(2022, 0, 1), new Date()),
-              lastAccessed: getRandomDate(new Date(Date.now() - 30 * 24 * 60 * 60 * 1000), new Date(), true),
-              instructor: getRandomName(),
-              status: i < enhancedStudent.completedCourses ? 'completed' : 'in_progress'
-            });
+          // Extract certificates from student data if available
+          if (studentData.certificates && Array.isArray(studentData.certificates)) {
+            setCertificates(studentData.certificates);
           }
-          setEnrolledCourses(courses);
           
-          // Set completed courses
-          setCompletedCourses(courses.filter(course => course.status === 'completed'));
-          
-          // Generate certificates
-          const certs = [];
-          for (let i = 0; i < enhancedStudent.completedCourses; i++) {
-            certs.push({
-              id: i + 1,
-              title: courses[i].title,
-              issueDate: getRandomDate(new Date(2022, 6, 1), new Date()),
-              certificateId: `CERT-${Math.random().toString(36).substring(2, 10).toUpperCase()}`
-            });
+          // Extract activity log from student data if available
+          if (studentData.activityLog && Array.isArray(studentData.activityLog)) {
+            // Sort activity log by timestamp (newest first)
+            const sortedActivityLog = [...studentData.activityLog].sort(
+              (a, b) => new Date(b.timestamp) - new Date(a.timestamp)
+            );
+            setActivityLog(sortedActivityLog);
           }
-          setCertificates(certs);
-          
-          // Generate activity log
-          const activities = [];
-          for (let i = 0; i < 10; i++) {
-            activities.push({
-              id: i + 1,
-              type: ['course_progress', 'quiz_completed', 'assignment_submitted', 'discussion_post', 'login'][Math.floor(Math.random() * 5)],
-              description: getActivityDescription(),
-              timestamp: getRandomDate(new Date(Date.now() - 60 * 24 * 60 * 60 * 1000), new Date(), true)
-            });
-          }
-          setActivityLog(activities);
+        } else {
+          // If no courses found, set empty arrays
+          setEnrolledCourses([]);
+          setCompletedCourses([]);
         }
       } catch (error) {
         console.error('Error fetching student data:', error);
+        setError('Failed to load student data. Please try again later.');
       } finally {
         setIsLoading(false);
       }
@@ -111,6 +90,19 @@ const StudentDetail = () => {
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <Link to="/school/students" className="back-link">
+          <FaArrowLeft />
+          <span>{t('common.backToStudents', 'Back to Students')}</span>
+        </Link>
       </div>
     );
   }
@@ -526,77 +518,6 @@ const StudentDetail = () => {
   );
 };
 
-// Helper functions for generating random data
-function getRandomName() {
-  const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda'];
-  const lastNames = ['Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis', 'Miller', 'Wilson'];
-  
-  return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
-}
-
-function getRandomDate(start, end, includeTime = false) {
-  const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-  
-  if (includeTime) {
-    const now = new Date();
-    const diff = now - date;
-    
-    // If less than a day
-    if (diff < 24 * 60 * 60 * 1000) {
-      const hours = Math.floor(diff / (60 * 60 * 1000));
-      return hours <= 1 ? 'Just now' : `${hours} hours ago`;
-    }
-    
-    // If less than a week
-    if (diff < 7 * 24 * 60 * 60 * 1000) {
-      const days = Math.floor(diff / (24 * 60 * 60 * 1000));
-      return `${days} days ago`;
-    }
-  }
-  
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
-}
-
-function getRandomPhone() {
-  return `+1 (${Math.floor(Math.random() * 900) + 100}) ${Math.floor(Math.random() * 900) + 100}-${Math.floor(Math.random() * 9000) + 1000}`;
-}
-
-function getRandomAddress() {
-  const streets = ['Main St', 'Oak Ave', 'Maple Rd', 'Washington Blvd', 'Park Lane'];
-  const cities = ['New York', 'Los Angeles', 'Chicago', 'Houston', 'Phoenix'];
-  const states = ['NY', 'CA', 'IL', 'TX', 'AZ'];
-  
-  const streetNum = Math.floor(Math.random() * 9000) + 1000;
-  const street = streets[Math.floor(Math.random() * streets.length)];
-  const city = cities[Math.floor(Math.random() * cities.length)];
-  const state = states[Math.floor(Math.random() * states.length)];
-  const zip = Math.floor(Math.random() * 90000) + 10000;
-  
-  return `${streetNum} ${street}, ${city}, ${state} ${zip}`;
-}
-
-function getRandomCourseTitle() {
-  const prefixes = ['Complete', 'Advanced', 'Beginner', 'Intermediate', 'Professional'];
-  const subjects = ['Web Development', 'JavaScript', 'React', 'Python', 'Digital Marketing', 'Graphic Design'];
-  
-  return `${prefixes[Math.floor(Math.random() * prefixes.length)]} ${subjects[Math.floor(Math.random() * subjects.length)]}`;
-}
-
-function getActivityDescription() {
-  const activities = [
-    'Completed Module 3 in Advanced JavaScript course',
-    'Scored 92% on React Fundamentals quiz',
-    'Submitted final project for Web Development course',
-    'Posted a question in the Python Basics discussion forum',
-    'Logged in to the learning platform',
-    'Started a new course: Digital Marketing Fundamentals',
-    'Downloaded course materials for Graphic Design Essentials',
-    'Watched 5 video lessons in Data Science Basics',
-    'Received feedback on assignment submission',
-    'Updated profile information'
-  ];
-  
-  return activities[Math.floor(Math.random() * activities.length)];
-}
+// Mock data helper functions removed - using real API data
 
 export default StudentDetail;

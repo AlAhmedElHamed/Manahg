@@ -1,8 +1,6 @@
-import React, {createContext, useState, useEffect, useContext, useCallback} from 'react';
+import React, { createContext, useState, useEffect, useContext, useCallback } from 'react';
 import axios from 'axios';
-
-// Import mock user data
-import { mockUserAccounts } from '../utils/mockData';
+import AuthService from '../services/auth.service';
 
 // Create the auth context
 const AuthContext = createContext();
@@ -18,23 +16,17 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Find mock users by email
-  const findMockUserByEmail = (email) => {
-    return mockUserAccounts.find(user => user.email === email);
-  };
-
-  const checkLoggedIn = useCallback(() => {
+  const checkLoggedIn = useCallback(async () => {
     try {
       // Get user data from token
       const token = localStorage.getItem('token');
-      const userEmail = localStorage.getItem('userEmail');
 
-      if (token && userEmail) {
-        // Set auth header for all requests (for future real API integration)
+      if (token) {
+        // Set auth header for all requests
         axios.defaults.headers.common['Authorization'] = `Bearer ${token}`;
 
-        // Find the user in mock data
-        const user = findMockUserByEmail(userEmail);
+        // Get current user from API
+        const user = await AuthService.getCurrentUser();
         if (user) {
           console.log('User authenticated:', user.name, 'with role:', user.role);
           setCurrentUser(user);
@@ -42,9 +34,8 @@ export const AuthProvider = ({ children }) => {
           // Save user in localStorage for persistence
           localStorage.setItem('currentUser', JSON.stringify(user));
         } else {
-          // If no matching user, clear token
+          // If no user returned, clear token
           localStorage.removeItem('token');
-          localStorage.removeItem('userEmail');
           localStorage.removeItem('currentUser');
           setCurrentUser(null);
         }
@@ -76,31 +67,23 @@ export const AuthProvider = ({ children }) => {
     checkLoggedIn();
   }, [checkLoggedIn]);
 
-  // Login function - uses mock data instead of API calls
+  // Login function - uses AuthService to make API calls
   const login = async (email, password) => {
     try {
       setError('');
       setLoading(true);
 
-      // Find user in mock data
-      const user = findMockUserByEmail(email);
-
-      // Check if user exists and password matches
-      if (!user) {
-        throw new Error('User not found');
+      // Call AuthService login method
+      const response = await AuthService.login(email, password);
+      
+      if (!response || !response.user) {
+        throw new Error('Login failed');
       }
-
-      if (user.password !== password) {
-        throw new Error('Invalid password');
-      }
-
-      // Generate mock token
-      const mockToken = `mock-token-${Date.now()}`;
-
-      // Store token and email for session persistence
-      localStorage.setItem('token', mockToken);
-      localStorage.setItem('userEmail', email);
-
+      
+      const user = response.user;
+      
+      // Token is already set in localStorage by AuthService
+      
       // Set user and store complete user object in localStorage
       setCurrentUser(user);
       
@@ -118,36 +101,31 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Register function - uses mock data instead of API calls
+  // Register function - uses AuthService to make API calls
   const register = async (userData) => {
     try {
       setError('');
       setLoading(true);
 
-      // Check if user already exists
-      const existingUser = findMockUserByEmail(userData.email);
-      if (existingUser) {
-        throw new Error('User already exists with this email');
+      // Call AuthService register method
+      const response = await AuthService.register(userData);
+      
+      if (!response || !response.user) {
+        throw new Error('Registration failed');
       }
+      
+      // Login after successful registration
+      await login(userData.email, userData.password);
+      
+      // User and token are set by the login function
 
-      // Create mock user (in a real app, this would be saved to a database)
-      const newUser = {
-        _id: `user${mockUserAccounts.length + 1}`,
-        ...userData,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-        permissions: []
+      // Add logout function to AuthContext
+      const logout = () => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('userEmail');
+        delete axios.defaults.headers.common['Authorization'];
+        setCurrentUser(null);
       };
-
-      // Generate mock token
-      const mockToken = `mock-token-${Date.now()}`;
-
-      // Store token and email
-      localStorage.setItem('token', mockToken);
-      localStorage.setItem('userEmail', userData.email);
-
-      // Set user
-      setCurrentUser(newUser);
 
       return newUser;
     } catch (err) {
@@ -160,30 +138,25 @@ export const AuthProvider = ({ children }) => {
   };
 
   // Logout function
-  const logout = () => {
-    localStorage.removeItem('token');
-    localStorage.removeItem('userEmail');
-    delete axios.defaults.headers.common['Authorization'];
-    setCurrentUser(null);
+  const logout = async () => {
+    try {
+      await AuthService.logout();
+      setCurrentUser(null);
+    } catch (err) {
+      console.error('Logout error:', err);
+    }
   };
 
-  // Reset password function - mock implementation
+  // Reset password function - uses AuthService
   const resetPassword = async (email) => {
     try {
       setError('');
       setLoading(true);
 
-      // Check if user exists
-      const user = findMockUserByEmail(email);
-      if (!user) {
-        throw new Error('No user found with this email');
-      }
-
-      // In a real app, this would send an email
-      console.log(`Password reset requested for ${email}`);
+      // Call AuthService resetPassword method
+      await AuthService.resetPassword(email);
       
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      console.log(`Password reset requested for ${email}`);
       
       return true;
     } catch (err) {
@@ -195,7 +168,7 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  // Update profile function - mock implementation
+  // Update profile function - uses AuthService
   const updateProfile = async (userData) => {
     try {
       setError('');
@@ -205,15 +178,8 @@ export const AuthProvider = ({ children }) => {
         throw new Error('No user is logged in');
       }
 
-      // Create updated user object
-      const updatedUser = {
-        ...currentUser,
-        ...userData,
-        updatedAt: new Date().toISOString()
-      };
-
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Call AuthService updateProfile method
+      const updatedUser = await AuthService.updateProfile(userData);
 
       // Update user
       setCurrentUser(updatedUser);

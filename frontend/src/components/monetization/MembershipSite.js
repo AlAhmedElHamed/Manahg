@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaUsers, FaLock, FaUnlock, FaCrown, FaCalendarAlt, FaChartLine } from 'react-icons/fa';
 import './MembershipSite.css';
+ 
+
 
 const MembershipSite = () => {
   const [membershipPlans, setMembershipPlans] = useState([]);
@@ -19,166 +21,9 @@ const handlePlanSubmit = useCallback((e) => { {
     setEditingPlan(null);
   }, []);// Fetch membership plans, members, content groups, and analytics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockMembershipPlans = [
-      {
-        id: 1,
-        name: 'Basic Membership',
-        description: 'Access to essential courses and community features',
-        price: 19.99,
-        billingCycle: 'monthly',
-        features: [
-          'Access to 10 basic courses',
-          'Community forum access',
-          'Monthly webinars',
-          'Email support'
-        ],
-        contentGroups: [1, 2],
-        active: true,
-        members: 245,
-        retention: 78
-      },
-      {
-        id: 2,
-        name: 'Premium Membership',
-        description: 'Full access to all courses and premium features',
-        price: 39.99,
-        billingCycle: 'monthly',
-        features: [
-          'Access to all courses',
-          'Priority community support',
-          'Weekly live Q&A sessions',
-          'Downloadable resources',
-          '1-on-1 coaching session (monthly)'
-        ],
-        contentGroups: [1, 2, 3, 4],
-        active: true,
-        members: 178,
-        retention: 85
-      },
-      {
-        id: 3,
-        name: 'Annual Pro',
-        description: 'Save with our annual plan and get exclusive benefits',
-        price: 349.99,
-        billingCycle: 'annually',
-        features: [
-          'All Premium features',
-          'Two additional coaching sessions',
-          'Early access to new courses',
-          'Certification included',
-          'Exclusive workshops'
-        ],
-        contentGroups: [1, 2, 3, 4, 5],
-        active: true,
-        members: 132,
-        retention: 92
-      }
-    ];
-    
-    const mockMembers = [
-      {
-        id: 1,
-        name: 'John Smith',
-        email: 'john.smith@example.com',
-        membershipPlan: 'Premium Membership',
-        joinDate: '2025-01-15',
-        status: 'active',
-        lastLogin: '2025-05-20',
-        completedCourses: 3,
-        paymentStatus: 'current'
-      },
-      {
-        id: 2,
-        name: 'Sarah Johnson',
-        email: 'sarah.j@example.com',
-        membershipPlan: 'Annual Pro',
-        joinDate: '2025-02-10',
-        status: 'active',
-        lastLogin: '2025-05-21',
-        completedCourses: 7,
-        paymentStatus: 'current'
-      },
-      {
-        id: 3,
-        name: 'Michael Brown',
-        email: 'michael.b@example.com',
-        membershipPlan: 'Basic Membership',
-        joinDate: '2025-03-05',
-        status: 'inactive',
-        lastLogin: '2025-04-15',
-        completedCourses: 1,
-        paymentStatus: 'overdue'
-      },
-      {
-        id: 4,
-        name: 'Emily Davis',
-        email: 'emily.d@example.com',
-        membershipPlan: 'Premium Membership',
-        joinDate: '2025-01-20',
-        status: 'active',
-        lastLogin: '2025-05-19',
-        completedCourses: 5,
-        paymentStatus: 'current'
-      }
-    ];
-    
-    const mockContentGroups = [
-      {
-        id: 1,
-        name: 'Beginner Courses',
-        description: 'Fundamental courses for beginners',
-        courseCount: 12,
-        accessLevel: 'basic'
-      },
-      {
-        id: 2,
-        name: 'Community Resources',
-        description: 'Forums, guides, and community content',
-        courseCount: 8,
-        accessLevel: 'basic'
-      },
-      {
-        id: 3,
-        name: 'Advanced Courses',
-        description: 'In-depth courses for experienced users',
-        courseCount: 15,
-        accessLevel: 'premium'
-      },
-      {
-        id: 4,
-        name: 'Premium Workshops',
-        description: 'Interactive workshops and live sessions',
-        courseCount: 10,
-        accessLevel: 'premium'
-      },
-      {
-        id: 5,
-        name: 'Exclusive Content',
-        description: 'Special content for annual members',
-        courseCount: 5,
-        accessLevel: 'pro'
-      }
-    ];
-    
-    const mockAnalytics = {
-      totalMembers: 555,
-      activeMembers: 512,
-      averageRetention: 85,
-      revenueByPlan: [
-        { name: 'Basic Membership', revenue: 4900, members: 245 },
-        { name: 'Premium Membership', revenue: 7118, members: 178 },
-        { name: 'Annual Pro', revenue: 46199, members: 132 }
-      ],
-      retentionByPlan: [
-        { name: 'Basic Membership', rate: 78 },
-        { name: 'Premium Membership', rate: 85 },
-        { name: 'Annual Pro', rate: 92 }
-      ],
-      memberActivity: {
-        courseCompletionRate: 42,
-        averageCoursesPerMember: 3.7,
-        averageLoginFrequency: 2.4 // per week
+    // Mocconst mockMembershipPlans = mockData.MembershipSite_mockMembershipPlans;s: 132,
+   const mockMembers = mockData.MembershipSite_mockMembers;      paymenconst mockContentGroups = mockData.MembershipSite_mockContentGroups;5,
+        const mockAnalytics = mockData.MembershipSite_mockAnalytics;oginFrequency: 2.4 // per week
       }
     };
     

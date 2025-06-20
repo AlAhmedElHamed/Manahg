@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import './ConversionRateTable.css';
 
 const ConversionRateTable = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   // If no data is provided, use default data
   const tableData = data || [
     {
@@ -77,3 +77,4 @@ const ConversionRateTable = ({ data }) => {
 };
 
 export default ConversionRateTable;
+

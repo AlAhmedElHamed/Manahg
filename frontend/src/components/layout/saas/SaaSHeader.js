@@ -11,12 +11,12 @@ import { useTranslation } from 'react-i18next';
  * - Role-specific controls
  */
 const SaaSHeader = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['saas', 'courses']);
   
   return (
     <HeaderBase
       role="saas"
-      title={t('saas.dashboard')}
+      title={t('saas:saas.dashboard')}
       showBackButton={true}
       backButtonUrl="/admin/dashboard"
     />
@@ -24,3 +24,4 @@ const SaaSHeader = () => {
 };
 
 export default SaaSHeader;
+

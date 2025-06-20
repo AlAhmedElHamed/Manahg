@@ -13,6 +13,8 @@ import {
   FaExclamationTriangle
 } from 'react-icons/fa';
 import './AdaptiveStreaming.css';
+ 
+
 
 const AdaptiveStreaming = ({ courseId }) => {
   const [streamingConfig, setStreamingConfig] = useState(null);
@@ -28,67 +30,7 @@ const AdaptiveStreaming = ({ courseId }) => {
 const fetchStreamingConfig = useCallback(async () => { {
       try {
         // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 600));
-        
-        // Mock data
-        const mockConfig = {
-          enabled: true,
-          provider: 'internal',
-          hlsEnabled: true,
-          dashEnabled: true,
-          qualities: [
-            { name: '4K', height: 2160, bitrate: 20000, enabled: true },
-            { name: '1080p', height: 1080, bitrate: 5000, enabled: true },
-            { name: '720p', height: 720, bitrate: 2500, enabled: true },
-            { name: '480p', height: 480, bitrate: 1000, enabled: true },
-            { name: '360p', height: 360, bitrate: 600, enabled: true },
-            { name: '240p', height: 240, bitrate: 300, enabled: true }
-          ],
-          autoQualitySwitching: true,
-          bufferSize: 30,
-          lowLatencyMode: false,
-          drm: {
-            enabled: false,
-            provider: 'widevine',
-            licenseUrl: ''
-          },
-          watermark: {
-            enabled: true,
-            position: 'bottomRight',
-            opacity: 0.7,
-            text: '{username}'
-          },
-          analytics: {
-            enabled: true,
-            trackBuffering: true,
-            trackQualitySwitches: true,
-            trackErrors: true,
-            sampleRate: 100
-          },
-          encryption: {
-            enabled: true,
-            method: 'aes-128'
-          },
-          adaptiveLogic: {
-            startQuality: 'auto',
-            aggressiveness: 'medium',
-            minBufferLength: 5,
-            maxBufferLength: 30
-          }
-        }, []);// Fetch streaming configuration
-  useEffect(() => {
-    let isMounted = true;
-    
-    
-        
-        if (isMounted) {
-          setStreamingConfig(mockConfig);
-          setLoading(false);
-        }
-      } catch (error) {
-        console.error('Error fetching streaming configuration:', error);
-        if (isMounted) {
-          setLoading(false);
+        await new Promise(resolve => setTimeout(resolve, 6const mockConfig = mockData.AdaptiveStreaming_mockConfig; setLoading(false);
         }
       }
     };
@@ -157,9 +99,7 @@ const fetchStreamingConfig = useCallback(async () => { {
   };
 
   // Handle quality change
-  const handleQualityChange = (index, field, value) => {
-    setStreamingConfig(prev => {
-      const updatedQualities = [...prev.qualities];
+  const handleQualityChange = (index, field, value)const updatedQualities = mockData.AdaptiveStreaming_updatedQualities;  const updatedQualities = [...prev.qualities];
       updatedQualities[index] = {
         ...updatedQualities[index],
         [field]: value

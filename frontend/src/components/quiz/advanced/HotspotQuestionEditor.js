@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Form, Button, Card, Row, Col, Alert } from 'react-bootstrap';
 import { v4 as uuidv4 } from 'uuid';
-import { FaPlus, FaTrash, FaCheck, FaTimes, FaSquare, FaCircle, FaDrawPolygon } from 'react-icons/fa';
+// Font Awesome icons removed - unused imports
 import './AdvancedQuestionStyles.css';
+ 
+
 
 /**
  * Hotspot Question Editor Component
@@ -148,10 +150,10 @@ const HotspotQuestionEditor = ({ questionData, onChange }) => {
     const y = e.clientY - rect.top;
     
     if (currentShape === 'rectangle') {
-      // Create rectangle area
+      // Calculate coordinates directly
       const coordinates = {
-        x: Math.min(startPoint.x, x),
-        y: Math.min(startPoint.y, y),
+        x: Math.min(x, startPoint.x),
+        y: Math.min(y, startPoint.y),
         width: Math.abs(x - startPoint.x),
         height: Math.abs(y - startPoint.y)
       };
@@ -178,7 +180,7 @@ const HotspotQuestionEditor = ({ questionData, onChange }) => {
   };
 
   // Draw a single area on the canvas
-  const drawArea = (ctx, area) => {
+  const drawArea = useCallback((ctx, area) => {
     if (area.shape === 'rectangle') {
       ctx.beginPath();
       ctx.strokeStyle = area.isCorrect ? '#28a745' : '#007bff';
@@ -232,10 +234,10 @@ const HotspotQuestionEditor = ({ questionData, onChange }) => {
         area.coordinates.y
       );
     }
-  };
+  }, []);
 
   // Redraw the entire canvas
-  const redrawCanvas = () => {
+  const redrawCanvas = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     
@@ -260,12 +262,12 @@ const HotspotQuestionEditor = ({ questionData, onChange }) => {
         drawArea(ctx, area);
       });
     }
-  };
+  }, [areas, backgroundImage, canvasRef, drawArea]);
 
   // Initialize canvas when component mounts or data changes
   useEffect(() => {
     redrawCanvas();
-  }, [areas, backgroundImage, canvasWidth, canvasHeight]);
+  }, [redrawCanvas, areas, backgroundImage, canvasWidth, canvasHeight]);
 
   // Validate the question configuration
   const validate = () => {

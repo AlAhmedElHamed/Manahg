@@ -14,6 +14,8 @@ import {
   FaUsers
 } from 'react-icons/fa';
 import './RolePermissions.css';
+ 
+
 
 const RolePermissions = ({ organizationId, onPermissionUpdate }) => {
   const [roles, setRoles] = useState([]);
@@ -46,204 +48,9 @@ const RolePermissions = ({ organizationId, onPermissionUpdate }) => {
     const fetchRolesAndPermissions = async () => {
       try {
         // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 600));
-        
-        // Mock data
-        const mockRoles = [
-          {
-            id: 'admin',
-            name: 'Administrator',
-            description: 'Full access to all features and settings',
-            isSystem: true,
-            permissions: ['*'],
-            users: 3
-          },
-          {
-            id: 'super_admin',
-            name: 'Super Administrator',
-            description: 'Extended privileges including system configuration',
-            isSystem: true,
-            permissions: ['*', 'system.*'],
-            users: 1
-          },
-          {
-            id: 'instructor',
-            name: 'Instructor',
-            description: 'Create and manage courses and content',
-            isSystem: true,
-            permissions: [
-              'courses.view', 'courses.create', 'courses.edit', 'courses.delete',
-              'content.view', 'content.create', 'content.edit', 'content.delete',
-              'students.view', 'analytics.view'
-            ],
-            users: 12
-          },
-          {
-            id: 'student',
-            name: 'Student',
-            description: 'Access purchased courses and content',
-            isSystem: true,
-            permissions: ['courses.enrolled.view', 'content.enrolled.view', 'profile.edit'],
-            users: 1458
-          },
-          {
-            id: 'affiliate',
-            name: 'Affiliate',
-            description: 'Promote courses and track commissions',
-            isSystem: true,
-            permissions: [
-              'affiliate.dashboard.view', 'affiliate.links.create', 
-              'affiliate.stats.view', 'affiliate.payouts.view'
-            ],
-            users: 87
-          },
-          {
-            id: 'content_manager',
-            name: 'Content Manager',
-            description: 'Manage course content but cannot create courses',
-            isSystem: false,
-            permissions: [
-              'courses.view', 'content.view', 'content.create', 
-              'content.edit', 'content.delete'
-            ],
-            users: 5
-          },
-          {
-            id: 'support_agent',
-            name: 'Support Agent',
-            description: 'Handle student inquiries and issues',
-            isSystem: false,
-            permissions: [
-              'students.view', 'courses.view', 'content.view', 
-              'support.tickets.view', 'support.tickets.respond'
-            ],
-            users: 8
-          }
-        ];
-        
-        const mockPermissionGroups = [
-          {
-            id: 'courses',
-            name: 'Courses',
-            permissions: [
-              { id: 'courses.view', name: 'View Courses', description: 'View course listings and details' },
-              { id: 'courses.create', name: 'Create Courses', description: 'Create new courses' },
-              { id: 'courses.edit', name: 'Edit Courses', description: 'Edit existing courses' },
-              { id: 'courses.delete', name: 'Delete Courses', description: 'Delete courses' },
-              { id: 'courses.publish', name: 'Publish Courses', description: 'Publish courses to make them available' },
-              { id: 'courses.enrolled.view', name: 'View Enrolled Courses', description: 'View courses the user is enrolled in' }
-            ]
-          },
-          {
-            id: 'content',
-            name: 'Content',
-            permissions: [
-              { id: 'content.view', name: 'View Content', description: 'View course content' },
-              { id: 'content.create', name: 'Create Content', description: 'Create new content' },
-              { id: 'content.edit', name: 'Edit Content', description: 'Edit existing content' },
-              { id: 'content.delete', name: 'Delete Content', description: 'Delete content' },
-              { id: 'content.enrolled.view', name: 'View Enrolled Content', description: 'View content in enrolled courses' }
-            ]
-          },
-          {
-            id: 'students',
-            name: 'Students',
-            permissions: [
-              { id: 'students.view', name: 'View Students', description: 'View student information' },
-              { id: 'students.create', name: 'Add Students', description: 'Add new students' },
-              { id: 'students.edit', name: 'Edit Students', description: 'Edit student information' },
-              { id: 'students.delete', name: 'Delete Students', description: 'Delete students' },
-              { id: 'students.enroll', name: 'Enroll Students', description: 'Enroll students in courses' },
-              { id: 'students.unenroll', name: 'Unenroll Students', description: 'Remove students from courses' }
-            ]
-          },
-          {
-            id: 'analytics',
-            name: 'Analytics',
-            permissions: [
-              { id: 'analytics.view', name: 'View Analytics', description: 'View analytics and reports' },
-              { id: 'analytics.export', name: 'Export Analytics', description: 'Export analytics data' },
-              { id: 'analytics.advanced', name: 'Advanced Analytics', description: 'Access advanced analytics features' }
-            ]
-          },
-          {
-            id: 'settings',
-            name: 'Settings',
-            permissions: [
-              { id: 'settings.view', name: 'View Settings', description: 'View system settings' },
-              { id: 'settings.edit', name: 'Edit Settings', description: 'Edit system settings' },
-              { id: 'settings.users.manage', name: 'Manage Users', description: 'Manage user accounts' },
-              { id: 'settings.roles.manage', name: 'Manage Roles', description: 'Manage roles and permissions' }
-            ]
-          },
-          {
-            id: 'affiliate',
-            name: 'Affiliate',
-            permissions: [
-              { id: 'affiliate.dashboard.view', name: 'View Affiliate Dashboard', description: 'Access affiliate dashboard' },
-              { id: 'affiliate.links.create', name: 'Create Affiliate Links', description: 'Create affiliate tracking links' },
-              { id: 'affiliate.stats.view', name: 'View Affiliate Stats', description: 'View affiliate performance statistics' },
-              { id: 'affiliate.payouts.view', name: 'View Affiliate Payouts', description: 'View affiliate payout information' }
-            ]
-          },
-          {
-            id: 'support',
-            name: 'Support',
-            permissions: [
-              { id: 'support.tickets.view', name: 'View Support Tickets', description: 'View support tickets' },
-              { id: 'support.tickets.create', name: 'Create Support Tickets', description: 'Create new support tickets' },
-              { id: 'support.tickets.respond', name: 'Respond to Tickets', description: 'Respond to support tickets' },
-              { id: 'support.tickets.close', name: 'Close Support Tickets', description: 'Close support tickets' },
-              { id: 'support.tickets.assign', name: 'Assign Support Tickets', description: 'Assign tickets to support agents' }
-            ]
-          },
-          {
-            id: 'system',
-            name: 'System',
-            permissions: [
-              { id: 'system.logs.view', name: 'View System Logs', description: 'View system logs' },
-              { id: 'system.backup', name: 'Backup System', description: 'Create system backups' },
-              { id: 'system.restore', name: 'Restore System', description: 'Restore system from backups' },
-              { id: 'system.maintenance', name: 'System Maintenance', description: 'Perform system maintenance tasks' }
-            ]
-          }
-        ];
-        
-        const mockTemplates = [
-          {
-            id: 'content_creator',
-            name: 'Content Creator',
-            description: 'Basic content creation privileges',
-            permissions: [
-              'courses.view', 'content.view', 'content.create', 'content.edit'
-            ]
-          },
-          {
-            id: 'analytics_viewer',
-            name: 'Analytics Viewer',
-            description: 'View-only access to analytics',
-            permissions: [
-              'courses.view', 'analytics.view'
-            ]
-          },
-          {
-            id: 'support_team',
-            name: 'Support Team',
-            description: 'Handle support tickets and student inquiries',
-            permissions: [
-              'students.view', 'courses.view', 'content.view',
-              'support.tickets.view', 'support.tickets.respond', 'support.tickets.close'
-            ]
-          },
-          {
-            id: 'course_manager',
-            name: 'Course Manager',
-            description: 'Full course management without system access',
-            permissions: [
-              'courses.view', 'courses.create', 'courses.edit', 'courses.delete', 'courses.publish',
-              'content.view', 'content.create', 'content.edit', 'content.delete',
-              'students.view', 'students.enroll', 'students.unenroll',
-              'analytics.view'
+        await new Promise(resolve => setTimeout(resolve, 6const mockRoles = mockData.RolePermissions_mockRoles;
+            users:const mockPermissionGroups = mockData.RolePermissions_mockPermissionGroups;asks' }
+           const mockTemplates = mockData.RolePermissions_mockTemplates;s.view'
             ]
           }
         ];
@@ -351,14 +158,7 @@ const RolePermissions = ({ organizationId, onPermissionUpdate }) => {
     
     try {
       // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      const newRole = {
-        id: `custom_role_${Date.now()}`,
-        name: newRoleData.name,
-        description: newRoleData.description || 'No description provided',
-        isSystem: false,
-        permissions: newRoleData.permissions || [],
+      await new Promise(resolvconst newRole = mockData.RolePermissions_newRole;.permissions || [],
         users: 0
       };
       
@@ -514,13 +314,7 @@ const RolePermissions = ({ organizationId, onPermissionUpdate }) => {
   };
 
   // Clone role
-  const handleCloneRole = (role) => {
-    if (!role) return;
-    
-    const clonedRole = {
-      ...role,
-      id: `${role.id}_clone_${Date.now()}`,
-      name: `${role.name} (Clone)`,
+  const handleCloneRole = const clonedRole = mockData.RolePermissions_clonedRole;
       isSystem: false,
       users: 0
     };

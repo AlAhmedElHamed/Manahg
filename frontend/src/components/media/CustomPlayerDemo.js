@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import UniversalVideoPlayer from './UniversalVideoPlayer';
 import './CustomPlayerDemo.css';
+ 
+
 
 /**
  * Demo component for custom branded video players
@@ -8,20 +10,7 @@ import './CustomPlayerDemo.css';
 const CustomPlayerDemo = () => {
   const [selectedProvider, setSelectedProvider] = useState('youtube');
   
-  // Sample video data for different providers
-  const videoData = {
-    youtube: {
-      provider: 'youtube',
-      videoId: 'dQw4w9WgXcQ', // Sample YouTube video
-      title: 'Sample YouTube Video',
-      description: 'This is a sample YouTube video with CourseFunnels branding'
-    },
-    vimeo: {
-      provider: 'vimeo',
-      videoId: '76979871', // Sample Vimeo video
-      videoUrl: 'https://vimeo.com/76979871',
-      title: 'Sample Vimeo Video',
-      description: 'This is a sample Vimeo video with CourseFunnels branding'
+  const videoData = mockData.CustomPlayerDemo_videoData;o video with CourseFunnels branding'
     }
   };
   

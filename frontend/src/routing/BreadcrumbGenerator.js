@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+ 
+
 
 /**
  * Generates breadcrumb items based on the current URL path
@@ -41,10 +43,8 @@ const BreadcrumbTrail = ({
   customLabels = {}, 
   separator = '/' 
 }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const breadcrumbs = generateBreadcrumbs(pathname, customLabels);
-  
-  // Add home breadcrumb at the beginning
   const allBreadcrumbs = [
     { path: '/', label: t('common.home') },
     ...breadcrumbs
@@ -80,3 +80,4 @@ const BreadcrumbTrail = ({
 };
 
 export default BreadcrumbTrail;
+

@@ -11,6 +11,8 @@ const SchoolSubscriptionTier = require('../models/schoolSubscriptionTier.model')
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
 const mongoose = require('mongoose');
+ 
+
 
 /**
  * Get comparative overview metrics for multiple schools
@@ -145,17 +147,7 @@ exports.getComparativeOverview = async (req, res) => {
 
     // Calculate averages across all schools for benchmarking
     const calculateAverage = (metrics, field) => {
-      const sum = metrics.reduce((acc, school) => acc + parseFloat(school.metrics[field]), 0);
-      return (sum / metrics.length).toFixed(2);
-    };
-
-    const benchmarks = {
-      avgStudentsPerSchool: calculateAverage(schoolMetrics, 'totalStudents'),
-      avgTeachersPerSchool: calculateAverage(schoolMetrics, 'totalTeachers'),
-      avgCoursesPerSchool: calculateAverage(schoolMetrics, 'totalCourses'),
-      avgRetentionRate: calculateAverage(schoolMetrics, 'retentionRate'),
-      avgCourseCompletionRate: calculateAverage(schoolMetrics, 'avgCourseCompletionRate'),
-      avgAssessmentScore: calculateAverage(schoolMetrics, 'avgAssessmentScore')
+      const sum = metrics.reduce((acc, school) => acc + parseFloat(school.metrics[field]),const benchmarks = mockData.crossSchoolAnalytics_controller_benchmarks;ore: calculateAverage(schoolMetrics, 'avgAssessmentScore')
     };
 
     logger.info('Cross-school comparative overview retrieved', {

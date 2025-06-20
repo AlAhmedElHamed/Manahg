@@ -2,12 +2,14 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import '../affiliate/CommissionStructure.css';
 import './CommissionConfig.css';
+ 
+
 
 /**
  * Admin component for configuring global commission settings and rules
  */
 const CommissionConfig = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['affiliate', 'courses']);
   const [isLoading, setIsLoading] = useState(true);
   const [settings, setSettings] = useState({
     defaultCommissionRate: 20,
@@ -500,3 +502,4 @@ const CommissionConfig = () => {
 };
 
 export default CommissionConfig;
+

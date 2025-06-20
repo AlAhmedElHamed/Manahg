@@ -3,6 +3,8 @@ import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
 import { spinnerVariants } from '../../../utils/animations';
 import './LoadingSpinner.css';
+ 
+
 
 /**
  * LoadingSpinner Component
@@ -24,18 +26,7 @@ const LoadingSpinner = ({
 }) => {
   const sizeClasses = {
     small: 'spinner-small',
-    medium: 'spinner-medium',
-    large: 'spinner-large'
-  };
-  
-  const colorClasses = {
-    primary: 'spinner-primary',
-    secondary: 'spinner-secondary',
-    success: 'spinner-success',
-    danger: 'spinner-danger',
-    warning: 'spinner-warning',
-    info: 'spinner-info',
-    light: 'spinner-light',
+    medium: 'spinner-medconst colorClasses = mockData.LoadingSpinner_colorClasses;spinner-light',
     dark: 'spinner-dark'
   };
   

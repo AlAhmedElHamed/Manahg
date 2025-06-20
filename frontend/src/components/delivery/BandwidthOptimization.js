@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaNetworkWired, FaCompress, FaImage, FaVideo, FaEdit, FaSave, FaUndo, FaChartLine, FaClock } from 'react-icons/fa';
 import './BandwidthOptimization.css';
+ 
+
 
 const BandwidthOptimization = () => {
   const [optimizationSettings, setOptimizationSettings] = useState({});
@@ -21,77 +23,7 @@ const handleSettingChange = useCallback((field, value) => { {
           }
         }, []);// Fetch optimization settings and bandwidth metrics
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockOptimizationSettings = {
-      enabled: true,
-      imageOptimization: {
-        enabled: true,
-        quality: 85,
-        format: 'auto', // original, webp, avif, auto
-        resizeOnDemand: true,
-        lazyLoading: true,
-        stripMetadata: true
-      },
-      videoOptimization: {
-        enabled: true,
-        quality: 'adaptive', // low, medium, high, adaptive
-        format: 'auto', // original, mp4, webm, auto
-        bitrate: 'auto', // specific value or auto
-        frameRate: 'auto', // specific value or auto
-        keyframeInterval: 'auto' // specific value or auto
-      },
-      textCompression: {
-        enabled: true,
-        method: 'gzip', // gzip, brotli, deflate
-        level: 6, // 1-9
-        minSizeToCompress: 1024 // bytes
-      },
-      preloading: {
-        enabled: true,
-        strategy: 'intelligent', // none, all, intelligent
-        prefetchLinks: true,
-        preconnect: true
-      },
-      bandwidthDetection: {
-        enabled: true,
-        adaptContent: true,
-        lowBandwidthThreshold: 1000, // kbps
-        highBandwidthThreshold: 5000 // kbps
-      }
-    };
-    
-    const mockBandwidthMetrics = {
-      totalBandwidthSaved: 4.72, // TB
-      averageBandwidthReduction: 64, // percentage
-      totalRequests: 8742563,
-      optimizedRequests: 7845209,
-      bandwidthByContentType: [
-        { type: 'Images', original: 2.8, optimized: 0.9, savings: 67.9 }, // TB
-        { type: 'Videos', original: 12.4, optimized: 4.5, savings: 63.7 }, // TB
-        { type: 'Text/HTML', original: 0.6, optimized: 0.2, savings: 66.7 }, // TB
-        { type: 'JavaScript', original: 0.4, optimized: 0.15, savings: 62.5 }, // TB
-        { type: 'CSS', original: 0.2, optimized: 0.07, savings: 65.0 }, // TB
-        { type: 'Fonts', original: 0.1, optimized: 0.06, savings: 40.0 } // TB
-      ],
-      savingsOverTime: [
-        { date: '2025-04-23', original: 0.52, optimized: 0.19 }, // TB
-        { date: '2025-04-30', original: 0.58, optimized: 0.21 }, // TB
-        { date: '2025-05-07', original: 0.63, optimized: 0.23 }, // TB
-        { date: '2025-05-14', original: 0.72, optimized: 0.26 }, // TB
-        { date: '2025-05-21', original: 0.68, optimized: 0.24 } // TB
-      ],
-      userExperienceImpact: {
-        pageLoadTime: {
-          before: 4.2, // seconds
-          after: 1.8 // seconds
-        },
-        timeToInteractive: {
-          before: 3.5, // seconds
-          after: 1.5 // seconds
-        },
-        firstContentfulPaint: {
-          before: 1.8, // seconds
-          after: 0.9 // seconds
+    // Mocconst mockOptimizationSettings = mockData.BandwidthOptimization_mockOptimizationSettings;ndwidthThresconst mockBandwidthMetrics = mockData.BandwidthOptimization_mockBandwidthMetrics;ter: 0.9 // seconds
         }
       }
     };

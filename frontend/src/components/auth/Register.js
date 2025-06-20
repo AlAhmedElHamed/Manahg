@@ -1,10 +1,14 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import api from '../../utils/api';
 import { UserIcon, EnvelopeIcon, LockIcon, GoogleIcon, EyeIcon, EyeSlashIcon, CheckIcon } from '../common/icons';
+import AuthFooter from './AuthFooter';
 import './Register.css';
 
 const Register = () => {
+  const { t, i18n } = useTranslation('auth');
+  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -20,7 +24,7 @@ const Register = () => {
   const [registeredEmail, setRegisteredEmail] = useState('');
   const [passwordStrength, setPasswordStrength] = useState({
     score: 0,
-    level: 'Very Weak',
+    level: t('passwordStrength.veryWeak'),
     color: '#dc3545'
   });
 
@@ -44,19 +48,19 @@ const Register = () => {
       // Set strength level based on score
       let level, color;
       if (score < 30) {
-        level = 'Very Weak';
+        level = t('passwordStrength.veryWeak');
         color = '#dc3545'; // Red
       } else if (score < 50) {
-        level = 'Weak';
+        level = t('passwordStrength.weak');
         color = '#fd7e14'; // Orange
       } else if (score < 70) {
-        level = 'Moderate';
+        level = t('passwordStrength.moderate');
         color = '#ffc107'; // Yellow
       } else if (score < 90) {
-        level = 'Strong';
+        level = t('passwordStrength.strong');
         color = '#28a745'; // Green
       } else {
-        level = 'Very Strong';
+        level = t('passwordStrength.veryStrong');
         color = '#20c997'; // Teal
       }
       
@@ -64,7 +68,7 @@ const Register = () => {
     } else {
       setPasswordStrength({
         score: 0,
-        level: 'Very Weak',
+        level: t('passwordStrength.veryWeak'),
         color: '#dc3545'
       });
     }
@@ -89,11 +93,11 @@ const Register = () => {
     
     // Validate form
     if (!name || !email || !password || !confirmPassword) {
-      return setError('All fields are required');
+      return setError(t('allFieldsRequired'));
     }
     
     if (password !== confirmPassword) {
-      return setError('Passwords do not match');
+      return setError(t('passwordsDoNotMatch'));
     }
     
     try {
@@ -115,7 +119,7 @@ const Register = () => {
       if (err.response?.data?.errors) {
         setErrors(err.response.data.errors);
       } else {
-        setError(err.response?.data?.message || 'Registration failed');
+        setError(err.response?.data?.message || t('registrationFailed'));
       }
     } finally {
       setLoading(false);
@@ -141,17 +145,17 @@ const Register = () => {
       
       <div className="register-card">
         <div className="register-logo">
-          <img src="https://picsum.photos/seed/lightfunnels/200/50" alt="LightFunnels" style={{ height: '40px' }} />
+          <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="courseFunnels" style={{ height: '40px' }} />
         </div>
         
-        <h1 className="register-title">Create an account</h1>
-        <p className="register-subtitle">Please enter your details to continue</p>
+        <h1 className="register-title">{t('createAccount')}</h1>
+        <p className="register-subtitle">{t('enterDetailsToRegister')}</p>
         
         {error && <div className="alert alert-danger">{error}</div>}
         
         {errors.length > 0 && (
           <div className="alert alert-danger">
-            <p>Password does not meet the following requirements:</p>
+            <p>{t('passwordRequirements')}</p>
             <ul>
               {errors.map((err, index) => (
                 <li key={index}>{err}</li>
@@ -163,17 +167,17 @@ const Register = () => {
         {success ? (
           <div className="verification-instructions">
             <div className="alert alert-success">
-              <h4>Registration Successful!</h4>
-              <p>A verification email has been sent to <strong>{registeredEmail}</strong>.</p>
-              <p>Please check your inbox and click the verification link to activate your account.</p>
-              <p>If you don't see the email, please check your spam folder.</p>
+              <h4>{t('registrationSuccessful')}</h4>
+              <p>{t('verificationEmailSentTo')} <strong>{registeredEmail}</strong>.</p>
+              <p>{t('checkInboxForVerification')}</p>
+              <p>{t('checkSpamFolder')}</p>
             </div>
-            <Link to="/login" className="register-button">Go to Login</Link>
+            <Link to="/login" className="register-button">{t('goToLogin')}</Link>
           </div>
         ) : (
           <form onSubmit={onSubmit}>
             <div className="form-group">
-              <label htmlFor="name">Full Name</label>
+              <label htmlFor="name">{t('fullName')}</label>
               <div className="input-with-icon">
                 <UserIcon className="input-icon" />
                 <input
@@ -182,14 +186,14 @@ const Register = () => {
                   name="name"
                   value={name}
                   onChange={onChange}
-                  placeholder="Enter your full name"
+                  placeholder={t('enterFullName')}
                   required
                 />
               </div>
             </div>
             
             <div className="form-group">
-              <label htmlFor="email">Email</label>
+              <label htmlFor="email">{t('email')}</label>
               <div className="input-with-icon">
                 <EnvelopeIcon className="input-icon" />
                 <input
@@ -198,14 +202,14 @@ const Register = () => {
                   name="email"
                   value={email}
                   onChange={onChange}
-                  placeholder="Enter your email"
+                  placeholder={t('enterEmail')}
                   required
                 />
               </div>
             </div>
             
             <div className="form-group">
-              <label htmlFor="password">Password</label>
+              <label htmlFor="password">{t('password')}</label>
               <div className="input-with-icon">
                 <LockIcon className="input-icon" />
                 <input
@@ -214,20 +218,20 @@ const Register = () => {
                   name="password"
                   value={password}
                   onChange={onChange}
-                  placeholder="Enter your password"
+                  placeholder={t('enterPassword')}
                   required
                 />
                 <button 
                   type="button" 
                   className="password-toggle" 
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? t('hidePassword') : t('showPassword')}
                 >
                   {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
                 </button>
               </div>
               <small className="form-text text-muted">
-                Password strength: <span style={{ color: passwordStrength.color }}>{passwordStrength.level}</span>
+                {t('passwordStrength.label')}: <span style={{ color: passwordStrength.color }}>{passwordStrength.level}</span>
               </small>
               <div className="password-strength-meter">
                 <div 
@@ -241,7 +245,7 @@ const Register = () => {
             </div>
             
             <div className="form-group">
-              <label htmlFor="confirmPassword">Confirm Password</label>
+              <label htmlFor="confirmPassword">{t('confirmPassword')}</label>
               <div className="input-with-icon">
                 <LockIcon className="input-icon" />
                 <input
@@ -250,14 +254,14 @@ const Register = () => {
                   name="confirmPassword"
                   value={confirmPassword}
                   onChange={onChange}
-                  placeholder="Confirm your password"
+                  placeholder={t('confirmYourPassword')}
                   required
                 />
                 <button 
                   type="button" 
                   className="password-toggle" 
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                  aria-label={showConfirmPassword ? t('hidePassword') : t('showPassword')}
                 >
                   {showConfirmPassword ? <EyeSlashIcon /> : <EyeIcon />}
                 </button>
@@ -265,11 +269,11 @@ const Register = () => {
             </div>
             
             <button type="submit" className="register-button" disabled={loading}>
-              {loading ? 'Creating account...' : 'Create Account'}
+              {loading ? t('creatingAccount') : t('createAccount')}
             </button>
             
             <div className="social-login">
-              <p>Or register with</p>
+              <p>{t('orRegisterWith')}</p>
               <div className="social-buttons">
                 <button
                   type="button"
@@ -283,28 +287,13 @@ const Register = () => {
             </div>
             
             <div className="login-link">
-              Already have an account? <Link to="/login">Sign in</Link>
+              {t('alreadyHaveAccount')} <Link to="/login">{t('signIn')}</Link>
             </div>
           </form>
         )}
       </div>
       
-      <div className="register-footer">
-        <div className="copyright">
-          &copy; CourseFunnels LTD. All rights reserved.
-        </div>
-        
-        <div className="language-selector">
-          <select>
-            <option value="en">English</option>
-            <option value="ar">العربية</option>
-          </select>
-        </div>
-        
-        <div className="privacy-policy">
-          <a href="/privacy-policy">Privacy policy</a>
-        </div>
-      </div>
+      <AuthFooter />
     </div>
   );
 };

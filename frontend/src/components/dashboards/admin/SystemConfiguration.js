@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import './SystemConfiguration.css';
 
 const SystemConfiguration = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('general');
   const [loading, setLoading] = useState(false);
   const [saveStatus, setSaveStatus] = useState(null);
@@ -1385,3 +1385,4 @@ const SystemConfiguration = () => {
 };
 
 export default SystemConfiguration;
+

@@ -1,6 +1,97 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 
+// Import placeholder components
+import {
+  // Admin Dashboard Components
+  AdminCourseManagement,
+  AdminQuizManagement,
+  AdminAssignmentManagement,
+  AdminStudentManagement,
+  AdminAccessAnalytics,
+  AdminSubscriptionAnalytics,
+  AdminSystemSettings,
+  
+  // Instructor Dashboard Components
+  InstructorCourseManagement,
+  InstructorQuizManagement,
+  InstructorAssignmentManagement,
+  InstructorStudentManagement,
+  InstructorAnalyticsDashboard,
+  
+  // Affiliate Dashboard Components
+  AffiliateCommissionDashboard,
+  AffiliateMarketingMaterials,
+  AffiliateAnalyticsDashboard,
+  
+  // Student Dashboard Components
+  StudentEnrolledCourses,
+  StudentAssignmentsList,
+  StudentLearningProgress,
+  StudentCertificates,
+  StudentOfficeHoursBooking,
+  StudentMyBookings,
+  StudentPeerReviewForm,
+  StudentPeerReviews,
+  StudentUserBadges,
+  StudentUserPoints,
+  StudentLeaderboard,
+  StudentStudyGroupList,
+  StudentStudyGroupDetail,
+  StudentStudyGroupDiscussionDetail,
+  StudentLiveSessionList,
+  StudentLiveSessionRoom,
+  StudentPortfolioManager,
+  StudentAchievementList,
+  StudentUserLevel,
+  
+  // School Dashboard Components
+  SchoolCourseManagement,
+  SchoolInstructorManagement,
+  SchoolStudentManagement,
+  SchoolAnalyticsDashboard,
+  SchoolTeacherManagement,
+  SchoolTeacherDetail,
+  SchoolTeacherInvite,
+  SchoolCourseDetail,
+  SchoolCourseApproval,
+  SchoolStudentDetail,
+  SchoolStudentEnrollment,
+  SchoolSettingsPanel,
+  SchoolSubscriptionManagement,
+  
+  // Superadmin Dashboard Components
+  SuperadminTenantManagement,
+  SuperadminSubscriptionPlans,
+  SuperadminBillingAnalytics,
+  SuperadminSystemSettings,
+  
+  // Shared Components
+  UserProfilePage,
+  UserSettingsPage,
+  CoursePreviewGeneratorTool,
+  CoursePreviewPage,
+  CoursePublishingTool,
+  ModuleManagerTool,
+  LessonManagerTool,
+  VideoProviderManagementPanel,
+  InteractiveVideoPlayerDemoPage,
+  ContentDripSchedulerTool,
+  OfflineContentTool,
+  ContentImportExportTool,
+  CertificateVerificationTool,
+  CertificateMarketplacePage,
+  CertificateMarketplaceDetailPage,
+  UserCertificateManagementTool,
+  BatchCertificateGeneratorTool,
+  DiscussionForumPage,
+  DiscussionDetailPage,
+  PeerReviewAssignmentTool
+} from '../components/placeholders/PlaceholderComponents';
+
+// Testing Components
+import TranslationTester from '../components/testing/TranslationTester';
+
 // Auth Components
 import Login from '../components/auth/Login';
 import Register from '../components/auth/Register';
@@ -47,18 +138,28 @@ import SystemSettings from '../components/admin/SystemSettings';
 // Role-specific Dashboards
 import { AdminDashboard, InstructorDashboard, StudentDashboard, AffiliateDashboard, SuperAdminDashboard, SchoolDashboard } from '../components/dashboard/role-dashboards';
 
+// Dashboard Home Components
+import AdminDashboardHome from '../components/admin/AdminDashboardHome';
+import InstructorDashboardHome from '../components/instructor/InstructorDashboardHome';
+import AffiliateDashboardHome from '../components/affiliate/AffiliateDashboardHome';
+import StudentDashboardHome from '../components/student/StudentDashboardHome';
+
+// Profile and Settings Components
+import UserProfile from '../components/profile/UserProfile';
+import UserSettings from '../components/settings/UserSettings';
+
 // School Components
 import TeacherManagement from '../components/school/teachers/TeacherManagement';
 import TeacherDetail from '../components/school/teachers/TeacherDetail';
 import TeacherInvite from '../components/school/teachers/TeacherInvite';
-import CourseManagement from '../components/school/courses/CourseManagement';
 import CourseDetail from '../components/school/courses/CourseDetail';
 import CourseApproval from '../components/school/courses/CourseApproval';
-import StudentManagement from '../components/school/students/StudentManagement';
+import CourseManagement from '../components/school/courses/CourseManagement';
 import StudentDetail from '../components/school/students/StudentDetail';
 import StudentEnrollment from '../components/school/students/StudentEnrollment';
-import SchoolAnalytics from '../components/school/analytics/SchoolAnalytics';
+import StudentManagement from '../components/school/students/StudentManagement';
 import SchoolSettings from '../components/school/settings/SchoolSettings';
+import SchoolAnalytics from '../components/school/analytics/SchoolAnalytics';
 import SubscriptionManagement from '../components/school/subscription/SubscriptionManagement';
 
 // Course Components
@@ -82,6 +183,25 @@ import CertificateMarketplaceDetail from '../components/certificates/Certificate
 import UserCertificateManagement from '../components/certificates/UserCertificateManagement';
 import BatchCertificateGenerator from '../components/certificates/BatchCertificateGenerator';
 
+// Marketplace Components
+import MarketplaceHome from '../components/marketplace/MarketplaceHome';
+import MarketplaceSearch from '../components/marketplace/MarketplaceSearch';
+import MarketplaceItemDetail from '../components/marketplace/MarketplaceItemDetail';
+import VendorDashboard from '../components/marketplace/vendor/VendorDashboard';
+
+// Marketplace User Components
+import Favorites from '../components/marketplace/user/Favorites';
+import ShoppingCart from '../components/marketplace/user/ShoppingCart';
+import PurchaseHistory from '../components/marketplace/user/PurchaseHistory';
+import ItemComparison from '../components/marketplace/user/ItemComparison';
+import ReviewsRatings from '../components/marketplace/user/ReviewsRatings';
+import NotificationSystem from '../components/marketplace/user/NotificationSystem';
+
+// Marketplace Admin Components
+import MarketplaceAdminDashboard from '../components/marketplace/admin/AdminDashboard';
+import UserManagementAdmin from '../components/marketplace/admin/UserManagement';
+import ContentModeration from '../components/marketplace/admin/ContentModeration';
+
 // Discussion Forum Components
 import DiscussionForum from '../components/discussions/DiscussionForum';
 import DiscussionDetail from '../components/discussions/DiscussionDetail';
@@ -96,7 +216,6 @@ import MyBookings from '../components/student/MyBookings';
 import CourseStaffManagement from '../components/instructor/CourseStaffManagement';
 import MyStaffAssignments from '../components/instructor/MyStaffAssignments';
 import PeerReviewForm from '../components/peerReviews/PeerReviewForm';
-import StudentPeerReviews from '../components/peerReviews/StudentPeerReviews';
 
 // Gamification Components
 import UserBadges from '../components/gamification/UserBadges';
@@ -124,554 +243,754 @@ import AIContentLibrary from '../components/instructor/AIContentLibrary';
 import FeedbackTemplates from '../components/instructor/FeedbackTemplates';
 import PersonalizedFeedbackGenerator from '../components/instructor/PersonalizedFeedbackGenerator';
 
-// Note: Layout components are already imported above
-
-/**
- * Centralized route configuration for the application
- * - Organized by role/access level
- * - Uses new URL structure
- * - Includes redirects from old URLs
- */
+// Mock data for development
 const routes = [
-  // Default redirects
-  {
-    path: '/',
-    element: <Navigate to="/login" replace />
-  },
-  
-  // Public routes
-  {
-    path: '/login',
-    element: <Login />
-  },
-  {
-    path: '/register',
-    element: <Register />
-  },
-  {
-    path: '/forgot-password',
-    element: <ForgotPassword />
-  },
-  {
-    path: '/reset-password/:token',
-    element: <ResetPassword />
-  },
-  {
-    path: '/invitation/:token',
-    element: <InvitationRegister />
-  },
-  {
-    path: '/recover-account',
-    element: <RecoverAccount />
-  },
-  {
-    path: '/verification-success',
-    element: <VerificationSuccess />
-  },
-  {
-    path: '/course-preview/:courseId/:token',
-    element: <CoursePreview />
-  },
-  {
-    path: '/certificates/verify/:verificationCode',
-    element: <CertificateVerification />
-  },
-  {
-    path: '/certificates/verify',
-    element: <CertificateVerification />
-  },
-  {
-    path: '/marketplace',
-    element: <CertificateMarketplace />
-  },
-  {
-    path: '/marketplace/certificates/:certificateId',
-    element: <CertificateMarketplaceDetail />
-  },
-  
-  // Role-based redirect
-  {
-    path: '/dashboard',
-    element: (
-      <PrivateRoute>
-        <RoleBasedRedirect />
-      </PrivateRoute>
-    )
-  },
-  
-  // Legacy URL redirects
-  {
-    path: '/dashboard/:role/*',
-    element: <RoleBasedRedirect />
-  },
-  {
-    path: '/admin/dashboard',
-    element: <Navigate to="/admin/dashboard" replace />
-  },
-  {
-    path: '/admin/saas/*',
-    element: <Navigate to="/saas/*" replace />
-  },
-  
-  // Admin routes
-  {
-    path: '/admin',
-    element: (
-      <PrivateRoute requiredRole="admin">
-        <AdminLayout />
-      </PrivateRoute>
-    ),
-    children: [
-      {
-        path: 'dashboard',
-        element: <AdminDashboard />
-      },
-      {
-        path: 'users',
-        element: <UserManagement />
-      },
-      {
-        path: 'roles',
-        element: <RoleManagement />
-      },
-      {
-        path: 'permissions',
-        element: <PermissionManagement />
-      },
-      {
-        path: 'audit-logs',
-        element: <AuditLogViewer />
-      },
-      {
-        path: 'access-analytics',
-        element: <AccessAnalytics />
-      },
-      {
-        path: 'subscriptions',
-        element: <SubscriptionAnalytics />
-      },
-      {
-        path: 'role-assignment',
-        element: <RoleAssignment />
-      },
-      {
-        path: 'course-reviews',
-        element: <CourseReviewDashboard />
-      },
-      {
-        path: 'course-review/:courseId',
-        element: <CourseReview />
-      },
-      {
-        path: 'translations',
-        element: <TranslationManagement />
-      },
-      {
-        path: 'commission-config',
-        element: <CommissionConfig />
-      },
-      {
-        path: '*',
-        element: <Navigate to="/admin/dashboard" replace />
-      }
-    ]
-  },
-  
-  // SaaS Admin routes
-  {
-    path: '/saas',
-    element: (
-      <PrivateRoute requiredRole="superadmin">
-        <SaaSLayout />
-      </PrivateRoute>
-    ),
-    children: [
-      {
-        path: 'dashboard',
-        element: <SuperAdminDashboard />
-      },
-      {
-        path: 'subscriptions',
-        element: <SubscriptionPlans />
-      },
-      {
-        path: 'roles',
-        element: <UserRoles />
-      },
-      {
-        path: 'billing',
-        element: <BillingAnalytics />
-      },
-      {
-        path: 'access',
-        element: <AccessManagement />
-      },
-      {
-        path: 'tenants',
-        element: <TenantManagement />
-      },
-      {
-        path: 'settings',
-        element: <SystemSettings />
-      },
-      {
-        path: '*',
-        element: <Navigate to="/saas/dashboard" replace />
-      }
-    ]
-  },
-  
-  // Instructor routes
-  {
-    path: '/instructor',
-    element: (
-      <PrivateRoute requiredRole="instructor">
-        <InstructorLayout />
-      </PrivateRoute>
-    ),
-    children: [
-      {
-        path: 'dashboard',
-        element: <InstructorDashboard />
-      },
-      {
-        path: 'ai-assistant',
-        element: <AIContentGenerator />
-      },
-      {
-        path: 'ai-content-library',
-        element: <AIContentLibrary />
-      },
-      {
-        path: 'feedback-templates',
-        element: <FeedbackTemplates />
-      },
-      {
-        path: 'personalized-feedback',
-        element: <PersonalizedFeedbackGenerator />
-      },
-      {
-        path: 'office-hours',
-        element: <OfficeHoursManagement />
-      },
-      {
-        path: 'staff-assignments',
-        element: <MyStaffAssignments />
-      },
-      {
-        path: 'courses/:courseId/staff',
-        element: <CourseStaffManagement />
-      },
-      {
-        path: 'courses',
-        element: <CoursePublishing />
-      },
-      {
-        path: 'courses/create',
-        element: <ModuleManager />
-      },
-      {
-        path: 'courses/:courseId/preview-generator',
-        element: <CoursePreviewGenerator />
-      },
-      {
-        path: 'courses/:courseId/modules',
-        element: <ModuleManager />
-      },
-      {
-        path: 'courses/:courseId/modules/:moduleId/lessons',
-        element: <LessonManager />
-      },
-      {
-        path: 'videos',
-        element: <VideoProviderManagement />
-      },
-      {
-        path: 'videos/interactive-player',
-        element: <InteractiveVideoPlayerDemo />
-      },
-      {
-        path: 'videos/interactive-player/:lessonId',
-        element: <InteractiveVideoPlayerDemo />
-      },
-      {
-        path: 'content-dripping',
-        element: <ContentDripSchedulerPage />
-      },
-      {
-        path: 'content-dripping/:courseId',
-        element: <ContentDripSchedulerPage />
-      },
-      {
-        path: 'content-import-export',
-        element: <ContentImportExportPage />
-      },
-      {
-        path: 'courses/:courseId/content-dripping',
-        element: <ContentDripSchedulerPage />
-      },
-      {
-        path: 'courses/:courseId/batch-certificates',
-        element: <BatchCertificateGenerator />
-      },
-      {
-        path: 'courses/:courseId/discussions',
-        element: <DiscussionForum />
-      },
-      {
-        path: 'courses/:courseId/discussions/:discussionId',
-        element: <DiscussionDetail />
-      },
-      {
-        path: 'courses/:courseId/assignments/:assignmentId/peer-reviews',
-        element: <StudentPeerReviews />
-      },
-      {
-        path: 'courses/:courseId/assignments/:assignmentId/peer-reviews/assign',
-        element: <PeerReviewAssignment />
-      },
-      {
-        path: 'courses/:courseId/assignments/:assignmentId/peer-reviews/:reviewId',
-        element: <PeerReviewForm />
-      },
-      {
-        path: 'courses/:courseId/peer-reviews',
-        element: <StudentPeerReviews />
-      },
-      {
-        path: 'my-peer-reviews',
-        element: <StudentPeerReviews />
-      },
-      {
-        path: 'my-badges',
-        element: <UserBadges />
-      },
-      {
-        path: 'my-points',
-        element: <UserPoints />
-      },
-      {
-        path: 'gamification/leaderboard',
-        element: <Leaderboard />
-      },
-      {
-        path: 'courses/:courseId/study-groups',
-        element: <StudyGroupList />
-      },
-      {
-        path: 'study-groups/:groupId',
-        element: <StudyGroupDetail />
-      },
-      {
-        path: 'discussions/:discussionId',
-        element: <DiscussionDetail />
-      },
-      {
-        path: 'office-hours',
-        element: <OfficeHoursBooking />
-      },
-      {
-        path: 'office-hours/course/:courseId',
-        element: <OfficeHoursBooking />
-      },
-      {
-        path: 'my-bookings',
-        element: <MyBookings />
-      },
-      {
-        path: 'courses/:courseId/live-sessions',
-        element: <LiveSessionList />
-      },
-      {
-        path: 'study-groups/:groupId/live-sessions',
-        element: <LiveSessionList />
-      },
-      {
-        path: 'live-sessions/:sessionId',
-        element: <LiveSessionRoom />
-      },
-      {
-        path: 'my-portfolio',
-        element: <PortfolioManager />
-      },
-      {
-        path: 'portfolio/:identifier',
-        element: <PublicPortfolio />
-      },
-      {
-        path: 'achievements',
-        element: <AchievementList />
-      },
-      {
-        path: 'my-progress',
-        element: <UserLevel />
-      },
-      {
-        path: 'courses/:courseId/leaderboard',
-        element: <Leaderboard />
-      },
-      {
-        path: 'profile/:userId/badges',
-        element: <UserBadges />
-      },
-      {
-        path: 'profile/:userId/points',
-        element: <UserPoints />
-      },
-      {
-        path: '*',
-        element: <Navigate to="/instructor/dashboard" replace />
-      }
-    ]
-  },
-  
-  // Student routes
-  {
-    path: '/student',
-    element: (
-      <PrivateRoute requiredRole={['student', 'user']}>
-        <StudentLayout />
-      </PrivateRoute>
-    ),
-    children: [
-      {
-        path: 'dashboard',
-        element: <StudentDashboard />
-      },
-      {
-        path: 'certificates',
-        element: <UserCertificateManagement />
-      },
-      {
-        path: 'offline-content',
-        element: <OfflineContentPage />
-      },
-      {
-        path: 'courses/:courseId/offline-content',
-        element: <OfflineContentPage />
-      },
-      // Add other student routes here
-      {
-        path: '*',
-        element: <Navigate to="/student/dashboard" replace />
-      }
-    ]
-  },
-  
-  // Affiliate routes
-  {
-    path: '/affiliate',
-    element: (
-      <PrivateRoute requiredRole="affiliate">
-        <AffiliateLayout />
-      </PrivateRoute>
-    ),
-    children: [
-      {
-        path: 'dashboard',
-        element: <AffiliateDashboard />
-      },
-      // Add other affiliate routes here
-      {
-        path: '*',
-        element: <Navigate to="/affiliate/dashboard" replace />
-      }
-    ]
-  },
-  
-  // School routes
-  {
-    path: '/school',
-    element: (
-      <PrivateRoute requiredRole="school">
-        <SchoolLayout />
-      </PrivateRoute>
-    ),
-    children: [
-      {
-        path: 'dashboard',
-        element: <SchoolDashboard />
-      },
-      {
-        path: 'teachers',
-        element: <TeacherManagement />
-      },
-      {
-        path: 'teachers/invite',
-        element: <TeacherInvite />
-      },
-      {
-        path: 'teachers/:id',
-        element: <TeacherDetail />
-      },
-      {
-        path: 'courses',
-        element: <CourseManagement />
-      },
-      {
-        path: 'courses/approval',
-        element: <CourseApproval />
-      },
-      {
-        path: 'courses/:id',
-        element: <CourseDetail />
-      },
-      {
-        path: 'students',
-        element: <StudentManagement />
-      },
-      {
-        path: 'students/:id',
-        element: <StudentDetail />
-      },
-      {
-        path: 'students/enroll',
-        element: <StudentEnrollment />
-      },
-      {
-        path: 'students/:id/enroll',
-        element: <StudentEnrollment />
-      },
-      {
-        path: 'students/enrollments',
-        element: <StudentManagement />
-      },
-      {
-        path: 'analytics',
-        element: <SchoolAnalytics />
-      },
-      {
-        path: 'settings',
-        element: <SchoolSettings />
-      },
-      {
-        path: 'subscription',
-        element: <SubscriptionManagement />
-      },
-      {
-        path: 'calendar',
-        element: <div>School Calendar (Coming Soon)</div>
-      },
-      {
-        path: 'certificates',
-        element: <div>Certificate Management (Coming Soon)</div>
-      },
-      {
-        path: 'resources',
-        element: <div>Resource Management (Coming Soon)</div>
-      },
-      {
-        path: '*',
-        element: <Navigate to="/school/dashboard" replace />
-      }
-    ]
-  },
-  
-  // Catch-all route
-  {
-    path: '*',
-    element: <Navigate to="/login" replace />
-  }
-];
+    {
+      path: '/',
+      element: <RoleBasedRedirect />,
+      exact: true
+    },
+    {
+      path: '/login',
+      element: <Login />,
+      exact: true
+    },
+    {
+      path: '/register',
+      element: <Register />,
+      exact: true
+    },
+    {
+      path: '/forgot-password',
+      element: <ForgotPassword />,
+      exact: true
+    },
+    {
+      path: '/reset-password/:token',
+      element: <ResetPassword />,
+      exact: true
+    },
+    {
+      path: '/invitation/:token',
+      element: <InvitationRegister />,
+      exact: true
+    },
+    {
+      path: '/recover-account/:token',
+      element: <RecoverAccount />,
+      exact: true
+    },
+    {
+      path: '/verify-success',
+      element: <VerificationSuccess />,
+      exact: true
+    },
+    {
+      path: '/certificate/verify/:id',
+      element: <CertificateVerification />,
+      exact: true
+    },
+    {
+      path: '/portfolio/:username',
+      element: <PublicPortfolio />,
+      exact: true
+    },
+    {
+      path: '/admin/*',
+      element: <PrivateRoute element={<AdminLayout />} requiredRole="admin" />,
+      children: [
+        {
+          path: '',
+          element: <AdminDashboardHome />,
+          exact: true
+        },
+        {
+          path: 'users',
+          element: <UserManagement />,
+          exact: true
+        },
+        {
+          path: 'roles',
+          element: <RoleAssignment />,
+          exact: true
+        },
+        {
+          path: 'course-reviews',
+          element: <CourseReviewDashboard />,
+          exact: true
+        },
+        {
+          path: 'course-reviews/:id',
+          element: <CourseReview />,
+          exact: true
+        },
+        {
+          path: 'translations',
+          element: <TranslationManagement />,
+          exact: true
+        },
+        {
+          path: 'commissions',
+          element: <CommissionConfig />,
+          exact: true
+        },
+        {
+          path: 'access',
+          element: <AccessManagement />,
+          exact: true
+        },
+        {
+          path: 'role-management',
+          element: <RoleManagement />,
+          exact: true
+        },
+        {
+          path: 'permissions',
+          element: <PermissionManagement />,
+          exact: true
+        },
+        {
+          path: 'audit-logs',
+          element: <AuditLogViewer />,
+          exact: true
+        },
+        {
+          path: 'access-analytics',
+          element: <AccessAnalytics />,
+          exact: true
+        },
+        {
+          path: 'subscription-analytics',
+          element: <SubscriptionAnalytics />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/saas-admin/*',
+      element: <PrivateRoute element={<SaaSLayout />} requiredRole="superadmin" />,
+      children: [
+        {
+          path: '',
+          element: <SaaSAdminDashboard />,
+          exact: true
+        },
+        {
+          path: 'subscription-plans',
+          element: <SubscriptionPlans />,
+          exact: true
+        },
+        {
+          path: 'user-roles',
+          element: <UserRoles />,
+          exact: true
+        },
+        {
+          path: 'billing-analytics',
+          element: <BillingAnalytics />,
+          exact: true
+        },
+        {
+          path: 'tenants',
+          element: <TenantManagement />,
+          exact: true
+        },
+        {
+          path: 'system-settings',
+          element: <SystemSettings />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/instructor/*',
+      element: <PrivateRoute element={<InstructorLayout />} requiredRole="instructor" />,
+      children: [
+        {
+          path: '',
+          element: <InstructorDashboardHome />,
+          exact: true
+        },
+        {
+          path: 'office-hours',
+          element: <OfficeHoursManagement />,
+          exact: true
+        },
+        {
+          path: 'course-staff',
+          element: <CourseStaffManagement />,
+          exact: true
+        },
+        {
+          path: 'staff-assignments',
+          element: <MyStaffAssignments />,
+          exact: true
+        },
+        {
+          path: 'ai-content-generator',
+          element: <AIContentGenerator />,
+          exact: true
+        },
+        {
+          path: 'ai-content-library',
+          element: <AIContentLibrary />,
+          exact: true
+        },
+        {
+          path: 'feedback-templates',
+          element: <FeedbackTemplates />,
+          exact: true
+        },
+        {
+          path: 'personalized-feedback',
+          element: <PersonalizedFeedbackGenerator />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/admin/dashboard',
+      element: <PrivateRoute element={<AdminLayout />} requiredRole="admin" />,
+      children: [
+        {
+          path: '',
+          element: <AdminDashboard />,
+          exact: true
+        },
+        {
+          path: 'users',
+          element: <UserManagement />,
+          exact: true
+        },
+        {
+          path: 'roles',
+          element: <RoleManagement />,
+          exact: true
+        },
+        {
+          path: 'permissions',
+          element: <PermissionManagement />,
+          exact: true
+        },
+        {
+          path: 'course-reviews',
+          element: <CourseReviewDashboard />,
+          exact: true
+        },
+        {
+          path: 'translations',
+          element: <TranslationManagement />,
+          exact: true
+        },
+        {
+          path: 'audit-logs',
+          element: <AuditLogViewer />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <AccessAnalytics />,
+          exact: true
+        },
+        {
+          path: 'subscription-analytics',
+          element: <SubscriptionAnalytics />,
+          exact: true
+        },
+        {
+          path: 'system-settings',
+          element: <SystemSettings />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/instructor/dashboard',
+      element: <PrivateRoute element={<InstructorLayout />} requiredRole="instructor" />,
+      children: [
+        {
+          path: '',
+          element: <InstructorDashboard />,
+          exact: true
+        },
+        {
+          path: 'courses',
+          element: <InstructorCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'quizzes',
+          element: <InstructorQuizManagement />,
+          exact: true
+        },
+        {
+          path: 'assignments',
+          element: <InstructorAssignmentManagement />,
+          exact: true
+        },
+        {
+          path: 'students',
+          element: <InstructorStudentManagement />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <InstructorAnalyticsDashboard />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/affiliate/dashboard',
+      element: <PrivateRoute element={<AffiliateLayout />} requiredRole="affiliate" />,
+      children: [
+        {
+          path: '',
+          element: <AffiliateDashboardHome />,
+          exact: true
+        },
+        {
+          path: 'commissions',
+          element: <AffiliateCommissionDashboard />,
+          exact: true
+        },
+        {
+          path: 'marketing',
+          element: <AffiliateMarketingMaterials />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <AffiliateAnalyticsDashboard />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/saas/dashboard',
+      element: <PrivateRoute element={<SaaSLayout />} requiredRole="superadmin" />,
+      children: [
+        {
+          path: '',
+          element: <SuperAdminDashboard />,
+          exact: true
+        },
+        {
+          path: 'tenants',
+          element: <SuperadminTenantManagement />,
+          exact: true
+        },
+        {
+          path: 'subscriptions',
+          element: <SuperadminSubscriptionPlans />,
+          exact: true
+        },
+        {
+          path: 'billing',
+          element: <SuperadminBillingAnalytics />,
+          exact: true
+        },
+        {
+          path: 'system',
+          element: <SuperadminSystemSettings />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/school/dashboard',
+      element: <PrivateRoute element={<SchoolLayout />} requiredRole="school" />,
+      children: [
+        {
+          path: '',
+          element: <SchoolDashboard />,
+          exact: true
+        },
+        {
+          path: 'courses',
+          element: <SchoolCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'instructors',
+          element: <SchoolInstructorManagement />,
+          exact: true
+        },
+        {
+          path: 'students',
+          element: <SchoolStudentManagement />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <SchoolAnalyticsDashboard />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/student/dashboard',
+      element: <PrivateRoute element={<StudentLayout />} requiredRole="student" />,
+      children: [
+        {
+          path: '',
+          element: <StudentDashboardHome />,
+          exact: true
+        },
+        {
+          path: 'courses',
+          element: <StudentEnrolledCourses />,
+          exact: true
+        },
+        {
+          path: 'assignments',
+          element: <StudentAssignmentsList />,
+          exact: true
+        },
+        {
+          path: 'progress',
+          element: <StudentLearningProgress />,
+          exact: true
+        },
+        {
+          path: 'certificates',
+          element: <StudentCertificates />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/student/*',
+      element: <PrivateRoute element={<StudentLayout />} requiredRole="student" />,
+      children: [
+        {
+          path: '',
+          element: <StudentDashboard />,
+          exact: true
+        },
+        {
+          path: 'office-hours',
+          element: <StudentOfficeHoursBooking />,
+          exact: true
+        },
+        {
+          path: 'my-bookings',
+          element: <StudentMyBookings />,
+          exact: true
+        },
+        {
+          path: 'peer-reviews/:id',
+          element: <StudentPeerReviewForm />,
+          exact: true
+        },
+        {
+          path: 'my-peer-reviews',
+          element: <StudentPeerReviews />,
+          exact: true
+        },
+        {
+          path: 'badges',
+          element: <StudentUserBadges />,
+          exact: true
+        },
+        {
+          path: 'points',
+          element: <StudentUserPoints />,
+          exact: true
+        },
+        {
+          path: 'leaderboard',
+          element: <StudentLeaderboard />,
+          exact: true
+        },
+        {
+          path: 'study-groups',
+          element: <StudentStudyGroupList />,
+          exact: true
+        },
+        {
+          path: 'study-groups/:id',
+          element: <StudentStudyGroupDetail />,
+          exact: true
+        },
+        {
+          path: 'study-groups/:groupId/discussions/:discussionId',
+          element: <StudentStudyGroupDiscussionDetail />,
+          exact: true
+        },
+        {
+          path: 'live-sessions',
+          element: <StudentLiveSessionList />,
+          exact: true
+        },
+        {
+          path: 'live-sessions/:id',
+          element: <StudentLiveSessionRoom />,
+          exact: true
+        },
+        {
+          path: 'portfolio',
+          element: <StudentPortfolioManager />,
+          exact: true
+        },
+        {
+          path: 'achievements',
+          element: <StudentAchievementList />,
+          exact: true
+        },
+        {
+          path: 'level',
+          element: <StudentUserLevel />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/affiliate/*',
+      element: <PrivateRoute element={<AffiliateLayout />} requiredRole="affiliate" />,
+      children: [
+        {
+          path: '',
+          element: <AffiliateDashboard />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/school/*',
+      element: <PrivateRoute element={<SchoolLayout />} requiredRole="school_admin" />,
+      children: [
+        {
+          path: '',
+          element: <SchoolDashboard />,
+          exact: true
+        },
+        {
+          path: 'teachers',
+          element: <TeacherManagement />,
+          exact: true
+        },
+        {
+          path: 'teachers/:id',
+          element: <TeacherDetail />,
+          exact: true
+        },
+        {
+          path: 'teachers/invite',
+          element: <TeacherInvite />,
+          exact: true
+        },
+        {
+          path: 'courses',
+          element: <CourseManagement />,
+          exact: true
+        },
+        {
+          path: 'courses/:id',
+          element: <CourseDetail />,
+          exact: true
+        },
+        {
+          path: 'courses/approval/:id',
+          element: <CourseApproval />,
+          exact: true
+        },
+        {
+          path: 'students',
+          element: <StudentManagement />,
+          exact: true
+        },
+        {
+          path: 'students/:id',
+          element: <StudentDetail />,
+          exact: true
+        },
+        {
+          path: 'students/enroll',
+          element: <StudentEnrollment />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <SchoolAnalytics />,
+          exact: true
+        },
+        {
+          path: 'settings',
+          element: <SchoolSettings />,
+          exact: true
+        },
+        {
+          path: 'subscription',
+          element: <SubscriptionManagement />,
+          exact: true
+        }
+      ]
+    },
+    {
+      path: '/profile',
+      element: <PrivateRoute element={<UserProfilePage />} requiredRole="any" />,
+      exact: true
+    },
+    {
+      path: '/settings',
+      element: <PrivateRoute element={<UserSettingsPage />} requiredRole="any" />,
+      exact: true
+    },
+    {
+      path: '/courses/preview-generator',
+      element: <PrivateRoute element={<CoursePreviewGeneratorTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/courses/preview/:id',
+      element: <CoursePreviewPage />,
+      exact: true
+    },
+    {
+      path: '/courses/publishing/:id',
+      element: <PrivateRoute element={<CoursePublishingTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/courses/:courseId/modules',
+      element: <PrivateRoute element={<ModuleManagerTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/courses/:courseId/modules/:moduleId/lessons',
+      element: <PrivateRoute element={<LessonManagerTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/video-providers',
+      element: <PrivateRoute element={<VideoProviderManagementPanel />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/interactive-video-demo',
+      element: <InteractiveVideoPlayerDemoPage />,
+      exact: true
+    },
+    {
+      path: '/content-drip',
+      element: <PrivateRoute element={<ContentDripSchedulerTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/offline-content',
+      element: <PrivateRoute element={<OfflineContentTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/content-import-export',
+      element: <PrivateRoute element={<ContentImportExportTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/marketplace',
+      element: <MarketplaceHome />,
+      exact: true
+    },
+    {
+      path: '/marketplace/search',
+      element: <MarketplaceSearch />,
+      exact: true
+    },
+    {
+      path: '/marketplace/items/:itemId',
+      element: <MarketplaceItemDetail />,
+      exact: true
+    },
+    {
+      path: '/marketplace/vendor/dashboard',
+      element: <PrivateRoute element={<VendorDashboard />} requiredRole="vendor" />,
+      exact: true
+    },
+    {
+      path: '/marketplace/admin/dashboard',
+      element: <PrivateRoute element={<MarketplaceAdminDashboard />} requiredRole="admin" />,
+      exact: true
+    },
+    {
+      path: '/marketplace/admin/users',
+      element: <PrivateRoute element={<UserManagementAdmin />} requiredRole="admin" />,
+      exact: true
+    },
+    {
+      path: '/marketplace/admin/moderation',
+      element: <PrivateRoute element={<ContentModeration />} requiredRole="admin" />,
+      exact: true
+    },
+    {
+      path: '/marketplace/favorites',
+      element: <PrivateRoute element={<Favorites />} />,
+      exact: true
+    },
+    {
+      path: '/marketplace/cart',
+      element: <PrivateRoute element={<ShoppingCart />} />,
+      exact: true
+    },
+    {
+      path: '/marketplace/purchases',
+      element: <PrivateRoute element={<PurchaseHistory />} />,
+      exact: true
+    },
+    {
+      path: '/marketplace/compare',
+      element: <PrivateRoute element={<ItemComparison />} />,
+      exact: true
+    },
+    {
+      path: '/marketplace/items/:itemId/reviews',
+      element: <ReviewsRatings />,
+      exact: true
+    },
+    {
+      path: '/notifications',
+      element: <PrivateRoute element={<NotificationSystem />} />,
+      exact: true
+    },
+    {
+      path: '/certificates/marketplace',
+      element: <CertificateMarketplacePage />,
+      exact: true
+    },
+    {
+      path: '/certificates/marketplace/:id',
+      element: <CertificateMarketplaceDetailPage />,
+      exact: true
+    },
+    {
+      path: '/certificates/my-certificates',
+      element: <PrivateRoute element={<UserCertificateManagementTool />} requiredRole="any" />,
+      exact: true
+    },
+    {
+      path: '/certificates/batch-generator',
+      element: <PrivateRoute element={<BatchCertificateGeneratorTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/discussions',
+      element: <PrivateRoute element={<DiscussionForumPage />} requiredRole="any" />,
+      exact: true
+    },
+    {
+      path: '/discussions/:id',
+      element: <PrivateRoute element={<DiscussionDetailPage />} requiredRole="any" />,
+      exact: true
+    },
+    {
+      path: '/peer-review/:id',
+      element: <PrivateRoute element={<PeerReviewAssignmentTool />} requiredRole="instructor" />,
+      exact: true
+    },
+    {
+      path: '/testing/translations',
+      element: <TranslationTester />
+    }
+  ]
 
 export default routes;

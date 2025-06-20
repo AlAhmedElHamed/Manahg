@@ -1,4 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import { useTranslation } from 'react-i18next';
 import { Card, Row, Col, Spinner, Alert, Form, Button } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faChartLine, faInfoCircle, faSync, faCalendarAlt, faUsers, faUserShield, faLock } from '@fortawesome/free-solid-svg-icons';
@@ -6,6 +7,8 @@ import { Bar, Pie, Line } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend, ArcElement, PointElement, LineElement } from 'chart.js';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import AdminService from '../../services/admin.service';
+
 
 // Register ChartJS components
 ChartJS.register(
@@ -21,6 +24,7 @@ ChartJS.register(
 );
 
 const AccessAnalytics = () => {
+  const { t } = useTranslation('admin');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [dateRange, setDateRange] = useState({
@@ -33,135 +37,48 @@ const AccessAnalytics = () => {
   const [topPermissions, setTopPermissions] = useState([]);
   const [subscriptionTierRoles, setSubscriptionTierRoles] = useState({});
 
-  const fetchAnalyticsData = useCallback(() => {
+  // Function to translate permission names
+  const getPermissionTranslation = (permissionName) => {
+    // Handle both formats: 'view:course' and 'view.course'
+    const normalizedName = permissionName.replace(/[:.]/g, '.');
+    const parts = normalizedName.split('.');
+    
+    if (parts.length >= 2) {
+      // Convert to camelCase format (e.g., 'view.course' to 'viewCourse')
+      const action = parts[0];
+      const resource = parts[1];
+      const camelCaseKey = action + resource.charAt(0).toUpperCase() + resource.slice(1);
+      
+      const translationKey = `admin.permission.${camelCaseKey}`;
+      return t(translationKey) || permissionName;
+    }
+    
+    // Fallback for single-part permissions
+    return t(`admin.permission.${permissionName}`) || permissionName;
+  };
+
+  // Fetch analytics data
+  const fetchAnalyticsData = useCallback(async () => {
     try {
       setLoading(true);
+      setError('');
       
-      // In a real implementation, this would be an API call
-      // For this demo, we'll simulate the response
-      setTimeout(() => {
-        // Role distribution data
-        const mockRoleDistribution = {
-          labels: ['Admin', 'Instructor', 'Student', 'Manager', 'Affiliate'],
-          datasets: [
-            {
-              label: 'Users by Role',
-              data: [15, 47, 230, 28, 35],
-              backgroundColor: [
-                'rgba(255, 99, 132, 0.6)',
-                'rgba(54, 162, 235, 0.6)',
-                'rgba(75, 192, 192, 0.6)',
-                'rgba(153, 102, 255, 0.6)',
-                'rgba(255, 159, 64, 0.6)'
-              ],
-              borderColor: [
-                'rgba(255, 99, 132, 1)',
-                'rgba(54, 162, 235, 1)',
-                'rgba(75, 192, 192, 1)',
-                'rgba(153, 102, 255, 1)',
-                'rgba(255, 159, 64, 1)'
-              ],
-              borderWidth: 1
-            }
-          ]
-        };
-        
-        // Permission usage data
-        const mockPermissionUsage = {
-          labels: ['Course', 'User', 'Content', 'Analytics', 'Team', 'Funnel', 'Affiliate', 'Subscription'],
-          datasets: [
-            {
-              label: 'Permission Usage by Category',
-              data: [85, 42, 65, 38, 25, 55, 30, 20],
-              backgroundColor: 'rgba(75, 192, 192, 0.6)',
-              borderColor: 'rgba(75, 192, 192, 1)',
-              borderWidth: 1
-            }
-          ]
-        };
-        
-        // Role change trend data
-        const mockRoleChangeTrend = {
-          labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
-          datasets: [
-            {
-              label: 'Role Changes',
-              data: [12, 19, 8, 15, 12, 8, 16, 20, 14, 10, 9, 18],
-              fill: false,
-              backgroundColor: 'rgba(54, 162, 235, 0.6)',
-              borderColor: 'rgba(54, 162, 235, 1)',
-              tension: 0.1
-            },
-            {
-              label: 'Permission Changes',
-              data: [8, 15, 12, 9, 7, 11, 15, 18, 12, 8, 11, 20],
-              fill: false,
-              backgroundColor: 'rgba(255, 99, 132, 0.6)',
-              borderColor: 'rgba(255, 99, 132, 1)',
-              tension: 0.1
-            }
-          ]
-        };
-        
-        // Top permissions data
-        const mockTopPermissions = [
-          { name: 'view:course', count: 355, percentage: '100%' },
-          { name: 'edit:profile', count: 355, percentage: '100%' },
-          { name: 'enroll:course', count: 355, percentage: '100%' },
-          { name: 'view:funnel', count: 310, percentage: '87%' },
-          { name: 'create:content', count: 125, percentage: '35%' },
-          { name: 'edit:content', count: 125, percentage: '35%' },
-          { name: 'create:funnel', count: 110, percentage: '31%' },
-          { name: 'edit:funnel', count: 110, percentage: '31%' },
-          { name: 'view:analytics', count: 90, percentage: '25%' },
-          { name: 'view:commissions', count: 35, percentage: '10%' }
-        ];
-        
-        // Subscription tier roles data
-        const mockSubscriptionTierRoles = {
-          labels: ['Free', 'Basic', 'Professional', 'Enterprise'],
-          datasets: [
-            {
-              label: 'Student',
-              data: [120, 60, 35, 15],
-              backgroundColor: 'rgba(75, 192, 192, 0.6)',
-              stack: 'Stack 0',
-            },
-            {
-              label: 'Instructor',
-              data: [0, 0, 32, 15],
-              backgroundColor: 'rgba(54, 162, 235, 0.6)',
-              stack: 'Stack 0',
-            },
-            {
-              label: 'Manager',
-              data: [0, 0, 18, 10],
-              backgroundColor: 'rgba(153, 102, 255, 0.6)',
-              stack: 'Stack 0',
-            },
-            {
-              label: 'Affiliate',
-              data: [0, 20, 10, 5],
-              backgroundColor: 'rgba(255, 159, 64, 0.6)',
-              stack: 'Stack 0',
-            },
-            {
-              label: 'Admin',
-              data: [0, 0, 0, 15],
-              backgroundColor: 'rgba(255, 99, 132, 0.6)',
-              stack: 'Stack 0',
-            }
-          ]
-        };
-        
-        setRoleDistribution(mockRoleDistribution);
-        setPermissionUsage(mockPermissionUsage);
-        setRoleChangeTrend(mockRoleChangeTrend);
-        setTopPermissions(mockTopPermissions);
-        setSubscriptionTierRoles(mockSubscriptionTierRoles);
-        
-        setLoading(false);
-      }, 1500);
+      // Call the API to get access analytics data
+      const params = {
+        startDate: dateRange.startDate.toISOString(),
+        endDate: dateRange.endDate.toISOString()
+      };
+      
+      const analyticsData = await AdminService.getAccessAnalytics(params);
+      
+      // Update state with the received data
+      setRoleDistribution(analyticsData.roleDistribution);
+      setPermissionUsage(analyticsData.permissionUsage);
+      setRoleChangeTrend(analyticsData.roleChangeTrend);
+      setTopPermissions(analyticsData.topPermissions);
+      setSubscriptionTierRoles(analyticsData.subscriptionTierRoles);
+      
+      setLoading(false);
       
     } catch (err) {
       console.error('Error fetching analytics data:', err);
@@ -182,71 +99,14 @@ const AccessAnalytics = () => {
   };
 
   const handleApplyDateRange = () => {
+    // Apply date range filter and refresh data
     fetchAnalyticsData();
   };
-
-  const pieChartOptions = {
-    responsive: true,
-    plugins: {
-      legend: {
-        position: 'right',
-      },
-      title: {
-        display: true,
-        text: 'User Role Distribution'
-      }
-    }
-  };
-
-  const barChartOptions = {
-    responsive: true,
-    plugins: {
-      legend: {
-        position: 'top',
-      },
-      title: {
-        display: true,
-        text: 'Permission Usage by Category'
-      }
-    },
-    scales: {
-      y: {
-        beginAtZero: true
-      }
-    }
-  };
-
-  const lineChartOptions = {
-    responsive: true,
-    plugins: {
-      legend: {
-        position: 'top',
-      },
-      title: {
-        display: true,
-        text: 'Role & Permission Changes Over Time'
-      }
-    }
-  };
-
-  const stackedBarOptions = {
-    responsive: true,
-    plugins: {
-      title: {
-        display: true,
-        text: 'Roles by Subscription Tier'
-      },
-    },
-    scales: {
-      x: {
-        stacked: true,
-      },
-      y: {
-        stacked: true,
-        beginAtZero: true
-      }
-    }
-  };
+  
+  const pieChartOptions = mockData.AccessAnalytics_pieChartOptions;
+  const barChartOptions = mockData.AccessAnalytics_barChartOptions;
+  const lineChartOptions = mockData.AccessAnalytics_lineChartOptions;
+  const stackedBarOptions = mockData.AccessAnalytics_stackedBarOptions;
 
   if (loading && !roleDistribution.labels) {
     return (
@@ -444,22 +304,22 @@ const AccessAnalytics = () => {
             <Col lg={4} className="mb-4">
               <Card className="shadow h-100">
                 <Card.Header className="py-3">
-                  <h6 className="m-0 font-weight-bold text-primary">Top Used Permissions</h6>
+                  <h6 className="m-0 font-weight-bold text-primary">{t('admin.topUsedPermissions')}</h6>
                 </Card.Header>
                 <Card.Body>
                   <div className="table-responsive">
                     <table className="table table-sm">
                       <thead>
                         <tr>
-                          <th>Permission</th>
-                          <th>Users</th>
-                          <th>%</th>
+                          <th>{t('admin.permissionColumn')}</th>
+                          <th>{t('admin.usersColumn')}</th>
+                          <th>{t('admin.percentageColumn')}</th>
                         </tr>
                       </thead>
                       <tbody>
                         {topPermissions.map((permission, index) => (
                           <tr key={index}>
-                            <td><code>{permission.name}</code></td>
+                            <td><code>{getPermissionTranslation(permission.name)}</code></td>
                             <td>{permission.count}</td>
                             <td>{permission.percentage}</td>
                           </tr>

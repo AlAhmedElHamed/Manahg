@@ -1,0 +1,62 @@
+.instructor-quiz-management {
+  padding: 1.5rem;
+}
+
+.instructor-quiz-management h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.instructor-quiz-management .search-input-wrapper {
+  position: relative;
+}
+
+.instructor-quiz-management .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.instructor-quiz-management .quiz-title {
+  font-weight: 500;
+  color: #333;
+}
+
+.instructor-quiz-management .quiz-meta {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+.instructor-quiz-management .table th {
+  border-top: none;
+  font-weight: 600;
+}
+
+.instructor-quiz-management .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.instructor-quiz-management .nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.instructor-quiz-management .nav-tabs .nav-link.active {
+  color: #4e73df;
+  font-weight: 600;
+}
+
+.instructor-quiz-management .btn-primary {
+  background-color: #4e73df;
+  border-color: #4e73df;
+}
+
+.instructor-quiz-management .btn-primary:hover {
+  background-color: #2e59d9;
+  border-color: #2653d4;
+}

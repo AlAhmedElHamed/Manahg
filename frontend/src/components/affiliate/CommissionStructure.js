@@ -2,19 +2,19 @@ import React, {useState, useEffect, useCallback, useRef} from 'react';
 import { useTranslation } from 'react-i18next';
 import './CommissionStructure.css';
 
-// Mock commission data for development
-const mockCommissionData = {
-  baseRate: 10,
+// Default empty commission data structure
+const defaultCommissionData = {
+  baseCommission: 10,
   tieredCommissions: [
-    { id: 1, name: 'Bronze', minSales: 1, rate: 10, description: 'Starting tier' },
-    { id: 2, name: 'Silver', minSales: 5, rate: 15, description: 'Intermediate tier' },
-    { id: 3, name: 'Gold', minSales: 10, rate: 20, description: 'Advanced tier' },
-    { id: 4, name: 'Platinum', minSales: 25, rate: 25, description: 'Premium tier' }
+    { id: 1, minSales: 0, maxSales: 5, rate: 10, name: 'Standard' },
+    { id: 2, minSales: 6, maxSales: 15, rate: 15, name: 'Bronze' },
+    { id: 3, minSales: 16, maxSales: 30, rate: 20, name: 'Silver' },
+    { id: 4, minSales: 31, maxSales: null, rate: 25, name: 'Gold' }
   ],
   productRules: [
-    { id: 1, name: 'Standard Courses', productCategory: 'courses', rate: 10, description: 'Regular courses' },
-    { id: 2, name: 'Premium Courses', productCategory: 'premium', rate: 15, description: 'Premium content' },
-    { id: 3, name: 'Membership', productCategory: 'membership', rate: 20, description: 'Recurring memberships' }
+    { id: 1, productType: 'course', rate: 15, description: 'Individual courses' },
+    { id: 2, productType: 'bundle', rate: 12, description: 'Course bundles' },
+    { id: 3, productType: 'membership', rate: 8, description: 'Recurring memberships' }
   ]
 };
 
@@ -22,7 +22,7 @@ const mockCommissionData = {
  * Component for configuring and managing affiliate commission structures
  */
 const CommissionStructure = ({ isAdmin = false }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [isLoading, setIsLoading] = useState(true);
   const [commissionData, setCommissionData] = useState(null);
   const [editMode, setEditMode] = useState(false);
@@ -63,74 +63,12 @@ const fetchCommissionData = useCallback(async () => {
       setIsLoading(true);
       try {
         // In a real application, this would be an API call to fetch commission data
-        // For now, we'll use mock data
-        await new Promise(resolve => setTimeout(resolve, 1000));
+        // For now, we'll use default data
+        await new Promise(resolve => setTimeout(resolve, 500)); // Simulate API delay
         
-        const mockCommissionData = {
-          baseRate: 20,
-          tieredCommissions: [
-            {
-              id: 'tier1',
-              name: 'Standard',
-              minSales: 0,
-              rate: 20,
-              description: 'Default commission rate for all affiliates'
-            },
-            {
-              id: 'tier2',
-              name: 'Silver',
-              minSales: 5,
-              rate: 25,
-              description: 'Increased rate for affiliates with 5+ sales per month'
-            },
-            {
-              id: 'tier3',
-              name: 'Gold',
-              minSales: 15,
-              rate: 30,
-              description: 'Premium rate for top-performing affiliates'
-            }
-          ],
-          productRules: [
-            {
-              id: 'rule1',
-              name: 'Premium Courses',
-              productCategory: 'premium',
-              rate: 25,
-              description: 'Higher commission for premium course sales'
-            },
-            {
-              id: 'rule2',
-              name: 'Bundle Deals',
-              productCategory: 'bundles',
-              rate: 15,
-              description: 'Special rate for course bundle sales'
-            }
-          ],
-          specialRules: [
-            {
-              id: 'rule1',
-              name: 'First-time customers',
-              condition: 'new_customer',
-              bonusAmount: 5,
-              description: 'Extra 5% for first-time customer referrals'
-            },
-            {
-              id: 'rule2',
-              name: 'Bundle Deals',
-              productCategory: 'bundles',
-              rate: 15,
-              description: 'Special rate for course bundle sales'
-            }
-          ],
-          currentTier: 'tier1',
-          nextTierProgress: 2,
-          nextTierTarget: 5
-        };
-        
-        setCommissionData(mockCommissionData);
+        setCommissionData(defaultCommissionData);
       } catch (error) {
-        console.error('Error fetching mock data:', error);
+        console.error('Error fetching commission data:', error);
       } finally {
         setIsLoading(false);
       }
@@ -142,16 +80,16 @@ const fetchCommissionData = useCallback(async () => {
       try {
         setIsLoading(true);
         // In a real app, this would be an API call
-        // For demo purposes, we'll use the mock data
+        // For now, we'll use the default data
         
         // Store the original data for reset functionality
-        originalCommissionData.current = {...mockCommissionData};
+        originalCommissionData.current = {...defaultCommissionData};
         
-        setCommissionData(mockCommissionData);
-        setTieredCommissions(mockCommissionData.tieredCommissions);
-        setProductRules(mockCommissionData.productRules);
-        setEditedTiers(mockCommissionData.tieredCommissions);
-        setEditedRules(mockCommissionData.productRules);
+        setCommissionData(defaultCommissionData);
+        setTieredCommissions(defaultCommissionData.tieredCommissions);
+        setProductRules(defaultCommissionData.productRules);
+        setEditedTiers(defaultCommissionData.tieredCommissions);
+        setEditedRules(defaultCommissionData.productRules);
       } catch (error) {
         console.error('Error fetching commission data:', error);
       } finally {
@@ -719,3 +657,4 @@ const fetchCommissionData = useCallback(async () => {
 };
 
 export default CommissionStructure;
+

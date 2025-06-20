@@ -19,6 +19,7 @@
 .header-right {
   display: flex;
   align-items: center;
+  gap: 1rem;
 }
 
 .header-left {
@@ -448,6 +449,104 @@
     width: auto;
   }
   
+/* Language Switcher */
+.header-language {
+  position: relative;
+}
+
+.header-language-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0.25rem;
+  cursor: pointer;
+  color: #4b5563;
+  transition: all 0.2s ease;
+}
+
+.header-language-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.language-code {
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.header-language-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 200px;
+  background-color: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.header-language-header {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.header-language-header h3 {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.header-language-list {
+  padding: 0.5rem 0;
+}
+
+.header-language-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.header-language-item:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.header-language-item.active {
+  background-color: rgba(79, 70, 229, 0.1);
+  color: #4f46e5;
+}
+
+.language-name {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.language-native {
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+/* RTL support for language switcher */
+[dir="rtl"] .header-language-dropdown {
+  right: auto;
+  left: 0;
+}
+
+[dir="rtl"] .header-language-item {
+  text-align: right;
+  align-items: flex-end;
+}
+
   .header-center {
     display: none;
   }

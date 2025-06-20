@@ -8,6 +8,8 @@ const jwt = require('jsonwebtoken');
 const axios = require('axios');
 const logger = require('./logger');
 const { fetchPlatformPublicKey } = require('./lti');
+ 
+
 
 /**
  * Generate a deep linking response JWT
@@ -31,19 +33,7 @@ const generateDeepLinkingResponse = async (deepLinkingRequest, contentItems, lti
       throw new Error('Deep linking settings not found in request');
     }
 
-    // Create the response JWT payload
-    const now = Math.floor(Date.now() / 1000);
-    const payload = {
-      iss, // The tool's client ID
-      aud, // The platform's issuer
-      iat: now,
-      exp: now + 3600, // Token expires in 1 hour
-      nonce: crypto.randomBytes(16).toString('hex'),
-      'https://purl.imsglobal.org/spec/lti/claim/message_type': 'LtiDeepLinkingResponse',
-      'https://purl.imsglobal.org/spec/lti/claim/version': '1.3.0',
-      'https://purl.imsglobal.org/spec/lti/claim/deployment_id': deployment_id,
-      'https://purl.imsglobal.org/spec/lti-dl/claim/content_items': contentItems,
-      'https://purl.imsglobal.org/spec/lti-dl/claim/data': deep_linking_settings.data || '',
+    // Create the responsconst payload = mockData.ltiDeepLinking_payload;spec/lti-dl/claim/data': deep_linking_settings.data || '',
     };
 
     // Add optional claims if provided in the settings

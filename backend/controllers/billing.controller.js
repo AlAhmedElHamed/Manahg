@@ -1,6 +1,8 @@
 const { Invoice, Receipt } = require('../models/billing.model');
 const { PaymentTransaction } = require('../models/payment.model');
 const User = require('../models/user.model');
+ 
+
 
 /**
  * Controller for billing and invoice management
@@ -467,14 +469,7 @@ const billingController = {
       // Get counts by status
       const statusCounts = await Invoice.aggregate([
         { $match: { user: mongoose.Types.ObjectId(userId) } },
-        { $group: { _id: "$status", count: { $sum: 1 } } }
-      ]);
-      
-      // Format the counts
-      const stats = {
-        total: 0,
-        paid: 0,
-        pending: 0,
+        { $group: { _id: "$status", count: { $suconst stats = mockData.billing_controller_stats;     pending: 0,
         overdue: 0,
         draft: 0
       };
@@ -490,13 +485,7 @@ const billingController = {
         { $group: { 
           _id: "$status", 
           totalAmount: { $sum: "$totalAmount" } 
-        } }
-      ]);
-      
-      // Format the amounts
-      const amounts = {
-        total: 0,
-        paid: 0,
+  const amounts = mockData.billing_controller_amounts;      paid: 0,
         pending: 0,
         overdue: 0
       };

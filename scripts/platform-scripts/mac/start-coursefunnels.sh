@@ -37,8 +37,9 @@ echo "Node.js Version:"
 node -v
 
 # Define project paths
-BACKEND_PATH="$PROJECT_ROOT/coursefunnels/backend"
-FRONTEND_PATH="$PROJECT_ROOT/coursefunnels/frontend"
+PROJECT_ROOT="$(dirname "$(dirname "$(dirname "$SCRIPT_DIR")")")" 
+BACKEND_PATH="$PROJECT_ROOT/backend"
+FRONTEND_PATH="$PROJECT_ROOT/frontend"
 
 # Check if directories exist
 if [ ! -d "$BACKEND_PATH" ]; then
@@ -66,7 +67,7 @@ if [ ! -d "$BACKEND_PATH/node_modules" ] || [ ! -f "$BACKEND_PATH/node_modules/.
     
     # Install additional backend dependencies
     echo "Installing additional backend dependencies..."
-    (cd "$BACKEND_PATH" && npm install passport express-session passport-google-oauth20 passport-facebook nodemailer mongoose pg cors dotenv express bcryptjs jsonwebtoken multer uuid helmet express-rate-limit --save)
+    (cd "$BACKEND_PATH" && npm install archiver axios bcryptjs cors csv-parser csv-writer dotenv ethers exceljs express express-rate-limit express-session express-validator extract-zip fluent-ffmpeg google-auth-library handlebars helmet jsonwebtoken jwk-to-pem moment-timezone mongoose morgan multer node-cache nodemailer passport passport-facebook passport-google-oauth20 pdfkit pg qrcode rate-limit-redis saml2-js sharp slugify speakeasy uuid winston --save)
     
     echo "Backend dependencies installed successfully."
 else

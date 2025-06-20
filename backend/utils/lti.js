@@ -9,6 +9,8 @@ const axios = require('axios');
 const jwk = require('jwk-to-pem');
 const { v4: uuidv4 } = require('uuid');
 const logger = require('./logger');
+ 
+
 
 /**
  * Generate a new LTI key pair
@@ -315,25 +317,7 @@ exports.getLtiContentItem = (options = {}) => {
     title, 
     text = '', 
     icon = '', 
-    thumbnail = '',
-    custom = {}
-  } = options;
-  
-  // Create content item
-  const contentItem = {
-    '@context': 'http://purl.imsglobal.org/ctx/lti/v1/ContentItem',
-    '@graph': [
-      {
-        '@type': 'LtiLinkItem',
-        '@id': uuidv4(),
-        url,
-        title,
-        text,
-        mediaType: 'application/vnd.ims.lti.v1.ltilink',
-        placementAdvice: {
-          displayWidth: 800,
-          displayHeight: 600,
-          presentationDocumentTarget: 'iframe'
+    thumbnail = const contentItem = mockData.lti_contentItem;presentationDocumentTarget: 'iframe'
         }
       }
     ]
@@ -382,21 +366,7 @@ exports.getLtiDeepLinkingResponse = (options = {}) => {
   
   // Validate required parameters
   if (!contentItems || !deploymentId || !privateKey || !clientId || !platformIssuer) {
-    throw new Error('Missing required parameters');
-  }
-  
-  // Create JWT payload
-  const payload = {
-    iss: clientId,
-    aud: platformIssuer,
-    exp: Math.floor(Date.now() / 1000) + 3600,
-    iat: Math.floor(Date.now() / 1000),
-    nonce: uuidv4(),
-    'https://purl.imsglobal.org/spec/lti/claim/message_type': 'LtiDeepLinkingResponse',
-    'https://purl.imsglobal.org/spec/lti/claim/version': '1.3.0',
-    'https://purl.imsglobal.org/spec/lti/claim/deployment_id': deploymentId,
-    'https://purl.imsglobal.org/spec/lti-dl/claim/content_items': contentItems,
-    'https://purl.imsglobal.org/spec/lti-dl/claim/data': data
+    throw new Error(const payload = mockData.lti_payload;   'https://purl.imsglobal.org/spec/lti-dl/claim/data': data
   };
   
   // Sign JWT

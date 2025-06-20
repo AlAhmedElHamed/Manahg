@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaSearch, FaBook, FaCode, FaExternalLinkAlt, FaClipboard, FaCheck, FaLightbulb, FaQuestionCircle } from 'react-icons/fa';
 import './DeveloperDocumentation.css';
+ 
+
 
 const DeveloperDocumentation = () => {
   const [activeSection, setActiveSection] = useState('getting-started');
@@ -31,41 +33,7 @@ const DeveloperDocumentation = () => {
       return;
     }
     
-    // Mock search results - would be replaced with actual search functionality
-    const mockResults = [
-      {
-        title: 'Authentication',
-        section: 'api-reference',
-        topic: 'authentication',
-        excerpt: '...API uses OAuth 2.0 for authentication. You need to generate an API key...',
-        relevance: 0.95
-      },
-      {
-        title: 'Course API',
-        section: 'api-reference',
-        topic: 'courses',
-        excerpt: '...retrieve course information using the Course API endpoints...',
-        relevance: 0.85
-      },
-      {
-        title: 'Webhooks Overview',
-        section: 'webhooks',
-        topic: 'overview',
-        excerpt: '...configure webhooks to receive real-time notifications when events occur...',
-        relevance: 0.78
-      },
-      {
-        title: 'Rate Limiting',
-        section: 'api-reference',
-        topic: 'rate-limits',
-        excerpt: '...API requests are limited to 100 requests per minute per API key...',
-        relevance: 0.72
-      },
-      {
-        title: 'Getting Started',
-        section: 'getting-started',
-        topic: 'introduction',
-        excerpt: '...guide will help you get started with integrating your application...',
+    // Mock search results - would be const mockResults = mockData.DeveloperDocumentation_mockResults;...',
         relevance: 0.65
       }
     ];
@@ -84,70 +52,7 @@ const DeveloperDocumentation = () => {
   // Copy code snippet to clipboard
   const copyToClipboard = (code, id) => {
     navigator.clipboard.writeText(code);
-    setCopiedSnippet(id);
-  };
-  
-  // Navigation data
-  const navigation = [
-    {
-      id: 'getting-started',
-      title: 'Getting Started',
-      icon: <FaBook />,
-      topics: [
-        { id: 'introduction', title: 'Introduction' },
-        { id: 'quick-start', title: 'Quick Start Guide' },
-        { id: 'authentication', title: 'Authentication' },
-        { id: 'sdks', title: 'SDKs & Libraries' }
-      ]
-    },
-    {
-      id: 'api-reference',
-      title: 'API Reference',
-      icon: <FaCode />,
-      topics: [
-        { id: 'overview', title: 'API Overview' },
-        { id: 'authentication', title: 'Authentication' },
-        { id: 'courses', title: 'Courses' },
-        { id: 'users', title: 'Users' },
-        { id: 'enrollments', title: 'Enrollments' },
-        { id: 'transactions', title: 'Transactions' },
-        { id: 'content', title: 'Content' },
-        { id: 'analytics', title: 'Analytics' },
-        { id: 'rate-limits', title: 'Rate Limits' }
-      ]
-    },
-    {
-      id: 'webhooks',
-      title: 'Webhooks',
-      icon: <FaExternalLinkAlt />,
-      topics: [
-        { id: 'overview', title: 'Webhooks Overview' },
-        { id: 'events', title: 'Available Events' },
-        { id: 'security', title: 'Security' },
-        { id: 'testing', title: 'Testing Webhooks' }
-      ]
-    },
-    {
-      id: 'guides',
-      title: 'Integration Guides',
-      icon: <FaLightbulb />,
-      topics: [
-        { id: 'sso', title: 'Single Sign-On' },
-        { id: 'ecommerce', title: 'E-commerce Integration' },
-        { id: 'analytics', title: 'Analytics Integration' },
-        { id: 'content-delivery', title: 'Content Delivery' },
-        { id: 'mobile', title: 'Mobile Integration' }
-      ]
-    },
-    {
-      id: 'faq',
-      title: 'FAQ & Troubleshooting',
-      icon: <FaQuestionCircle />,
-      topics: [
-        { id: 'common-issues', title: 'Common Issues' },
-        { id: 'best-practices', title: 'Best Practices' },
-        { id: 'rate-limiting', title: 'Rate Limiting' },
-        { id: 'error-codes', title: 'Error Codes' }
+    setCopiedSconst navigation = mockData.DeveloperDocumentation_navigation;', title: 'Error Codes' }
       ]
     }
   ];

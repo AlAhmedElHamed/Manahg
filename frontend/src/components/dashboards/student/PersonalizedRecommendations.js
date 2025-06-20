@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './PersonalizedRecommendations.css';
+ 
+
 
 const PersonalizedRecommendations = ({ studentId }) => {
   const [recommendations, setRecommendations] = useState([]);
@@ -10,7 +12,7 @@ const PersonalizedRecommendations = ({ studentId }) => {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('forYou');
   
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchRecommendations();
@@ -26,196 +28,19 @@ const PersonalizedRecommendations = ({ studentId }) => {
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 1200));
       
-      // Mock personalized course recommendations
-      const mockRecommendations = [
-        {
-          id: 1,
-          title: 'Advanced React Patterns',
-          instructor: 'Sarah Johnson',
-          thumbnail: '/assets/images/courses/react-advanced.jpg',
-          match: 98,
-          reason: 'Based on your completion of "React Fundamentals" and interest in frontend development',
-          category: 'development',
-          price: 129.99,
-          rating: 4.9,
-          studentsCount: 3245
-        },
-        {
-          id: 2,
-          title: 'Node.js Microservices Architecture',
-          instructor: 'Michael Chen',
-          thumbnail: '/assets/images/courses/nodejs.jpg',
-          match: 92,
-          reason: 'Complements your JavaScript skills and recent searches on backend development',
-          category: 'development',
-          price: 149.99,
-          rating: 4.8,
-          studentsCount: 2187
-        },
-        {
-          id: 3,
-          title: 'UI/UX Design Principles',
-          instructor: 'Emily Rodriguez',
-          thumbnail: '/assets/images/courses/uiux.jpg',
-          match: 85,
-          reason: 'Based on your interest in web development and design-related content views',
-          category: 'design',
-          price: 119.99,
-          rating: 4.7,
-          studentsCount: 4562
-        },
-        {
-          id: 4,
-          title: 'Data Visualization with D3.js',
-          instructor: 'David Wilson',
-          thumbnail: '/assets/images/courses/data-viz.jpg',
-          match: 78,
-          reason: 'Aligns with your recent progress in JavaScript and interest in data topics',
-          category: 'data',
-          price: 89.99,
-          rating: 4.6,
-          studentsCount: 1876
+      // Mconst mockRecommendations = mockData.PersonalizedRecommendations_mockRecommendations;       studentsCount: 1876
         }
       ];
       
-      // Mock personalized learning path
-      const mockLearningPath = {
-        title: 'Fullstack JavaScript Developer',
-        description: 'A personalized path to master fullstack JavaScript development',
-        progress: 42,
-        estimatedTimeToComplete: '4 months',
-        nextMilestone: 'Backend Development with Node.js',
-        skills: [
-          { name: 'HTML/CSS', level: 'Advanced', progress: 90 },
-          { name: 'JavaScript', level: 'Intermediate', progress: 65 },
-          { name: 'React', level: 'Intermediate', progress: 60 },
-          { name: 'Node.js', level: 'Beginner', progress: 25 },
-          { name: 'Databases', level: 'Beginner', progress: 20 }
-        ],
-        steps: [
-          { 
-            id: 1, 
-            title: 'Frontend Fundamentals', 
-            completed: true, 
-            courses: [
-              { id: 101, title: 'HTML & CSS Mastery', completed: true },
-              { id: 102, title: 'JavaScript Essentials', completed: true }
-            ]
-          },
-          { 
-            id: 2, 
-            title: 'Frontend Frameworks', 
-            completed: false, 
-            current: true,
-            courses: [
-              { id: 201, title: 'React Fundamentals', completed: true },
-              { id: 202, title: 'Advanced React Patterns', completed: false }
-            ]
-          },
-          { 
-            id: 3, 
-            title: 'Backend Development', 
-            completed: false, 
-            courses: [
-              { id: 301, title: 'Node.js Fundamentals', completed: false },
-              { id: 302, title: 'RESTful API Development', completed: false }
-            ]
-          },
-          { 
-            id: 4, 
-            title: 'Database Integration', 
-            completed: false, 
-            courses: [
-              { id: 401, title: 'SQL Database Design', completed: false },
-              { id: 402, title: 'MongoDB for Developers', completed: false }
-            ]
-          },
-          { 
-            id: 5, 
-            title: 'Fullstack Projects', 
-            completed: false, 
-            courses: [
-              { id: 501, title: 'Fullstack Application Development', completed: false },
-              { id: 502, title: 'Deployment & DevOps', completed: false }
-            ]
+ const mockLearningPath = mockData.PersonalizedRecommendations_mockLearningPath;            ]
           }
         ]
       };
-      
-      // Mock skill gap analysis
-      const mockSkillGaps = [
-        {
-          id: 1,
-          skill: 'Backend Development',
-          currentLevel: 'Beginner',
-          targetLevel: 'Intermediate',
-          gap: 'Medium',
-          recommendation: 'Node.js Fundamentals',
-          courseId: 301,
-          importance: 'High'
-        },
-        {
-          id: 2,
-          skill: 'Database Management',
-          currentLevel: 'Beginner',
-          targetLevel: 'Intermediate',
-          gap: 'Large',
-          recommendation: 'SQL Database Design',
-          courseId: 401,
-          importance: 'High'
-        },
-        {
-          id: 3,
-          skill: 'Testing',
-          currentLevel: 'Novice',
-          targetLevel: 'Intermediate',
-          gap: 'Large',
-          recommendation: 'JavaScript Testing with Jest',
-          courseId: 601,
-          importance: 'Medium'
-        },
-        {
-          id: 4,
-          skill: 'Performance Optimization',
-          currentLevel: 'Beginner',
-          targetLevel: 'Intermediate',
-          gap: 'Medium',
-          recommendation: 'Web Performance Optimization',
-          courseId: 701,
-          importance: 'Medium'
+ const mockSkillGaps = mockData.PersonalizedRecommendations_mockSkillGaps;      importance: 'Medium'
         }
       ];
       
-      // Mock peer learning suggestions
-      const mockPeerSuggestions = [
-        {
-          id: 1,
-          title: 'TypeScript Fundamentals',
-          instructor: 'Alex Johnson',
-          thumbnail: '/assets/images/courses/typescript.jpg',
-          reason: 'Popular among students with similar learning paths',
-          studentsCount: 2876,
-          rating: 4.8,
-          price: 99.99
-        },
-        {
-          id: 2,
-          title: 'GraphQL API Development',
-          instructor: 'Sophia Lee',
-          thumbnail: '/assets/images/courses/graphql.jpg',
-          reason: 'Trending among web development students',
-          studentsCount: 1543,
-          rating: 4.7,
-          price: 129.99
-        },
-        {
-          id: 3,
-          title: 'Docker for Developers',
-          instructor: 'James Wilson',
-          thumbnail: '/assets/images/courses/docker.jpg',
-          reason: 'Frequently taken after React and Node.js courses',
-          studentsCount: 3210,
-          rating: 4.9,
+const mockPeerSuggestions = mockData.PersonalizedRecommendations_mockPeerSuggestions;,
           price: 149.99
         }
       ];
@@ -583,3 +408,4 @@ const PersonalizedRecommendations = ({ studentId }) => {
 };
 
 export default PersonalizedRecommendations;
+

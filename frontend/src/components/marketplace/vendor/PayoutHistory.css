@@ -1,0 +1,271 @@
+/* PayoutHistory.css */
+
+.payout-history {
+  padding: 1rem;
+}
+
+.payout-summary {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  border: 1px solid #dee2e6;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.filter-controls,
+.sort-controls {
+  margin-bottom: 1rem;
+}
+
+.filter-controls label,
+.sort-controls label {
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.payouts-list {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table th {
+  background-color: #f8f9fa;
+  border-bottom: 2px solid #dee2e6;
+  font-weight: 600;
+  color: #495057;
+  padding: 1rem 0.75rem;
+}
+
+.table td {
+  padding: 1rem 0.75rem;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.period-info,
+.amount-info,
+.method-info {
+  line-height: 1.4;
+}
+
+.amount-info .fw-bold {
+  font-size: 1.1rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+}
+
+.empty-state {
+  background: white;
+  border-radius: 0.5rem;
+  border: 2px dashed #dee2e6;
+  margin: 2rem 0;
+}
+
+.payout-info {
+  margin-top: 2rem;
+}
+
+.payout-info .card {
+  border: none;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.payout-info .card-title {
+  color: #495057;
+  margin-bottom: 1rem;
+}
+
+.payout-info ul li {
+  margin-bottom: 0.5rem;
+  color: #6c757d;
+}
+
+.payout-info ul li strong {
+  color: #495057;
+}
+
+/* Status Icons */
+.text-success {
+  color: #28a745 !important;
+}
+
+.text-warning {
+  color: #ffc107 !important;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.text-info {
+  color: #17a2b8 !important;
+}
+
+/* Loading State */
+.spinner-border {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .payout-history {
+    padding: 0.5rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.875rem;
+  }
+  
+  .table th,
+  .table td {
+    padding: 0.5rem 0.375rem;
+  }
+  
+  .payout-summary {
+    margin-bottom: 1rem;
+  }
+  
+  .filter-controls,
+  .sort-controls {
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .table {
+    font-size: 0.8rem;
+  }
+  
+  .amount-info .fw-bold {
+    font-size: 1rem;
+  }
+  
+  .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .payout-history {
+    background-color: #1a1a1a;
+    color: #e9ecef;
+  }
+  
+  .payouts-list {
+    background: #2d2d2d;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .table th {
+    background-color: #3d3d3d;
+    border-bottom-color: #495057;
+    color: #e9ecef;
+  }
+  
+  .table td {
+    border-bottom-color: #495057;
+    color: #e9ecef;
+  }
+  
+  .table tbody tr:hover {
+    background-color: #3d3d3d;
+  }
+  
+  .payout-summary {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+    border-color: #495057;
+  }
+  
+  .empty-state {
+    background: #2d2d2d;
+    border-color: #495057;
+  }
+  
+  .payout-info .card {
+    background-color: #2d2d2d;
+    color: #e9ecef;
+  }
+  
+  .form-select,
+  .form-control {
+    background-color: #3d3d3d;
+    border-color: #495057;
+    color: #e9ecef;
+  }
+  
+  .form-select:focus,
+  .form-control:focus {
+    background-color: #3d3d3d;
+    border-color: #80bdff;
+    color: #e9ecef;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .payout-history {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .filter-controls,
+  .sort-controls,
+  .btn {
+    display: none !important;
+  }
+  
+  .table {
+    border-collapse: collapse;
+  }
+  
+  .table th,
+  .table td {
+    border: 1px solid #000 !important;
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr {
+    transition: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .table {
+    border: 2px solid #000;
+  }
+  
+  .table th,
+  .table td {
+    border: 1px solid #000;
+  }
+  
+  .badge {
+    border: 1px solid #000;
+  }
+}

@@ -3,170 +3,11 @@ import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Card, Button, Badge, Form, InputGroup, Table, Pagination } from 'react-bootstrap';
 import { FaSearch, FaUser, FaRegClock, FaComments, FaThumbsUp, FaPaperclip, FaTag, FaSort, FaSortAmountDown, FaSortAmountUp } from 'react-icons/fa';
+import CommunityService from '../../../services/community.service';
 import './ForumDetail.css';
 
-// Mock data for forum details - in a real app, this would come from an API
-const mockForumDetails = {
-  id: 1,
-  title: 'Course Discussion',
-  description: 'General discussion about course content and materials',
-  totalTopics: 124,
-  totalPosts: 1458,
-  lastActivity: '2025-05-10T14:30:00',
-  category: 'general',
-  isPopular: true
-};
-
-// Mock data for topics - in a real app, this would come from an API
-const mockTopics = [
-  {
-    id: 1,
-    title: 'How to approach the final project?',
-    author: {
-      id: 101,
-      name: 'John Smith',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-09T10:15:00',
-    lastReply: '2025-05-11T14:30:00',
-    replies: 24,
-    views: 156,
-    likes: 12,
-    isPinned: true,
-    isAnnouncement: false,
-    hasAttachments: true,
-    tags: ['projects', 'help']
-  },
-  {
-    id: 2,
-    title: 'Important: Course schedule changes',
-    author: {
-      id: 102,
-      name: 'Sarah Johnson',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-08T09:20:00',
-    lastReply: '2025-05-10T16:45:00',
-    replies: 18,
-    views: 230,
-    likes: 45,
-    isPinned: true,
-    isAnnouncement: true,
-    hasAttachments: false,
-    tags: ['announcement', 'schedule']
-  },
-  {
-    id: 3,
-    title: 'Study group for Module 3',
-    author: {
-      id: 103,
-      name: 'Michael Brown',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-07T15:30:00',
-    lastReply: '2025-05-11T11:20:00',
-    replies: 12,
-    views: 89,
-    likes: 8,
-    isPinned: false,
-    isAnnouncement: false,
-    hasAttachments: false,
-    tags: ['study group', 'module 3']
-  },
-  {
-    id: 4,
-    title: 'Resources for advanced topics',
-    author: {
-      id: 104,
-      name: 'Emily Davis',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-06T13:45:00',
-    lastReply: '2025-05-09T10:30:00',
-    replies: 31,
-    views: 178,
-    likes: 27,
-    isPinned: false,
-    isAnnouncement: false,
-    hasAttachments: true,
-    tags: ['resources', 'advanced']
-  },
-  {
-    id: 5,
-    title: 'Feedback on quiz difficulty',
-    author: {
-      id: 105,
-      name: 'David Wilson',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-05T11:10:00',
-    lastReply: '2025-05-08T09:15:00',
-    replies: 42,
-    views: 203,
-    likes: 19,
-    isPinned: false,
-    isAnnouncement: false,
-    hasAttachments: false,
-    tags: ['quiz', 'feedback']
-  },
-  {
-    id: 6,
-    title: 'Looking for project partners',
-    author: {
-      id: 106,
-      name: 'Jessica Taylor',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-04T16:20:00',
-    lastReply: '2025-05-07T14:50:00',
-    replies: 15,
-    views: 112,
-    likes: 6,
-    isPinned: false,
-    isAnnouncement: false,
-    hasAttachments: false,
-    tags: ['project', 'collaboration']
-  },
-  {
-    id: 7,
-    title: 'Technical issues with video playback',
-    author: {
-      id: 107,
-      name: 'Robert Martinez',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-03T08:30:00',
-    lastReply: '2025-05-06T11:25:00',
-    replies: 9,
-    views: 76,
-    likes: 3,
-    isPinned: false,
-    isAnnouncement: false,
-    hasAttachments: true,
-    tags: ['technical', 'video']
-  },
-  {
-    id: 8,
-    title: 'Career opportunities after course completion',
-    author: {
-      id: 108,
-      name: 'Amanda Lee',
-      avatar: 'https://picsum.photos/40'
-    },
-    createdAt: '2025-05-02T14:15:00',
-    lastReply: '2025-05-05T17:40:00',
-    replies: 28,
-    views: 195,
-    likes: 32,
-    isPinned: false,
-    isAnnouncement: false,
-    hasAttachments: false,
-    tags: ['career', 'jobs']
-  }
-];
-
 const ForumDetail = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { forumId } = useParams();
   const [forum, setForum] = useState(null);
   const [topics, setTopics] = useState([]);
@@ -178,36 +19,43 @@ const ForumDetail = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const topicsPerPage = 10;
   
-  // Simulate API call to fetch forum details and topics
+  // Fetch forum details and topics from API
   useEffect(() => {
-    // In a real app, these would be API calls
-    setForum(mockForumDetails);
-    setTopics(mockTopics);
-    setFilteredTopics(mockTopics);
+    const fetchForumData = async () => {
+      try {
+        const forumData = await CommunityService.getForumById(forumId);
+        setForum(forumData);
+        
+        const topicsData = await CommunityService.getTopics(forumId);
+        setTopics(topicsData);
+      } catch (error) {
+        console.error('Error fetching forum data:', error);
+      }
+    };
+    
+    fetchForumData();
   }, [forumId]);
   
   // Filter and sort topics
   useEffect(() => {
-    if (!topics.length) return;
-    
-    let filtered = [...topics];
+    let filteredResults = [...topics];
     
     // Filter by search term
     if (searchTerm) {
-      filtered = filtered.filter(topic => 
+      filteredResults = filteredResults.filter(topic => 
         topic.title.toLowerCase().includes(searchTerm.toLowerCase())
       );
     }
     
     // Filter by tag
     if (selectedTag !== 'all') {
-      filtered = filtered.filter(topic => 
+      filteredResults = filteredResults.filter(topic => 
         topic.tags.includes(selectedTag)
       );
     }
     
     // Sort topics
-    filtered.sort((a, b) => {
+    filteredResults.sort((a, b) => {
       // Always show pinned topics first
       if (a.isPinned && !b.isPinned) return -1;
       if (!a.isPinned && b.isPinned) return 1;
@@ -229,8 +77,8 @@ const ForumDetail = () => {
       }
     });
     
-    setFilteredTopics(filtered);
-  }, [searchTerm, selectedTag, sortBy, sortDirection, topics]);
+    setFilteredTopics(filteredResults);
+  }, [topics, searchTerm, selectedTag, sortBy, sortDirection]);
   
   // Format date to relative time
   const formatRelativeTime = (dateString) => {
@@ -462,3 +310,4 @@ const ForumDetail = () => {
 };
 
 export default ForumDetail;
+

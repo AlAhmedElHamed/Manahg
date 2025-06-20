@@ -8,166 +8,52 @@ import {
   FaBullhorn, FaShare, FaBookmark
 } from 'react-icons/fa';
 import './TopicDetail.css';
+import axios from 'axios';
 
-// Mock data for topic details - in a real app, this would come from an API
-const mockTopicDetails = {
-  id: 1,
-  title: 'How to approach the final project?',
-  content: `<p>I'm working on the final project for the course and I'm having trouble understanding the requirements. Can someone help clarify what's expected?</p>
-  <p>Specifically, I'm confused about:</p>
-  <ul>
-    <li>The scope of the project</li>
-    <li>What technologies we're allowed to use</li>
-    <li>The deadline for submission</li>
-  </ul>
-  <p>Any help would be greatly appreciated!</p>`,
-  author: {
-    id: 101,
-    name: 'John Smith',
-    avatar: 'https://picsum.photos/50',
-    role: 'Student',
-    joinDate: '2024-09-15T00:00:00',
-    postCount: 42
-  },
-  createdAt: '2025-05-09T10:15:00',
-  lastReply: '2025-05-11T14:30:00',
-  replies: 24,
-  views: 156,
-  likes: 12,
-  isPinned: true,
-  isAnnouncement: false,
-  hasAttachments: true,
-  attachments: [
-    {
-      id: 1,
-      name: 'project_guidelines.pdf',
-      size: '1.2 MB',
-      url: '#'
-    }
-  ],
-  tags: ['projects', 'help']
-};
-
-// Mock data for replies - in a real app, this would come from an API
-const mockReplies = [
-  {
-    id: 101,
-    content: `<p>Hi John,</p>
-    <p>The final project requirements are actually outlined in the Week 8 materials. Here's a quick summary:</p>
-    <ul>
-      <li>You need to create a full-stack application using the technologies we've learned</li>
-      <li>The application should solve a real-world problem</li>
-      <li>You can use any of the frameworks we've covered in the course</li>
-      <li>The deadline is May 30th</li>
-    </ul>
-    <p>Hope this helps!</p>`,
-    author: {
-      id: 102,
-      name: 'Sarah Johnson',
-      avatar: 'https://picsum.photos/50',
-      role: 'Instructor',
-      joinDate: '2023-06-20T00:00:00',
-      postCount: 156
-    },
-    createdAt: '2025-05-09T11:30:00',
-    isInstructorResponse: true,
-    likes: 8,
-    hasAttachments: false,
-    attachments: []
-  },
-  {
-    id: 102,
-    content: `<p>I had the same question! Thanks for asking this, and thanks @Sarah for the clarification.</p>
-    <p>I'm thinking of building a project management tool for my final project. Has anyone else decided what they're building yet?</p>`,
-    author: {
-      id: 103,
-      name: 'Michael Brown',
-      avatar: 'https://picsum.photos/50',
-      role: 'Student',
-      joinDate: '2024-10-05T00:00:00',
-      postCount: 27
-    },
-    createdAt: '2025-05-09T13:45:00',
-    isInstructorResponse: false,
-    likes: 3,
-    hasAttachments: false,
-    attachments: []
-  },
-  {
-    id: 103,
-    content: `<p>@John I'm attaching the detailed project rubric that might help you understand the expectations better.</p>
-    <p>Everyone, please remember that your project should demonstrate the skills you've learned throughout the course. Focus on quality over quantity!</p>`,
-    author: {
-      id: 104,
-      name: 'David Wilson',
-      avatar: 'https://picsum.photos/50',
-      role: 'Teaching Assistant',
-      joinDate: '2024-01-15T00:00:00',
-      postCount: 89
-    },
-    createdAt: '2025-05-10T09:20:00',
-    isInstructorResponse: true,
-    likes: 15,
-    hasAttachments: true,
-    attachments: [
-      {
-        id: 2,
-        name: 'project_rubric.pdf',
-        size: '850 KB',
-        url: '#'
-      }
-    ]
-  },
-  {
-    id: 104,
-    content: `<p>Thanks everyone for the clarification! This is really helpful.</p>
-    <p>@Michael I'm planning to build an e-commerce platform for my project. Maybe we can exchange ideas sometime?</p>`,
-    author: {
-      id: 101,
-      name: 'John Smith',
-      avatar: 'https://picsum.photos/50',
-      role: 'Student',
-      joinDate: '2024-09-15T00:00:00',
-      postCount: 42
-    },
-    createdAt: '2025-05-10T14:10:00',
-    isInstructorResponse: false,
-    likes: 2,
-    hasAttachments: false,
-    attachments: []
-  }
-];
+// API endpoints
+const TOPIC_API = '/api/community/forums/topics';
+const REPLIES_API = '/api/community/forums/replies';
 
 const TopicDetail = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { forumId, topicId } = useParams();
-  const navigate = useNavigate();
-  const [topic, setTopic] = useState(null);
-  const [replies, setReplies] = useState([]);
-  const [newReply, setNewReply] = useState('');
-  const [showReplyForm, setShowReplyForm] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [topicDetails, setTopicDetails] = useState(null);
+  const [replies, setReplies] = useState([]);
+  const navigate = useNavigate();
+  const [replyContent, setReplyContent] = useState('');
+  const [showReplyForm, setShowReplyForm] = useState(false);
+  const [replyError, setReplyError] = useState('');
+  const [replySuccess, setReplySuccess] = useState(false);
+  const [editingReplyId, setEditingReplyId] = useState(null);
+  const [editReplyContent, setEditReplyContent] = useState('');
   const [userLikes, setUserLikes] = useState({});
-  
-  // Simulate API call to fetch topic details and replies
+
+  // Fetch topic details and replies
   useEffect(() => {
-    // In a real app, these would be API calls
-    setTopic(mockTopicDetails);
-    setReplies(mockReplies);
+    const fetchTopicData = async () => {
+      setLoading(true);
+      try {
+        // Fetch topic details
+        const topicResponse = await axios.get(`${TOPIC_API}/${topicId}`);
+        setTopicDetails(topicResponse.data);
+        
+        // Fetch replies
+        const repliesResponse = await axios.get(`${REPLIES_API}?topicId=${topicId}`);
+        setReplies(repliesResponse.data);
+        
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching topic data:', err);
+        setError(err.message || 'Failed to load topic data');
+        setLoading(false);
+      }
+    };
     
-    // Initialize likes state
-    const likesState = {};
-    likesState[mockTopicDetails.id] = false;
-    mockReplies.forEach(reply => {
-      likesState[reply.id] = false;
-    });
-    setUserLikes(likesState);
-    
-    // Simulate incrementing view count
-    // In a real app, this would be an API call
+    fetchTopicData();
   }, [topicId]);
-  
+
   // Format date to relative time
   const formatRelativeTime = (dateString) => {
     const date = new Date(dateString);
@@ -208,8 +94,8 @@ const TopicDetail = () => {
     }));
     
     // In a real app, this would be an API call to update likes
-    if (id === topic.id) {
-      setTopic(prev => ({
+    if (id === topicDetails.id) {
+      setTopicDetails(prev => ({
         ...prev,
         likes: prev.likes + (userLikes[id] ? -1 : 1)
       }));
@@ -225,54 +111,36 @@ const TopicDetail = () => {
   };
   
   // Handle reply submission
-  const handleSubmitReply = (e) => {
+  const handleReplySubmit = async (e) => {
     e.preventDefault();
-    
-    if (!newReply.trim()) {
-      setError(t('community.replyCannotBeEmpty'));
+    if (!replyContent.trim()) {
+      setReplyError('Reply content cannot be empty');
       return;
     }
-    
-    setIsSubmitting(true);
-    setError(null);
-    
-    // In a real app, this would be an API call to submit the reply
-    setTimeout(() => {
-      const newReplyObj = {
-        id: Date.now(),
-        content: `<p>${newReply}</p>`,
-        author: {
-          id: 101, // Current user ID
-          name: 'John Smith', // Current user name
-          avatar: 'https://picsum.photos/50',
-          role: 'Student',
-          joinDate: '2024-09-15T00:00:00',
-          postCount: 43 // Incremented
-        },
-        createdAt: new Date().toISOString(),
-        isInstructorResponse: false,
-        likes: 0,
-        hasAttachments: false,
-        attachments: []
-      };
+
+    try {
+      // Post reply to API
+      const response = await axios.post(REPLIES_API, {
+        topicId,
+        content: replyContent
+      });
       
-      setReplies(prev => [...prev, newReplyObj]);
-      setTopic(prev => ({
-        ...prev,
-        replies: prev.replies + 1,
-        lastReply: new Date().toISOString()
-      }));
+      // Add new reply to the list
+      setReplies([...replies, response.data]);
       
-      setNewReply('');
+      setReplySuccess(true);
+      setReplyContent('');
       setShowReplyForm(false);
-      setIsSubmitting(false);
+      setReplyError('');
       
-      // Initialize like state for the new reply
-      setUserLikes(prev => ({
-        ...prev,
-        [newReplyObj.id]: false
-      }));
-    }, 1000);
+      // Hide success message after 3 seconds
+      setTimeout(() => {
+        setReplySuccess(false);
+      }, 3000);
+    } catch (err) {
+      console.error('Error posting reply:', err);
+      setReplyError(err.message || 'Failed to post reply');
+    }
   };
   
   // Handle topic actions
@@ -316,6 +184,41 @@ const TopicDetail = () => {
     return <div className="loading">{t('community.loading')}</div>;
   }
   
+  if (loading) {
+    return (
+      <div className="topic-detail-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="topic-detail-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
+  if (!topicDetails) {
+    return (
+      <div className="topic-detail-container">
+        <Alert variant="warning">
+          {t('courses:forum.topicNotFound')}
+        </Alert>
+        <Button as={Link} to={`/community/forums/${forumId}`}>
+          {t('common:actions.goBack')}
+        </Button>
+      </div>
+    );
+  }
+  
   return (
     <div className="topic-detail-container">
       <div className="topic-navigation">
@@ -339,125 +242,96 @@ const TopicDetail = () => {
                   <FaBullhorn className="badge-icon" /> {t('community.announcement')}
                 </Badge>
               )}
+              {topic.tags.map((tag, index) => (
+                <Badge key={index} bg="secondary" className="topic-badge">
+                  <FaTag className="badge-icon" /> {tag}
+                </Badge>
+              ))}
             </div>
           </div>
-          <div className="topic-actions">
-            <Dropdown>
-              <Dropdown.Toggle variant="light" id="topic-actions-dropdown">
-                <FaEllipsisV />
-              </Dropdown.Toggle>
-              <Dropdown.Menu>
-                <Dropdown.Item onClick={() => handleTopicAction('edit')}>
-                  <FaEdit className="dropdown-icon" /> {t('community.edit')}
-                </Dropdown.Item>
-                <Dropdown.Item onClick={() => handleTopicAction('delete')}>
-                  <FaTrash className="dropdown-icon" /> {t('community.delete')}
-                </Dropdown.Item>
-                <Dropdown.Divider />
-                <Dropdown.Item onClick={() => handleTopicAction('pin')}>
-                  <FaThumbtack className="dropdown-icon" /> 
-                  {topic.isPinned ? t('community.unpin') : t('community.pin')}
-                </Dropdown.Item>
-                <Dropdown.Item onClick={() => handleTopicAction('announce')}>
-                  <FaBullhorn className="dropdown-icon" /> 
-                  {topic.isAnnouncement ? t('community.removeAnnouncement') : t('community.makeAnnouncement')}
-                </Dropdown.Item>
-                <Dropdown.Divider />
-                <Dropdown.Item onClick={() => handleTopicAction('bookmark')}>
-                  <FaBookmark className="dropdown-icon" /> {t('community.bookmark')}
-                </Dropdown.Item>
-                <Dropdown.Item onClick={() => handleTopicAction('share')}>
-                  <FaShare className="dropdown-icon" /> {t('community.share')}
-                </Dropdown.Item>
-                <Dropdown.Item onClick={() => handleTopicAction('report')}>
-                  <FaFlag className="dropdown-icon" /> {t('community.report')}
-                </Dropdown.Item>
-              </Dropdown.Menu>
-            </Dropdown>
-          </div>
+          <Dropdown className="topic-actions">
+            <Dropdown.Toggle variant="light" id="dropdown-topic-actions">
+              <FaEllipsisV />
+            </Dropdown.Toggle>
+            <Dropdown.Menu>
+              <Dropdown.Item onClick={() => handleTopicAction('edit')}>
+                <FaEdit className="action-icon" /> {t('community.edit')}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => handleTopicAction('delete')}>
+                <FaTrash className="action-icon" /> {t('community.delete')}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => handleTopicAction('pin')}>
+                <FaThumbtack className="action-icon" /> {topic.isPinned ? t('community.unpin') : t('community.pin')}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => handleTopicAction('announce')}>
+                <FaBullhorn className="action-icon" /> {topic.isAnnouncement ? t('community.unannounce') : t('community.announce')}
+              </Dropdown.Item>
+              <Dropdown.Divider />
+              <Dropdown.Item onClick={() => handleTopicAction('bookmark')}>
+                <FaBookmark className="action-icon" /> {t('community.bookmark')}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => handleTopicAction('share')}>
+                <FaShare className="action-icon" /> {t('community.share')}
+              </Dropdown.Item>
+              <Dropdown.Item onClick={() => handleTopicAction('report')}>
+                <FaFlag className="action-icon" /> {t('community.report')}
+              </Dropdown.Item>
+            </Dropdown.Menu>
+          </Dropdown>
         </Card.Header>
-        
         <Card.Body className="topic-body">
           <div className="post-container">
             <div className="post-sidebar">
               <div className="author-info">
                 <img src={topic.author.avatar} alt={topic.author.name} className="author-avatar" />
-                <div className="author-name">
-                  <Link to={`/community/profile/${topic.author.id}`}>
-                    {topic.author.name}
-                  </Link>
-                </div>
-                <Badge bg="info" className="author-role">
-                  {topic.author.role}
-                </Badge>
-                <div className="author-stats">
-                  <div className="stat">
-                    <FaUser className="stat-icon" />
-                    <span>{t('community.joined')}: {new Date(topic.author.joinDate).toLocaleDateString()}</span>
-                  </div>
-                  <div className="stat">
-                    <FaRegClock className="stat-icon" />
-                    <span>{t('community.posts')}: {topic.author.postCount}</span>
-                  </div>
+                <div className="author-name">{topic.author.name}</div>
+                <div className="author-role">{topic.author.role}</div>
+                <div className="author-posts">
+                  {t('community.posts')}: {topic.author.posts}
                 </div>
               </div>
             </div>
-            
             <div className="post-content">
               <div className="post-meta">
-                <span className="post-date" title={formatFullDate(topic.createdAt)}>
-                  {formatRelativeTime(topic.createdAt)}
+                <span className="post-date">
+                  <FaRegClock className="meta-icon" /> {formatFullDate(topic.date)}
                 </span>
-                <span className="post-number">#1</span>
+                <span className="post-views">
+                  <FaUser className="meta-icon" /> {topic.views} {t('community.views')}
+                </span>
               </div>
-              
               <div className="post-text" dangerouslySetInnerHTML={{ __html: topic.content }} />
-              
-              {topic.hasAttachments && (
+              {topic.attachments.length > 0 && (
                 <div className="post-attachments">
-                  <h6>
-                    <FaPaperclip /> {t('community.attachments')}
-                  </h6>
-                  <ul className="attachments-list">
-                    {topic.attachments.map(attachment => (
-                      <li key={attachment.id}>
+                  <h4>
+                    <FaPaperclip className="attachment-icon" /> {t('community.attachments')}
+                  </h4>
+                  <ul className="attachment-list">
+                    {topic.attachments.map((attachment, index) => (
+                      <li key={index} className="attachment-item">
                         <a href={attachment.url} target="_blank" rel="noopener noreferrer">
-                          {attachment.name} ({attachment.size})
+                          {attachment.name}
                         </a>
+                        <span className="attachment-size">({attachment.size})</span>
                       </li>
                     ))}
                   </ul>
                 </div>
               )}
-              
-              {topic.tags.length > 0 && (
-                <div className="post-tags">
-                  {topic.tags.map(tag => (
-                    <Badge 
-                      key={tag} 
-                      bg="secondary" 
-                      className="topic-tag"
-                    >
-                      <FaTag className="tag-icon" /> {tag}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-              
               <div className="post-actions">
                 <Button 
                   variant={userLikes[topic.id] ? "primary" : "outline-primary"} 
-                  size="sm"
+                  className="like-btn"
                   onClick={() => handleLike(topic.id)}
                 >
-                  <FaThumbsUp /> {userLikes[topic.id] ? t('community.liked') : t('community.like')} ({topic.likes})
+                  <FaThumbsUp className="action-icon" /> {topic.likes} {t('community.likes')}
                 </Button>
                 <Button 
                   variant="outline-secondary" 
-                  size="sm"
+                  className="reply-btn"
                   onClick={() => setShowReplyForm(true)}
                 >
-                  <FaReply /> {t('community.reply')}
+                  <FaReply className="action-icon" /> {t('community.reply')}
                 </Button>
               </div>
             </div>
@@ -471,77 +345,58 @@ const TopicDetail = () => {
         </h3>
         
         {replies.map((reply, index) => (
-          <Card key={reply.id} className={`reply-card ${reply.isInstructorResponse ? 'instructor-response' : ''}`}>
-            <Card.Body className="reply-body">
+          <Card key={reply.id} className="reply-card">
+            <Card.Body>
               <div className="post-container">
                 <div className="post-sidebar">
                   <div className="author-info">
                     <img src={reply.author.avatar} alt={reply.author.name} className="author-avatar" />
-                    <div className="author-name">
-                      <Link to={`/community/profile/${reply.author.id}`}>
-                        {reply.author.name}
-                      </Link>
-                    </div>
-                    <Badge bg={reply.isInstructorResponse ? "warning" : "info"} className="author-role">
-                      {reply.author.role}
-                    </Badge>
-                    <div className="author-stats">
-                      <div className="stat">
-                        <FaUser className="stat-icon" />
-                        <span>{t('community.joined')}: {new Date(reply.author.joinDate).toLocaleDateString()}</span>
-                      </div>
-                      <div className="stat">
-                        <FaRegClock className="stat-icon" />
-                        <span>{t('community.posts')}: {reply.author.postCount}</span>
-                      </div>
+                    <div className="author-name">{reply.author.name}</div>
+                    <div className="author-role">{reply.author.role}</div>
+                    <div className="author-posts">
+                      {t('community.posts')}: {reply.author.posts}
                     </div>
                   </div>
                 </div>
-                
                 <div className="post-content">
                   <div className="post-meta">
-                    <span className="post-date" title={formatFullDate(reply.createdAt)}>
-                      {formatRelativeTime(reply.createdAt)}
+                    <span className="post-date">
+                      <FaRegClock className="meta-icon" /> {formatRelativeTime(reply.date)}
                     </span>
-                    <span className="post-number">#{index + 2}</span>
+                    <span className="post-number">#{index + 1}</span>
                   </div>
-                  
                   <div className="post-text" dangerouslySetInnerHTML={{ __html: reply.content }} />
-                  
-                  {reply.hasAttachments && (
+                  {reply.attachments.length > 0 && (
                     <div className="post-attachments">
-                      <h6>
-                        <FaPaperclip /> {t('community.attachments')}
-                      </h6>
-                      <ul className="attachments-list">
-                        {reply.attachments.map(attachment => (
-                          <li key={attachment.id}>
+                      <h4>
+                        <FaPaperclip className="attachment-icon" /> {t('community.attachments')}
+                      </h4>
+                      <ul className="attachment-list">
+                        {reply.attachments.map((attachment, idx) => (
+                          <li key={idx} className="attachment-item">
                             <a href={attachment.url} target="_blank" rel="noopener noreferrer">
-                              {attachment.name} ({attachment.size})
+                              {attachment.name}
                             </a>
+                            <span className="attachment-size">({attachment.size})</span>
                           </li>
                         ))}
                       </ul>
                     </div>
                   )}
-                  
                   <div className="post-actions">
                     <Button 
                       variant={userLikes[reply.id] ? "primary" : "outline-primary"} 
-                      size="sm"
+                      className="like-btn"
                       onClick={() => handleLike(reply.id)}
                     >
-                      <FaThumbsUp /> {userLikes[reply.id] ? t('community.liked') : t('community.like')} ({reply.likes})
+                      <FaThumbsUp className="action-icon" /> {reply.likes} {t('community.likes')}
                     </Button>
                     <Button 
                       variant="outline-secondary" 
-                      size="sm"
-                      onClick={() => {
-                        setShowReplyForm(true);
-                        setNewReply(`@${reply.author.name} `);
-                      }}
+                      className="reply-btn"
+                      onClick={() => setShowReplyForm(true)}
                     >
-                      <FaReply /> {t('community.reply')}
+                      <FaReply className="action-icon" /> {t('community.reply')}
                     </Button>
                   </div>
                 </div>
@@ -558,38 +413,31 @@ const TopicDetail = () => {
             className="show-reply-form-btn"
             onClick={() => setShowReplyForm(true)}
           >
-            <FaReply /> {t('community.postReply')}
+            <FaReply className="btn-icon" /> {t('community.writeReply')}
           </Button>
         ) : (
           <Card className="reply-form-card">
             <Card.Header>
-              <h5>{t('community.postReply')}</h5>
+              <h4>{t('community.writeReply')}</h4>
             </Card.Header>
             <Card.Body>
-              {error && (
-                <Alert variant="danger" onClose={() => setError(null)} dismissible>
-                  {error}
-                </Alert>
-              )}
-              
+              {error && <Alert variant="danger">{error}</Alert>}
               <Form onSubmit={handleSubmitReply}>
                 <Form.Group className="mb-3">
-                  <Form.Control
-                    as="textarea"
-                    rows={5}
+                  <Form.Control 
+                    as="textarea" 
+                    rows={5} 
                     value={newReply}
                     onChange={(e) => setNewReply(e.target.value)}
                     placeholder={t('community.writeYourReply')}
                     disabled={isSubmitting}
                   />
                 </Form.Group>
-                
                 <div className="form-actions">
                   <Button 
                     variant="secondary" 
                     onClick={() => {
                       setShowReplyForm(false);
-                      setNewReply('');
                       setError(null);
                     }}
                     disabled={isSubmitting}

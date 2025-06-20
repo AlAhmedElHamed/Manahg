@@ -1,3 +1,5 @@
+ 
+
 /**
  * Password Validator Utility
  * 
@@ -7,14 +9,7 @@
  * - Lowercase letters
  * - Numbers
  * - Special characters
- * - Common password check
- */
-
-// List of common passwords to reject
-const commonPasswords = [
-  'password', 'password123', '123456', '12345678', 'qwerty', 'admin', 
-  'welcome', 'letmein', 'abc123', 'monkey', 'dragon', 'baseball', 'football',
-  'iloveyou', 'sunshine', 'princess', 'master', 'welcome123', 'admin123'
+ * - const commonPasswords = mockData.passwordValidator_commonPasswords;u', 'sunshine', 'princess', 'master', 'welcome123', 'admin123'
 ];
 
 /**

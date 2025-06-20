@@ -1,5 +1,7 @@
 import React, {createContext, useContext, useState, useEffect, useCallback} from 'react';
 import { useAuth } from './AuthContext';
+ 
+
 
 // Create the context
 const AccessControlContext = createContext();
@@ -10,50 +12,10 @@ export const useAccessControl = () => {
   if (!context) {
     throw new Error('useAccessControl must be used within an AccessControlProvider');
   }
-  return context;
-};
-
-// Define permission levels
-export const PERMISSION_LEVELS = {
-  NONE: 0,
-  VIEW: 1,
-  EDIT: 2,
+  return conteconst PERMISSION_LEVELS = mockData.AccessControlContext_PERMISSION_LEVELS; 2,
   CREATE: 3,
   DELETE: 4,
-  ADMIN: 5
-};
-
-// Define role hierarchy
-export const ROLES = {
-  GUEST: {
-    name: 'guest',
-    level: 0,
-    description: 'Limited access to public content only'
-  },
-  STUDENT: {
-    name: 'student',
-    level: 1,
-    description: 'Access to enrolled courses and student dashboard'
-  },
-  INSTRUCTOR: {
-    name: 'instructor',
-    level: 2,
-    description: 'Ability to create and manage courses'
-  },
-  MODERATOR: {
-    name: 'moderator',
-    level: 3,
-    description: 'Content moderation capabilities'
-  },
-  ADMIN: {
-    name: 'admin',
-    level: 4,
-    description: 'Full administrative access'
-  },
-  SUPER_ADMIN: {
-    name: 'super_admin',
-    level: 5,
-    description: 'Complete system access including technical configurations'
+  ADconst ROLES = mockData.AccessControlContext_ROLES;ss including technical configurations'
   }
 };
 
@@ -85,28 +47,7 @@ export const AccessControlProvider = ({ children }) => {
             : currentUser.email.includes('instructor') 
               ? [ROLES.INSTRUCTOR] 
               : [ROLES.STUDENT];
-          
-          // Mock permissions
-          const mockPermissions = {
-            dashboard: {
-              view: true,
-              edit: mockRoles.some(role => role.level >= ROLES.ADMIN.level)
-            },
-            courses: {
-              view: true,
-              create: mockRoles.some(role => role.level >= ROLES.INSTRUCTOR.level),
-              edit: mockRoles.some(role => role.level >= ROLES.INSTRUCTOR.level),
-              delete: mockRoles.some(role => role.level >= ROLES.ADMIN.level)
-            },
-            users: {
-              view: mockRoles.some(role => role.level >= ROLES.MODERATOR.level),
-              edit: mockRoles.some(role => role.level >= ROLES.ADMIN.level),
-              create: mockRoles.some(role => role.level >= ROLES.ADMIN.level),
-              delete: mockRoles.some(role => role.level >= ROLES.SUPER_ADMIN.level)
-            },
-            settings: {
-              view: mockRoles.some(role => role.level >= ROLES.ADMIN.level),
-              edit: mockRoles.some(role => role.level >= ROLES.SUPER_ADMIN.level)
+      const mockPermissions = mockData.AccessControlContext_mockPermissions;SUPER_ADMIN.level)
             }
           };
           

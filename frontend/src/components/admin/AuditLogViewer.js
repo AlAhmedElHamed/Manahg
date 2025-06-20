@@ -2,9 +2,10 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { Card, Table, Form, Button, Row, Col, Spinner, Alert, Pagination, Badge, Dropdown, InputGroup } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSearch, faFilter, faDownload, faCalendarAlt, faInfoCircle, faSync, faUserShield, faLock, faClipboardList } from '@fortawesome/free-solid-svg-icons';
-import axios from 'axios';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
+import AdminService from '../../services/admin.service';
+
 
 const AuditLogViewer = () => {
   const [loading, setLoading] = useState(true);
@@ -33,167 +34,92 @@ const AuditLogViewer = () => {
     { value: 'custom_permission_remove', label: 'Custom Permission Removed' }
   ]);
 
-  // Generate mock logs function
-  const generateMockLogs = () => {
-    const mockLogs = [];
-    
-    for (let i = 0; i < 20; i++) {
-      const actionTypes = ['role_change', 'permission_add', 'permission_remove', 'custom_permission_add', 'custom_permission_remove'];
-      const actionType = actionTypes[Math.floor(Math.random() * actionTypes.length)];
-      
-      const userIndex = Math.floor(Math.random() * users.length);
-      const targetUserIndex = Math.floor(Math.random() * users.length);
-      
-      const roles = ['admin', 'instructor', 'student', 'manager', 'affiliate'];
-      const permissions = ['create:course', 'edit:course', 'delete:course', 'view:analytics', 'manage:team', 'create:funnel'];
-      
-      let details = {};
-      
-      if (actionType === 'role_change') {
-        const prevRole = roles[Math.floor(Math.random() * roles.length)];
-        let newRole;
-        do {
-          newRole = roles[Math.floor(Math.random() * roles.length)];
-        } while (newRole === prevRole);
-        
-        details = {
-          previousRole: prevRole,
-          newRole: newRole,
-          description: `Changed role from ${prevRole} to ${newRole}`
-        };
-      } else if (actionType === 'permission_add' || actionType === 'custom_permission_add') {
-        const permission = permissions[Math.floor(Math.random() * permissions.length)];
-        details = {
-          permission: permission,
-          description: `Added permission: ${permission}`
-        };
-      } else {
-        const permission = permissions[Math.floor(Math.random() * permissions.length)];
-        details = {
-          permission: permission,
-          description: `Removed permission: ${permission}`
-        };
-      }
-      
-      // Generate a random date within the last month
-      const timestamp = new Date();
-      timestamp.setDate(timestamp.getDate() - Math.floor(Math.random() * 30));
-      
-      mockLogs.push({
-        id: i + 1,
-        user: users[userIndex],
-        targetUser: users[targetUserIndex],
-        action: actionType,
-        details: details,
-        ipAddress: `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`,
-        timestamp: timestamp.toISOString()
-      });
-    }
-    
-    return mockLogs;
-  };
-
-  // Define fetchLogs without useCallback to avoid dependency issues
-  const fetchLogs = (page = 1) => {
+  // Fetch audit logs from API
+  const fetchAuditLogs = async () => {
     try {
       setLoading(true);
+      setError('');
       
-      // In a real implementation, this would be an API call
-      // For this demo, we'll simulate the response
-      setTimeout(() => {
-        // Generate mock logs using the helper function
-        const mockLogs = generateMockLogs();
-        
-        // Sort logs by timestamp (newest first)
-        mockLogs.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
-        
-        // Apply filters if any
-        let filteredLogs = mockLogs;
-        
-        if (filters.userId) {
-          filteredLogs = filteredLogs.filter(log => log.user.id === parseInt(filters.userId));
-        }
-        
-        if (filters.targetUserId) {
-          filteredLogs = filteredLogs.filter(log => log.targetUser.id === parseInt(filters.targetUserId));
-        }
-        
-        if (filters.action) {
-          filteredLogs = filteredLogs.filter(log => log.action === filters.action);
-        }
-        
-        if (filters.startDate && filters.endDate) {
-          filteredLogs = filteredLogs.filter(log => {
-            const logDate = new Date(log.timestamp);
-            return logDate >= filters.startDate && logDate <= filters.endDate;
-          });
-        }
-        
-        // Apply search term if any
-        if (searchTerm) {
-          const term = searchTerm.toLowerCase();
-          filteredLogs = filteredLogs.filter(log => {
-            // Safely check properties that might be undefined
-            const userName = log.user && log.user.name ? log.user.name.toLowerCase() : '';
-            const targetUserName = log.targetUser && log.targetUser.name ? log.targetUser.name.toLowerCase() : '';
-            const description = log.details && log.details.description ? log.details.description.toLowerCase() : '';
-            
-            return userName.includes(term) || 
-                   targetUserName.includes(term) || 
-                   description.includes(term);
-          });
-        }
-        
-        setLogs(filteredLogs);
-        
-        setPagination({
-          total: filteredLogs.length,
-          page: page,
-          limit: 20,
-          pages: Math.ceil(filteredLogs.length / 20)
-        });
-        
-        setLoading(false);
-      }, 1000);
+      // Prepare query parameters
+      const params = {
+        page: pagination.page,
+        limit: pagination.limit,
+        ...filters
+      };
+      
+      // Add date range if set
+      if (filters.dateRange?.startDate) {
+        params.startDate = filters.dateRange.startDate.toISOString();
+      }
+      if (filters.dateRange?.endDate) {
+        params.endDate = filters.dateRange.endDate.toISOString();
+      }
+      
+      // Call the API
+      const response = await AdminService.getAuditLogs(params);
+      
+      // Update state with response data
+      setLogs(response.logs);
+      setPagination({
+        total: response.total,
+        page: response.page,
+        limit: response.limit,
+        pages: Math.ceil(response.total / response.limit)
+      });
       
     } catch (err) {
       console.error('Error fetching audit logs:', err);
-      setError('Failed to load audit logs');
+      setError('Failed to load audit logs. Please try again.');
+    } finally {
       setLoading(false);
+    }
+  };
+
+  // Define fetchLogs with useCallback to avoid dependency issues
+  const fetchLogs = useCallback(async () => {
+    await fetchAuditLogs();
+  }, [pagination.page, pagination.limit, filters]);
+  
+  // Fetch users from API
+  const fetchUsers = async () => {
+    try {
+      // In a real implementation, this would be a separate API call
+      // For now, we'll get users from the same admin service
+      const response = await AdminService.getPermissions();
+      setUsers(response.users || []);
+    } catch (err) {
+      console.error('Error fetching users:', err);
+      setError('Failed to load users. Please try again.');
     }
   };
   
   // Initial data fetching - load users and initial logs
   useEffect(() => {
-    // In a real implementation, this would fetch users from the API
-    // For this demo, we'll use mock data
-    const mockUsers = [
-      { id: 1, name: 'Admin User', email: 'admin@example.com' },
-      { id: 2, name: 'Jane Smith', email: 'jane.smith@example.com' },
-      { id: 3, name: 'Robert Johnson', email: 'robert.johnson@example.com' },
-      { id: 4, name: 'Sarah Williams', email: 'sarah.williams@example.com' },
-      { id: 5, name: 'Michael Brown', email: 'michael.brown@example.com' }
-    ];
-    
-    setUsers(mockUsers);
-    // Initial fetch will happen when users are set
+    fetchUsers();
+    // Initial fetch will happen after component mounts
   }, []);  // Empty dependency array to run only once
   
   // Fetch logs when users, filters, or search term changes
   useEffect(() => {
-    // Only fetch logs if users array has been populated
-    if (users.length > 0) {
-      fetchLogs();
-    }
-  }, [users, filters, searchTerm]);
+    fetchLogs();
+  }, [fetchLogs]);
 
   const handlePageChange = (page) => {
     setPagination({ ...pagination, page });
-    fetchLogs(page);
+    fetchLogs();
   };
 
-  const handleFilterChange = (field, value) => {
-    setFilters({ ...filters, [field]: value });
+  const handleFilterChange = (filterName, value) => {
+    setFilters(prev => ({
+      ...prev,
+      [filterName]: value
+    }));
+    
+    // Reset to first page when filters change
+    setPagination(prev => ({
+      ...prev,
+      page: 1
+    }));
   };
 
   const handleSearch = (e) => {

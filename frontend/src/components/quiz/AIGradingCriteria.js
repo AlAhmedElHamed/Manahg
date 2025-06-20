@@ -6,6 +6,8 @@ import {
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import { useTranslation } from 'react-i18next';
 import './AIGradingCriteria.css';
+ 
+
 
 /**
  * AI Grading Criteria Component
@@ -13,7 +15,7 @@ import './AIGradingCriteria.css';
  * Allows instructors to configure AI grading criteria for essay and short answer questions
  */
 const AIGradingCriteria = ({ question, onSave, maxPoints }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [criteria, setCriteria] = useState({
     keyPoints: [],
     rubric: [],
@@ -107,9 +109,7 @@ const AIGradingCriteria = ({ question, onSave, maxPoints }) => {
   
   // Save rubric item
   const handleSaveRubric = () => {
-    if (!currentRubric.criterion.trim() || !currentRubric.description.trim()) {
-      return;
-    }
+    if (!currentRubric.criterion.trim() || !currentRubric.description.trim()) return;
     
     let updatedRubric = [...criteria.rubric];
     
@@ -157,9 +157,7 @@ const AIGradingCriteria = ({ question, onSave, maxPoints }) => {
   
   // Save sample answer
   const handleSaveSample = () => {
-    if (!currentSample.text.trim() || !currentSample.explanation.trim()) {
-      return;
-    }
+    if (!currentSample.text.trim() || !currentSample.explanation.trim()) return;
     
     let updatedSamples = [...criteria.sampleAnswers];
     
@@ -656,3 +654,4 @@ const AIGradingCriteria = ({ question, onSave, maxPoints }) => {
 };
 
 export default AIGradingCriteria;
+

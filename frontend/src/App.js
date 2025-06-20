@@ -1,5 +1,7 @@
-import React, {useEffect} from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate, useRoutes } from 'react-router-dom';
+import React, {useEffect, Suspense} from 'react';
+import { BrowserRouter as Router, useRoutes } from 'react-router-dom';
+import { I18nextProvider } from 'react-i18next';
+import i18n from './localization/i18n';
 import './App.css';
 import './styles/main.css';
 import './styles/theme.css';
@@ -21,7 +23,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import setAuthToken from './utils/setAuthToken';
 
 // Accessibility Components
-import { SkipNavigation, AnnouncementProvider, AccessibilityAudit } from './components/common/accessibility';
+import { SkipNavigation, AnnouncementProvider } from './components/common/accessibility';
 
 // Import centralized routes configuration
 import routes from './routing/routes';
@@ -34,127 +36,13 @@ import StudentLayout from './components/layout/student/StudentLayout';
 import AffiliateLayout from './components/layout/affiliate/AffiliateLayout';
 
 // Auth Components
-import Login from './components/auth/Login';
-import Register from './components/auth/Register';
-import ForgotPassword from './components/auth/ForgotPassword';
-import ResetPassword from './components/auth/ResetPassword';
-import InvitationRegister from './components/auth/InvitationRegister';
 import AccountRecovery from './components/auth/AccountRecovery';
-import RecoverAccount from './components/auth/RecoverAccount';
-import VerificationSuccess from './components/auth/VerificationSuccess';
 
-// Admin Components
-import UserManagement from './components/admin/UserManagement';
-import RoleAssignment from './components/admin/RoleAssignment';
-import CourseReviewDashboard from './components/admin/CourseReviewDashboard';
-import CourseReview from './components/admin/CourseReview';
-import TranslationManagement from './components/admin/TranslationManagement';
-import CommissionConfig from './components/admin/CommissionConfig';
-// AdminDashboard removed - using SaaS Admin only
-import SaaSAdminDashboard from './components/admin/SaaSAdminDashboard';
-import AccessManagement from './components/admin/AccessManagement';
-import RoleManagement from './components/admin/RoleManagement';
-import PermissionManagement from './components/admin/PermissionManagement';
-import AuditLogViewer from './components/admin/AuditLogViewer';
-import AccessAnalytics from './components/admin/AccessAnalytics';
-import SubscriptionAnalytics from './components/admin/SubscriptionAnalytics';
-import SubscriptionPlans from './components/admin/SubscriptionPlans';
-import UserRoles from './components/admin/UserRoles';
-import BillingAnalytics from './components/admin/BillingAnalytics';
-import TenantManagement from './components/admin/TenantManagement';
-import SystemSettings from './components/admin/SystemSettings';
+// Admin Components are imported in routes.js
 
-// Course Components
-import CoursePreviewGenerator from './components/courses/CoursePreviewGenerator';
-import CoursePreview from './components/courses/CoursePreview';
-import CoursePublishing from './components/courses/CoursePublishing';
-import ModuleManager from './components/courses/ModuleManager';
-import LessonManager from './components/courses/LessonManager';
-import DripContentScheduler from './components/courses/DripContentScheduler';
-import ContentNotifications from './components/courses/ContentNotifications';
+// Course, Quiz, Progress Tracking, and Media Components are imported in routes.js
 
-// Quiz Components
-import QuizManager from './components/quiz/QuizManager';
-import QuizEditor from './components/quiz/QuizEditor';
-import QuizPreview from './components/quiz/QuizPreview';
-import QuizTaker from './components/quiz/QuizTaker';
-import QuizResults from './components/quiz/QuizResults';
-import CertificateViewer from './components/quiz/CertificateViewer';
-import CertificateVerification from './components/certificates/CertificateVerification';
-import AiEssayGradingSettings from './components/aiEssayGrading/AiEssayGradingSettings';
-import AiEssayGradingReview from './components/aiEssayGrading/AiEssayGradingReview';
-import CertificateMarketplace from './components/certificates/CertificateMarketplace';
-import CertificateMarketplaceDetail from './components/certificates/CertificateMarketplaceDetail';
-import CourseProgress from './components/progress/CourseProgress';
-import CourseProgressStats from './components/progress/CourseProgressStats';
-import LearningPathVisualizer from './components/progress/LearningPathVisualizer';
-import AchievementDisplay from './components/progress/AchievementDisplay';
-import ProgressReport from './components/progress/ProgressReport';
-
-// Progress Tracking Components
-import StudentProgress from './components/progress/StudentProgress';
-
-// Media Components
-import MediaLibraryPage from './pages/MediaLibraryPage';
-import VideoProviderManagement from './pages/VideoProviderManagement';
-
-// Template and Landing Page Components
-import TemplateGalleryPage from './pages/TemplateGalleryPage';
-import LandingPageEditor from './pages/LandingPageEditor';
-import LandingPagesListPage from './pages/LandingPagesListPage';
-import PageEditor from './components/editor/PageEditor';
-
-// Funnel Components
-import FunnelsListPage from './pages/FunnelsListPage';
-import FunnelFlowEditor from './components/funnels/FunnelFlowEditor';
-import FunnelAnalytics from './components/funnels/FunnelAnalytics';
-
-// Affiliate Components
-import AffiliateProgram from './components/affiliate/AffiliateProgram';
-import CommissionStructure from './components/affiliate/CommissionStructure';
-import TrackingLinkGenerator from './components/affiliate/TrackingLinkGenerator';
-import AffiliateAnalytics from './components/affiliate/AffiliateAnalytics';
-import AffiliatePayments from './components/affiliate/AffiliatePayments';
-
-// Payment Components
-import PaymentMethodsPage from './pages/PaymentMethodsPage';
-import AddPaymentMethodPage from './pages/AddPaymentMethodPage';
-import SubscriptionPage from './pages/SubscriptionPage';
-
-// Settings Components
-import SettingsPage from './pages/SettingsPage';
-
-// Demo Components
-import FormatDemo from './components/demo/FormatDemo';
-
-// Analytics Components
-import AnalyticsDashboard from './pages/AnalyticsDashboard';
-
-// Community Components
-import CommunityPage from './pages/community/CommunityPage';
-import ForumPage from './pages/community/ForumPage';
-import MessagingPage from './pages/community/MessagingPage';
-import GroupsPage from './pages/community/GroupsPage';
-import QAPage from './pages/community/QAPage';
-import SharingPage from './pages/community/SharingPage';
-
-// New Page Components
-import AppsPage from './pages/AppsPage';
-import CoursesPage from './pages/CoursesPage';
-import BundlesPage from './pages/BundlesPage';
-import OrdersPage from './pages/OrdersPage';
-import ContactsPage from './pages/ContactsPage';
-import OffersPage from './pages/OffersPage';
-import IntegrationsPage from './pages/IntegrationsPage';
-
-// Dashboard Components
-import Dashboard from './components/dashboard/Dashboard';
-import { AdminDashboard, InstructorDashboard, StudentDashboard, AffiliateDashboard, SuperAdminDashboard } from './components/dashboard/role-dashboards';
-
-// Layout Components
-import NotFound from './components/layout/NotFound';
-import PrivateRoute from './components/routing/PrivateRoute';
-import RoleBasedRedirect from './components/routing/RoleBasedRedirect';
+// All page and component imports are handled in routes.js
 
 // AppRoutes component to render routes using the useRoutes hook
 const AppRoutes = () => {
@@ -196,25 +84,27 @@ function App() {
   }, []);
 
   return (
-    <LanguageProvider>
-      <ThemeProvider>
-        <AuthProvider>
-          <AnnouncementProvider>
-            <Router>
-              <div className="App">
-                <SkipNavigation links={[
-                  { href: '#main-content', label: 'Skip to main content' },
-                  { href: '#navigation', label: 'Skip to navigation' }
-                ]} />
-                <AccessibilityAudit enabled={process.env.NODE_ENV === 'development'} />
-                <AppRoutes />
-
-              </div>
-            </Router>
-          </AnnouncementProvider>
-        </AuthProvider>
-      </ThemeProvider>
-    </LanguageProvider>
+    <I18nextProvider i18n={i18n}>
+      <Suspense fallback={<div className="loading-translations">Loading...</div>}>
+        <LanguageProvider>
+          <ThemeProvider>
+            <AuthProvider>
+              <AnnouncementProvider>
+                <Router>
+                  <div className="App">
+                    <SkipNavigation links={[
+                      { href: '#main-content', label: 'Skip to main content' },
+                      { href: '#navigation', label: 'Skip to navigation' }
+                    ]} />
+                    <AppRoutes />
+                  </div>
+                </Router>
+              </AnnouncementProvider>
+            </AuthProvider>
+          </ThemeProvider>
+        </LanguageProvider>
+      </Suspense>
+    </I18nextProvider>
   );
 }
 

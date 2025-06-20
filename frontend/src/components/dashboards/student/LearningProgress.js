@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Progress } from '../../common/feedback';
 import { LineChart } from '../../common/charts';
 import './LearningProgress.css';
+ 
+
 
 /**
  * LearningProgress component for the Student Dashboard
@@ -23,31 +25,7 @@ const fetchProgressData = useCallback(async () => { {
         // In a real implementation, these would be API calls
         // For now, we'll use mock data
         
-        // Mock courses with progress data
-        const mockCourses = [
-          { 
-            id: 1, 
-            title: 'Introduction to Web Development', 
-            progress: 75, 
-            totalLessons: 24, 
-            completedLessons: 18,
-            lastAccessed: '2025-05-20'
-          },
-          { 
-            id: 2, 
-            title: 'Advanced JavaScript Concepts', 
-            progress: 30, 
-            totalLessons: 32, 
-            completedLessons: 10,
-            lastAccessed: '2025-05-21'
-          },
-          { 
-            id: 3, 
-            title: 'UI/UX Design Fundamentals', 
-            progress: 90, 
-            totalLessons: 18, 
-            completedLessons: 16,
-            lastAccessed: '2025-05-22'
+     const mockCourses = mockData.LearningProgress_mockCourses;Accessed: '2025-05-22'
           }
         ];
         
@@ -56,14 +34,7 @@ const fetchProgressData = useCallback(async () => { {
         
         // Mock time spent (hours)
         const mockTimeSpent = 42;
-        
-        // Mock assessment scores
-        const mockAssessmentScores = [
-          { name: 'HTML Basics', score: 92, date: '2025-05-10' },
-          { name: 'CSS Fundamentals', score: 88, date: '2025-05-12' },
-          { name: 'JavaScript Intro', score: 76, date: '2025-05-15' },
-          { name: 'Responsive Design', score: 94, date: '2025-05-18' },
-          { name: 'DOM Manipulation', score: 82, date: '2025-05-20' }
+      const mockAssessmentScores = mockData.LearningProgress_mockAssessmentScores;n', score: 82, date: '2025-05-20' }
         ];
         
         setCourses(mockCourses);
@@ -76,7 +47,7 @@ const fetchProgressData = useCallback(async () => { {
         console.error('Error fetching progress data:', error);
         setLoading(false);
       }
-    }, []);\n\nconst { t } = useTranslation();
+    }, []);\n\nconst { t } = useTranslation('courses');
 
   // Fetch student progress data
   useEffect(() => {
@@ -93,15 +64,7 @@ const fetchProgressData = useCallback(async () => { {
     return Math.round(totalProgress / courses.length);
   };
   
-  // Generate chart data for assessment scores
-  const assessmentChartData = {
-    labels: assessmentScores.map(assessment => assessment.name),
-    datasets: [
-      {
-        label: t('student.progress.assessmentScores'),
-        data: assessmentScores.map(assessment => assessment.score),
-        borderColor: 'var(--primary)',
-        backgroundColor: 'rgba(var(--primary-rgb), 0.1)',
+  /const assessmentChartData = mockData.LearningProgress_assessmentChartData;.1)',
         fill: true
       }
     ]
@@ -205,3 +168,4 @@ const fetchProgressData = useCallback(async () => { {
 };
 
 export default LearningProgress;
+

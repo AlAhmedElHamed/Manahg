@@ -1,0 +1,7 @@
+{
+    "roles.admin": "Admin",
+    "roles.instructor": "Instructor",
+    "roles.student": "Student",
+    "roles.affiliate": "Affiliate",
+    "roles.schoolAdmin": "School Administrator"
+}

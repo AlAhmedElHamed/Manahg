@@ -1,160 +1,191 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaUsers, FaBook, FaChartLine, FaMoneyBillWave, FaEdit } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 const InstructorDashboard = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('instructor');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [instructorStats, setInstructorStats] = useState({
+    totalStudents: 0,
+    activeStudents: 0,
+    totalCourses: 0,
+    publishedCourses: 0,
+    totalRevenue: 0,
+    revenueGrowth: 0,
+    averageRating: 0,
+    totalReviews: 0
+  });
+  const [courses, setCourses] = useState([]);
+  
+  useEffect(() => {
+    const fetchInstructorData = async () => {
+      setLoading(true);
+      try {
+        // Fetch instructor stats
+        const statsResponse = await axios.get('/api/instructor/dashboard/stats');
+        setInstructorStats(statsResponse.data);
+        
+        // Fetch instructor courses
+        const coursesResponse = await axios.get('/api/instructor/courses');
+        setCourses(coursesResponse.data);
+        
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching instructor dashboard data:', err);
+        setError(err.message || 'Failed to load dashboard data');
+        setLoading(false);
+      }
+    };
+    
+    fetchInstructorData();
+  }, []);
 
-  // Sample instructor stats
-  const instructorStats = {
-    totalStudents: 325,
-    totalCourses: 5,
-    totalRevenue: 12500,
-    avgRating: 4.8
-  };
-
-  // Sample courses
-  const courses = [
-    {
-      id: 1,
-      title: "Digital Marketing Masterclass",
-      thumbnail: "https://picsum.photos/seed/digitalmarketing/300/200",
-      students: 120,
-      income: 4500,
-      rating: 4.9
-    },
-    {
-      id: 2,
-      title: "Web Development Bootcamp",
-      thumbnail: "https://picsum.photos/seed/webdev/300/200",
-      students: 85,
-      income: 3400,
-      rating: 4.7
-    },
-    {
-      id: 3,
-      title: "Social Media Strategy",
-      thumbnail: "https://picsum.photos/seed/socialmedia/300/200",
-      students: 65,
-      income: 2600,
-      rating: 4.8
-    }
-  ];
-
+  if (loading) {
+    return (
+      <div className="dashboard-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="dashboard-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="dashboard-container">
       <div className="dashboard-header instructor-dashboard-header" style={{backgroundColor: '#f0f9ff', padding: '20px', borderRadius: '8px'}}>
         <div>
           <div className="dashboard-role-indicator instructor-role" style={{backgroundColor: '#0ea5e9'}}>Instructor Dashboard</div>
-          <h1 style={{color: '#0369a1'}}>{t('dashboard.instructorDashboard')}</h1>
-          <p className="dashboard-subtitle">{t('dashboard.welcomeInstructor')}</p>
+          <h1 style={{color: '#0369a1'}}>{t('instructor:instructor.dashboard')}</h1>
+          <p className="dashboard-subtitle">{t('instructor:instructor.welcomeInstructor')}</p>
         </div>
         <div className="dashboard-stats">
           <div className="stat-card">
-            <div className="stat-icon users">
+            <div className="stat-icon students-icon">
               <FaUsers />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.totalStudents')}</h3>
-              <p className="stat-value">{instructorStats.totalStudents}</p>
+              <h3>{t('instructor:instructor.totalStudents')}</h3>
+              <p className="stat-value">{instructorStats.totalStudents.toLocaleString()}</p>
+              <p className="stat-change positive">+{instructorStats.studentGrowth}%</p>
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon courses">
+            <div className="stat-icon courses-icon">
               <FaBook />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.totalCourses')}</h3>
+              <h3>{t('instructor:instructor.totalCourses')}</h3>
               <p className="stat-value">{instructorStats.totalCourses}</p>
+              <p className="stat-change positive">+{instructorStats.courseGrowth}%</p>
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon revenue">
+            <div className="stat-icon revenue-icon">
               <FaMoneyBillWave />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.totalRevenue')}</h3>
-              <p className="stat-value">EGP{instructorStats.totalRevenue.toLocaleString()}</p>
+              <h3>{t('instructor:instructor.totalRevenue')}</h3>
+              <p className="stat-value">${instructorStats.totalRevenue.toLocaleString()}</p>
+              <p className="stat-change positive">+{instructorStats.revenueGrowth}%</p>
             </div>
           </div>
           <div className="stat-card">
-            <div className="stat-icon rating">
+            <div className="stat-icon rating-icon">
               <FaChartLine />
             </div>
             <div className="stat-content">
-              <h3>{t('dashboard.avgRating')}</h3>
-              <p className="stat-value">{instructorStats.avgRating}/5.0</p>
+              <h3>{t('instructor:instructor.averageRating')}</h3>
+              <p className="stat-value">{instructorStats.averageRating}/5</p>
+              <p className="stat-change positive">+{instructorStats.ratingGrowth}%</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="dashboard-content">
-        <div className="dashboard-section">
-          <div className="dashboard-section-header">
-            <h2 className="dashboard-section-title">{t('dashboard.yourCourses')}</h2>
-            <Link to="/instructor/courses/create" className="create-button">
-              <i className="fas fa-plus"></i> {t('dashboard.createNewCourse')}
+      <div className="dashboard-grid instructor-grid">
+        <div className="dashboard-card course-management">
+          <h2>{t('instructor:instructor.yourCourses')}</h2>
+          <div className="card-content">
+            <div className="course-list">
+              {courses.map((course, index) => (
+                <div className="course-item" key={index}>
+                  <img src={course.thumbnail} alt={course.title} className="course-thumbnail" />
+                  <div className="course-details">
+                    <h3>{course.title}</h3>
+                    <div className="course-stats">
+                      <span className="stat">
+                        <FaUsers /> {course.students}
+                      </span>
+                      <span className="stat">
+                        <FaChartLine /> {course.rating}
+                      </span>
+                      <span className="stat">
+                        <FaMoneyBillWave /> ${course.income}
+                      </span>
+                    </div>
+                    <div className="course-actions">
+                      <Link to={`/instructor/courses/${course.id}`} className="edit-btn">
+                        <FaEdit /> {t('instructor:instructor.editCourse')}
+                      </Link>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Link to="/instructor/courses" className="dashboard-action-btn">
+              {t('instructor:instructor.manageCourses')}
             </Link>
-          </div>
-          <div className="courses-grid">
-            {courses.map(course => (
-              <div className="course-card" key={course.id}>
-                <div className="course-thumbnail">
-                  <img src={course.thumbnail} alt={course.title} />
-                </div>
-                <div className="course-details">
-                  <h3 className="course-title">{course.title}</h3>
-                  <div className="course-stats">
-                    <div className="course-stat">
-                      <FaUsers className="stat-icon" />
-                      <span>{course.students} {t('dashboard.students')}</span>
-                    </div>
-                    <div className="course-stat">
-                      <FaMoneyBillWave className="stat-icon" />
-                      <span>EGP{course.income}</span>
-                    </div>
-                    <div className="course-stat">
-                      <span className="rating">★ {course.rating}</span>
-                    </div>
-                  </div>
-                  <div className="course-actions">
-                    <Link to={`/instructor/courses/${course.id}/edit`} className="course-action-button edit">
-                      <FaEdit /> {t('dashboard.edit')}
-                    </Link>
-                    <Link to={`/instructor/courses/${course.id}/analytics`} className="course-action-button analytics">
-                      <FaChartLine /> {t('dashboard.analytics')}
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         </div>
 
-        <div className="dashboard-section">
-          <div className="dashboard-section-header">
-            <h2 className="dashboard-section-title">{t('dashboard.quickActions')}</h2>
-          </div>
-          <div className="quick-actions-grid">
-            <Link to="/instructor/courses/create" className="quick-action-card">
-              <div className="quick-action-icon">
-                <FaBook />
+        <div className="dashboard-card analytics">
+          <h2>{t('instructor:instructor.analytics')}</h2>
+          <div className="card-content">
+            <div className="analytics-summary">
+              <div className="analytics-item">
+                <h3>{t('instructor:instructor.thisMonth')}</h3>
+                <div className="analytics-data">
+                  <div className="data-item">
+                    <span className="data-label">{t('instructor:instructor.newStudents')}</span>
+                    <span className="data-value">{instructorStats.monthlyNewStudents}</span>
+                  </div>
+                  <div className="data-item">
+                    <span className="data-label">{t('instructor:instructor.revenue')}</span>
+                    <span className="data-value">${instructorStats.monthlyRevenue}</span>
+                  </div>
+                </div>
               </div>
-              <div className="quick-action-content">
-                <h3>{t('dashboard.createCourse')}</h3>
-                <p>{t('dashboard.createCourseDesc')}</p>
+              <div className="analytics-item">
+                <h3>{t('instructor:instructor.engagement')}</h3>
+                <div className="analytics-data">
+                  <div className="data-item">
+                    <span className="data-label">{t('instructor:instructor.completionRate')}</span>
+                    <span className="data-value">{instructorStats.completionRate}%</span>
+                  </div>
+                  <div className="data-item">
+                    <span className="data-label">{t('instructor:instructor.avgWatchTime')}</span>
+                    <span className="data-value">{instructorStats.avgWatchTime} min</span>
+                  </div>
+                </div>
               </div>
-            </Link>
-            <Link to="/instructor/analytics" className="quick-action-card">
-              <div className="quick-action-icon">
-                <FaChartLine />
-              </div>
-              <div className="quick-action-content">
-                <h3>{t('dashboard.viewAnalytics')}</h3>
-                <p>{t('dashboard.viewAnalyticsDesc')}</p>
-              </div>
+            </div>
+            <Link to="/instructor/analytics" className="dashboard-action-btn">
+              {t('instructor:instructor.viewDetailedAnalytics')}
             </Link>
           </div>
         </div>

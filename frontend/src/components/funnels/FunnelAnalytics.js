@@ -1,12 +1,15 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import FunnelService from '../../services/funnel.service';
+import { Spinner, Alert, Button } from 'react-bootstrap';
 import {
   LineChart, Line, BarChart, Bar, PieChart, Pie,
   XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer,
   Cell
 } from 'recharts';
 import './FunnelAnalytics.css';
+ 
+
 
 const FunnelAnalytics = () => {
   const { id } = useParams();
@@ -24,38 +27,40 @@ const FunnelAnalytics = () => {
 const fetchData = useCallback(async () => {
     try {
       setLoading(true);
+      setError(null);
       
       // Fetch funnel data
-      const funnelResponse = await axios.get(`/api/funnels/${id}`);
-      setFunnel(funnelResponse.data);
+      const funnelData = await FunnelService.getFunnel(id);
+      setFunnel(funnelData);
       
       // Fetch analytics data
-      const analyticsResponse = await axios.get(`/api/funnels/${id}/analytics?timeRange=${timeRange}`);
-      setAnalytics(analyticsResponse.data);
+      const analyticsData = await FunnelService.getFunnelAnalytics(id, { timeRange });
+      setAnalytics(analyticsData);
       
       // Fetch conversion goals
-      const goalsResponse = await axios.get(`/api/funnels/${id}/conversion-goals`);
-      setConversionGoals(goalsResponse.data);
+      const goalsData = await FunnelService.getFunnelConversionGoals(id);
+      setConversionGoals(goalsData);
     } catch (err) {
+      console.error('Error fetching funnel data:', err);
       setError(err.response?.data?.message || 'Failed to load funnel data');
     } finally {
       setLoading(false);
     }
   }, [id, timeRange]);
   
+  // Define chart colors
   const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
   useEffect(() => {
-    
-
     fetchData();
   }, [id, timeRange, fetchData]);
 
   const handleTimeRangeChange = (range) => {
     setTimeRange(range);
   };
-
+  
   const handleAddGoal = () => {
+    // Create a new goal with default values
     const newGoal = {
       id: `goal-${Date.now()}`,
       name: 'New Goal',
@@ -72,7 +77,7 @@ const fetchData = useCallback(async () => {
     updatedGoals[index] = { ...updatedGoals[index], ...updates };
     setConversionGoals(updatedGoals);
   };
-
+  
   const handleDeleteGoal = (index) => {
     const updatedGoals = [...conversionGoals];
     updatedGoals.splice(index, 1);
@@ -82,11 +87,15 @@ const fetchData = useCallback(async () => {
   const handleSaveGoals = async () => {
     try {
       setSaving(true);
-      await axios.put(`/api/funnels/${id}/goals`, { goals: conversionGoals });
+      await FunnelService.updateFunnelConversionGoals(id, conversionGoals);
       setSaving(false);
-      alert('Conversion goals saved successfully!');
+      // Use a more modern approach instead of alert
+      setError({ type: 'success', message: 'Conversion goals saved successfully!' });
+      // Refresh data to ensure we have the latest from the server
+      fetchData();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to save conversion goals');
+      console.error('Error saving conversion goals:', err);
+      setError({ type: 'error', message: err.response?.data?.message || 'Failed to save conversion goals' });
       setSaving(false);
     }
   };
@@ -106,10 +115,10 @@ const fetchData = useCallback(async () => {
 
   if (loading) {
     return (
-      <div className="funnel-analytics loading">
-        <div className="spinner-border text-primary" role="status">
+      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '300px' }}>
+        <Spinner animation="border" role="status">
           <span className="visually-hidden">Loading...</span>
-        </div>
+        </Spinner>
       </div>
     );
   }

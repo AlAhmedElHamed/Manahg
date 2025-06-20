@@ -9,7 +9,7 @@ import './CertificateViewer.css';
 const CertificateViewer = () => {
   const { certificateId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [certificate, setCertificate] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -237,3 +237,4 @@ const fetchData = useCallback(async () => {
 };
 
 export default CertificateViewer;
+

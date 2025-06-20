@@ -10,15 +10,16 @@ import { useTranslation } from 'react-i18next';
  * - Role-specific controls
  */
 const InstructorHeader = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['instructor', 'common']);
   
   return (
     <HeaderBase
       role="instructor"
-      title={t('instructor.dashboard')}
+      title={t('instructor:instructor.dashboard')}
       showBackButton={false}
     />
   );
 };
 
 export default InstructorHeader;
+

@@ -1,0 +1,762 @@
+/* SuperadminBillingAnalytics Component Styles */
+.superadmin-billing-analytics {
+  padding: 1.5rem;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+/* Page Header */
+.superadmin-billing-analytics .page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.superadmin-billing-analytics .header-content h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+}
+
+.superadmin-billing-analytics .header-content p {
+  color: #6c757d;
+  margin-bottom: 0;
+}
+
+.superadmin-billing-analytics .header-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.superadmin-billing-analytics .btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.superadmin-billing-analytics .btn-primary {
+  background-color: #007bff;
+  border-color: #007bff;
+  color: white;
+}
+
+.superadmin-billing-analytics .btn-primary:hover {
+  background-color: #0056b3;
+  border-color: #0056b3;
+}
+
+.superadmin-billing-analytics .btn-outline-primary {
+  color: #007bff;
+  border-color: #007bff;
+  background-color: transparent;
+}
+
+.superadmin-billing-analytics .btn-outline-primary:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.superadmin-billing-analytics .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading State */
+.superadmin-billing-analytics .loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.superadmin-billing-analytics .loading-spinner {
+  width: 3rem;
+  height: 3rem;
+  border: 0.25rem solid #f3f3f3;
+  border-top: 0.25rem solid #007bff;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error Message */
+.superadmin-billing-analytics .error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.superadmin-billing-analytics .error-message button {
+  background: none;
+  border: none;
+  color: #721c24;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+/* Filters Section */
+.superadmin-billing-analytics .filters-section {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  flex-wrap: wrap;
+}
+
+.superadmin-billing-analytics .filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.superadmin-billing-analytics .filter-group label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.superadmin-billing-analytics .filter-select {
+  padding: 0.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  background-color: white;
+  color: #495057;
+  font-size: 0.875rem;
+}
+
+.superadmin-billing-analytics .filter-select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Analytics Tabs */
+.superadmin-billing-analytics .analytics-tabs {
+  display: flex;
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  margin-bottom: 2rem;
+  overflow-x: auto;
+}
+
+.superadmin-billing-analytics .analytics-tabs .tab {
+  flex: 1;
+  padding: 1rem 1.5rem;
+  background: none;
+  border: none;
+  color: #6c757d;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  min-width: 150px;
+}
+
+.superadmin-billing-analytics .analytics-tabs .tab:hover {
+  color: #007bff;
+  background-color: #f8f9fa;
+}
+
+.superadmin-billing-analytics .analytics-tabs .tab.active {
+  color: #007bff;
+  background-color: #e3f2fd;
+  border-bottom: 3px solid #007bff;
+}
+
+/* Tab Content */
+.superadmin-billing-analytics .tab-content {
+  background: white;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  padding: 2rem;
+}
+
+/* Overview Tab - Metrics Grid */
+.superadmin-billing-analytics .metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.superadmin-billing-analytics .metric-card {
+  background: white;
+  border: 1px solid #e3e6f0;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  transition: transform 0.15s ease-in-out;
+}
+
+.superadmin-billing-analytics .metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.superadmin-billing-analytics .metric-icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 1rem;
+  color: white;
+  font-size: 1.5rem;
+}
+
+.superadmin-billing-analytics .metric-icon.revenue {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.superadmin-billing-analytics .metric-icon.mrr {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.superadmin-billing-analytics .metric-icon.arpu {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.superadmin-billing-analytics .metric-icon.churn {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+.superadmin-billing-analytics .metric-icon.ltv {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+}
+
+.superadmin-billing-analytics .metric-icon.conversion {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+}
+
+.superadmin-billing-analytics .metric-content {
+  flex: 1;
+}
+
+.superadmin-billing-analytics .metric-content h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.superadmin-billing-analytics .metric-content p {
+  color: #6c757d;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.superadmin-billing-analytics .metric-change {
+  font-size: 0.8rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+}
+
+.superadmin-billing-analytics .metric-change.positive {
+  color: #28a745;
+}
+
+.superadmin-billing-analytics .metric-change.negative {
+  color: #dc3545;
+}
+
+/* Chart Section */
+.superadmin-billing-analytics .chart-section {
+  margin-top: 2rem;
+}
+
+.superadmin-billing-analytics .chart-section h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.superadmin-billing-analytics .chart-placeholder {
+  background: #f8f9fa;
+  border: 2px dashed #dee2e6;
+  border-radius: 0.5rem;
+  padding: 3rem;
+  text-align: center;
+  color: #6c757d;
+}
+
+.superadmin-billing-analytics .chart-placeholder svg {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.5;
+}
+
+/* Trends Tab */
+.superadmin-billing-analytics .trends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 2rem;
+}
+
+.superadmin-billing-analytics .trend-section h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.superadmin-billing-analytics .trend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.superadmin-billing-analytics .trend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 0.375rem;
+  border-left: 4px solid #007bff;
+}
+
+.superadmin-billing-analytics .trend-period {
+  font-weight: 500;
+  color: #333;
+  min-width: 60px;
+}
+
+.superadmin-billing-analytics .trend-value {
+  font-weight: 600;
+  color: #333;
+  flex: 1;
+  text-align: center;
+}
+
+.superadmin-billing-analytics .trend-growth {
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.superadmin-billing-analytics .trend-growth.positive {
+  color: #28a745;
+}
+
+.superadmin-billing-analytics .trend-growth.negative {
+  color: #dc3545;
+}
+
+.superadmin-billing-analytics .subscription-trend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #f8f9fa;
+  border-radius: 0.375rem;
+  border-left: 4px solid #28a745;
+}
+
+.superadmin-billing-analytics .subscription-metrics {
+  display: flex;
+  gap: 1rem;
+  flex: 1;
+  justify-content: center;
+}
+
+.superadmin-billing-analytics .subscription-metrics span {
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.superadmin-billing-analytics .new-subs {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.superadmin-billing-analytics .cancelled-subs {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.superadmin-billing-analytics .net-subs.positive {
+  background-color: #d1ecf1;
+  color: #0c5460;
+}
+
+.superadmin-billing-analytics .net-subs.negative {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Transactions Tab */
+.superadmin-billing-analytics .transactions-header {
+  margin-bottom: 1.5rem;
+}
+
+.superadmin-billing-analytics .search-box {
+  position: relative;
+  max-width: 400px;
+}
+
+.superadmin-billing-analytics .search-box input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  border: 1px solid #ced4da;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.superadmin-billing-analytics .search-box input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.superadmin-billing-analytics .search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.superadmin-billing-analytics .transactions-table {
+  border: 1px solid #dee2e6;
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.superadmin-billing-analytics .table-header {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1.2fr 0.8fr 1fr 0.8fr;
+  background-color: #f8f9fa;
+  padding: 1rem;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.superadmin-billing-analytics .table-body {
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.superadmin-billing-analytics .table-row {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr 1.2fr 0.8fr 1fr 0.8fr;
+  padding: 1rem;
+  border-bottom: 1px solid #f1f3f4;
+  align-items: center;
+}
+
+.superadmin-billing-analytics .table-row:hover {
+  background-color: #f8f9fa;
+}
+
+.superadmin-billing-analytics .status-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.superadmin-billing-analytics .status-badge.success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.superadmin-billing-analytics .status-badge.warning {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.superadmin-billing-analytics .status-badge.danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.superadmin-billing-analytics .btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* Plans Tab */
+.superadmin-billing-analytics .plans-performance {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.superadmin-billing-analytics .plan-performance-card {
+  border: 1px solid #e3e6f0;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  background: white;
+}
+
+.superadmin-billing-analytics .plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.superadmin-billing-analytics .plan-header h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.superadmin-billing-analytics .growth-badge {
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.superadmin-billing-analytics .growth-badge.positive {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.superadmin-billing-analytics .growth-badge.negative {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.superadmin-billing-analytics .plan-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.superadmin-billing-analytics .plan-metric {
+  display: flex;
+  flex-direction: column;
+}
+
+.superadmin-billing-analytics .plan-metric label {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.superadmin-billing-analytics .plan-metric span {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Regional Tab */
+.superadmin-billing-analytics .regional-analysis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.superadmin-billing-analytics .region-card {
+  border: 1px solid #e3e6f0;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  background: white;
+}
+
+.superadmin-billing-analytics .region-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #f1f3f4;
+}
+
+.superadmin-billing-analytics .region-header h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.superadmin-billing-analytics .region-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.superadmin-billing-analytics .region-metric {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.superadmin-billing-analytics .region-metric label {
+  font-size: 0.875rem;
+  color: #6c757d;
+}
+
+.superadmin-billing-analytics .region-metric span {
+  font-weight: 600;
+  color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .superadmin-billing-analytics {
+    padding: 1rem;
+  }
+
+  .superadmin-billing-analytics .page-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .superadmin-billing-analytics .header-actions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .superadmin-billing-analytics .header-actions .btn {
+    flex: 1;
+  }
+
+  .superadmin-billing-analytics .filters-section {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .superadmin-billing-analytics .filter-group {
+    min-width: auto;
+  }
+
+  .superadmin-billing-analytics .analytics-tabs {
+    flex-direction: column;
+  }
+
+  .superadmin-billing-analytics .analytics-tabs .tab {
+    min-width: auto;
+    justify-content: flex-start;
+  }
+
+  .superadmin-billing-analytics .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .superadmin-billing-analytics .trends-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .superadmin-billing-analytics .table-header,
+  .superadmin-billing-analytics .table-row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .superadmin-billing-analytics .table-header > div,
+  .superadmin-billing-analytics .table-row > div {
+    padding: 0.25rem 0;
+  }
+
+  .superadmin-billing-analytics .plans-performance,
+  .superadmin-billing-analytics .regional-analysis {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .superadmin-billing-analytics {
+    background-color: #1a1a1a;
+    color: #e9ecef;
+  }
+
+  .superadmin-billing-analytics .page-header,
+  .superadmin-billing-analytics .filters-section,
+  .superadmin-billing-analytics .analytics-tabs,
+  .superadmin-billing-analytics .tab-content,
+  .superadmin-billing-analytics .metric-card,
+  .superadmin-billing-analytics .plan-performance-card,
+  .superadmin-billing-analytics .region-card {
+    background-color: #2d3748;
+    border-color: #4a5568;
+  }
+
+  .superadmin-billing-analytics .header-content h1,
+  .superadmin-billing-analytics .metric-content h3,
+  .superadmin-billing-analytics .trend-section h3,
+  .superadmin-billing-analytics .plan-header h4,
+  .superadmin-billing-analytics .region-header h4 {
+    color: #e9ecef;
+  }
+
+  .superadmin-billing-analytics .filter-select,
+  .superadmin-billing-analytics .search-box input {
+    background-color: #4a5568;
+    border-color: #718096;
+    color: #e9ecef;
+  }
+
+  .superadmin-billing-analytics .table-header {
+    background-color: #4a5568;
+  }
+
+  .superadmin-billing-analytics .table-row:hover {
+    background-color: #4a5568;
+  }
+
+  .superadmin-billing-analytics .trend-item,
+  .superadmin-billing-analytics .subscription-trend-item {
+    background-color: #4a5568;
+  }
+
+  .superadmin-billing-analytics .chart-placeholder {
+    background-color: #4a5568;
+    border-color: #718096;
+  }
+}

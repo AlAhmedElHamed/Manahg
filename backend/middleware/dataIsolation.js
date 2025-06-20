@@ -75,24 +75,7 @@ exports.enforceModelDataIsolation = (modelName) => {
       }
       
       // Get the model-specific field to filter by
-      const modelFilters = {
-        'Course': 'school',
-        'Lesson': 'course.school',
-        'Quiz': 'course.school',
-        'User': 'school',
-        'School': '_id',
-        'SchoolSubscription': 'school',
-        'TeacherInvitation': 'school',
-        'Enrollment': 'course.school',
-        'Achievement': 'school',
-        'UserLevel': 'user.school',
-        'LiveStudySession': 'school',
-        'AIContent': 'school',
-        'Portfolio': 'user.school',
-        'ProctoringSession': 'quiz.course.school',
-        'QuestionBank': 'school',
-        'StudyGroup': 'school'
-      };
+      const modelFilters = mockData.dataIsolation_modelFilters;
       
       const filterField = modelFilters[modelName];
       
@@ -201,6 +184,8 @@ exports.validateCrossSchoolReferences = () => {
       // Check for user ID in request body (for adding users to schools)
       if (req.body.user) {
         const User = require('../models/user.model');
+ 
+
         const user = await User.findById(req.body.user);
         
         if (!user) {

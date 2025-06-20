@@ -3,12 +3,18 @@ import { useTranslation } from 'react-i18next';
 import { 
   FaQrcode, FaSearch, FaCheck, FaTimes, 
   FaCalendarAlt, FaUser, FaGraduationCap, FaBuilding, 
-  FaFileAlt, FaHistory, FaCamera
+  FaFileAlt, FaHistory, FaCamera, FaExclamationTriangle,
+  FaSync, FaSpinner
 } from 'react-icons/fa';
+import { 
+  verifyCertificate, 
+  getCertificateVerificationHistory 
+} from '../../../services/schoolService';
 import './certificates.css';
 
+
 const CertificateVerificationSystem = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [verificationMethod, setVerificationMethod] = useState('id');
   const [certificateId, setCertificateId] = useState('');
   const [verificationResult, setVerificationResult] = useState(null);
@@ -16,33 +22,32 @@ const CertificateVerificationSystem = () => {
   const [verificationHistory, setVerificationHistory] = useState([]);
   const [showScanner, setShowScanner] = useState(false);
 
-  useEffect(() => {
-    // Load mock verification history
-    const mockHistory = generateMockVerificationHistory(20);
-    setVerificationHistory(mockHistory);
-  }, []);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
 
-  const generateMockVerificationHistory = (count) => {
-    const history = [];
-    const statuses = ['valid', 'invalid', 'valid', 'valid', 'valid']; // More valid than invalid
-    
-    for (let i = 0; i < count; i++) {
-      const isValid = statuses[Math.floor(Math.random() * statuses.length)] === 'valid';
-      const verifiedAt = new Date(Date.now() - Math.floor(Math.random() * 30) * 24 * 60 * 60 * 1000);
+  useEffect(() => {
+    // Load verification history from API
+    const fetchVerificationHistory = async () => {
+      setIsLoading(true);
+      setError(null);
       
-      history.push({
-        id: `verification-${i + 1}`,
-        certificateId: `CERT-${Math.floor(Math.random() * 1000000)}`,
-        status: isValid ? 'valid' : 'invalid',
-        verifiedAt,
-        ipAddress: `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`,
-        userAgent: Math.random() > 0.5 ? 'Mobile Browser' : 'Desktop Browser',
-        location: Math.random() > 0.5 ? 'Internal System' : 'Public Portal'
-      });
-    }
+      try {
+        const historyData = await getCertificateVerificationHistory({
+          limit: 20,
+          offset: 0
+        });
+        
+        setVerificationHistory(historyData);
+      } catch (err) {
+        console.error('Error fetching verification history:', err);
+        setError('Failed to load verification history. Please try again.');
+      } finally {
+        setIsLoading(false);
+      }
+    };
     
-    return history.sort((a, b) => b.verifiedAt - a.verifiedAt);
-  };
+    fetchVerificationHistory();
+  }, []);
 
   const handleVerificationMethodChange = (method) => {
     setVerificationMethod(method);
@@ -55,68 +60,71 @@ const CertificateVerificationSystem = () => {
     setCertificateId(e.target.value);
   };
 
-  const handleVerify = () => {
+  const handleVerify = async () => {
     if (!certificateId.trim()) return;
     
     setIsVerifying(true);
+    setError(null);
     
-    // Simulate verification process
-    setTimeout(() => {
-      // 80% chance of valid certificate for demo purposes
-      const isValid = Math.random() < 0.8;
+    try {
+      // Call the API to verify the certificate
+      const result = await verifyCertificate({
+        certificateId: certificateId.trim(),
+        method: verificationMethod
+      });
       
-      if (isValid) {
-        setVerificationResult({
-          status: 'valid',
-          certificateId: certificateId,
-          studentName: 'John Smith',
-          courseName: 'Advanced Web Development',
-          issueDate: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
-          expiryDate: new Date(Date.now() + 365 * 24 * 60 * 60 * 1000),
-          schoolName: 'Tech Academy',
-          instructorName: 'Dr. Jane Wilson',
-          verificationDate: new Date()
-        });
-      } else {
-        setVerificationResult({
-          status: 'invalid',
-          certificateId: certificateId,
-          reason: Math.random() > 0.5 ? 'Certificate not found' : 'Certificate has been revoked',
-          verificationDate: new Date()
-        });
-      }
+      setVerificationResult({
+        ...result,
+        verificationDate: new Date()
+      });
       
       // Add to verification history
       const newVerification = {
         id: `verification-${Date.now()}`,
-        certificateId: certificateId,
-        status: isValid ? 'valid' : 'invalid',
+        certificateId: certificateId.trim(),
+        status: result.status,
         verifiedAt: new Date(),
-        ipAddress: '192.168.1.1',
-        userAgent: 'Internal System',
+        ipAddress: 'Internal',
+        userAgent: 'School Portal',
         location: 'School Portal'
       };
       
+      // Update history with the new verification
       setVerificationHistory([newVerification, ...verificationHistory]);
+    } catch (err) {
+      console.error('Error verifying certificate:', err);
+      setError('Failed to verify certificate. Please try again.');
+      setVerificationResult(null);
+    } finally {
       setIsVerifying(false);
-    }, 1500);
+    }
   };
-
-  const handleScanQRCode = () => {
+  
+  const handleScanQRCode = async () => {
     // In a real implementation, this would activate the camera and scan a QR code
     setShowScanner(true);
+    setError(null);
     
-    // Simulate scanning a QR code after 3 seconds
-    setTimeout(() => {
-      const scannedId = `CERT-${Math.floor(Math.random() * 1000000)}`;
-      setCertificateId(scannedId);
-      setShowScanner(false);
+    try {
+      // This is a placeholder for actual QR code scanning
+      // In a real implementation, you would use a camera library to scan the QR code
+      // For now, we'll simulate a successful scan after a delay
+      
+      // Simulate scanning process
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      
+      // This would be the QR code data from the scanner
+      const qrCodeData = "CERT-123456";
+      setCertificateId(qrCodeData);
       
       // Automatically verify after scanning
-      setTimeout(() => {
-        handleVerify();
-      }, 500);
-    }, 3000);
+      await handleVerify();
+    } catch (err) {
+      console.error('Error scanning QR code:', err);
+      setError('Failed to scan QR code. Please try again.');
+    } finally {
+      setShowScanner(false);
+    }
   };
 
   const formatDate = (date) => {
@@ -309,3 +317,4 @@ const CertificateVerificationSystem = () => {
 };
 
 export default CertificateVerificationSystem;
+

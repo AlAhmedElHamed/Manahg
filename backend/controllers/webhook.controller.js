@@ -2,6 +2,8 @@ const Webhook = require('../models/webhook.model');
 const AuditLog = require('../models/audit.model');
 const mongoose = require('mongoose');
 const axios = require('axios');
+ 
+
 
 /**
  * Controller for webhook management
@@ -380,27 +382,13 @@ const webhookController = {
       
       // Check if the user owns this webhook
       if (webhook.user.toString() !== userId) {
-        return res.status(403).json({ message: 'Not authorized to test this webhook' });
-      }
-      
-      // Create a test payload
-      const testPayload = {
-        event: 'webhook.test',
-        timestamp: new Date().toISOString(),
-        data: {
-          message: 'This is a test webhook event',
+        return res.status(403).json({ message: 'Not authorized to test this webhconst testPayload = mockData.webhook_controller_testPayload;
           webhookId: webhook._id.toString()
         }
       };
       
       // Sign the payload
-      const signature = webhook.signPayload(testPayload);
-      
-      // Prepare headers
-      const headers = {
-        'Content-Type': webhook.contentType,
-        'X-CourseFunnels-Signature': signature,
-        'X-CourseFunnels-Event': 'webhook.test',
+      const signature = webhook.siconst headers = mockData.webhook_controller_headers;st',
         'User-Agent': 'CourseFunnels-Webhook/1.0'
       };
       

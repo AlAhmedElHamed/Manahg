@@ -1,4 +1,4 @@
-import React, {useState, useEffect, useRef, useCallback} from 'react';
+import React, {useState, useEffect, useRef} from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Card, Button, Form, InputGroup, Dropdown } from 'react-bootstrap';
@@ -7,287 +7,47 @@ import {
   FaArchive, FaStar, FaTrash, FaCircle, FaInfoCircle, FaVideo,
   FaPhone, FaImage, FaFile
 } from 'react-icons/fa';
+import axios from 'axios';
 import './MessageDetail.css';
 
-// Mock data for current user - in a real app, this would come from auth context
-const currentUser = {
-  id: 101,
-  name: 'John Smith',
-  avatar: 'https://picsum.photos/40'
-};
-
-// Mock data for conversation - in a real app, this would come from an API
-const mockConversation = {
-  id: 1,
-  participants: [
-    {
-      id: 102,
-      name: 'Sarah Johnson',
-      avatar: 'https://picsum.photos/40',
-      isOnline: true,
-      lastSeen: '2025-05-11T14:30:00',
-      role: 'Instructor'
-    }
-  ],
-  messages: [
-    {
-      id: 1,
-      senderId: 101, // Current user
-      content: 'Hi Sarah, I had a question about the final project requirements.',
-      timestamp: '2025-05-09T10:15:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 2,
-      senderId: 102,
-      content: 'Hi John, sure! What would you like to know?',
-      timestamp: '2025-05-09T10:20:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 3,
-      senderId: 101, // Current user
-      content: 'I\'m not sure about the scope of the project. How extensive should it be?',
-      timestamp: '2025-05-09T10:25:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 4,
-      senderId: 102,
-      content: 'The project should demonstrate your understanding of the key concepts we\'ve covered in the course. It doesn\'t need to be extremely complex, but it should implement the core features we\'ve discussed.',
-      timestamp: '2025-05-09T10:35:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 5,
-      senderId: 101, // Current user
-      content: 'That makes sense. And what about the technologies we can use?',
-      timestamp: '2025-05-09T10:40:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 6,
-      senderId: 102,
-      content: 'You can use any of the technologies we\'ve covered in the course. If you want to use something we haven\'t covered, that\'s fine too, but make sure you can explain your choices.',
-      timestamp: '2025-05-09T11:00:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 7,
-      senderId: 102,
-      content: 'I\'ve attached the project guidelines document for your reference.',
-      timestamp: '2025-05-09T11:05:00',
-      isRead: true,
-      attachments: [
-        {
-          id: 1,
-          name: 'project_guidelines.pdf',
-          size: '1.2 MB',
-          url: '#'
-        }
-      ]
-    },
-    {
-      id: 8,
-      senderId: 101, // Current user
-      content: 'Thank you! This is very helpful.',
-      timestamp: '2025-05-09T11:15:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 9,
-      senderId: 102,
-      content: 'You\'re welcome! Let me know if you have any other questions.',
-      timestamp: '2025-05-09T11:20:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 10,
-      senderId: 101, // Current user
-      content: 'Actually, I do have one more question. When is the deadline for the project?',
-      timestamp: '2025-05-11T14:15:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 11,
-      senderId: 102,
-      content: 'The deadline is May 30th. You should have plenty of time to complete it.',
-      timestamp: '2025-05-11T14:25:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 12,
-      senderId: 102,
-      content: 'Thanks for your help with the project!',
-      timestamp: '2025-05-11T14:30:00',
-      isRead: false,
-      attachments: []
-    }
-  ],
-  unreadCount: 1,
-  isStarred: true,
-  isArchived: false
-};
-
-// Mock data for group conversation
-const mockGroupConversation = {
-  id: 5,
-  isGroup: true,
-  name: 'Project Team Alpha',
-  participants: [
-    {
-      id: 101, // Current user
-      name: 'John Smith',
-      avatar: 'https://picsum.photos/40',
-      isOnline: true,
-      role: 'Student'
-    },
-    {
-      id: 102,
-      name: 'Sarah Johnson',
-      avatar: 'https://picsum.photos/40',
-      isOnline: true,
-      role: 'Instructor'
-    },
-    {
-      id: 103,
-      name: 'Michael Brown',
-      avatar: 'https://picsum.photos/40',
-      isOnline: false,
-      role: 'Student'
-    },
-    {
-      id: 104,
-      name: 'David Wilson',
-      avatar: 'https://picsum.photos/40',
-      isOnline: true,
-      role: 'Teaching Assistant'
-    }
-  ],
-  messages: [
-    {
-      id: 1,
-      senderId: 102,
-      content: 'Welcome to the Project Team Alpha group! This is where we\'ll coordinate our work on the final project.',
-      timestamp: '2025-05-08T09:00:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 2,
-      senderId: 101, // Current user
-      content: 'Thanks for setting this up, Sarah!',
-      timestamp: '2025-05-08T09:15:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 3,
-      senderId: 103,
-      content: 'I\'m excited to work with all of you on this project!',
-      timestamp: '2025-05-08T09:30:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 4,
-      senderId: 104,
-      content: 'I\'ve shared some resources that might be helpful for our project.',
-      timestamp: '2025-05-08T10:00:00',
-      isRead: true,
-      attachments: [
-        {
-          id: 2,
-          name: 'project_resources.zip',
-          size: '5.7 MB',
-          url: '#'
-        }
-      ]
-    },
-    {
-      id: 5,
-      senderId: 102,
-      content: 'Let\'s schedule our first meeting to discuss the project scope and assign tasks.',
-      timestamp: '2025-05-09T11:00:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 6,
-      senderId: 101, // Current user
-      content: 'I\'m available tomorrow afternoon or Friday morning.',
-      timestamp: '2025-05-09T11:15:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 7,
-      senderId: 103,
-      content: 'Friday morning works best for me.',
-      timestamp: '2025-05-09T11:30:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 8,
-      senderId: 104,
-      content: 'Friday morning works for me too.',
-      timestamp: '2025-05-09T12:00:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 9,
-      senderId: 102,
-      content: 'Great! Let\'s meet on Friday at 10 AM. I\'ll send a calendar invite.',
-      timestamp: '2025-05-09T13:00:00',
-      isRead: true,
-      attachments: []
-    },
-    {
-      id: 10,
-      senderId: 103,
-      content: 'Let\'s meet tomorrow to discuss the project timeline.',
-      timestamp: '2025-05-11T10:30:00',
-      isRead: false,
-      attachments: []
-    }
-  ],
-  unreadCount: 2,
-  isStarred: false,
-  isArchived: false
-};
-
 const MessageDetail = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { conversationId } = useParams();
   const navigate = useNavigate();
   const [conversation, setConversation] = useState(null);
+  const [currentUser, setCurrentUser] = useState(null);
   const [newMessage, setNewMessage] = useState('');
+  const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const messagesEndRef = useRef(null);
   
-  // Simulate API call to fetch conversation
+  // Fetch user profile and conversation data
   useEffect(() => {
-    // In a real app, this would be an API call
-    if (conversationId === '5') {
-      setConversation(mockGroupConversation);
-    } else {
-      setConversation(mockConversation);
-    }
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const [userResponse, conversationResponse] = await Promise.all([
+          axios.get('/api/user/profile'),
+          axios.get(`/api/community/messages/conversations/${conversationId}`)
+        ]);
+        
+        setCurrentUser(userResponse.data);
+        setConversation(conversationResponse.data);
+        
+        // Mark messages as read
+        await axios.put(`/api/community/messages/conversations/${conversationId}/read`);
+        
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching conversation data:', err);
+        setError(err.message || 'Failed to load conversation');
+        setLoading(false);
+      }
+    };
     
-    // Mark messages as read
-    // In a real app, this would be an API call
+    fetchData();
   }, [conversationId]);
   
   // Scroll to bottom of messages
@@ -346,65 +106,55 @@ const MessageDetail = () => {
   };
   
   // Handle sending a new message
-  const handleSendMessage = (e) => {
+  const handleSendMessage = async (e) => {
     e.preventDefault();
+    if (newMessage.trim() === '') return;
     
-    if (!newMessage.trim()) {
-      return;
-    }
-    
-    setIsSubmitting(true);
-    
-    // In a real app, this would be an API call
-    setTimeout(() => {
-      const newMessageObj = {
-        id: Date.now(),
-        senderId: currentUser.id,
-        content: newMessage,
-        timestamp: new Date().toISOString(),
-        isRead: true,
-        attachments: []
-      };
+    try {
+      const response = await axios.post(`/api/community/messages/conversations/${conversationId}/messages`, {
+        content: newMessage
+      });
       
+      // Update conversation with new message
       setConversation(prev => ({
         ...prev,
-        messages: [...prev.messages, newMessageObj],
-        lastMessage: {
-          content: newMessage,
-          timestamp: new Date().toISOString(),
-          isRead: true,
-          senderId: currentUser.id
-        }
+        messages: [...prev.messages, response.data]
       }));
       
       setNewMessage('');
-      setIsSubmitting(false);
-    }, 500);
+    } catch (err) {
+      console.error('Error sending message:', err);
+      setError(err.message || 'Failed to send message');
+    }
   };
   
   // Handle conversation actions
-  const handleConversationAction = (action) => {
-    // In a real app, these would be API calls
-    switch (action) {
-      case 'star':
-        setConversation(prev => ({ ...prev, isStarred: !prev.isStarred }));
-        break;
-      case 'archive':
-        setConversation(prev => ({ ...prev, isArchived: true }));
-        navigate('/community/messages');
-        break;
-      case 'delete':
-        if (window.confirm(t('community.confirmDeleteConversation'))) {
-          // Delete conversation
+  const handleConversationAction = async (action) => {
+    try {
+      switch(action) {
+        case 'archive':
+          await axios.put(`/api/community/messages/conversations/${conversationId}/archive`);
           navigate('/community/messages');
-        }
-        break;
-      case 'info':
-        // Show conversation info
-        navigate(`/community/messages/${conversationId}/info`);
-        break;
-      default:
-        break;
+          break;
+        case 'star':
+          await axios.put(`/api/community/messages/conversations/${conversationId}/star`);
+          setConversation(prev => ({
+            ...prev,
+            isStarred: !prev.isStarred
+          }));
+          break;
+        case 'delete':
+          if (window.confirm(t('community.confirmDeleteConversation'))) {
+            await axios.delete(`/api/community/messages/conversations/${conversationId}`);
+            navigate('/community/messages');
+          }
+          break;
+        default:
+          break;
+      }
+    } catch (err) {
+      console.error(`Error performing action ${action}:`, err);
+      setError(err.message || `Failed to perform action ${action}`);
     }
   };
   
@@ -414,6 +164,39 @@ const MessageDetail = () => {
   
   const messageGroups = groupMessagesByDate(conversation.messages);
   const otherParticipant = conversation.isGroup ? null : conversation.participants[0];
+  
+  if (loading) {
+    return (
+      <div className="message-detail-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="message-detail-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
+  if (!conversation || !currentUser) {
+    return (
+      <div className="message-detail-container not-found">
+        <div className="not-found-message">
+          <h2>{t('community.conversationNotFound')}</h2>
+          <Link to="/community/messages">{t('common:actions.backToMessages')}</Link>
+        </div>
+      </div>
+    );
+  }
   
   return (
     <div className="message-detail-container">
@@ -540,7 +323,7 @@ const MessageDetail = () => {
                     <div className="message-bubble">
                       <div className="message-text">{message.content}</div>
                       
-                      {message.attachments.length > 0 && (
+                      {message.attachments && message.attachments.length > 0 && (
                         <div className="message-attachments">
                           {message.attachments.map(attachment => (
                             <a 
@@ -568,11 +351,6 @@ const MessageDetail = () => {
                       
                       <div className="message-time">
                         {formatMessageTime(message.timestamp)}
-                        {isCurrentUser && (
-                          <span className="message-status">
-                            {message.isRead ? '✓✓' : '✓'}
-                          </span>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -585,32 +363,25 @@ const MessageDetail = () => {
       </div>
       
       <div className="message-detail-footer">
-        <Form onSubmit={handleSendMessage}>
+        <Form onSubmit={handleSubmit}>
           <InputGroup>
-            <Button 
-              variant="outline-secondary" 
-              className="attachment-button"
-            >
+            <Button variant="outline-secondary" className="attachment-button">
               <FaPaperclip />
             </Button>
-            
             <Form.Control
+              type="text"
               placeholder={t('community.typeMessage')}
               value={newMessage}
               onChange={(e) => setNewMessage(e.target.value)}
               disabled={isSubmitting}
             />
-            
-            <Button 
-              variant="outline-secondary" 
-              className="emoji-button"
-            >
+            <Button variant="outline-secondary" className="emoji-button">
               <FaSmile />
             </Button>
-            
             <Button 
+              type="submit" 
               variant="primary" 
-              type="submit"
+              className="send-button"
               disabled={!newMessage.trim() || isSubmitting}
             >
               <FaPaperPlane />

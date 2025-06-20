@@ -28,6 +28,8 @@ import {
   FaTachometerAlt
 } from 'react-icons/fa';
 import './Sidebar.css';
+ 
+
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   const location = useLocation();
@@ -79,201 +81,83 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
   // Define role-specific menu items
   const getMenuItemsByRole = () => {
-    // Common items for all roles
+    const { isSuperAdmin, isAdmin, isInstructor, isStudent, isAffiliate } = determineUserRoles();
+    
+    // Common menu items for all roles
     const commonItems = [
       {
-        title: 'Home',
-        path: userRole ? `/dashboard/${userRole}` : '/dashboard',
+        title: 'Dashboard',
+        path: '/dashboard',
         icon: <FaHome />,
       },
     ];
     
-    // SuperAdmin-specific items
+    // Super Admin specific items
     const superAdminItems = [
       {
-        title: 'Platform Control',
-        path: '/dashboard/superadmin',
-        icon: <FaTachometerAlt />,
-      },
-      {
-        title: 'Tenant Management',
-        path: '/admin/saas/tenants',
-        icon: <FaBuilding />,
-      },
-      {
-        title: 'Subscription Plans',
-        path: '/admin/saas/subscriptions',
-        icon: <FaCreditCard />,
-      },
-      {
-        title: 'Platform Security',
-        path: '/admin/saas/access',
-        icon: <FaUserShield />,
+        title: 'User Management',
+        path: '/admin/users',
+        icon: <FaUsers />,
       },
       {
         title: 'System Settings',
-        path: '/admin/saas/settings',
+        path: '/admin/settings',
         icon: <FaCog />,
-      },
-      {
-        title: 'Billing Analytics',
-        path: '/admin/saas/billing',
-        icon: <FaMoneyBillWave />,
-      },
-      {
-        title: 'User Roles',
-        path: '/admin/saas/roles',
-        icon: <FaUsers />,
       },
     ];
     
-    // Admin-specific items
+    // Admin specific items
     const adminItems = [
       {
-        title: 'Analytics',
-        path: '/dashboard/admin/analytics',
-        icon: <FaChartBar />,
-      },
-      {
-        title: 'Users',
-        path: '/dashboard/admin/users',
-        icon: <FaUsers />,
-      },
-      {
-        title: 'Courses',
-        path: '/dashboard/admin/courses',
-        icon: <FaBook />,
-      },
-      {
-        title: 'Revenue',
-        path: '/dashboard/admin/revenue',
-        icon: <FaMoneyBillWave />,
-      },
-      {
-        title: 'Settings',
-        path: '/dashboard/admin/settings',
-        icon: <FaCog />,
-      },
-      {
-        title: 'Subscriptions',
-        path: '/dashboard/admin/subscriptions',
-        icon: <FaShoppingCart />,
-      },
-      {
-        title: 'Landing Pages',
-        path: '/dashboard/admin/landing-pages',
-        icon: <FaFileAlt />,
-      },
-      {
-        title: 'Funnels',
-        path: '/dashboard/admin/funnels',
-        icon: <FaFunnelDollar />,
-      },
-      {
-        title: 'Contacts',
-        path: '/dashboard/admin/contacts',
-        icon: <FaUsers />,
-      },
-      {
-        title: 'Integrations',
-        path: '/dashboard/admin/integrations',
+        title: 'School Management',
+        path: '/admin/schools',
         icon: <FaBuilding />,
       },
+      {
+        title: 'Analytics',
+        path: '/admin/analytics',
+        icon: <FaChartLine />,
+      },
     ];
     
-    // Instructor-specific items
+    // Instructor specific items
     const instructorItems = [
       {
-        title: 'Courses',
-        path: '/dashboard/instructor/courses',
+        title: 'Course Management',
+        path: '/instructor/courses',
         icon: <FaBook />,
       },
       {
-        title: 'Create Course',
-        path: '/dashboard/instructor/courses/create',
-        icon: <FaPlus />,
-      },
-      {
-        title: 'Students',
-        path: '/dashboard/instructor/students',
-        icon: <FaUsers />,
-      },
-      {
-        title: 'Analytics',
-        path: '/dashboard/instructor/analytics',
-        icon: <FaChartBar />,
-      },
-      {
-        title: 'Revenue',
-        path: '/dashboard/instructor/revenue',
-        icon: <FaMoneyBillWave />,
-      },
-      {
         title: 'Settings',
-        path: '/dashboard/instructor/settings',
+        path: '/instructor/settings',
         icon: <FaCog />,
       },
     ];
     
-    // Student-specific items
+    // Student specific items
     const studentItems = [
       {
         title: 'My Courses',
-        path: '/dashboard/student/courses',
+        path: '/student/courses',
         icon: <FaBook />,
       },
       {
-        title: 'Progress',
-        path: '/dashboard/student/progress',
-        icon: <FaChartLine />,
-      },
-      {
-        title: 'Certificates',
-        path: '/dashboard/student/certificates',
-        icon: <FaFileAlt />,
-      },
-      {
-        title: 'Settings',
-        path: '/dashboard/student/settings',
-        icon: <FaCog />,
-      },
-      {
-        title: 'Payments',
-        path: '/dashboard/student/payments',
+        title: 'Billing',
+        path: '/student/billing',
         icon: <FaCreditCard />,
       },
     ];
     
-    // Affiliate-specific items
+    // Affiliate specific items
     const affiliateItems = [
       {
-        title: 'Dashboard',
-        path: '/dashboard/affiliate',
-        icon: <FaTachometerAlt />,
+        title: 'Campaigns',
+        path: '/affiliate/campaigns',
+        icon: <FaFunnelDollar />,
       },
       {
-        title: 'Marketing Materials',
-        path: '/dashboard/affiliate/materials',
-        icon: <FaFileAlt />,
-      },
-      {
-        title: 'Tracking Links',
-        path: '/dashboard/affiliate/links',
-        icon: <FaLink />,
-      },
-      {
-        title: 'Commissions',
-        path: '/dashboard/affiliate/commissions',
-        icon: <FaMoneyBillWave />,
-      },
-      {
-        title: 'Analytics',
-        path: '/dashboard/affiliate/analytics',
-        icon: <FaChartBar />,
-      },
-      {
-        title: 'Payouts',
-        path: '/dashboard/affiliate/payouts',
+        title: 'Payments',
+        path: '/affiliate/payments',
         icon: <FaMoneyCheck />,
       },
     ];

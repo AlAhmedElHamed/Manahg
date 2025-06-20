@@ -1,9 +1,5 @@
 const mongoose = require('mongoose');
-
-// Define subscription tier slugs
-const TIERS = {
-  FREE: 'free',
-  BASIC: 'basic',
+const { mockData } = require('../frconst TIERS = mockData.subscriptionTier_model_TIERS;c',
   PROFESSIONAL: 'professional',
   ENTERPRISE: 'enterprise'
 };

@@ -2,165 +2,159 @@ import React, { useState, useEffect } from 'react';
 import UniversalVideoPlayer from './UniversalVideoPlayer';
 import './SecureVideoDemo.css';
 
-/**
- * Demo component for private/unlisted YouTube videos with secure access
- */
-const SecureVideoDemo = () => {
-  const [currentUser, setCurrentUser] = useState({
-    id: 'user123',
-    name: 'Demo User',
-    role: 'student'
-  });
-  
-  const [currentCourse, setCurrentCourse] = useState({
-    id: 'course456',
-    title: 'Advanced Video Course'
-  });
+
+// Demo component for private/unlisted YouTube videos with secure access
+function SecureVideoDemo() {
+  const [accessToken, setAccessToken] = useState('');
+  const [isTokenValid, setIsTokenValid] = useState(false);
+  const [showTokenInput, setShowTokenInput] = useState(false);
+  const [tokenInput, setTokenInput] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
   
   const [videoType, setVideoType] = useState('public');
   
-  // Sample video data for different privacy types
-  const videoData = {
-    public: {
-      provider: 'youtube',
-      videoId: 'dQw4w9WgXcQ', // Sample public YouTube video
-      title: 'Public YouTube Video',
-      description: 'This is a sample public YouTube video that anyone can access',
-      isPrivate: false,
-      isUnlisted: false
-    },
-    unlisted: {
-      provider: 'youtube',
-      videoId: 'XYZ123', // Replace with actual unlisted video ID
-      title: 'Unlisted YouTube Video',
-      description: 'This is a sample unlisted YouTube video that requires secure access',
-      isUnlisted: true,
-      accessControl: {
-        restrictedTo: ['tier1', 'tier2']
-      }
-    },
-    private: {
-      provider: 'youtube',
-      videoId: 'ABC456', // Replace with actual private video ID
-      title: 'Private YouTube Video',
-      description: 'This is a sample private YouTube video that requires secure access',
-      isPrivate: true,
-      accessControl: {
-        restrictedTo: ['tier1', 'tier2'],
-        expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString() // 7 days from now
-      }
+  // Get video data from mockData
+  const videoData = mockData.SecureVideoDemo_videoData || {
+    public: { id: 'dQw4w9WgXcQ', title: 'Public Video Example' },
+    private: { id: 'xxxxxxxxxxx', title: 'Private Video Example' },
+    unlisted: { id: 'xxxxxxxxxxx', title: 'Unlisted Video Example' }
+  };
+  
+  // Generate a demo token that expires in 7 days
+  const generateDemoToken = () => {
+    const expiry = new Date();
+    expiry.setDate(expiry.getDate() + 7);
+    return `demo-${Math.random().toString(36).substring(2, 10)}-${expiry.getTime()}`;
+  };
+  
+  // Validate the token format and expiry
+  const validateToken = (token) => {
+    if (!token) return false;
+    
+    // Check if it's our demo token format
+    const parts = token.split('-');
+    if (parts.length !== 3 || parts[0] !== 'demo') return false;
+    
+    // Check if the token has expired
+    const expiryTime = parseInt(parts[2], 10);
+    const now = new Date().getTime();
+    
+    return !isNaN(expiryTime) && expiryTime > now;
+  };
+  
+  // Handle token submission
+  const handleTokenSubmit = (e) => {
+    e.preventDefault();
+    
+    if (validateToken(tokenInput)) {
+      setAccessToken(tokenInput);
+      setIsTokenValid(true);
+      setErrorMessage('');
+      localStorage.setItem('secureVideoToken', tokenInput);
+    } else {
+      setIsTokenValid(false);
+      setErrorMessage('Invalid or expired token');
     }
   };
+  
+  // Generate a new demo token
+  const handleGenerateToken = () => {
+    const newToken = generateDemoToken();
+    setTokenInput(newToken);
+  };
+  
+  // Change video type
+  const handleVideoTypeChange = (type) => {
+    setVideoType(type);
+    
+    // Reset token validation for private/unlisted videos
+    if (type !== 'public') {
+      const storedToken = localStorage.getItem('secureVideoToken');
+      if (storedToken && validateToken(storedToken)) {
+        setAccessToken(storedToken);
+        setIsTokenValid(true);
+      } else {
+        setIsTokenValid(false);
+        setShowTokenInput(true);
+      }
+    } else {
+      setShowTokenInput(false);
+    }
+  };
+  
+  // Check for stored token on component mount
+  useEffect(() => {
+    const storedToken = localStorage.getItem('secureVideoToken');
+    if (storedToken && validateToken(storedToken)) {
+      setAccessToken(storedToken);
+      setIsTokenValid(true);
+    }
+  }, []);
   
   return (
     <div className="secure-video-demo">
       <h1>Private/Unlisted YouTube Video Support</h1>
       
-      <div className="demo-controls">
-        <div className="video-type-selector">
-          <h3>Select Video Type</h3>
-          <div className="radio-group">
-            <label>
-              <input
-                type="radio"
-                name="videoType"
-                value="public"
-                checked={videoType === 'public'}
-                onChange={() => setVideoType('public')}
-              />
-              Public Video
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="videoType"
-                value="unlisted"
-                checked={videoType === 'unlisted'}
-                onChange={() => setVideoType('unlisted')}
-              />
-              Unlisted Video
-            </label>
-            <label>
-              <input
-                type="radio"
-                name="videoType"
-                value="private"
-                checked={videoType === 'private'}
-                onChange={() => setVideoType('private')}
-              />
-              Private Video
-            </label>
-          </div>
-        </div>
-        
-        <div className="user-info">
-          <h3>Current User</h3>
-          <p><strong>Name:</strong> {currentUser.name}</p>
-          <p><strong>Role:</strong> {currentUser.role}</p>
-          <p><strong>Course:</strong> {currentCourse.title}</p>
-        </div>
+      <div className="video-type-selector">
+        <button 
+          className={videoType === 'public' ? 'active' : ''} 
+          onClick={() => handleVideoTypeChange('public')}
+        >
+          Public Video
+        </button>
+        <button 
+          className={videoType === 'private' ? 'active' : ''} 
+          onClick={() => handleVideoTypeChange('private')}
+        >
+          Private Video
+        </button>
+        <button 
+          className={videoType === 'unlisted' ? 'active' : ''} 
+          onClick={() => handleVideoTypeChange('unlisted')}
+        >
+          Unlisted Video
+        </button>
       </div>
       
-      <div className="video-container">
-        <h2>{videoData[videoType].title}</h2>
-        <div className="player-wrapper">
+      {videoType !== 'public' && !isTokenValid && (
+        <div className="token-access-container">
+          <h2>Access Required</h2>
+          <p>This {videoType} video requires an access token to view.</p>
+          
+          {showTokenInput ? (
+            <form onSubmit={handleTokenSubmit} className="token-form">
+              <div className="input-group">
+                <input
+                  type="text"
+                  value={tokenInput}
+                  onChange={(e) => setTokenInput(e.target.value)}
+                  placeholder="Enter your access token"
+                />
+                <button type="button" onClick={handleGenerateToken}>
+                  Generate Demo Token
+                </button>
+              </div>
+              <button type="submit">Submit Token</button>
+              {errorMessage && <p className="error-message">{errorMessage}</p>}
+            </form>
+          ) : (
+            <button onClick={() => setShowTokenInput(true)}>Enter Access Token</button>
+          )}
+        </div>
+      )}
+      
+      {(videoType === 'public' || isTokenValid) && (
+        <div className="video-container">
+          <h2>{videoData[videoType]?.title || `${videoType.charAt(0).toUpperCase() + videoType.slice(1)} Video`}</h2>
           <UniversalVideoPlayer
-            videoData={videoData[videoType]}
-            showBranding={true}
-            allowBookmarks={true}
-            allowNotes={true}
-            showControls={true}
-            autoPlay={false}
-            userId={currentUser.id}
-            courseId={currentCourse.id}
-            onProgress={(progress) => console.log('Progress:', progress)}
-            onComplete={() => console.log('Video completed')}
+            videoId={videoData[videoType]?.id || 'dQw4w9WgXcQ'}
+            provider="youtube"
+            accessToken={videoType !== 'public' ? accessToken : undefined}
           />
         </div>
-        <div className="video-info">
-          <p className="description">{videoData[videoType].description}</p>
-          <div className="access-info">
-            <h3>Access Information</h3>
-            {videoType === 'public' ? (
-              <p>This video is public and accessible to anyone.</p>
-            ) : (
-              <>
-                <p>This video is <strong>{videoType}</strong> and requires secure access.</p>
-                <p>Restricted to subscription tiers: <strong>Tier 1, Tier 2</strong></p>
-                {videoType === 'private' && (
-                  <p>Access expires: <strong>{new Date(videoData.private.accessControl.expiresAt).toLocaleDateString()}</strong></p>
-                )}
-              </>
-            )}
-          </div>
-        </div>
-      </div>
-      
-      <div className="feature-explanation">
-        <h2>Implemented Features</h2>
-        <ul>
-          <li>
-            <strong>Secure Access Control:</strong> Private and unlisted videos are protected with token-based authentication
-          </li>
-          <li>
-            <strong>Subscription-Based Restrictions:</strong> Videos can be restricted to specific subscription tiers
-          </li>
-          <li>
-            <strong>Time-Limited Access:</strong> Access to private videos can be set to expire after a specific date
-          </li>
-          <li>
-            <strong>Secure Embedding:</strong> Private videos are embedded through a secure proxy to prevent unauthorized access
-          </li>
-          <li>
-            <strong>Token Caching:</strong> Access tokens are cached to improve performance and reduce API calls
-          </li>
-          <li>
-            <strong>CourseFunnels Branding:</strong> All videos maintain consistent branding regardless of privacy settings
-          </li>
-        </ul>
-      </div>
+      )}
     </div>
   );
-};
+}
 
 export default SecureVideoDemo;

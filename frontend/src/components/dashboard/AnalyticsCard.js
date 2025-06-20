@@ -6,7 +6,7 @@ import './AnalyticsCard.css';
 
 const AnalyticsCard = ({ title, value, percentChange, data, dataKey, color }) => {
   const isPositive = percentChange >= 0;
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   return (
     <div className="analytics-card">
@@ -53,3 +53,4 @@ const AnalyticsCard = ({ title, value, percentChange, data, dataKey, color }) =>
 };
 
 export default AnalyticsCard;
+

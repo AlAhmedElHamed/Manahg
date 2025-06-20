@@ -8,7 +8,7 @@ import './QuizPreview.css';
 const QuizPreview = () => {
   const { quizId, courseId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [quizData, setQuizData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -561,3 +561,4 @@ const QuizPreview = () => {
 };
 
 export default QuizPreview;
+

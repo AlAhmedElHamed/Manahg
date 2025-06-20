@@ -1,12 +1,12 @@
 import React, {useState, useCallback} from 'react';
 import { Handle, Position } from 'reactflow';
 import { FaEdit, FaTrash, FaCog } from 'react-icons/fa';
-import { useTranslation } from '../../../hooks/useTranslation';
-import { useLanguage } from '../../../context/LanguageContext';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '../../../contexts/LanguageContext';
 import './NodeStyles.css';
 
 const ActionNode = ({ data, isConnectable }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   const [showActions, setShowActions] = useState(false);
   
@@ -136,3 +136,4 @@ const ActionNode = ({ data, isConnectable }) => {
 };
 
 export default ActionNode;
+

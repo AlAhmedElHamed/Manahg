@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Button, ProgressBar, Alert, Badge, Tabs, Tab, ListGroup, Form, Modal } from 'react-bootstrap';
-import { FaDownload, FaTrash, FaSync, FaExclamationTriangle, FaCheck, FaInfoCircle } from 'react-icons/fa';
+import { Card, Button, ProgressBar, Alert, Badge, Tabs, Tab, ListGroup, Modal } from 'react-bootstrap';
+import { FaDownload, FaTrash, FaSync, FaExclamationTriangle, FaInfoCircle } from 'react-icons/fa';
 import offlineContentService from '../../services/offline-content.service';
 import './OfflineContentManager.css';
+ 
+
 
 /**
  * Offline Content Manager Component
@@ -62,39 +64,38 @@ const OfflineContentManager = ({ courseId }) => {
     loadData();
   }, [courseId]);
 
-  // Request content for offline access
-  const handleRequestContent = async (contentType, contentId, expirationDays = 30) => {
-    try {
-      setLoading(true);
-      
-      await offlineContentService.requestOfflineContent({
-        courseId: courseId || (contentType === 'course' ? contentId : null),
-        contentType,
-        contentId,
-        expirationDays
-      });
-
-      // Refresh content list
-      const content = courseId 
-        ? await offlineContentService.getCourseOfflineContent(courseId)
-        : await offlineContentService.getUserOfflineContent();
-      
-      setOfflineContent(content);
-      setLoading(false);
-    } catch (err) {
-      console.error('Error requesting offline content:', err);
-      setError('Failed to request offline content. Please try again.');
-      setLoading(false);
-    }
-  };
+  // Request content for offline access - function not currently used
+  // const handleRequestContent = async (contentType, contentId, expirationDays = 30) => {
+  //   try {
+  //     setLoading(true);
+  //     
+  //     await offlineContentService.requestOfflineContent({
+  //       courseId: courseId || (contentType === 'course' ? contentId : null),
+  //       contentType,
+  //       contentId,
+  //       expirationDays
+  //     });
+  //
+  //     // Refresh content list
+  //     const content = courseId 
+  //       ? await offlineContentService.getCourseOfflineContent(courseId)
+  //       : await offlineContentService.getUserOfflineContent();
+  //     
+  //     setOfflineContent(content);
+  //     setLoading(false);
+  //   } catch (err) {
+  //     console.error('Error requesting offline content:', err);
+  //     setError('Failed to request offline content. Please try again.');
+  //     setLoading(false);
+  //   }
+  // };
 
   // Download content
   const handleDownloadContent = async (contentId) => {
     try {
       const content = offlineContent.find(item => item.id === contentId);
       if (!content) return;
-
-      // Update content status in UI
+      
       const updatedContent = [...offlineContent];
       const index = updatedContent.findIndex(item => item.id === contentId);
       updatedContent[index] = {
@@ -121,7 +122,7 @@ const OfflineContentManager = ({ courseId }) => {
       console.error('Error downloading content:', err);
       setError('Failed to download content. Please try again.');
       
-      // Update content status in UI to show error
+      // Create a copy of the current content to update the status
       const updatedContent = [...offlineContent];
       const index = updatedContent.findIndex(item => item.id === contentId);
       if (index !== -1) {
@@ -201,6 +202,7 @@ const OfflineContentManager = ({ courseId }) => {
     if (bytes === 0) return '0 Bytes';
     
     const k = 1024;
+    // Use direct array instead of mock data
     const sizes = ['Bytes', 'KB', 'MB', 'GB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     

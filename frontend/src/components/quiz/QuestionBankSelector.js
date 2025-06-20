@@ -13,9 +13,11 @@ import {
   Settings as SettingsIcon,
   Info as InfoIcon
 } from '@material-ui/icons';
-import axios from 'axios';
 import { useSnackbar } from 'notistack';
+import QuizService from '../../services/quiz.service';
 import './QuestionBankSelector.css';
+ 
+
 
 const QuestionBankSelector = ({ courseId, quizId, value, onChange, disabled }) => {
   const [questionBanks, setQuestionBanks] = useState([]);
@@ -50,8 +52,8 @@ const QuestionBankSelector = ({ courseId, quizId, value, onChange, disabled }) =
   const fetchQuestionBanks = async () => {
     try {
       setLoading(true);
-      const response = await axios.get(`/api/courses/${courseId}/question-banks`);
-      setQuestionBanks(response.data);
+      const banks = await QuizService.getQuestionBanks(courseId);
+      setQuestionBanks(banks);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching question banks:', error);
@@ -65,8 +67,7 @@ const QuestionBankSelector = ({ courseId, quizId, value, onChange, disabled }) =
     
     try {
       setLoading(true);
-      const response = await axios.get(`/api/quizzes/${quizId}`);
-      const quiz = response.data;
+      const quiz = await QuizService.getQuiz(quizId);
       
       setQuizSettings({
         useQuestionBanks: quiz.useQuestionBanks || false,
@@ -94,14 +95,11 @@ const QuestionBankSelector = ({ courseId, quizId, value, onChange, disabled }) =
       enqueueSnackbar('This question bank is already added', { variant: 'info' });
       return;
     }
-    
-    // Add bank with default settings
     const newBank = {
       bankId: bank._id,
-      questionsToSelect: Math.min(5, bank.questions ? bank.questions.length : 5),
-      difficultyLevel: 'any',
-      categories: [],
-      tags: []
+      name: bank.name,
+      questionCount: bank.questionCount || 0,
+      category: bank.category || 'General'
     };
     
     const updatedBanks = [...selectedBanks, newBank];

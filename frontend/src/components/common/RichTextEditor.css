@@ -20,7 +20,7 @@
 
 .ql-editor {
   min-height: 200px;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-family-primary);
   line-height: 1.6;
   padding: 12px 15px;
 }

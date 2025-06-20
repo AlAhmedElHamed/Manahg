@@ -1,61 +1,93 @@
-import React, { useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import EditorService from '../../services/editor.service';
+import { Spinner, Alert } from 'react-bootstrap';
 import './ElementPanel.css';
 
 const ElementPanel = ({ onAddElement }) => {
-  // Element categories with their items
-  const elementCategories = [
+  const [elementCategories, setElementCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  useEffect(() => {
+    const fetchElementCategories = async () => {
+      try {
+        setLoading(true);
+        const categories = await EditorService.getElementCategories();
+        setElementCategories(categories);
+        setError(null);
+      } catch (err) {
+        console.error('Error fetching element categories:', err);
+        setError('Failed to load editor elements. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    
+    fetchElementCategories();
+  }, []);
+  
+  // Fallback to default categories if API fails
+  const defaultCategories = [
     {
-      id: 'basic',
-      name: 'Basic Elements',
+      name: 'Basic',
       elements: [
-        { type: 'heading', name: 'Heading', icon: 'fas fa-heading' },
-        { type: 'text', name: 'Text', icon: 'fas fa-font' },
-        { type: 'image', name: 'Image', icon: 'fas fa-image' },
-        { type: 'button', name: 'Button', icon: 'fas fa-square' },
-        { type: 'divider', name: 'Divider', icon: 'fas fa-minus' }
+        { type: 'heading', label: 'Heading', icon: 'fas fa-heading' },
+        { type: 'paragraph', label: 'Paragraph', icon: 'fas fa-paragraph' },
+        { type: 'button', label: 'Button', icon: 'fas fa-square' },
+        { type: 'image', label: 'Image', icon: 'fas fa-image' }
       ]
     },
     {
-      id: 'layout',
-      name: 'Layout',
-      elements: [
-        { type: 'container', name: 'Container', icon: 'fas fa-square-full' },
-        { type: 'row', name: 'Row', icon: 'fas fa-grip-lines' },
-        { type: 'column', name: 'Column', icon: 'fas fa-grip-lines-vertical' }
-      ]
-    },
-    {
-      id: 'media',
-      name: 'Media',
-      elements: [
-        { type: 'video', name: 'Video', icon: 'fas fa-video' },
-        { type: 'audio', name: 'Audio', icon: 'fas fa-volume-up' },
-        { type: 'icon', name: 'Icon', icon: 'fas fa-icons' }
-      ]
-    },
-    {
-      id: 'forms',
-      name: 'Forms',
-      elements: [
-        { type: 'form', name: 'Form', icon: 'fas fa-wpforms' },
-        { type: 'input', name: 'Input Field', icon: 'fas fa-keyboard' },
-        { type: 'textarea', name: 'Text Area', icon: 'fas fa-paragraph' },
-        { type: 'checkbox', name: 'Checkbox', icon: 'fas fa-check-square' },
-        { type: 'radio', name: 'Radio Button', icon: 'fas fa-dot-circle' },
-        { type: 'select', name: 'Dropdown', icon: 'fas fa-caret-square-down' }
-      ]
-    },
-    {
-      id: 'advanced',
       name: 'Advanced',
       elements: [
-        { type: 'countdown', name: 'Countdown Timer', icon: 'fas fa-clock' },
-        { type: 'social', name: 'Social Icons', icon: 'fas fa-share-alt' },
-        { type: 'map', name: 'Map', icon: 'fas fa-map-marker-alt' },
-        { type: 'html', name: 'Custom HTML', icon: 'fas fa-code' }
+        { type: 'form', label: 'Form', icon: 'fas fa-wpforms' },
+        { type: 'video', label: 'Video', icon: 'fas fa-video' },
+        { type: 'countdown', label: 'Countdown', icon: 'fas fa-clock' },
+        { type: 'html', label: 'HTML', icon: 'fas fa-code' }
       ]
     }
   ];
+
+  if (loading) {
+    return (
+      <div className="element-panel d-flex justify-content-center align-items-center" style={{ minHeight: '200px' }}>
+        <Spinner animation="border" role="status">
+          <span className="visually-hidden">Loading...</span>
+        </Spinner>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="element-panel">
+        <Alert variant="danger">
+          {error}
+          <button 
+            className="btn btn-sm btn-outline-danger ms-2" 
+            onClick={() => {
+              setLoading(true);
+              EditorService.getElementCategories()
+                .then(categories => {
+                  setElementCategories(categories);
+                  setError(null);
+                })
+                .catch(err => {
+                  console.error('Error retrying element categories fetch:', err);
+                  setError('Failed to load editor elements. Please try again.');
+                })
+                .finally(() => setLoading(false));
+            }}
+          >
+            Retry
+          </button>
+        </Alert>
+      </div>
+    );
+  }
+
+  // Use API data or fall back to defaults if categories array is empty
+  const categoriesToRender = elementCategories.length > 0 ? elementCategories : defaultCategories;
 
   return (
     <div className="element-panel">
@@ -65,8 +97,8 @@ const ElementPanel = ({ onAddElement }) => {
       </div>
       
       <div className="panel-content">
-        {elementCategories.map(category => (
-          <div key={category.id} className="element-category">
+        {categoriesToRender.map(category => (
+          <div key={category.id || category.name} className="element-category">
             <h4 className="category-title">{category.name}</h4>
             <div className="element-grid">
               {category.elements.map(element => (

@@ -2,6 +2,8 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useDashboardState, dashboardActions } from '../../../contexts/DashboardStateContext';
 import { FaBell, FaEnvelope, FaMobile, FaDesktop, FaSave, FaUndo } from 'react-icons/fa';
 import './NotificationPreferences.css';
+ 
+
 
 const NotificationPreferences = ({ onClose }) => {
   const { state, dispatch } = useDashboardState();
@@ -68,11 +70,7 @@ const loadPreferences = useCallback(() => { {
   };
   
   // Handle frequency change (radio buttons)
-  const handleFrequencyChange = (value) => {
-    const updatedFrequency = {
-      realTime: false,
-      daily: false,
-      weekly: false,
+  cconst updatedFrequency = mockData.NotificationPreferences_updatedFrequency;     weekly: false,
       never: false
     };
     

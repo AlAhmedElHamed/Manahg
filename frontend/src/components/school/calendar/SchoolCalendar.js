@@ -1,770 +1,901 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { 
-  FaCalendarAlt, FaPlus, FaEdit, FaTrash, 
-  FaChevronLeft, FaChevronRight, FaUsers, 
-  FaClock, FaMapMarkerAlt, FaInfoCircle 
+  FaCalendarAlt, 
+  FaSpinner, 
+  FaExclamationTriangle, 
+  FaPlus, 
+  FaEdit, 
+  FaTrash,
+  FaInfoCircle,
+  FaUndo,
+  FaCheck,
+  FaList,
+  FaCalendarDay
 } from 'react-icons/fa';
+import { 
+  getSchoolEvents, 
+  createSchoolEvent, 
+  updateSchoolEvent, 
+  deleteSchoolEvent 
+} from '../../../services/schoolService';
 import './calendar.css';
 
+/**
+ * SchoolCalendar component displays and manages school events in calendar format
+ * with month and agenda views, and provides CRUD operations for events.
+ */
 const SchoolCalendar = () => {
   const { t } = useTranslation();
-  const [currentDate, setCurrentDate] = useState(new Date());
-  const [currentView, setCurrentView] = useState('month'); // 'month', 'week', 'day', 'agenda'
+  
+  // State variables
   const [events, setEvents] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [successMessage, setSuccessMessage] = useState('');
+  const [viewMode, setViewMode] = useState('month'); // 'month' or 'agenda'
+  const [currentDate, setCurrentDate] = useState(new Date());
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [showEventModal, setShowEventModal] = useState(false);
-  const [isEditMode, setIsEditMode] = useState(false);
-  const [newEvent, setNewEvent] = useState({
-    id: '',
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  // Form state for creating/editing events
+  const [eventForm, setEventForm] = useState({
     title: '',
     description: '',
-    start: '',
-    end: '',
+    startDate: '',
+    startTime: '',
+    endDate: '',
+    endTime: '',
     location: '',
-    attendees: [],
+    category: 'general', // Default category
     isAllDay: false,
-    category: 'general', // 'general', 'class', 'exam', 'meeting', 'holiday'
-    color: '#4a6cf7'
+    color: '#3788d8' // Default color
   });
 
-  useEffect(() => {
-    // Load mock events
-    const mockEvents = generateMockEvents(50);
-    setEvents(mockEvents);
-  }, []);
+  // Event categories with their colors
+  const eventCategories = [
+    { id: 'general', name: t('calendar.categories.general'), color: '#3788d8' },
+    { id: 'class', name: t('calendar.categories.class'), color: '#2C3E50' },
+    { id: 'exam', name: t('calendar.categories.exam'), color: '#E74C3C' },
+    { id: 'holiday', name: t('calendar.categories.holiday'), color: '#27AE60' },
+    { id: 'meeting', name: t('calendar.categories.meeting'), color: '#F39C12' },
+    { id: 'deadline', name: t('calendar.categories.deadline'), color: '#9B59B6' }
+  ];
+  // Helper function to format date for API
+  const formatDateForAPI = (date) => {
+    return date.toISOString().split('T')[0];
+  };
 
-  const generateMockEvents = (count) => {
-    const eventCategories = ['general', 'class', 'exam', 'meeting', 'holiday'];
-    const eventColors = {
-      general: '#4a6cf7',
-      class: '#28a745',
-      exam: '#dc3545',
-      meeting: '#ffc107',
-      holiday: '#6c757d'
-    };
-    const locations = ['Room 101', 'Room 202', 'Auditorium', 'Library', 'Online', 'Main Hall'];
-    const mockEvents = [];
+  // Helper function to combine date and time strings
+  const combineDateAndTime = (dateStr, timeStr) => {
+    if (!dateStr) return null;
     
-    // Current month start and end
-    const startOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-    const endOfMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
+    const date = new Date(dateStr);
     
-    // Previous month (for some events that might show in current month view)
-    const startOfPrevMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 15);
+    if (timeStr) {
+      const [hours, minutes] = timeStr.split(':');
+      date.setHours(parseInt(hours, 10), parseInt(minutes, 10), 0);
+    } else {
+      // Default to start of day if no time provided
+      date.setHours(0, 0, 0);
+    }
     
-    // Next month (for some events that might show in current month view)
-    const startOfNextMonth = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+    return date;
+  };
+
+  // Helper to extract time from date object
+  const extractTimeFromDate = (date) => {
+    if (!date) return '';
+    const dateObj = new Date(date);
+    const hours = String(dateObj.getHours()).padStart(2, '0');
+    const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+    return `${hours}:${minutes}`;
+  };
+
+  // Helper to extract date from date object
+  const extractDateFromDate = (date) => {
+    if (!date) return '';
+    return new Date(date).toISOString().split('T')[0];
+  };
+
+  // Fetch events from API
+  const fetchEvents = async () => {
+    setIsLoading(true);
+    setError(null);
     
-    for (let i = 0; i < count; i++) {
-      // Distribute events across previous, current, and next month
-      let eventStart;
-      if (i < count * 0.1) {
-        // 10% of events in previous month
-        eventStart = new Date(startOfPrevMonth.getTime() + Math.random() * (startOfMonth.getTime() - startOfPrevMonth.getTime()));
-      } else if (i < count * 0.9) {
-        // 80% of events in current month
-        eventStart = new Date(startOfMonth.getTime() + Math.random() * (endOfMonth.getTime() - startOfMonth.getTime()));
+    try {
+      // Calculate start and end dates based on current view and date
+      let startDate, endDate;
+      
+      if (viewMode === 'month') {
+        // For month view, get the first and last day of the month
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        startDate = new Date(year, month, 1);
+        endDate = new Date(year, month + 1, 0);
       } else {
-        // 10% of events in next month
-        eventStart = new Date(startOfNextMonth.getTime() + Math.random() * 15 * 24 * 60 * 60 * 1000);
+        // For agenda view, get a range of dates (e.g., 30 days)
+        startDate = new Date(currentDate);
+        endDate = new Date(currentDate);
+        endDate.setDate(endDate.getDate() + 30);
       }
       
-      const category = eventCategories[Math.floor(Math.random() * eventCategories.length)];
-      const isAllDay = Math.random() > 0.7;
+      const params = {
+        startDate: formatDateForAPI(startDate),
+        endDate: formatDateForAPI(endDate),
+        view: viewMode
+      };
       
-      // For non-all-day events, set a duration between 1-3 hours
-      let eventEnd;
-      if (isAllDay) {
-        eventEnd = new Date(eventStart);
-        eventEnd.setDate(eventEnd.getDate() + (Math.random() > 0.8 ? 1 : 0)); // Some all-day events span 2 days
-      } else {
-        eventEnd = new Date(eventStart.getTime() + (1 + Math.floor(Math.random() * 3)) * 60 * 60 * 1000);
+      const data = await getSchoolEvents(params);
+      setEvents(data);
+    } catch (err) {
+      console.error('Error fetching events:', err);
+      setError(t('calendar.errors.fetchFailed'));
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  // Handle event creation
+  const handleCreateEvent = async () => {
+    setIsSubmitting(true);
+    setError(null);
+    
+    try {
+      // Combine date and time fields
+      const startDateTime = combineDateAndTime(eventForm.startDate, eventForm.startTime);
+      const endDateTime = combineDateAndTime(eventForm.endDate, eventForm.endTime);
+      
+      // Validate form data
+      if (!eventForm.title || !startDateTime) {
+        throw new Error(t('calendar.errors.requiredFields'));
       }
       
-      // Set hour for non-all-day events (between 8 AM and 6 PM)
-      if (!isAllDay) {
-        eventStart.setHours(8 + Math.floor(Math.random() * 10), Math.floor(Math.random() * 60), 0, 0);
-        eventEnd.setHours(eventStart.getHours() + 1 + Math.floor(Math.random() * 2), Math.floor(Math.random() * 60), 0, 0);
+      if (endDateTime && startDateTime > endDateTime) {
+        throw new Error(t('calendar.errors.invalidDateRange'));
       }
       
-      mockEvents.push({
-        id: `event-${i + 1}`,
-        title: `${category.charAt(0).toUpperCase() + category.slice(1)} Event ${i + 1}`,
-        description: `This is a mock ${category} event description.`,
-        start: eventStart,
-        end: eventEnd,
-        location: locations[Math.floor(Math.random() * locations.length)],
-        attendees: Array.from({ length: Math.floor(Math.random() * 5) + 1 }, (_, index) => `attendee${index + 1}@example.com`),
-        isAllDay,
-        category,
-        color: eventColors[category]
-      });
+      // Prepare event data for API
+      const eventData = {
+        title: eventForm.title,
+        description: eventForm.description,
+        startDate: startDateTime.toISOString(),
+        endDate: endDateTime ? endDateTime.toISOString() : null,
+        location: eventForm.location,
+        category: eventForm.category,
+        isAllDay: eventForm.isAllDay,
+        color: eventForm.color
+      };
+      
+      // Call API to create event
+      const createdEvent = await createSchoolEvent(eventData);
+      
+      // Update local state with new event
+      setEvents(prevEvents => [...prevEvents, createdEvent]);
+      
+      // Reset form and close modal
+      resetEventForm();
+      setShowEventModal(false);
+      
+      // Show success message
+      setSuccessMessage(t('calendar.success.eventCreated'));
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (err) {
+      console.error('Error creating event:', err);
+      setError(err.message || t('calendar.errors.createFailed'));
+    } finally {
+      setIsSubmitting(false);
     }
-    
-    return mockEvents.sort((a, b) => a.start - b.start);
   };
 
-  const handlePrevious = () => {
-    const newDate = new Date(currentDate);
-    if (currentView === 'month') {
-      newDate.setMonth(newDate.getMonth() - 1);
-    } else if (currentView === 'week') {
-      newDate.setDate(newDate.getDate() - 7);
-    } else if (currentView === 'day') {
-      newDate.setDate(newDate.getDate() - 1);
+  // Handle event update
+  const handleUpdateEvent = async () => {
+    setIsSubmitting(true);
+    setError(null);
+    
+    try {
+      if (!selectedEvent || !selectedEvent.id) {
+        throw new Error(t('calendar.errors.noEventSelected'));
+      }
+      
+      // Combine date and time fields
+      const startDateTime = combineDateAndTime(eventForm.startDate, eventForm.startTime);
+      const endDateTime = combineDateAndTime(eventForm.endDate, eventForm.endTime);
+      
+      // Validate form data
+      if (!eventForm.title || !startDateTime) {
+        throw new Error(t('calendar.errors.requiredFields'));
+      }
+      
+      if (endDateTime && startDateTime > endDateTime) {
+        throw new Error(t('calendar.errors.invalidDateRange'));
+      }
+      
+      // Prepare event data for API
+      const eventData = {
+        title: eventForm.title,
+        description: eventForm.description,
+        startDate: startDateTime.toISOString(),
+        endDate: endDateTime ? endDateTime.toISOString() : null,
+        location: eventForm.location,
+        category: eventForm.category,
+        isAllDay: eventForm.isAllDay,
+        color: eventForm.color
+      };
+      // Call API to update event
+      const updatedEvent = await updateSchoolEvent(selectedEvent.id, eventData);
+      
+      // Update local state with updated event
+      setEvents(prevEvents => 
+        prevEvents.map(event => 
+          event.id === selectedEvent.id ? updatedEvent : event
+        )
+      );
+      
+      // Reset form and close modal
+      resetEventForm();
+      setShowEventModal(false);
+      setSelectedEvent(null);
+      
+      // Show success message
+      setSuccessMessage(t('calendar.success.eventUpdated'));
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (err) {
+      console.error('Error updating event:', err);
+      setError(err.message || t('calendar.errors.updateFailed'));
+    } finally {
+      setIsSubmitting(false);
     }
-    setCurrentDate(newDate);
   };
 
-  const handleNext = () => {
-    const newDate = new Date(currentDate);
-    if (currentView === 'month') {
-      newDate.setMonth(newDate.getMonth() + 1);
-    } else if (currentView === 'week') {
-      newDate.setDate(newDate.getDate() + 7);
-    } else if (currentView === 'day') {
-      newDate.setDate(newDate.getDate() + 1);
+  // Handle event deletion
+  const handleDeleteEvent = async () => {
+    setIsSubmitting(true);
+    setError(null);
+    
+    try {
+      if (!selectedEvent || !selectedEvent.id) {
+        throw new Error(t('calendar.errors.noEventSelected'));
+      }
+      
+      // Call API to delete event
+      await deleteSchoolEvent(selectedEvent.id);
+      
+      // Update local state by removing the deleted event
+      setEvents(prevEvents => 
+        prevEvents.filter(event => event.id !== selectedEvent.id)
+      );
+      
+      // Reset form and close modals
+      resetEventForm();
+      setShowEventModal(false);
+      setShowDeleteConfirm(false);
+      setSelectedEvent(null);
+      
+      // Show success message
+      setSuccessMessage(t('calendar.success.eventDeleted'));
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (err) {
+      console.error('Error deleting event:', err);
+      setError(err.message || t('calendar.errors.deleteFailed'));
+    } finally {
+      setIsSubmitting(false);
     }
-    setCurrentDate(newDate);
   };
 
-  const handleToday = () => {
-    setCurrentDate(new Date());
-  };
-
-  const handleViewChange = (view) => {
-    setCurrentView(view);
-  };
-
-  const handleAddEvent = () => {
-    const now = new Date();
-    const startTime = new Date(now);
-    startTime.setHours(now.getHours() + 1, 0, 0, 0);
-    
-    const endTime = new Date(startTime);
-    endTime.setHours(endTime.getHours() + 1);
-    
-    setNewEvent({
-      id: '',
+  // Reset event form to default values
+  const resetEventForm = () => {
+    setEventForm({
       title: '',
       description: '',
-      start: formatDateTimeForInput(startTime),
-      end: formatDateTimeForInput(endTime),
+      startDate: '',
+      startTime: '',
+      endDate: '',
+      endTime: '',
       location: '',
-      attendees: [],
-      isAllDay: false,
       category: 'general',
-      color: '#4a6cf7'
+      isAllDay: false,
+      color: '#3788d8'
     });
-    
-    setIsEditMode(false);
-    setShowEventModal(true);
   };
-
-  const handleEditEvent = (event) => {
-    setNewEvent({
-      ...event,
-      start: formatDateTimeForInput(event.start),
-      end: formatDateTimeForInput(event.end),
-      attendees: event.attendees.join(', ')
-    });
-    
-    setIsEditMode(true);
-    setShowEventModal(true);
-  };
-
-  const handleDeleteEvent = (eventId) => {
-    if (window.confirm(t('Are you sure you want to delete this event?'))) {
-      setEvents(events.filter(event => event.id !== eventId));
-      setSelectedEvent(null);
-    }
-  };
-
-  const handleEventClick = (event) => {
-    setSelectedEvent(event);
-  };
-
-  const closeEventDetails = () => {
+  // Open event modal for creating a new event
+  const handleAddEvent = () => {
     setSelectedEvent(null);
+    resetEventForm();
+    
+    // Set default start and end dates to current date
+    const today = new Date().toISOString().split('T')[0];
+    setEventForm(prev => ({
+      ...prev,
+      startDate: today,
+      endDate: today
+    }));
+    
+    setShowEventModal(true);
   };
 
-  const handleEventInputChange = (e) => {
+  // Open event modal for editing an existing event
+  const handleEditEvent = (event) => {
+    setSelectedEvent(event);
+    
+    // Populate form with event data
+    setEventForm({
+      title: event.title || '',
+      description: event.description || '',
+      startDate: extractDateFromDate(event.startDate),
+      startTime: extractTimeFromDate(event.startDate),
+      endDate: extractDateFromDate(event.endDate),
+      endTime: extractTimeFromDate(event.endDate),
+      location: event.location || '',
+      category: event.category || 'general',
+      isAllDay: event.isAllDay || false,
+      color: event.color || '#3788d8'
+    });
+    
+    setShowEventModal(true);
+  };
+
+  // Handle form input changes
+  const handleFormChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setNewEvent(prev => ({
+    setEventForm(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
-  };
-
-  const handleSaveEvent = () => {
-    const attendeesArray = typeof newEvent.attendees === 'string' 
-      ? newEvent.attendees.split(',').map(email => email.trim()).filter(email => email)
-      : newEvent.attendees;
     
-    const eventToSave = {
-      ...newEvent,
-      id: newEvent.id || `event-${Date.now()}`,
-      start: new Date(newEvent.start),
-      end: new Date(newEvent.end),
-      attendees: attendeesArray
-    };
-    
-    if (isEditMode) {
-      setEvents(events.map(event => event.id === eventToSave.id ? eventToSave : event));
-    } else {
-      setEvents([...events, eventToSave]);
-    }
-    
-    setShowEventModal(false);
-  };
-
-  const formatDateTimeForInput = (date) => {
-    if (!date) return '';
-    
-    const d = new Date(date);
-    const year = d.getFullYear();
-    const month = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    const hours = String(d.getHours()).padStart(2, '0');
-    const minutes = String(d.getMinutes()).padStart(2, '0');
-    
-    return `${year}-${month}-${day}T${hours}:${minutes}`;
-  };
-
-  const formatDate = (date, includeTime = true) => {
-    if (!date) return '';
-    
-    const d = new Date(date);
-    const options = {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    };
-    
-    if (includeTime && !isAllDayEvent(date)) {
-      options.hour = '2-digit';
-      options.minute = '2-digit';
-    }
-    
-    return d.toLocaleDateString(undefined, options);
-  };
-
-  const isAllDayEvent = (event) => {
-    if (!event) return false;
-    
-    const start = new Date(event.start);
-    const end = new Date(event.end);
-    
-    return event.isAllDay || (
-      start.getHours() === 0 && 
-      start.getMinutes() === 0 && 
-      end.getHours() === 0 && 
-      end.getMinutes() === 0
-    );
-  };
-
-  const getCategoryLabel = (category) => {
-    switch (category) {
-      case 'general': return t('General');
-      case 'class': return t('Class');
-      case 'exam': return t('Exam');
-      case 'meeting': return t('Meeting');
-      case 'holiday': return t('Holiday');
-      default: return category;
+    // If category changes, update color to match category
+    if (name === 'category') {
+      const selectedCategory = eventCategories.find(cat => cat.id === value);
+      if (selectedCategory) {
+        setEventForm(prev => ({
+          ...prev,
+          color: selectedCategory.color
+        }));
+      }
     }
   };
 
+  // Handle month navigation
+  const navigateMonth = (direction) => {
+    setCurrentDate(prevDate => {
+      const newDate = new Date(prevDate);
+      newDate.setMonth(newDate.getMonth() + direction);
+      return newDate;
+    });
+  };
+
+  // Get month name and year for display
+  const getMonthYearDisplay = () => {
+    const options = { month: 'long', year: 'numeric' };
+    return currentDate.toLocaleDateString(undefined, options);
+  };
+  // Effect to fetch events when component mounts or dependencies change
+  useEffect(() => {
+    fetchEvents();
+  }, [currentDate, viewMode]);
+
+  // Render days of the month for month view
   const renderMonthView = () => {
-    const monthStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-    const monthEnd = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
-    const startDate = new Date(monthStart);
-    const endDate = new Date(monthEnd);
+    // Get days in current month
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
     
-    // Adjust start date to begin with the first day of the week (Sunday)
-    startDate.setDate(startDate.getDate() - startDate.getDay());
+    // Get first day of month to determine offset
+    const firstDayOfMonth = new Date(year, month, 1).getDay();
     
-    // Adjust end date to end with the last day of the week (Saturday)
-    endDate.setDate(endDate.getDate() + (6 - endDate.getDay()));
+    // Create array of day cells
+    const days = [];
     
-    const weeks = [];
-    let days = [];
-    let day = new Date(startDate);
+    // Add empty cells for days before the first of the month
+    for (let i = 0; i < firstDayOfMonth; i++) {
+      days.push(
+        <div key={`empty-${i}`} className="calendar-day empty"></div>
+      );
+    }
     
-    // Generate calendar days
-    while (day <= endDate) {
-      for (let i = 0; i < 7; i++) {
-        const currentDay = new Date(day);
-        const isCurrentMonth = currentDay.getMonth() === currentDate.getMonth();
-        const isToday = currentDay.toDateString() === new Date().toDateString();
-        
-        // Get events for this day
-        const dayEvents = events.filter(event => {
-          const eventStart = new Date(event.start);
-          const eventEnd = new Date(event.end);
-          
-          return (
-            currentDay.getFullYear() === eventStart.getFullYear() &&
-            currentDay.getMonth() === eventStart.getMonth() &&
-            currentDay.getDate() === eventStart.getDate()
-          );
-        });
-        
-        days.push(
-          <div 
-            key={currentDay.toISOString()} 
-            className={`calendar-day ${isCurrentMonth ? 'current-month' : 'other-month'} ${isToday ? 'today' : ''}`}
-          >
-            <div className="day-header">
-              <span className="day-number">{currentDay.getDate()}</span>
-            </div>
-            <div className="day-events">
-              {dayEvents.slice(0, 3).map(event => (
+    // Add cells for each day of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+      const date = new Date(year, month, day);
+      const dateStr = date.toISOString().split('T')[0];
+      
+      // Find events for this day
+      const dayEvents = events.filter(event => {
+        const eventStart = new Date(event.startDate);
+        const eventStartDate = eventStart.toISOString().split('T')[0];
+        return eventStartDate === dateStr;
+      });
+      
+      days.push(
+        <div key={day} className={`calendar-day ${dateStr === new Date().toISOString().split('T')[0] ? 'today' : ''}`}>
+          <div className="day-header">
+            <span className="day-number">{day}</span>
+          </div>
+          <div className="day-events">
+            {dayEvents.length > 0 ? (
+              dayEvents.map(event => (
                 <div 
                   key={event.id} 
-                  className="day-event"
-                  style={{ backgroundColor: event.color }}
-                  onClick={() => handleEventClick(event)}
+                  className="calendar-event" 
+                  style={{ backgroundColor: event.color || '#3788d8' }}
+                  onClick={() => handleEditEvent(event)}
                 >
                   <span className="event-time">
-                    {event.isAllDay ? t('All day') : new Date(event.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {event.isAllDay ? t('calendar.allDay') : extractTimeFromDate(event.startDate)}
                   </span>
                   <span className="event-title">{event.title}</span>
                 </div>
-              ))}
-              {dayEvents.length > 3 && (
-                <div className="more-events">
-                  {t('+ {{count}} more', { count: dayEvents.length - 3 })}
-                </div>
-              )}
-            </div>
+              ))
+            ) : (
+              <div className="no-events-day"></div>
+            )}
           </div>
-        );
-        
-        day.setDate(day.getDate() + 1);
-      }
-      
-      weeks.push(
-        <div key={day.toISOString()} className="calendar-week">
-          {days}
         </div>
       );
-      
-      days = [];
     }
     
     return (
       <div className="calendar-month-view">
         <div className="calendar-weekdays">
-          <div className="weekday">{t('Sun')}</div>
-          <div className="weekday">{t('Mon')}</div>
-          <div className="weekday">{t('Tue')}</div>
-          <div className="weekday">{t('Wed')}</div>
-          <div className="weekday">{t('Thu')}</div>
-          <div className="weekday">{t('Fri')}</div>
-          <div className="weekday">{t('Sat')}</div>
+          {[
+            t('calendar.weekdays.sunday'),
+            t('calendar.weekdays.monday'),
+            t('calendar.weekdays.tuesday'),
+            t('calendar.weekdays.wednesday'),
+            t('calendar.weekdays.thursday'),
+            t('calendar.weekdays.friday'),
+            t('calendar.weekdays.saturday')
+          ].map(day => (
+            <div key={day} className="weekday">{day}</div>
+          ))}
         </div>
-        <div className="calendar-weeks">
-          {weeks}
-        </div>
+        <div className="calendar-days">{days}</div>
       </div>
     );
   };
-
+  // Render agenda view
   const renderAgendaView = () => {
-    // Filter events for the current month
-    const monthStart = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
-    const monthEnd = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 0);
-    
-    const filteredEvents = events.filter(event => {
-      const eventDate = new Date(event.start);
-      return eventDate >= monthStart && eventDate <= monthEnd;
-    });
-    
     // Group events by date
     const eventsByDate = {};
-    filteredEvents.forEach(event => {
-      const dateKey = new Date(event.start).toDateString();
-      if (!eventsByDate[dateKey]) {
-        eventsByDate[dateKey] = [];
+    
+    events.forEach(event => {
+      const eventDate = new Date(event.startDate);
+      const dateStr = eventDate.toISOString().split('T')[0];
+      
+      if (!eventsByDate[dateStr]) {
+        eventsByDate[dateStr] = [];
       }
-      eventsByDate[dateKey].push(event);
+      
+      eventsByDate[dateStr].push(event);
     });
     
     // Sort dates
-    const sortedDates = Object.keys(eventsByDate).sort(
-      (a, b) => new Date(a) - new Date(b)
-    );
+    const sortedDates = Object.keys(eventsByDate).sort();
     
     return (
       <div className="calendar-agenda-view">
         {sortedDates.length > 0 ? (
-          sortedDates.map(dateKey => (
-            <div key={dateKey} className="agenda-day">
-              <div className="agenda-date">
-                <div className="date-number">{new Date(dateKey).getDate()}</div>
-                <div className="date-info">
-                  <div className="date-day">{new Date(dateKey).toLocaleDateString(undefined, { weekday: 'long' })}</div>
-                  <div className="date-month">{new Date(dateKey).toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</div>
-                </div>
-              </div>
-              <div className="agenda-events">
-                {eventsByDate[dateKey].map(event => (
-                  <div 
-                    key={event.id} 
-                    className="agenda-event"
-                    onClick={() => handleEventClick(event)}
-                  >
-                    <div className="event-time-container">
+          sortedDates.map(dateStr => {
+            const date = new Date(dateStr);
+            const formattedDate = date.toLocaleDateString(undefined, {
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric'
+            });
+            
+            return (
+              <div key={dateStr} className="agenda-day">
+                <h3 className="agenda-date">
+                  {formattedDate}
+                  {dateStr === new Date().toISOString().split('T')[0] && (
+                    <span className="today-indicator">{t('calendar.today')}</span>
+                  )}
+                </h3>
+                <div className="agenda-events">
+                  {eventsByDate[dateStr].map(event => (
+                    <div 
+                      key={event.id} 
+                      className="agenda-event"
+                      onClick={() => handleEditEvent(event)}
+                    >
                       <div 
                         className="event-color-indicator" 
-                        style={{ backgroundColor: event.color }}
+                        style={{ backgroundColor: event.color || '#3788d8' }}
                       ></div>
-                      <div className="event-time">
-                        {event.isAllDay ? 
-                          t('All day') : 
-                          `${new Date(event.start).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} - ${new Date(event.end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                        }
-                      </div>
-                    </div>
-                    <div className="event-details">
-                      <div className="event-title">{event.title}</div>
-                      <div className="event-location">
+                      <div className="event-details">
+                        <h4 className="event-title">{event.title}</h4>
+                        <div className="event-time">
+                          {event.isAllDay ? (
+                            <span>{t('calendar.allDay')}</span>
+                          ) : (
+                            <span>
+                              {extractTimeFromDate(event.startDate)}
+                              {event.endDate && ` - ${extractTimeFromDate(event.endDate)}`}
+                            </span>
+                          )}
+                        </div>
                         {event.location && (
-                          <><FaMapMarkerAlt className="icon" /> {event.location}</>
+                          <div className="event-location">
+                            <FaInfoCircle className="location-icon" />
+                            <span>{event.location}</span>
+                          </div>
+                        )}
+                        {event.description && (
+                          <p className="event-description">{event.description}</p>
                         )}
                       </div>
                     </div>
-                    <div className="event-actions">
-                      <button 
-                        className="btn-icon" 
-                        title={t('Edit')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleEditEvent(event);
-                        }}
-                      >
-                        <FaEdit />
-                      </button>
-                      <button 
-                        className="btn-icon" 
-                        title={t('Delete')}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleDeleteEvent(event.id);
-                        }}
-                      >
-                        <FaTrash />
-                      </button>
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-            </div>
-          ))
+            );
+          })
         ) : (
           <div className="no-events">
-            <FaInfoCircle className="icon" />
-            <p>{t('No events scheduled for this month')}</p>
+            <p>{t('calendar.noEvents')}</p>
           </div>
         )}
       </div>
     );
   };
-
-  return (
-    <div className="school-calendar-container">
-      <div className="page-header">
-        <h1 className="page-title">{t('School Calendar')}</h1>
-        <p className="page-description">
-          {t('Manage and view school events, classes, and important dates.')}
-        </p>
-      </div>
-
-      <div className="calendar-actions">
-        <div className="calendar-navigation">
-          <button className="btn btn-outline" onClick={handleToday}>
-            {t('Today')}
-          </button>
-          <button className="btn btn-icon" onClick={handlePrevious}>
-            <FaChevronLeft />
-          </button>
-          <button className="btn btn-icon" onClick={handleNext}>
-            <FaChevronRight />
-          </button>
-          <h2 className="current-date">
-            {currentDate.toLocaleDateString(undefined, { 
-              month: 'long', 
-              year: 'numeric',
-              ...(currentView === 'day' && { day: 'numeric' })
-            })}
-          </h2>
-        </div>
-        
-        <div className="view-actions">
-          <div className="view-selector">
+  // Render event modal
+  const renderEventModal = () => {
+    return (
+      <div className={`modal ${showEventModal ? 'show' : ''}`}>
+        <div className="modal-content">
+          <div className="modal-header">
+            <h2>
+              {selectedEvent ? t('calendar.editEvent') : t('calendar.addEvent')}
+            </h2>
             <button 
-              className={`view-button ${currentView === 'month' ? 'active' : ''}`}
-              onClick={() => handleViewChange('month')}
+              className="close-button"
+              onClick={() => {
+                setShowEventModal(false);
+                resetEventForm();
+                setSelectedEvent(null);
+                setError(null);
+              }}
             >
-              {t('Month')}
-            </button>
-            <button 
-              className={`view-button ${currentView === 'agenda' ? 'active' : ''}`}
-              onClick={() => handleViewChange('agenda')}
-            >
-              {t('Agenda')}
+              &times;
             </button>
           </div>
           
-          <button className="btn btn-primary" onClick={handleAddEvent}>
-            <FaPlus className="icon" /> {t('Add Event')}
-          </button>
-        </div>
-      </div>
-
-      <div className="calendar-container">
-        {currentView === 'month' && renderMonthView()}
-        {currentView === 'agenda' && renderAgendaView()}
-      </div>
-
-      {/* Event Details Modal */}
-      {selectedEvent && (
-        <div className="modal-overlay" onClick={closeEventDetails}>
-          <div className="modal-container event-details-modal" onClick={e => e.stopPropagation()}>
-            <div className="modal-header" style={{ backgroundColor: selectedEvent.color }}>
-              <h2>{selectedEvent.title}</h2>
-              <button className="close-button" onClick={closeEventDetails}>&times;</button>
-            </div>
-            <div className="modal-body">
-              <div className="event-detail">
-                <FaCalendarAlt className="detail-icon" />
-                <div className="detail-content">
-                  <div className="detail-label">{t('Date & Time')}</div>
-                  <div className="detail-value">
-                    {selectedEvent.isAllDay ? (
-                      <>
-                        {formatDate(selectedEvent.start, false)}
-                        {new Date(selectedEvent.start).toDateString() !== new Date(selectedEvent.end).toDateString() && 
-                          ` - ${formatDate(selectedEvent.end, false)}`
-                        }
-                        <span className="all-day-badge">{t('All Day')}</span>
-                      </>
-                    ) : (
-                      <>
-                        {formatDate(selectedEvent.start)} - {new Date(selectedEvent.end).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                      </>
-                    )}
-                  </div>
-                </div>
+          <div className="modal-body">
+            {error && (
+              <div className="error-message">
+                <FaExclamationTriangle /> {error}
               </div>
-              
-              {selectedEvent.location && (
-                <div className="event-detail">
-                  <FaMapMarkerAlt className="detail-icon" />
-                  <div className="detail-content">
-                    <div className="detail-label">{t('Location')}</div>
-                    <div className="detail-value">{selectedEvent.location}</div>
-                  </div>
-                </div>
-              )}
-              
-              {selectedEvent.description && (
-                <div className="event-detail">
-                  <FaInfoCircle className="detail-icon" />
-                  <div className="detail-content">
-                    <div className="detail-label">{t('Description')}</div>
-                    <div className="detail-value">{selectedEvent.description}</div>
-                  </div>
-                </div>
-              )}
-              
-              {selectedEvent.attendees && selectedEvent.attendees.length > 0 && (
-                <div className="event-detail">
-                  <FaUsers className="detail-icon" />
-                  <div className="detail-content">
-                    <div className="detail-label">{t('Attendees')}</div>
-                    <div className="detail-value">
-                      <ul className="attendees-list">
-                        {selectedEvent.attendees.map((attendee, index) => (
-                          <li key={index}>{attendee}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              )}
-              
-              <div className="event-detail">
-                <div className="detail-content">
-                  <div className="category-badge" style={{ backgroundColor: selectedEvent.color }}>
-                    {getCategoryLabel(selectedEvent.category)}
-                  </div>
-                </div>
-              </div>
+            )}
+            
+            <div className="form-group">
+              <label htmlFor="title">{t('calendar.form.title')} *</label>
+              <input
+                type="text"
+                id="title"
+                name="title"
+                value={eventForm.title}
+                onChange={handleFormChange}
+                disabled={isSubmitting}
+                required
+              />
             </div>
-            <div className="modal-footer">
-              <button 
-                className="btn btn-outline" 
-                onClick={() => handleEditEvent(selectedEvent)}
-              >
-                <FaEdit className="icon" /> {t('Edit')}
-              </button>
-              <button 
-                className="btn btn-danger" 
-                onClick={() => {
-                  handleDeleteEvent(selectedEvent.id);
-                  closeEventDetails();
-                }}
-              >
-                <FaTrash className="icon" /> {t('Delete')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Add/Edit Event Modal */}
-      {showEventModal && (
-        <div className="modal-overlay">
-          <div className="modal-container event-form-modal">
-            <div className="modal-header">
-              <h2>{isEditMode ? t('Edit Event') : t('Add New Event')}</h2>
-              <button className="close-button" onClick={() => setShowEventModal(false)}>&times;</button>
-            </div>
-            <div className="modal-body">
+            
+            <div className="form-row">
               <div className="form-group">
-                <label className="form-label">{t('Event Title')}:</label>
-                <input 
-                  type="text" 
-                  className="form-control"
-                  name="title"
-                  value={newEvent.title}
-                  onChange={handleEventInputChange}
-                  placeholder={t('Enter event title')}
+                <label htmlFor="startDate">{t('calendar.form.startDate')} *</label>
+                <input
+                  type="date"
+                  id="startDate"
+                  name="startDate"
+                  value={eventForm.startDate}
+                  onChange={handleFormChange}
+                  disabled={isSubmitting}
                   required
                 />
               </div>
               
-              <div className="form-row">
-                <div className="form-group">
-                  <label className="form-label">{t('Start')}:</label>
-                  <input 
-                    type="datetime-local" 
-                    className="form-control"
-                    name="start"
-                    value={newEvent.start}
-                    onChange={handleEventInputChange}
-                    required
-                  />
-                </div>
-                
-                <div className="form-group">
-                  <label className="form-label">{t('End')}:</label>
-                  <input 
-                    type="datetime-local" 
-                    className="form-control"
-                    name="end"
-                    value={newEvent.end}
-                    onChange={handleEventInputChange}
-                    required
-                  />
-                </div>
-              </div>
-              
               <div className="form-group">
-                <label className="checkbox-label">
-                  <input 
-                    type="checkbox" 
-                    name="isAllDay"
-                    checked={newEvent.isAllDay}
-                    onChange={handleEventInputChange}
-                  />
-                  {t('All Day Event')}
-                </label>
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Location')}:</label>
-                <input 
-                  type="text" 
-                  className="form-control"
-                  name="location"
-                  value={newEvent.location}
-                  onChange={handleEventInputChange}
-                  placeholder={t('Enter location (optional)')}
-                />
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Description')}:</label>
-                <textarea 
-                  className="form-control"
-                  name="description"
-                  value={newEvent.description}
-                  onChange={handleEventInputChange}
-                  placeholder={t('Enter description (optional)')}
-                  rows="3"
-                ></textarea>
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Attendees')}:</label>
-                <input 
-                  type="text" 
-                  className="form-control"
-                  name="attendees"
-                  value={typeof newEvent.attendees === 'string' ? newEvent.attendees : newEvent.attendees.join(', ')}
-                  onChange={handleEventInputChange}
-                  placeholder={t('Enter email addresses separated by commas')}
-                />
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Category')}:</label>
-                <select 
-                  className="form-control"
-                  name="category"
-                  value={newEvent.category}
-                  onChange={handleEventInputChange}
-                >
-                  <option value="general">{t('General')}</option>
-                  <option value="class">{t('Class')}</option>
-                  <option value="exam">{t('Exam')}</option>
-                  <option value="meeting">{t('Meeting')}</option>
-                  <option value="holiday">{t('Holiday')}</option>
-                </select>
-              </div>
-              
-              <div className="form-group">
-                <label className="form-label">{t('Color')}:</label>
-                <input 
-                  type="color" 
-                  className="form-control color-picker"
-                  name="color"
-                  value={newEvent.color}
-                  onChange={handleEventInputChange}
+                <label htmlFor="startTime">{t('calendar.form.startTime')}</label>
+                <input
+                  type="time"
+                  id="startTime"
+                  name="startTime"
+                  value={eventForm.startTime}
+                  onChange={handleFormChange}
+                  disabled={isSubmitting || eventForm.isAllDay}
                 />
               </div>
             </div>
-            <div className="modal-footer">
-              <button 
-                className="btn btn-secondary" 
-                onClick={() => setShowEventModal(false)}
-              >
-                {t('Cancel')}
-              </button>
-              <button 
-                className="btn btn-primary" 
-                onClick={handleSaveEvent}
-              >
-                {isEditMode ? t('Update Event') : t('Save Event')}
-              </button>
+            
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="endDate">{t('calendar.form.endDate')}</label>
+                <input
+                  type="date"
+                  id="endDate"
+                  name="endDate"
+                  value={eventForm.endDate}
+                  onChange={handleFormChange}
+                  disabled={isSubmitting}
+                />
+              </div>
+              
+              <div className="form-group">
+                <label htmlFor="endTime">{t('calendar.form.endTime')}</label>
+                <input
+                  type="time"
+                  id="endTime"
+                  name="endTime"
+                  value={eventForm.endTime}
+                  onChange={handleFormChange}
+                  disabled={isSubmitting || eventForm.isAllDay}
+                />
+              </div>
             </div>
+            
+            <div className="form-group checkbox-group">
+              <input
+                type="checkbox"
+                id="isAllDay"
+                name="isAllDay"
+                checked={eventForm.isAllDay}
+                onChange={handleFormChange}
+                disabled={isSubmitting}
+              />
+              <label htmlFor="isAllDay">{t('calendar.form.allDay')}</label>
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="location">{t('calendar.form.location')}</label>
+              <input
+                type="text"
+                id="location"
+                name="location"
+                value={eventForm.location}
+                onChange={handleFormChange}
+                disabled={isSubmitting}
+              />
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="category">{t('calendar.form.category')}</label>
+              <select
+                id="category"
+                name="category"
+                value={eventForm.category}
+                onChange={handleFormChange}
+                disabled={isSubmitting}
+              >
+                {eventCategories.map(category => (
+                  <option key={category.id} value={category.id}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            
+            <div className="form-group">
+              <label htmlFor="description">{t('calendar.form.description')}</label>
+              <textarea
+                id="description"
+                name="description"
+                value={eventForm.description}
+                onChange={handleFormChange}
+                disabled={isSubmitting}
+                rows="3"
+              ></textarea>
+            </div>
+          </div>
+          
+          <div className="modal-footer">
+            {selectedEvent && (
+              <button
+                type="button"
+                className="delete-button"
+                onClick={() => setShowDeleteConfirm(true)}
+                disabled={isSubmitting}
+              >
+                <FaTrash /> {t('calendar.delete')}
+              </button>
+            )}
+            
+            <button
+              type="button"
+              className="cancel-button"
+              onClick={() => {
+                setShowEventModal(false);
+                resetEventForm();
+                setSelectedEvent(null);
+                setError(null);
+              }}
+              disabled={isSubmitting}
+            >
+              {t('calendar.cancel')}
+            </button>
+            
+            <button
+              type="button"
+              className="save-button"
+              onClick={selectedEvent ? handleUpdateEvent : handleCreateEvent}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <FaSpinner className="spinner" /> {t('calendar.saving')}
+                </>
+              ) : (
+                <>
+                  <FaCheck /> {t('calendar.save')}
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+  // Render delete confirmation modal
+  const renderDeleteConfirmModal = () => {
+    return (
+      <div className={`modal delete-confirm-modal ${showDeleteConfirm ? 'show' : ''}`}>
+        <div className="modal-content">
+          <div className="modal-header">
+            <h2>{t('calendar.confirmDelete')}</h2>
+            <button 
+              className="close-button"
+              onClick={() => setShowDeleteConfirm(false)}
+            >
+              &times;
+            </button>
+          </div>
+          
+          <div className="modal-body">
+            <p>{t('calendar.deleteWarning')}</p>
+            <p><strong>{selectedEvent?.title}</strong></p>
+          </div>
+          
+          <div className="modal-footer">
+            <button
+              type="button"
+              className="cancel-button"
+              onClick={() => setShowDeleteConfirm(false)}
+              disabled={isSubmitting}
+            >
+              {t('calendar.cancel')}
+            </button>
+            
+            <button
+              type="button"
+              className="delete-button confirm"
+              onClick={handleDeleteEvent}
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? (
+                <>
+                  <FaSpinner className="spinner" /> {t('calendar.deleting')}
+                </>
+              ) : (
+                <>
+                  <FaTrash /> {t('calendar.confirmDeleteButton')}
+                </>
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // Main component render
+  return (
+    <div className="school-calendar-container">
+      <div className="page-header">
+        <h1 className="page-title">
+          <FaCalendarAlt /> {t('calendar.title')}
+        </h1>
+        <p className="page-description">{t('calendar.description')}</p>
+      </div>
+      
+      {/* Success message */}
+      {successMessage && (
+        <div className="success-message">
+          <FaCheck /> {successMessage}
+        </div>
+      )}
+      
+      {/* Calendar controls */}
+      <div className="calendar-actions">
+        <div className="view-controls">
+          <button 
+            className={`view-button ${viewMode === 'month' ? 'active' : ''}`}
+            onClick={() => setViewMode('month')}
+          >
+            <FaCalendarDay /> {t('calendar.monthView')}
+          </button>
+          <button 
+            className={`view-button ${viewMode === 'agenda' ? 'active' : ''}`}
+            onClick={() => setViewMode('agenda')}
+          >
+            <FaList /> {t('calendar.agendaView')}
+          </button>
+        </div>
+        
+        <div className="month-navigation">
+          <button 
+            className="nav-button"
+            onClick={() => navigateMonth(-1)}
+          >
+            &lt; {t('calendar.prev')}
+          </button>
+          <h2 className="current-month">{getMonthYearDisplay()}</h2>
+          <button 
+            className="nav-button"
+            onClick={() => navigateMonth(1)}
+          >
+            {t('calendar.next')} &gt;
+          </button>
+        </div>
+        
+        <button 
+          className="add-event-button"
+          onClick={handleAddEvent}
+        >
+          <FaPlus /> {t('calendar.addEvent')}
+        </button>
+      </div>
+      
+      {/* Loading state */}
+      {isLoading && (
+        <div className="loading-overlay">
+          <div className="loading-spinner">
+            <FaSpinner className="spinner" />
+            <span>{t('calendar.loading')}</span>
           </div>
         </div>
       )}
+      
+      {/* Error state */}
+      {error && !isLoading && (
+        <div className="error-container">
+          <FaExclamationTriangle className="error-icon" />
+          <p className="error-message">{error}</p>
+          <button 
+            className="retry-button"
+            onClick={fetchEvents}
+          >
+            <FaUndo /> {t('calendar.retry')}
+          </button>
+        </div>
+      )}
+      
+      {/* Calendar content */}
+      {!isLoading && !error && (
+        <div className="calendar-content">
+          {/* No events message */}
+          {events.length === 0 && (
+            <div className="no-events-container">
+              <p>{t('calendar.noEvents')}</p>
+              <button 
+                className="add-first-event-button"
+                onClick={handleAddEvent}
+              >
+                <FaPlus /> {t('calendar.addFirstEvent')}
+              </button>
+            </div>
+          )}
+          
+          {/* Calendar views */}
+          {events.length > 0 && (
+            viewMode === 'month' ? renderMonthView() : renderAgendaView()
+          )}
+        </div>
+      )}
+      
+      {/* Modals */}
+      {renderEventModal()}
+      {renderDeleteConfirmModal()}
     </div>
   );
 };

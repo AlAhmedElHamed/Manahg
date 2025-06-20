@@ -1,145 +1,45 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import './QuestionList.css';
 
 const QuestionList = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [courseFilter, setCourseFilter] = useState('all');
   const [sortBy, setSortBy] = useState('recent');
-
-  // Mock data for questions
-  const mockQuestions = [
-    {
-      id: 1,
-      title: 'How do I implement authentication in a React application?',
-      content: 'I\'m building a React application and need to implement user authentication. What are the best practices for this?',
-      author: {
-        id: 101,
-        name: 'John Doe',
-        avatar: 'https://picsum.photos/40',
-        role: 'Student'
-      },
-      course: {
-        id: 1,
-        title: 'Advanced React Development'
-      },
-      createdAt: '2025-05-10T14:30:00',
-      updatedAt: '2025-05-10T16:45:00',
-      status: 'answered',
-      answerCount: 3,
-      viewCount: 45,
-      upvotes: 12,
-      isFollowing: true,
-      tags: ['react', 'authentication', 'security']
-    },
-    {
-      id: 2,
-      title: 'What\'s the difference between useMemo and useCallback?',
-      content: 'I\'m confused about when to use useMemo vs useCallback in React. Can someone explain the key differences?',
-      author: {
-        id: 102,
-        name: 'Sarah Johnson',
-        avatar: 'https://picsum.photos/40',
-        role: 'Student'
-      },
-      course: {
-        id: 1,
-        title: 'Advanced React Development'
-      },
-      createdAt: '2025-05-09T10:15:00',
-      updatedAt: '2025-05-09T11:30:00',
-      status: 'answered',
-      answerCount: 2,
-      viewCount: 38,
-      upvotes: 8,
-      isFollowing: false,
-      tags: ['react', 'hooks', 'performance']
-    },
-    {
-      id: 3,
-      title: 'How to handle state in complex forms?',
-      content: 'I\'m working with a complex form that has nested fields. What\'s the best approach to manage state in this scenario?',
-      author: {
-        id: 103,
-        name: 'Michael Chen',
-        avatar: 'https://picsum.photos/40',
-        role: 'Student'
-      },
-      course: {
-        id: 2,
-        title: 'Form Handling in Modern JavaScript'
-      },
-      createdAt: '2025-05-08T09:45:00',
-      updatedAt: null,
-      status: 'unanswered',
-      answerCount: 0,
-      viewCount: 22,
-      upvotes: 5,
-      isFollowing: false,
-      tags: ['forms', 'state-management', 'react']
-    },
-    {
-      id: 4,
-      title: 'Best practices for CSS architecture in large applications',
-      content: 'I\'m working on a large application and want to know the best practices for organizing CSS to keep it maintainable.',
-      author: {
-        id: 104,
-        name: 'Emily Rodriguez',
-        avatar: 'https://picsum.photos/40',
-        role: 'Student'
-      },
-      course: {
-        id: 3,
-        title: 'CSS Mastery'
-      },
-      createdAt: '2025-05-07T16:20:00',
-      updatedAt: '2025-05-07T18:30:00',
-      status: 'answered',
-      answerCount: 4,
-      viewCount: 56,
-      upvotes: 15,
-      isFollowing: true,
-      tags: ['css', 'architecture', 'best-practices']
-    },
-    {
-      id: 5,
-      title: 'How to optimize database queries in a Node.js application?',
-      content: 'My Node.js application is experiencing slow performance due to database queries. How can I optimize them?',
-      author: {
-        id: 105,
-        name: 'David Kim',
-        avatar: 'https://picsum.photos/40',
-        role: 'Student'
-      },
-      course: {
-        id: 4,
-        title: 'Node.js Backend Development'
-      },
-      createdAt: '2025-05-06T11:10:00',
-      updatedAt: null,
-      status: 'unanswered',
-      answerCount: 0,
-      viewCount: 18,
-      upvotes: 3,
-      isFollowing: false,
-      tags: ['node.js', 'database', 'performance']
-    }
-  ];
-
-  // Mock data for courses
-  const mockCourses = [
-    { id: 1, title: 'Advanced React Development' },
-    { id: 2, title: 'Form Handling in Modern JavaScript' },
-    { id: 3, title: 'CSS Mastery' },
-    { id: 4, title: 'Node.js Backend Development' },
-    { id: 5, title: 'Python for Data Science' }
-  ];
+  const [questions, setQuestions] = useState([]);
+  const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  // Fetch questions and courses data
+  useEffect(() => {
+    const fetchData = async () => {
+      setLoading(true);
+      try {
+        const [questionsResponse, coursesResponse] = await Promise.all([
+          axios.get('/api/community/qa/questions'),
+          axios.get('/api/courses')
+        ]);
+        
+        setQuestions(questionsResponse.data);
+        setCourses(coursesResponse.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching data:', err);
+        setError(err.message || 'Failed to load data');
+        setLoading(false);
+      }
+    };
+    
+    fetchData();
+  }, []);
 
   // Filter questions based on search query, status, and course
-  const filteredQuestions = mockQuestions.filter(question => {
+  const filteredQuestions = questions.filter(question => {
     const matchesSearch = 
       question.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
       question.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -153,7 +53,7 @@ const QuestionList = () => {
   });
 
   // Sort questions based on selected sort option
-  const sortedQuestions = [...filteredQuestions].sort((a, b) => {
+  const sortedQuestions = filteredQuestions.length > 0 ? [...filteredQuestions].sort((a, b) => {
     if (sortBy === 'recent') {
       return new Date(b.createdAt) - new Date(a.createdAt);
     } else if (sortBy === 'popular') {
@@ -164,7 +64,7 @@ const QuestionList = () => {
       return b.answerCount - a.answerCount;
     }
     return 0;
-  });
+  }) : [];
 
   // Format date for display
   const formatDate = (dateString) => {
@@ -183,6 +83,28 @@ const QuestionList = () => {
       return date.toLocaleDateString();
     }
   };
+
+  if (loading) {
+    return (
+      <div className="question-list-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="question-list-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="question-list-container">
@@ -220,7 +142,7 @@ const QuestionList = () => {
               aria-label={t('community.filterByCourse')}
             >
               <option value="all">{t('community.allCourses')}</option>
-              {mockCourses.map(course => (
+              {courses.map(course => (
                 <option key={course.id} value={course.id.toString()}>
                   {course.title}
                 </option>

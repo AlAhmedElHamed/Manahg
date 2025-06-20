@@ -1,6 +1,14 @@
-# Getting Started with Create React App
+# CourseFunnels Frontend
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+
+## Mock Data Usage
+
+**Important:** Mock data is only used for testing purposes. All production code uses real API data from the backend services.
+
+- Mock data files are located in `cypress/e2e/mock-data/` and are used exclusively for end-to-end testing.
+- No mock data should be used in the actual application components.
+- When writing tests, use the provided mock data utilities from the testing directory.
 
 ## Available Scripts
 

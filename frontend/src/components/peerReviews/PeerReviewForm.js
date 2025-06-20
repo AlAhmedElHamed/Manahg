@@ -4,9 +4,11 @@ import {
   ProgressBar, Badge, Tab, Tabs
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
+import PeerReviewService from '../../services/peer-review.service';
 import './PeerReviewForm.css';
+ 
+
 
 /**
  * PeerReviewForm Component
@@ -46,15 +48,15 @@ const PeerReviewForm = () => {
         setLoading(true);
         setError('');
         
-        // Fetch peer review
-        const response = await axios.get(`/api/peer-reviews/${reviewId}`);
-        setPeerReview(response.data);
-        setAssignment(response.data.assignmentId);
-        setSubmission(response.data.submissionId);
+        // Fetch peer review using PeerReviewService
+        const peerReviewData = await PeerReviewService.getPeerReview(reviewId);
+        setPeerReview(peerReviewData);
+        setAssignment(peerReviewData.assignmentId);
+        setSubmission(peerReviewData.submissionId);
         
         // Initialize rubric scores if available
-        if (response.data.assignmentId.rubric && response.data.assignmentId.rubric.length > 0) {
-          const initialRubricScores = response.data.assignmentId.rubric.map(criteria => ({
+        if (peerReviewData.assignmentId.rubric && peerReviewData.assignmentId.rubric.length > 0) {
+          const initialRubricScores = peerReviewData.assignmentId.rubric.map(criteria => ({
             criteriaId: criteria._id,
             score: 0,
             feedback: ''
@@ -181,16 +183,18 @@ const PeerReviewForm = () => {
   
   // Handle strength change
   const handleStrengthChange = (index, value) => {
-    const newStrengths = [...strengths];
-    newStrengths[index] = value;
-    setStrengths(newStrengths);
+    // Create a copy of the current strengths array
+    const updatedStrengths = [...strengths];
+    updatedStrengths[index] = value;
+    setStrengths(updatedStrengths);
   };
   
   // Handle improvement change
   const handleImprovementChange = (index, value) => {
-    const newImprovements = [...improvements];
-    newImprovements[index] = value;
-    setImprovements(newImprovements);
+    // Create a copy of the current improvements array
+    const updatedImprovements = [...improvements];
+    updatedImprovements[index] = value;
+    setImprovements(updatedImprovements);
   };
   
   if (loading) {

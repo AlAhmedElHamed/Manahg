@@ -1,0 +1,206 @@
+name: Translation Namespace Checks
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'frontend/src/**/*.js'
+      - 'frontend/src/**/*.jsx'
+      - 'frontend/src/**/*.tsx'
+      - 'frontend/src/localization/**/*.json'
+  pull_request:
+    branches: [ main, develop ]
+    paths:
+      - 'frontend/src/**/*.js'
+      - 'frontend/src/**/*.jsx'
+      - 'frontend/src/**/*.tsx'
+      - 'frontend/src/localization/**/*.json'
+
+jobs:
+  check-namespaces:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Node.js
+      uses: actions/setup-node@v3
+      with:
+        node-version: '18'
+        cache: 'npm'
+        cache-dependency-path: 'frontend/package-lock.json'
+    
+    - name: Install dependencies
+      run: cd frontend && npm ci
+    
+    - name: Check for missing namespaces
+      run: |
+        cd frontend
+        echo "Checking for React components without explicit namespaces..."
+        
+        # Find files using useTranslation without namespace
+        MISSING_NAMESPACES=$(find src -type f \( -name "*.js" -o -name "*.jsx" -o -name "*.tsx" \) -not -path "*/node_modules/*" -exec grep -l "useTranslation()" {} \;)
+        
+        if [ -n "$MISSING_NAMESPACES" ]; then
+          echo "::error::Found components using useTranslation without explicit namespace:"
+          echo "$MISSING_NAMESPACES"
+          echo "Please specify a namespace in useTranslation() calls."
+          exit 1
+        else
+          echo "All components specify a namespace in useTranslation() calls. ✅"
+        fi
+    
+    - name: Check for common namespace overuse
+      run: |
+        cd frontend
+        echo "Checking for components using 'common' namespace unnecessarily..."
+        
+        # Find files using 'common' namespace that might need a more specific namespace
+        # This is a heuristic check that might need manual review
+        COMMON_NAMESPACE_FILES=$(find src -type f \( -name "*.js" -o -name "*.jsx" -o -name "*.tsx" \) -not -path "*/node_modules/*" -exec grep -l "useTranslation('common')" {} \;)
+        
+        if [ -n "$COMMON_NAMESPACE_FILES" ]; then
+          echo "::warning::Found components using 'common' namespace that might need review:"
+          echo "$COMMON_NAMESPACE_FILES"
+          echo "Consider using a more specific namespace if appropriate."
+        else
+          echo "No components using 'common' namespace found. ✅"
+        fi
+    
+    - name: Check for namespace JSON integrity
+      run: |
+        cd frontend
+        echo "Checking namespace JSON file integrity..."
+        
+        # Validate all JSON files in namespaces directory
+        find src/localization/locales -name "*.json" -type f -exec sh -c 'cat {} | jq . > /dev/null 2>&1 || echo "Invalid JSON: {}"' \;
+        
+        # Check if any files were reported as invalid
+        INVALID_JSON=$(find src/localization/locales -name "*.json" -type f -exec sh -c 'cat {} | jq . > /dev/null 2>&1 || echo "Invalid JSON: {}"' \; | grep "Invalid JSON")
+        
+        if [ -n "$INVALID_JSON" ]; then
+          echo "::error::Found invalid JSON files:"
+          echo "$INVALID_JSON"
+          exit 1
+        else
+          echo "All namespace JSON files are valid. ✅"
+        fi
+    
+    - name: Check for missing translations
+      run: |
+        cd frontend
+        echo "Checking for missing translations in non-English namespaces..."
+        
+        # Create a temporary script to check for missing translations
+        cat > check-translations.js << 'EOF'
+        const fs = require('fs');
+        const path = require('path');
+        
+        const sourceLanguage = 'en';
+        const targetLanguages = ['ar']; // Add more languages as needed
+        
+        const sourceDir = path.join(__dirname, 'src/localization/locales', sourceLanguage, 'namespaces');
+        let hasErrors = false;
+        
+        // Get all namespace files from source language
+        const namespaceFiles = fs.readdirSync(sourceDir)
+          .filter(file => file.endsWith('.json'));
+        
+        // Check each target language
+        targetLanguages.forEach(language => {
+          const targetDir = path.join(__dirname, 'src/localization/locales', language, 'namespaces');
+          
+          // Skip if target language directory doesn't exist
+          if (!fs.existsSync(targetDir)) {
+            console.log(`Warning: Directory for language '${language}' not found.`);
+            return;
+          }
+          
+          // Check each namespace file
+          namespaceFiles.forEach(file => {
+            const sourceFile = path.join(sourceDir, file);
+            const targetFile = path.join(targetDir, file);
+            
+            // Skip if target file doesn't exist
+            if (!fs.existsSync(targetFile)) {
+              console.log(`Warning: File '${file}' missing for language '${language}'.`);
+              return;
+            }
+            
+            // Read source and target files
+            const sourceContent = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
+            const targetContent = JSON.parse(fs.readFileSync(targetFile, 'utf8'));
+            
+            // Get all keys from source
+            const sourceKeys = Object.keys(sourceContent);
+            const missingKeys = [];
+            
+            // Check for missing keys in target
+            sourceKeys.forEach(key => {
+              if (!targetContent.hasOwnProperty(key)) {
+                missingKeys.push(key);
+              }
+            });
+            
+            // Report missing keys
+            if (missingKeys.length > 0) {
+              console.log(`Missing translations in '${language}/${file}': ${missingKeys.length} keys`);
+              hasErrors = true;
+            }
+          });
+        });
+        
+        if (hasErrors) {
+          process.exit(1);
+        }
+        EOF
+        
+        # Run the script
+        node check-translations.js || echo "::warning::Some translations are missing. Run sync-language-namespaces.ps1 to synchronize."
+    
+    - name: Generate namespace usage report
+      run: |
+        cd frontend
+        echo "Generating namespace usage report..."
+        
+        # Create a temporary script to generate namespace usage report
+        cat > namespace-report.js << 'EOF'
+        const fs = require('fs');
+        const path = require('path');
+        const { execSync } = require('child_process');
+        
+        // Get all namespace files
+        const namespacesDir = path.join(__dirname, 'src/localization/locales/en/namespaces');
+        const namespaces = fs.readdirSync(namespacesDir)
+          .filter(file => file.endsWith('.json'))
+          .map(file => file.replace('.json', ''));
+        
+        // Initialize counts
+        const counts = {};
+        namespaces.forEach(namespace => {
+          counts[namespace] = 0;
+        });
+        
+        // Count usage of each namespace
+        namespaces.forEach(namespace => {
+          try {
+            const result = execSync(`grep -r "useTranslation('${namespace}')" --include="*.js" --include="*.jsx" --include="*.tsx" src | wc -l`, { encoding: 'utf8' });
+            counts[namespace] = parseInt(result.trim());
+          } catch (error) {
+            console.error(`Error counting namespace '${namespace}':`, error.message);
+          }
+        });
+        
+        // Generate report
+        console.log('Namespace Usage Report:');
+        console.log('======================');
+        
+        Object.entries(counts)
+          .sort((a, b) => b[1] - a[1])
+          .forEach(([namespace, count]) => {
+            console.log(`${namespace}: ${count} components`);
+          });
+        EOF
+        
+        # Run the script
+        node namespace-report.js || true

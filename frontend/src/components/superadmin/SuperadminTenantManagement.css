@@ -1,0 +1,132 @@
+.superadmin-tenant-management {
+  padding: 1.5rem;
+}
+
+.superadmin-tenant-management h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.superadmin-tenant-management .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.superadmin-tenant-management .card-header {
+  background-color: #f8f9fc;
+  border-bottom: 1px solid #e3e6f0;
+  padding: 1rem;
+}
+
+.superadmin-tenant-management .sortable-header {
+  cursor: pointer;
+  user-select: none;
+}
+
+.superadmin-tenant-management .sortable-header:hover {
+  background-color: #f8f9fc;
+}
+
+.superadmin-tenant-management .fa-sort {
+  opacity: 0.5;
+}
+
+.superadmin-tenant-management .fa-sort.asc,
+.superadmin-tenant-management .fa-sort.desc {
+  opacity: 1;
+}
+
+.superadmin-tenant-management .tenant-logo {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.superadmin-tenant-management .tenant-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.superadmin-tenant-management .tenant-logo-placeholder {
+  background-color: #4e73df;
+  color: white;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.superadmin-tenant-management .tenant-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.superadmin-tenant-management .tenant-plan {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.superadmin-tenant-management .badge {
+  font-size: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  font-weight: 500;
+}
+
+.superadmin-tenant-management .empty-icon {
+  font-size: 3rem;
+  color: #d1d3e2;
+  margin-bottom: 1rem;
+}
+
+/* Modal Styles */
+.superadmin-tenant-management .modal-header {
+  background-color: #f8f9fc;
+  border-bottom: 1px solid #e3e6f0;
+}
+
+.superadmin-tenant-management .modal-title {
+  font-weight: 600;
+  color: #333;
+}
+
+.superadmin-tenant-management .modal-footer {
+  background-color: #f8f9fc;
+  border-top: 1px solid #e3e6f0;
+}
+
+.superadmin-tenant-management .form-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.superadmin-tenant-management .form-text {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .superadmin-tenant-management .d-flex {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .superadmin-tenant-management .card-header .col-md-4 {
+    margin-bottom: 1rem;
+  }
+  
+  .superadmin-tenant-management .text-end {
+    text-align: left !important;
+    margin-top: 1rem;
+  }
+}

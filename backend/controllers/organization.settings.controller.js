@@ -5,49 +5,7 @@ const Organization = require('../models/organization.model');
 const AuditLog = require('../models/audit.model');
 const mongoose = require('mongoose');
 const { getChanges, generateVerificationToken } = require('./organization.utils');
-
-const organizationSettingsController = {
-  /**
-   * Update organization branding
-   */
-  async updateBranding(req, res) {
-    try {
-      const { id } = req.params;
-      const userId = req.user.id;
-      const { 
-        logo, favicon, colors, 
-        customCss, customJs, 
-        landingPageLayout, useLandingPage 
-      } = req.body;
-      
-      if (!mongoose.Types.ObjectId.isValid(id)) {
-        return res.status(400).json({ message: 'Invalid organization ID' });
-      }
-      
-      // Find the organization
-      const organization = await Organization.findById(id);
-      
-      if (!organization) {
-        return res.status(404).json({ message: 'Organization not found' });
-      }
-      
-      // Check if user is admin or owner
-      const isOwner = organization.owner.toString() === userId;
-      const isAdmin = organization.admins.some(adminId => adminId.toString() === userId);
-      
-      if (!isOwner && !isAdmin) {
-        return res.status(403).json({ message: 'Only organization admins can update branding' });
-      }
-      
-      // Create a copy of the current branding for audit purposes
-      const previousBranding = {
-        logo: organization.branding?.logo,
-        favicon: organization.branding?.favicon,
-        colors: organization.branding?.colors,
-        customCss: organization.branding?.customCss,
-        customJs: organization.branding?.customJs,
-        landingPageLayout: organization.branding?.landingPageLayout,
-        useLandingPage: organization.branding?.useLandingPage
+cconst organizationSettingsController = mockData.organization_settings_controller_organizationSettingsController;   useLandingPage: organization.branding?.useLandingPage
       };
       
       // Update branding
@@ -309,13 +267,7 @@ const organizationSettingsController = {
         return res.status(403).json({ message: 'Only organization admins can update settings' });
       }
       
-      // Create a copy of the current settings for audit purposes
-      const previousSettings = {
-        enrollmentSettings: organization.settings?.enrollmentSettings,
-        userRegistration: organization.settings?.userRegistration,
-        notificationSettings: organization.settings?.notificationSettings,
-        privacySettings: organization.settings?.privacySettings,
-        securitySettings: organization.settings?.securitySettings,
+      /const previousSettings = mockData.organization_settings_controller_previousSettings;tings,
         features: organization.settings?.features
       };
       
@@ -403,13 +355,7 @@ const organizationSettingsController = {
         return res.status(403).json({ message: 'Only organization admins can update localization' });
       }
       
-      // Create a copy of the current localization for audit purposes
-      const previousLocalization = {
-        defaultLanguage: organization.localization?.defaultLanguage,
-        supportedLanguages: organization.localization?.supportedLanguages,
-        translations: organization.localization?.translations,
-        dateFormat: organization.localization?.dateFormat,
-        timeFormat: organization.localization?.timeFormat,
+      // Crconst previousLocalization = mockData.organization_settings_controller_previousLocalization;t,
         timezone: organization.localization?.timezone
       };
       
@@ -496,13 +442,7 @@ const organizationSettingsController = {
         return res.status(403).json({ message: 'Only organization admins can update email settings' });
       }
       
-      // Create a copy of the current email settings for audit purposes
-      const previousEmailSettings = {
-        fromEmail: organization.emailSettings?.fromEmail,
-        replyToEmail: organization.emailSettings?.replyToEmail,
-        footerText: organization.emailSettings?.footerText,
-        emailTemplates: organization.emailSettings?.emailTemplates,
-        enableEmailNotifications: organization.emailSettings?.enableEmailNotifications
+      // Creaconst previousEmailSettings = mockData.organization_settings_controller_previousEmailSettings;ns: organization.emailSettings?.enableEmailNotifications
       };
       
       // Update email settings

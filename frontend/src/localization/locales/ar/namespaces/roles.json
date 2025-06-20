@@ -1,0 +1,7 @@
+{
+    "roles.admin": "مدير",
+    "roles.instructor": "مدرس",
+    "roles.student": "طالب",
+    "roles.affiliate": "مسوق بالعمولة",
+    "roles.schoolAdmin": "مدير المدرسة"
+}

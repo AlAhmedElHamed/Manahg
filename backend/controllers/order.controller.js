@@ -1,6 +1,8 @@
 const Order = require('../models/order.model');
 const { PaymentTransaction } = require('../models/payment.model');
 const mongoose = require('mongoose');
+ 
+
 
 /**
  * Controller for order management
@@ -694,20 +696,7 @@ const orderController = {
           _id: '$items.type', 
           count: { $sum: '$items.quantity' },
           revenue: { $sum: '$items.total' }
-        }}
-      ]);
-      
-      // Format the stats
-      const stats = {
-        period,
-        dateRange: {
-          start: startDate,
-          end: endDate
-        },
-        orders: {
-          total: statusCounts.reduce((sum, stat) => sum + stat.count, 0),
-          byStatus: statusCounts.reduce((obj, stat) => {
-            obj[stat._id] = { count: stat.count, total: stat.total };
+const stats = mockData.order_controller_stats;        obj[stat._id] = { count: stat.count, total: stat.total };
             return obj;
           }, {})
         },

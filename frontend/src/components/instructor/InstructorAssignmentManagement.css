@@ -1,0 +1,76 @@
+.instructor-assignment-management {
+  padding: 1.5rem;
+}
+
+.instructor-assignment-management h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.instructor-assignment-management .search-input-wrapper {
+  position: relative;
+}
+
+.instructor-assignment-management .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.instructor-assignment-management .assignment-title {
+  font-weight: 500;
+  color: #333;
+}
+
+.instructor-assignment-management .assignment-meta {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+.instructor-assignment-management .table th {
+  border-top: none;
+  font-weight: 600;
+}
+
+.instructor-assignment-management .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.instructor-assignment-management .nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.instructor-assignment-management .nav-tabs .nav-link.active {
+  color: #4e73df;
+  font-weight: 600;
+}
+
+.instructor-assignment-management .grading-progress {
+  width: 100%;
+  min-width: 100px;
+}
+
+.instructor-assignment-management .progress {
+  height: 1.5rem;
+}
+
+.instructor-assignment-management .progress-bar {
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.instructor-assignment-management .btn-primary {
+  background-color: #4e73df;
+  border-color: #4e73df;
+}
+
+.instructor-assignment-management .btn-primary:hover {
+  background-color: #2e59d9;
+  border-color: #2653d4;
+}

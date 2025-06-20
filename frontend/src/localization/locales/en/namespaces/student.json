@@ -1,0 +1,19 @@
+{
+  "student.dashboard": "Student Dashboard",
+  "instructor.dashboard": "Instructor Dashboard",
+  "dashboard.studentDashboard": "Student Dashboard",
+  "dashboard.welcomeStudent": "Welcome to your learning dashboard",
+  "dashboard.enrolledCourses": "Enrolled Courses",
+  "dashboard.completedCourses": "Completed Courses",
+  "dashboard.certificates": "Certificates",
+  "dashboard.upcomingEvents": "Upcoming Events",
+  "dashboard.myCourses": "My Courses",
+  "dashboard.browseCourses": "Browse Courses",
+  "dashboard.complete": "Complete",
+  "dashboard.instructor": "Instructor",
+  "dashboard.nextLesson": "Next Lesson",
+  "dashboard.continue": "Continue",
+  "dashboard.review": "Review",
+  "dashboard.viewCalendar": "View Calendar",
+  "dashboard.joinEvent": "Join Event"
+}

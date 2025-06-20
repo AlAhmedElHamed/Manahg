@@ -5,11 +5,10 @@ import {
   PieChart, Pie, Cell, LineChart, Line
 } from 'recharts';
 import { FaMoneyBillWave, FaChartLine, FaCalendarAlt, FaCreditCard } from 'react-icons/fa';
-
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884d8'];
 
 const RevenueAnalytics = ({ data }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   
   if (!data) {
     return <div>{t('common.noData', 'No data available')}</div>;
@@ -178,3 +177,4 @@ const RevenueAnalytics = ({ data }) => {
 };
 
 export default RevenueAnalytics;
+

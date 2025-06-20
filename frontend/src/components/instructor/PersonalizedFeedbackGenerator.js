@@ -6,6 +6,8 @@ import {
 import axios from 'axios';
 import { useAuth } from '../../contexts/AuthContext';
 import './InstructorTools.css';
+ 
+
 
 const PersonalizedFeedbackGenerator = () => {
   const { currentUser } = useAuth();
@@ -46,7 +48,7 @@ const PersonalizedFeedbackGenerator = () => {
   
   // Remove field for strengths, weaknesses, or improvement areas
   const removeField = (type, index) => {
-    switch (type) {
+    switch(type) {
       case 'strengths':
         const updatedStrengths = [...strengths];
         updatedStrengths.splice(index, 1);

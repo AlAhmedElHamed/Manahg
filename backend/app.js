@@ -120,6 +120,7 @@ const predictiveAnalyticsRoutes = require('./routes/predictiveAnalytics.routes')
 const customReportsRoutes = require('./routes/customReports.routes');
 const mobileApiRoutes = require('./routes/mobileApi.routes');
 const notificationRoutes = require('./routes/notification.routes');
+const marketplaceRoutes = require('./routes/marketplace.routes');
 
 // Use routes
 app.use('/api/auth', authRoutes);
@@ -152,6 +153,9 @@ app.use('/api/analytics/reports', customReportsRoutes);
 // Mobile API and Notification routes
 app.use('/api/mobile', mobileApiRoutes);
 app.use('/api/notifications', notificationRoutes);
+
+// Marketplace routes
+app.use('/api/marketplace', marketplaceRoutes);
 
 // Record API usage for monitoring
 app.use('/api/', rateLimitMonitoringController.recordApiUsageMiddleware());

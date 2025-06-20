@@ -17,7 +17,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import setAuthToken from './utils/setAuthToken';
 
 // Accessibility Components
-import { SkipNavigation, AnnouncementProvider, AccessibilityAudit } from './components/common/accessibility';
+import { SkipNavigation, AnnouncementProvider } from './components/common/accessibility';
 
 // Import centralized routes configuration
 import routes from './routing/routes';
@@ -79,7 +79,6 @@ function App() {
                   { href: '#main-content', label: 'Skip to main content' },
                   { href: '#navigation', label: 'Skip to navigation' }
                 ]} />
-                <AccessibilityAudit enabled={process.env.NODE_ENV === 'development'} />
                 <AppRoutes />
               </div>
             </Router>

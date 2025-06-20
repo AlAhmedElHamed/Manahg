@@ -1,6 +1,10 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+import { Alert, Spinner } from 'react-bootstrap';
 import './CourseManagement.css';
+import { getCourses, createCourse, updateCourse, deleteCourse } from '../../../services/courseService';
+
+const { t } = useTranslation('courses');
 
 const CourseManagement = ({ instructorId }) => {
   const [courses, setCourses] = useState([]);
@@ -19,81 +23,25 @@ const CourseManagement = ({ instructorId }) => {
   });
   
   
-const fetchCourses = useCallback(async () => { {
-      try {
-        setLoading(true);
-        
-        // Mock courses data
-        const mockCourses = [
-          {
-            id: 1,
-            title: 'Complete Web Development Bootcamp',
-            description: 'Learn HTML, CSS, JavaScript, React, Node.js and more to become a full-stack web developer.',
-            category: 'development',
-            price: 199.99,
-            isPublished: true,
-            students: 1245,
-            lessons: 87,
-            rating: 4.8,
-            lastUpdated: '2025-05-01',
-            thumbnail: '/assets/images/courses/web-dev.jpg',
-            revenue: 124500,
-            completionRate: 68
-          },
-          {
-            id: 2,
-            title: 'Advanced JavaScript Masterclass',
-            description: 'Deep dive into advanced JavaScript concepts, design patterns, and modern ES6+ features.',
-            category: 'development',
-            price: 149.99,
-            isPublished: true,
-            students: 876,
-            lessons: 54,
-            rating: 4.7,
-            lastUpdated: '2025-04-15',
-            thumbnail: '/assets/images/courses/js-advanced.jpg',
-            revenue: 87600,
-            completionRate: 72
-          },
-          {
-            id: 3,
-            title: 'UI/UX Design Fundamentals',
-            description: 'Learn the principles of user interface and user experience design with practical projects.',
-            category: 'design',
-            price: 129.99,
-            isPublished: true,
-            students: 654,
-            lessons: 42,
-            rating: 4.9,
-            lastUpdated: '2025-03-20',
-            thumbnail: '/assets/images/courses/uiux.jpg',
-            revenue: 65400,
-            completionRate: 81
-          },
-          {
-            id: 4,
-            title: 'React Native for Mobile Apps',
-            description: 'Build cross-platform mobile applications using React Native and JavaScript.',
-            category: 'development',
-            price: 179.99,
-            isPublished: false,
-            students: 0,
-            lessons: 36,
-            rating: 0,
-            lastUpdated: '2025-05-10',
-            thumbnail: '/assets/images/courses/react-native.jpg',
-            revenue: 0,
-            completionRate: 0
-          }
-        ];
-        
-        setCourses(mockCourses);
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching courses:', error);
-        setLoading(false);
-      }
-    }, []);\n\nconst { t } = useTranslation();
+const [error, setError] = useState(null);
+  
+  const fetchCourses = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Filter courses by instructorId if provided
+      const params = instructorId ? { instructor: instructorId } : {};
+      const coursesData = await getCourses(params);
+      
+      setCourses(coursesData || []);
+    } catch (error) {
+      console.error('Error fetching courses:', error);
+      setError('Failed to load courses. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }, [instructorId]);
   
   useEffect(() => {
     
@@ -167,25 +115,49 @@ const fetchCourses = useCallback(async () => { {
     });
   };
   
-  const handleNewCourseSubmit = (e) => {
+  const handleCreateCourseSubmit = async (e) => {
     e.preventDefault();
     
-    // In a real implementation, this would be an API call
-    const newCourseWithId = {
-      ...newCourse,
-      id: courses.length + 1,
-      students: 0,
-      lessons: 0,
-      rating: 0,
-      lastUpdated: new Date().toISOString().split('T')[0],
-      thumbnail: '/assets/images/courses/placeholder.jpg',
-      revenue: 0,
-      completionRate: 0
-    };
-    
-    setCourses([...courses, newCourseWithId]);
-    setIsCreatingCourse(false);
-    setSelectedCourse(newCourseWithId);
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Create a new course using the API
+      const createdCourse = await createCourse(newCourse);
+      
+      // Refresh the courses list
+      await fetchCourses();
+      
+      // Select the newly created course
+      setSelectedCourse(createdCourse);
+      setIsCreatingCourse(false);
+    } catch (error) {
+      console.error('Error creating course:', error);
+      setError('Failed to create course. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const handleUpdateCourse = async (updatedCourse) => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Update the course using the API
+      await updateCourse(updatedCourse.id, updatedCourse);
+      
+      // Refresh the courses list
+      await fetchCourses();
+      
+      // Update the selected course
+      setSelectedCourse(updatedCourse);
+    } catch (error) {
+      console.error('Error updating course:', error);
+      setError('Failed to update course. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
   
   const renderCourseList = () => {
@@ -422,7 +394,7 @@ const fetchCourses = useCallback(async () => { {
           <h2>{t('instructor.courseManagement.createNewCourse')}</h2>
         </div>
         
-        <form onSubmit={handleNewCourseSubmit}>
+        <form onSubmit={handleCreateCourseSubmit}>
           <div className="form-group">
             <label htmlFor="title">{t('instructor.courseManagement.courseTitle')}</label>
             <input 
@@ -515,6 +487,12 @@ const fetchCourses = useCallback(async () => { {
   
   return (
     <div className="course-management">
+      {error && (
+        <Alert variant="danger" dismissible onClose={() => setError(null)}>
+          {error}
+        </Alert>
+      )}
+      
       <div className="course-management-header">
         <h2>{t('instructor.courseManagement.title')}</h2>
         <button className="create-course-button" onClick={handleCreateCourse}>
@@ -537,8 +515,16 @@ const fetchCourses = useCallback(async () => { {
       </div>
       
       <div className="course-management-content">
-        <div className="course-management-list">
-          {renderCourseList()}
+        <div className="course-list-container">
+          {loading && !courses.length ? (
+            <div className="text-center p-5">
+              <Spinner animation="border" role="status">
+                <span className="sr-only">Loading...</span>
+              </Spinner>
+            </div>
+          ) : (
+            renderCourseList()
+          )}
         </div>
         
         <div className="course-management-details">

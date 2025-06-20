@@ -2,10 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { FaSearch, FaFilter, FaSortAmountDown, FaCheck, FaTimes, FaEye } from 'react-icons/fa';
-import { generateMockCourses } from '../../../utils/mockDataIntegration';
+import { getPendingCourses, approveCourse, rejectCourse } from '../../../services/schoolService';
 
 const CourseApproval = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [pendingCourses, setPendingCourses] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date');
@@ -13,24 +13,21 @@ const CourseApproval = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage] = useState(10);
   const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [actionInProgress, setActionInProgress] = useState(null);
 
   useEffect(() => {
     // Fetch pending courses data
     const fetchPendingCourses = async () => {
       setIsLoading(true);
+      setError(null);
       try {
-        // In a real application, this would be an API call to get pending courses
-        const mockCourses = generateMockCourses(30);
-        // Filter to only include pending approval courses
-        const pendingApprovalCourses = mockCourses.map(course => ({
-          ...course,
-          status: 'pending_approval',
-          submittedBy: getRandomName(),
-          submittedDate: getRandomDate(new Date(2023, 0, 1), new Date())
-        }));
-        setPendingCourses(pendingApprovalCourses);
+        // Get pending courses from API
+        const pendingCoursesData = await getPendingCourses();
+        setPendingCourses(pendingCoursesData || []);
       } catch (error) {
         console.error('Error fetching pending courses:', error);
+        setError('Failed to load pending courses. Please try again later.');
       } finally {
         setIsLoading(false);
       }
@@ -83,19 +80,37 @@ const CourseApproval = () => {
   };
 
   // Handle course approval
-  const handleApprove = (courseId) => {
-    // In a real application, this would be an API call to approve the course
-    setPendingCourses(prevCourses => 
-      prevCourses.filter(course => course.id !== courseId)
-    );
+  const handleApprove = async (courseId) => {
+    setActionInProgress(courseId);
+    try {
+      // Call API to approve the course
+      await approveCourse(courseId);
+      
+      // Update local state to remove the approved course
+      setPendingCourses(pendingCourses.filter(course => course.id !== courseId));
+    } catch (error) {
+      console.error(`Error approving course ${courseId}:`, error);
+      setError(`Failed to approve course. Please try again.`);
+    } finally {
+      setActionInProgress(null);
+    }
   };
-
+  
   // Handle course rejection
-  const handleReject = (courseId) => {
-    // In a real application, this would be an API call to reject the course
-    setPendingCourses(prevCourses => 
-      prevCourses.filter(course => course.id !== courseId)
-    );
+  const handleReject = async (courseId) => {
+    setActionInProgress(courseId);
+    try {
+      // Call API to reject the course
+      await rejectCourse(courseId);
+      
+      // Update local state to remove the rejected course
+      setPendingCourses(pendingCourses.filter(course => course.id !== courseId));
+    } catch (error) {
+      console.error(`Error rejecting course ${courseId}:`, error);
+      setError(`Failed to reject course. Please try again.`);
+    } finally {
+      setActionInProgress(null);
+    }
   };
 
   if (isLoading) {
@@ -103,6 +118,33 @@ const CourseApproval = () => {
       <div className="loading-container">
         <div className="loading-spinner"></div>
         <p>{t('common.loading', 'Loading...')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <h2>{t('common.error', 'Error')}</h2>
+        <p>{error}</p>
+        <button 
+          className="retry-button" 
+          onClick={() => {
+            setError(null);
+            setPendingCourses([]);
+            setIsLoading(true);
+            getPendingCourses().then(data => {
+              setPendingCourses(data || []);
+              setIsLoading(false);
+            }).catch(err => {
+              console.error('Error retrying pending courses fetch:', err);
+              setError('Failed to load pending courses. Please try again later.');
+              setIsLoading(false);
+            });
+          }}
+        >
+          {t('common.retry', 'Retry')}
+        </button>
       </div>
     );
   }
@@ -195,25 +237,38 @@ const CourseApproval = () => {
                 <td>{course.category || 'Web Development'}</td>
                 <td>EGP {course.price.toFixed(2)}</td>
                 <td>
-                  <div className="action-buttons">
-                    <Link to={`/school/courses/${course.id}`} className="action-button view">
-                      <FaEye />
-                      <span>{t('common.review', 'Review')}</span>
-                    </Link>
+                  <div className="course-actions">
                     <button 
-                      className="action-button approve"
+                      className="approve-button"
                       onClick={() => handleApprove(course.id)}
+                      title={t('courses.approve', 'Approve')}
+                      disabled={actionInProgress === course.id}
                     >
-                      <FaCheck />
-                      <span>{t('common.approve', 'Approve')}</span>
+                      {actionInProgress === course.id ? (
+                        <div className="button-spinner"></div>
+                      ) : (
+                        <FaCheck />
+                      )}
                     </button>
                     <button 
-                      className="action-button reject"
+                      className="reject-button"
                       onClick={() => handleReject(course.id)}
+                      title={t('courses.reject', 'Reject')}
+                      disabled={actionInProgress === course.id}
                     >
-                      <FaTimes />
-                      <span>{t('common.reject', 'Reject')}</span>
+                      {actionInProgress === course.id ? (
+                        <div className="button-spinner"></div>
+                      ) : (
+                        <FaTimes />
+                      )}
                     </button>
+                    <Link 
+                      to={`/school/courses/${course.id}`}
+                      className="view-button"
+                      title={t('courses.viewDetails', 'View Details')}
+                    >
+                      <FaEye />
+                    </Link>
                   </div>
                 </td>
               </tr>
@@ -264,7 +319,7 @@ const CourseApproval = () => {
 // Helper functions for generating random data
 function getRandomName() {
   const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda'];
-  const lastNames = ['Smith', 'Johnson', 'Williams', 'Jones', 'Brown', 'Davis', 'Miller', 'Wilson'];
+  const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Miller', 'Davis', 'Garcia', 'Rodriguez', 'Wilson'];
   
   return `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
 }
@@ -280,3 +335,4 @@ function truncateText(text, maxLength) {
 }
 
 export default CourseApproval;
+

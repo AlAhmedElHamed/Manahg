@@ -1,0 +1,182 @@
+.student-enrolled-courses {
+  padding: 1.5rem;
+}
+
+.student-enrolled-courses h2 {
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.student-enrolled-courses .search-input-wrapper {
+  position: relative;
+}
+
+.student-enrolled-courses .search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+}
+
+.student-enrolled-courses .card {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.student-enrolled-courses .nav-tabs .nav-link {
+  color: #495057;
+  font-weight: 500;
+}
+
+.student-enrolled-courses .nav-tabs .nav-link.active {
+  color: #4e73df;
+  font-weight: 600;
+}
+
+.student-enrolled-courses .course-card {
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: none;
+  overflow: hidden;
+}
+
+.student-enrolled-courses .course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.student-enrolled-courses .course-thumbnail {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+}
+
+.student-enrolled-courses .course-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.student-enrolled-courses .course-progress-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.5rem;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.student-enrolled-courses .progress {
+  height: 0.5rem;
+  border-radius: 1rem;
+}
+
+.student-enrolled-courses .progress-bar {
+  font-size: 0.65rem;
+  line-height: 0.5rem;
+}
+
+.student-enrolled-courses .category-badge {
+  font-size: 0.7rem;
+  padding: 0.35rem 0.65rem;
+  font-weight: 500;
+}
+
+.student-enrolled-courses .course-rating {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #f6c23e;
+}
+
+.student-enrolled-courses .rating-icon {
+  margin-right: 0.25rem;
+}
+
+.student-enrolled-courses .course-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+  line-height: 1.4;
+  height: 3em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.student-enrolled-courses .course-instructor {
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 1rem;
+}
+
+.student-enrolled-courses .course-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.student-enrolled-courses .course-meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.student-enrolled-courses .meta-icon {
+  margin-right: 0.5rem;
+  width: 16px;
+}
+
+.student-enrolled-courses .next-lesson {
+  background-color: #f8f9fc;
+  padding: 0.75rem;
+  border-radius: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.student-enrolled-courses .next-lesson-label {
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.student-enrolled-courses .next-lesson-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0;
+}
+
+.student-enrolled-courses .certificate-available {
+  display: flex;
+  align-items: center;
+  background-color: #f8f9fc;
+  padding: 0.75rem;
+  border-radius: 0.35rem;
+  margin-bottom: 1rem;
+  color: #f6c23e;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.student-enrolled-courses .certificate-icon {
+  margin-right: 0.5rem;
+}
+
+.student-enrolled-courses .card-footer {
+  background-color: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  padding: 1rem;
+}
+
+@media (max-width: 768px) {
+  .student-enrolled-courses .course-card {
+    margin-bottom: 1.5rem;
+  }
+}

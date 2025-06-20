@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
+import axios from 'axios';
 import { 
   FaPlug, 
   FaExchangeAlt, 
@@ -17,9 +18,11 @@ import {
   FaExternalLinkAlt
 } from 'react-icons/fa';
 import './IntegrationHub.css';
+ 
+
 
 const IntegrationHub = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('integrations');
   const [loading, setLoading] = useState(true);
   
@@ -89,310 +92,34 @@ const IntegrationHub = () => {
         toast.error(t('admin.integrations.fetchError', { error: error.message }));
         setLoading(false);
         
-        // Fallback to mock data if API calls fail
-        const mockIntegrations = [
-          { 
-            id: 1, 
-            name: 'Stripe', 
-            type: 'payment', 
-            status: 'active', 
-            connectedAt: '2025-04-15T10:30:00Z',
-            lastSync: '2025-05-22T08:45:00Z',
-            config: {
-              apiKey: '••••••••••••••••••••••••••',
-              webhookSecret: '••••••••••••••••••••••••••',
-              mode: 'live'
-            }
-          },
-          { 
-            id: 2, 
-            name: 'Mailchimp', 
-            type: 'email', 
-            status: 'active', 
-            connectedAt: '2025-04-18T14:20:00Z',
-            lastSync: '2025-05-22T09:15:00Z',
-            config: {
-              apiKey: '••••••••••••••••••••••••••',
-              listId: 'abc123def456',
-              serverPrefix: 'us10'
-            }
-          },
-          { 
-            id: 3, 
-            name: 'Google Analytics', 
-            type: 'analytics', 
-            status: 'active', 
-            connectedAt: '2025-04-20T11:45:00Z',
-            lastSync: '2025-05-22T07:30:00Z',
-            config: {
-              measurementId: 'G-XXXXXXXXXX',
-              propertyId: '123456789'
-            }
-          },
-          { 
-            id: 4, 
-            name: 'Zoom', 
-            type: 'video', 
-            status: 'inactive', 
-            connectedAt: '2025-05-01T16:10:00Z',
-            lastSync: '2025-05-10T13:25:00Z',
-            config: {
-              clientId: '••••••••••••••••••••••••••',
-              clientSecret: '••••••••••••••••••••••••••'
-            }
-          },
-          { 
-            id: 5, 
-            name: 'Slack', 
-            type: 'communication', 
-            status: 'error', 
-            connectedAt: '2025-05-05T09:30:00Z',
-            lastSync: '2025-05-21T11:45:00Z',
-            error: 'Authentication token expired',
-            config: {
-              webhookUrl: 'https://hooks.slack.com/services/TXXXXXXXX/BXXXXXXXX/XXXXXXXXXXXXXXXXXXXXXXXX',
-              channel: '#notifications'
-            }
-          }
-        ];
-        
-        const mockAvailableIntegrations = [
-          { 
-            id: 'stripe', 
-            name: 'Stripe', 
-            description: 'Payment processing platform',
-            category: 'payment',
-            icon: 'stripe.svg',
-            popular: true,
-            alreadyInstalled: true
-          },
-          { 
-            id: 'paypal', 
-            name: 'PayPal', 
-            description: 'Online payment system',
-            category: 'payment',
-            icon: 'paypal.svg',
-            popular: true,
-            alreadyInstalled: false
-          },
-          { 
-            id: 'mailchimp', 
-            name: 'Mailchimp', 
-            description: 'Email marketing platform',
-            category: 'email',
-            icon: 'mailchimp.svg',
-            popular: true,
-            alreadyInstalled: true
-          },
-          { 
-            id: 'sendgrid', 
-            name: 'SendGrid', 
-            description: 'Email delivery service',
-            category: 'email',
-            icon: 'sendgrid.svg',
-            popular: false,
-            alreadyInstalled: false
-          },
-          { 
-            id: 'google_analytics', 
-            name: 'Google Analytics', 
-            description: 'Web analytics service',
-            category: 'analytics',
-            icon: 'google-analytics.svg',
-            popular: true,
-            alreadyInstalled: true
-          },
-          { 
-            id: 'mixpanel', 
-            name: 'Mixpanel', 
-            description: 'Product analytics service',
-            category: 'analytics',
-            icon: 'mixpanel.svg',
-            popular: false,
-            alreadyInstalled: false
-          },
-          { 
-            id: 'zoom', 
-            name: 'Zoom', 
-            description: 'Video conferencing service',
-            category: 'video',
-            icon: 'zoom.svg',
-            popular: true,
-            alreadyInstalled: true
-          },
-          { 
-            id: 'slack', 
-            name: 'Slack', 
-            description: 'Business communication platform',
-            category: 'communication',
-            icon: 'slack.svg',
-            popular: true,
-            alreadyInstalled: true
-          },
-          { 
-            id: 'discord', 
-            name: 'Discord', 
-            description: 'Voice, video and text communication service',
-            category: 'communication',
-            icon: 'discord.svg',
-            popular: false,
-            alreadyInstalled: false
-          },
-          { 
-            id: 'zapier', 
-            name: 'Zapier', 
-            description: 'Workflow automation tool',
-            category: 'automation',
-            icon: 'zapier.svg',
-            popular: true,
-            alreadyInstalled: false
-          }
-        ];
-        
-        const mockApiUsage = {
-          totalRequests: 1287543,
-          requestsToday: 4328,
-          requestsThisMonth: 87543,
-          rateLimitReached: false,
-          usageByEndpoint: [
-            { endpoint: '/api/courses', count: 325678, percentage: 25.3 },
-            { endpoint: '/api/users', count: 289432, percentage: 22.5 },
-            { endpoint: '/api/subscriptions', count: 187654, percentage: 14.6 },
-            { endpoint: '/api/analytics', count: 156789, percentage: 12.2 },
-            { endpoint: '/api/payments', count: 134567, percentage: 10.5 },
-            { endpoint: '/api/content', count: 98765, percentage: 7.7 },
-            { endpoint: '/api/auth', count: 94658, percentage: 7.4 }
-          ]
-        };
-        
-        const mockWebhooks = [
-          { 
-            id: 1, 
-            name: 'New User Registration', 
-            url: 'https://example.com/webhooks/new-user',
-            events: ['user.created'],
-            active: true,
-            createdAt: '2025-04-10T08:30:00Z',
-            lastTriggered: '2025-05-22T07:15:00Z',
-            successRate: 98.5
-          },
-          { 
-            id: 2, 
-            name: 'Payment Completed', 
-            url: 'https://example.com/webhooks/payment',
-            events: ['payment.completed', 'payment.refunded'],
-            active: true,
-            createdAt: '2025-04-12T10:45:00Z',
-            lastTriggered: '2025-05-22T09:20:00Z',
-            successRate: 99.2
-          },
-          { 
-            id: 3, 
-            name: 'Course Enrollment', 
-            url: 'https://example.com/webhooks/enrollment',
-            events: ['enrollment.created', 'enrollment.cancelled'],
-            active: true,
-            createdAt: '2025-04-15T14:20:00Z',
-            lastTriggered: '2025-05-22T08:45:00Z',
-            successRate: 97.8
-          },
-          { 
-            id: 4, 
-            name: 'Content Updates', 
-            url: 'https://example.com/webhooks/content',
-            events: ['content.created', 'content.updated', 'content.deleted'],
-            active: false,
-            createdAt: '2025-05-01T11:30:00Z',
-            lastTriggered: '2025-05-10T15:40:00Z',
-            successRate: 95.3
-          }
-        ];
-        
-        const mockOauthApps = [
-          { 
-            id: 1, 
-            name: 'Course Analytics Dashboard', 
-            clientId: 'client_12345abcde',
-            clientSecret: '••••••••••••••••••••••••••',
-            redirectUris: ['https://analytics.example.com/callback'],
-            scopes: ['read:courses', 'read:users', 'read:analytics'],
-            active: true,
-            createdAt: '2025-04-05T09:30:00Z',
-            lastUsed: '2025-05-22T08:15:00Z'
-          },
-          { 
-            id: 2, 
-            name: 'Mobile App', 
-            clientId: 'client_67890fghij',
-            clientSecret: '••••••••••••••••••••••••••',
-            redirectUris: ['https://app.example.com/oauth/callback', 'myapp://callback'],
-            scopes: ['read:courses', 'read:user', 'write:enrollments'],
-            active: true,
-            createdAt: '2025-04-10T14:20:00Z',
-            lastUsed: '2025-05-22T09:30:00Z'
-          },
-          { 
-            id: 3, 
-            name: 'Instructor Tools', 
-            clientId: 'client_54321zyxwv',
-            clientSecret: '••••••••••••••••••••••••••',
-            redirectUris: ['https://instructor-tools.example.com/auth'],
-            scopes: ['read:courses', 'write:courses', 'read:students'],
-            active: true,
-            createdAt: '2025-04-15T11:45:00Z',
-            lastUsed: '2025-05-21T16:20:00Z'
-          }
-        ];
-        
-        const mockHealthStatus = {
-          overall: 'degraded',
-          services: [
-            { 
-              name: 'Stripe', 
-              status: 'healthy', 
-              lastChecked: '2025-05-22T09:45:00Z',
-              responseTime: 187,
-              uptime: 99.98
-            },
-            { 
-              name: 'Mailchimp', 
-              status: 'healthy', 
-              lastChecked: '2025-05-22T09:45:00Z',
-              responseTime: 210,
-              uptime: 99.95
-            },
-            { 
-              name: 'Google Analytics', 
-              status: 'healthy', 
-              lastChecked: '2025-05-22T09:45:00Z',
-              responseTime: 156,
-              uptime: 99.99
-            },
-            { 
-              name: 'Zoom', 
-              status: 'degraded', 
-              lastChecked: '2025-05-22T09:45:00Z',
-              responseTime: 450,
-              uptime: 99.75,
-              message: 'Elevated response times'
-            },
-            { 
-              name: 'Slack', 
-              status: 'down', 
-              lastChecked: '2025-05-22T09:45:00Z',
-              responseTime: 0,
-              uptime: 99.5,
-              message: 'Authentication failed'
-            }
-          ]
-        };
-        
-        setIntegrations(mockIntegrations);
-        setAvailableIntegrations(mockAvailableIntegrations);
-        setApiUsage(mockApiUsage);
-        setWebhooks(mockWebhooks);
-        setOauthApps(mockOauthApps);
-        setHealthStatus(mockHealthStatus);
+        try {
+          // Fetch all integration data in parallel
+          const [
+            integrationsResponse,
+            availableIntegrationsResponse,
+            apiUsageResponse,
+            webhooksResponse,
+            oauthAppsResponse,
+            healthStatusResponse
+          ] = await Promise.all([
+            axios.get('/api/admin/integrations'),
+            axios.get('/api/admin/available-integrations'),
+            axios.get('/api/admin/integration-api-usage'),
+            axios.get('/api/admin/webhooks'),
+            axios.get('/api/admin/oauth-apps'),
+            axios.get('/api/admin/integration-health')
+          ]);
+          
+          setIntegrations(integrationsResponse.data);
+          setAvailableIntegrations(availableIntegrationsResponse.data);
+          setApiUsage(apiUsageResponse.data);
+          setWebhooks(webhooksResponse.data);
+          setOauthApps(oauthAppsResponse.data);
+          setHealthStatus(healthStatusResponse.data);
+        } catch (apiError) {
+          console.error('Error fetching integration data:', apiError);
+          toast.error(t('admin.integrations.apiError', { error: apiError.message }));
+        }
       }
     };
     
@@ -1071,3 +798,4 @@ const IntegrationHub = () => {
 };
 
 export default IntegrationHub;
+

@@ -1,79 +1,76 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import axios from 'axios';
 import './QuestionEditor.css';
-import {
-  DragAndDropQuestionEditor,
-  HotspotQuestionEditor,
-  DrawingQuestionEditor
-} from './advanced';
+import { 
+  Form, 
+  Button, 
+  Alert, 
+  Card, 
+  Row, 
+  Col, 
+  InputGroup, 
+  FormControl 
+} from 'react-bootstrap';
 
 const QuestionEditor = ({ quizId, question, onSave, onCancel }) => {
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
   const [questionData, setQuestionData] = useState({
-    questionType: 'single_choice',
-    questionText: '',
-    questionMedia: '',
-    options: [
-      { optionText: '', isCorrect: false },
-      { optionText: '', isCorrect: false }
+    id: question?.id || null,
+    quizId: quizId,
+    type: question?.type || 'multiple_choice',
+    text: question?.text || '',
+    options: question?.options || [
+      { id: 1, text: '', isCorrect: false },
+      { id: 2, text: '', isCorrect: false },
+      { id: 3, text: '', isCorrect: false },
+      { id: 4, text: '', isCorrect: false }
     ],
-    correctAnswer: '',
-    matchingPairs: [
-      { left: '', right: '' }
+    explanation: question?.explanation || '',
+    points: question?.points || 1,
+    timeLimit: question?.timeLimit || 60,
+    required: question?.required !== undefined ? question.required : true,
+    matchingPairs: question?.matchingPairs || [
+      { id: 1, left: '', right: '' },
+      { id: 2, left: '', right: '' }
     ],
-    blanks: [],
-    points: 1,
-    explanation: '',
-    isRequired: true
+    blanks: question?.blanks || [
+      { id: 1, position: 1, answer: '' }
+    ],
+    correctSequence: question?.correctSequence || [],
+    sequenceOptions: question?.sequenceOptions || [
+      { id: 1, text: '' },
+      { id: 2, text: '' },
+      { id: 3, text: '' }
+    ],
+    hotspots: question?.hotspots || [],
+    imageUrl: question?.imageUrl || '',
+    drawingPrompt: question?.drawingPrompt || '',
+    drawingSolution: question?.drawingSolution || '',
+    dragDropZones: question?.dragDropZones || [],
+    dragDropItems: question?.dragDropItems || []
   });
 
-  // Initialize form with existing question data if editing
-  useEffect(() => {
-    if (question) {
-      setQuestionData({
-        ...question,
-        // Ensure arrays are properly initialized
-        options: question.options || [
-          { optionText: '', isCorrect: false },
-          { optionText: '', isCorrect: false }
-        ],
-        matchingPairs: question.matchingPairs || [
-          { left: '', right: '' }
-        ],
-        blanks: question.blanks || []
-      });
-    }
-  }, [question]);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [imageFile, setImageFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState(question?.imageUrl || '');
 
-  const handleInputChange = (e) => {
+  // Handle form field changes
+  const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    
     setQuestionData(prev => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
   };
 
+  // Handle option text change
   const handleOptionChange = (index, field, value) => {
     setQuestionData(prev => {
       const updatedOptions = [...prev.options];
-      
-      if (field === 'isCorrect' && prev.questionType === 'single_choice') {
-        // For single choice, only one option can be correct
-        updatedOptions.forEach((option, i) => {
-          updatedOptions[i] = {
-            ...option,
-            isCorrect: i === index ? value : false
-          };
-        });
-      } else {
-        updatedOptions[index] = {
-          ...updatedOptions[index],
-          [field]: value
-        };
-      }
-      
+      updatedOptions[index] = {
+        ...updatedOptions[index],
+        [field]: field === 'isCorrect' ? value : value
+      };
       return {
         ...prev,
         options: updatedOptions
@@ -81,16 +78,18 @@ const QuestionEditor = ({ quizId, question, onSave, onCancel }) => {
     });
   };
 
+  // Add a new option
   const addOption = () => {
     setQuestionData(prev => ({
       ...prev,
       options: [
         ...prev.options,
-        { optionText: '', isCorrect: false }
+        { id: prev.options.length + 1, text: '', isCorrect: false }
       ]
     }));
   };
 
+  // Remove an option
   const removeOption = (index) => {
     if (questionData.options.length <= 2) {
       setError('Questions must have at least 2 options');
@@ -103,14 +102,14 @@ const QuestionEditor = ({ quizId, question, onSave, onCancel }) => {
     }));
   };
 
-  const handleMatchingPairChange = (index, field, value) => {
+  // Handle matching pair change
+  const handlePairChange = (index, field, value) => {
     setQuestionData(prev => {
       const updatedPairs = [...prev.matchingPairs];
       updatedPairs[index] = {
         ...updatedPairs[index],
         [field]: value
       };
-      
       return {
         ...prev,
         matchingPairs: updatedPairs
@@ -118,19 +117,21 @@ const QuestionEditor = ({ quizId, question, onSave, onCancel }) => {
     });
   };
 
-  const addMatchingPair = () => {
+  // Add a new matching pair
+  const addPair = () => {
     setQuestionData(prev => ({
       ...prev,
       matchingPairs: [
         ...prev.matchingPairs,
-        { left: '', right: '' }
+        { id: prev.matchingPairs.length + 1, left: '', right: '' }
       ]
     }));
   };
 
-  const removeMatchingPair = (index) => {
-    if (questionData.matchingPairs.length <= 1) {
-      setError('Matching questions must have at least 1 pair');
+  // Remove a matching pair
+  const removePair = (index) => {
+    if (questionData.matchingPairs.length <= 2) {
+      setError('Matching questions must have at least 2 pairs');
       return;
     }
     
@@ -140,6 +141,7 @@ const QuestionEditor = ({ quizId, question, onSave, onCancel }) => {
     }));
   };
 
+  // Handle fill-in-the-blank change
   const handleBlankChange = (index, field, value) => {
     setQuestionData(prev => {
       const updatedBlanks = [...prev.blanks];
@@ -155,464 +157,455 @@ const QuestionEditor = ({ quizId, question, onSave, onCancel }) => {
     });
   };
 
+  // Add a new blank
   const addBlank = () => {
-    setQuestionData(prev => {
-      const newPosition = prev.blanks.length > 0 
-        ? Math.max(...prev.blanks.map(b => b.position)) + 1 
-        : 1;
-      
-      return {
-        ...prev,
-        blanks: [
-          ...prev.blanks,
-          { position: newPosition, answer: '' }
-        ]
-      };
-    });
+    setQuestionData(prev => ({
+      ...prev,
+      blanks: [
+        ...prev.blanks,
+        { id: prev.blanks.length + 1, position: prev.blanks.length + 1, answer: '' }
+      ]
+    }));
   };
 
+  // Remove a blank
   const removeBlank = (index) => {
+    if (questionData.blanks.length <= 1) {
+      setError('Fill-in-the-blank questions must have at least 1 blank');
+      return;
+    }
+    
     setQuestionData(prev => ({
       ...prev,
       blanks: prev.blanks.filter((_, i) => i !== index)
     }));
   };
 
-  const handleQuestionTypeChange = (e) => {
-    const newType = e.target.value;
-    
-    // Reset question-specific fields when changing type
+  // Handle sequence option change
+  const handleSequenceOptionChange = (index, value) => {
     setQuestionData(prev => {
-      const updatedData = {
-        ...prev,
-        questionType: newType
+      const updatedOptions = [...prev.sequenceOptions];
+      updatedOptions[index] = {
+        ...updatedOptions[index],
+        text: value
       };
-      
-      // Initialize type-specific fields
-      if (newType === 'true_false') {
-        updatedData.options = [
-          { optionText: 'True', isCorrect: false },
-          { optionText: 'False', isCorrect: false }
-        ];
-      } else if (newType === 'single_choice' || newType === 'multiple_choice') {
-        if (!prev.options || prev.options.length < 2) {
-          updatedData.options = [
-            { optionText: '', isCorrect: false },
-            { optionText: '', isCorrect: false }
-          ];
-        }
-      } else if (newType === 'matching') {
-        if (!prev.matchingPairs || prev.matchingPairs.length === 0) {
-          updatedData.matchingPairs = [
-            { left: '', right: '' }
-          ];
-        }
-      } else if (newType === 'fill_in_blanks') {
-        if (!prev.blanks || prev.blanks.length === 0) {
-          updatedData.blanks = [
-            { position: 1, answer: '' }
-          ];
-        }
-      }
-      
-      return updatedData;
+      return {
+        ...prev,
+        sequenceOptions: updatedOptions
+      };
     });
   };
 
-  const validateQuestion = () => {
-    // Basic validation
-    if (!questionData.questionText.trim()) {
-      setError('Question text is required');
-      return false;
-    }
-    
-    if (questionData.points < 1) {
-      setError('Points must be at least 1');
-      return false;
-    }
-    
-    // Type-specific validation
-    if (['single_choice', 'multiple_choice', 'true_false'].includes(questionData.questionType)) {
-      // Check if options are filled
-      if (questionData.options.some(option => !option.optionText.trim())) {
-        setError('All options must have text');
-        return false;
-      }
-      
-      // Check if at least one option is marked as correct
-      if (!questionData.options.some(option => option.isCorrect)) {
-        setError('At least one option must be marked as correct');
-        return false;
-      }
-    } else if (questionData.questionType === 'short_answer') {
-      if (!questionData.correctAnswer.trim()) {
-        setError('Correct answer is required for short answer questions');
-        return false;
-      }
-    } else if (questionData.questionType === 'matching') {
-      // Check if all matching pairs are filled
-      if (questionData.matchingPairs.some(pair => !pair.left.trim() || !pair.right.trim())) {
-        setError('All matching pairs must be filled');
-        return false;
-      }
-    } else if (questionData.questionType === 'fill_in_blanks') {
-      // Check if all blanks have answers
-      if (questionData.blanks.some(blank => !blank.answer.trim())) {
-        setError('All blanks must have answers');
-        return false;
-      }
-    }
-    
-    return true;
+  // Add a new sequence option
+  const addSequenceOption = () => {
+    setQuestionData(prev => ({
+      ...prev,
+      sequenceOptions: [
+        ...prev.sequenceOptions,
+        { id: prev.sequenceOptions.length + 1, text: '' }
+      ]
+    }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    if (!validateQuestion()) {
+  // Remove a sequence option
+  const removeSequenceOption = (index) => {
+    if (questionData.sequenceOptions.length <= 2) {
+      setError('Sequence questions must have at least 2 options');
       return;
     }
     
+    setQuestionData(prev => ({
+      ...prev,
+      sequenceOptions: prev.sequenceOptions.filter((_, i) => i !== index)
+    }));
+  };
+
+  // Handle image upload
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setPreviewUrl(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  // Remove image
+  const removeImage = () => {
+    setImageFile(null);
+    setPreviewUrl('');
+    setQuestionData(prev => ({
+      ...prev,
+      imageUrl: ''
+    }));
+  };
+
+  // Save question
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     setLoading(true);
     setError('');
-    
+
     try {
-      let response;
-      
-      if (question && question._id) {
-        // Update existing question
-        response = await axios.put(`/api/quizzes/${quizId}/questions/${question._id}`, questionData);
-      } else {
-        // Add new question
-        response = await axios.post(`/api/quizzes/${quizId}/questions`, questionData);
+      // Validate based on question type
+      if (questionData.type === 'multiple_choice' || questionData.type === 'multiple_answer') {
+        const hasCorrectOption = questionData.options.some(option => option.isCorrect);
+        if (!hasCorrectOption) {
+          throw new Error('Please select at least one correct answer');
+        }
       }
-      
-      onSave(response.data.quiz);
+
+      // Upload image if present
+      let imageUrl = questionData.imageUrl;
+      if (imageFile) {
+        const formData = new FormData();
+        formData.append('image', imageFile);
+        const response = await axios.post('/api/upload-image', formData);
+        imageUrl = response.data.url;
+      }
+
+      // Prepare data for saving
+      const dataToSave = {
+        ...questionData,
+        imageUrl
+      };
+
+      // Call the onSave callback with the prepared data
+      onSave(dataToSave);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to save question');
+      setError(err.message || 'Failed to save question');
     } finally {
       setLoading(false);
     }
   };
 
-  return (
-    <div className="question-editor-modal">
-      <div className="modal-content">
-        <div className="modal-header">
-          <h4>{question ? 'Edit Question' : 'Add New Question'}</h4>
-          <button 
-            className="close-btn"
-            onClick={onCancel}
-          >
-            <i className="fas fa-times"></i>
-          </button>
-        </div>
-        
-        <div className="modal-body">
-          {error && <div className="alert alert-danger">{error}</div>}
-          
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label htmlFor="questionType">Question Type</label>
-              <select
-                id="questionType"
-                name="questionType"
-                className="form-control"
-                value={questionData.questionType}
-                onChange={handleQuestionTypeChange}
-              >
-                <option value="single_choice">Single Choice</option>
-                <option value="multiple_choice">Multiple Choice</option>
-                <option value="true_false">True/False</option>
-                <option value="short_answer">Short Answer</option>
-                <option value="essay">Essay</option>
-                <option value="matching">Matching</option>
-                <option value="fill_in_blanks">Fill in the Blanks</option>
-                <option value="drag_and_drop">Drag and Drop</option>
-                <option value="hotspot">Hotspot</option>
-                <option value="drawing">Drawing</option>
-              </select>
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="questionText">Question Text</label>
-              <textarea
-                id="questionText"
-                name="questionText"
-                className="form-control"
-                value={questionData.questionText}
-                onChange={handleInputChange}
-                placeholder="Enter your question here"
+  // Render form based on question type
+  const renderQuestionForm = () => {
+    switch (questionData.type) {
+      case 'multiple_choice':
+      case 'multiple_answer':
+        return (
+          <div className="options-container">
+            {questionData.options.map((option, index) => (
+              <div key={option.id} className="option-item">
+                <InputGroup className="mb-3">
+                  <InputGroup.Checkbox 
+                    checked={option.isCorrect}
+                    onChange={(e) => handleOptionChange(index, 'isCorrect', e.target.checked)}
+                    aria-label="Correct answer"
+                  />
+                  <FormControl
+                    placeholder="Option text"
+                    value={option.text}
+                    onChange={(e) => handleOptionChange(index, 'text', e.target.value)}
+                  />
+                  <Button 
+                    variant="outline-danger" 
+                    onClick={() => removeOption(index)}
+                  >
+                    Remove
+                  </Button>
+                </InputGroup>
+              </div>
+            ))}
+            <Button variant="outline-primary" onClick={addOption}>
+              Add Option
+            </Button>
+          </div>
+        );
+      
+      case 'matching':
+        return (
+          <div className="matching-container">
+            {questionData.matchingPairs.map((pair, index) => (
+              <Row key={pair.id} className="mb-3">
+                <Col>
+                  <FormControl
+                    placeholder="Left item"
+                    value={pair.left}
+                    onChange={(e) => handlePairChange(index, 'left', e.target.value)}
+                  />
+                </Col>
+                <Col>
+                  <FormControl
+                    placeholder="Right item"
+                    value={pair.right}
+                    onChange={(e) => handlePairChange(index, 'right', e.target.value)}
+                  />
+                </Col>
+                <Col xs="auto">
+                  <Button 
+                    variant="outline-danger" 
+                    onClick={() => removePair(index)}
+                  >
+                    Remove
+                  </Button>
+                </Col>
+              </Row>
+            ))}
+            <Button variant="outline-primary" onClick={addPair}>
+              Add Pair
+            </Button>
+          </div>
+        );
+      
+      case 'fill_in_blank':
+        return (
+          <div className="blanks-container">
+            <Form.Group className="mb-3">
+              <Form.Label>Question Text (use [blank] to indicate blank positions)</Form.Label>
+              <Form.Control
+                as="textarea"
                 rows={3}
-                required
+                name="text"
+                value={questionData.text}
+                onChange={handleChange}
+                placeholder="Example: The capital of France is [blank]."
               />
-            </div>
+            </Form.Group>
             
-            <div className="form-group">
-              <label htmlFor="questionMedia">Media URL (Optional)</label>
-              <input
-                id="questionMedia"
-                name="questionMedia"
-                type="text"
-                className="form-control"
-                value={questionData.questionMedia}
-                onChange={handleInputChange}
-                placeholder="Enter URL to image or video"
-              />
-            </div>
-            
-            {/* Question type specific fields */}
-            {['single_choice', 'multiple_choice', 'true_false'].includes(questionData.questionType) && (
-              <div className="options-section">
-                <div className="section-header">
-                  <h5>Options</h5>
-                  {questionData.questionType !== 'true_false' && (
-                    <button 
-                      type="button"
-                      className="btn btn-sm btn-outline-primary"
-                      onClick={addOption}
-                    >
-                      <i className="fas fa-plus"></i> Add Option
-                    </button>
-                  )}
-                </div>
-                
-                {questionData.options.map((option, index) => (
-                  <div key={index} className="option-item">
-                    <div className="option-input">
-                      <input
-                        type={questionData.questionType === 'multiple_choice' ? 'checkbox' : 'radio'}
-                        name="optionCorrect"
-                        checked={option.isCorrect}
-                        onChange={(e) => handleOptionChange(index, 'isCorrect', e.target.checked)}
-                        className="option-checkbox"
-                      />
-                      <input
-                        type="text"
-                        className="form-control"
-                        value={option.optionText}
-                        onChange={(e) => handleOptionChange(index, 'optionText', e.target.value)}
-                        placeholder={`Option ${index + 1}`}
-                        disabled={questionData.questionType === 'true_false'}
-                        required
-                      />
-                    </div>
-                    
-                    {questionData.questionType !== 'true_false' && (
-                      <button 
-                        type="button"
-                        className="btn btn-sm btn-outline-danger"
-                        onClick={() => removeOption(index)}
-                      >
-                        <i className="fas fa-trash"></i>
-                      </button>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
-            
-            {questionData.questionType === 'short_answer' && (
-              <div className="form-group">
-                <label htmlFor="correctAnswer">Correct Answer</label>
-                <input
-                  id="correctAnswer"
-                  name="correctAnswer"
-                  type="text"
-                  className="form-control"
-                  value={questionData.correctAnswer}
-                  onChange={handleInputChange}
-                  placeholder="Enter the correct answer"
-                  required
-                />
-              </div>
-            )}
-            
-            {questionData.questionType === 'matching' && (
-              <div className="matching-section">
-                <div className="section-header">
-                  <h5>Matching Pairs</h5>
-                  <button 
-                    type="button"
-                    className="btn btn-sm btn-outline-primary"
-                    onClick={addMatchingPair}
+            {questionData.blanks.map((blank, index) => (
+              <Row key={blank.id} className="mb-3">
+                <Col xs={3}>
+                  <FormControl
+                    type="number"
+                    placeholder="Position"
+                    value={blank.position}
+                    onChange={(e) => handleBlankChange(index, 'position', e.target.value)}
+                  />
+                </Col>
+                <Col>
+                  <FormControl
+                    placeholder="Correct answer"
+                    value={blank.answer}
+                    onChange={(e) => handleBlankChange(index, 'answer', e.target.value)}
+                  />
+                </Col>
+                <Col xs="auto">
+                  <Button 
+                    variant="outline-danger" 
+                    onClick={() => removeBlank(index)}
                   >
-                    <i className="fas fa-plus"></i> Add Pair
-                  </button>
-                </div>
-                
-                {questionData.matchingPairs.map((pair, index) => (
-                  <div key={index} className="matching-pair">
-                    <div className="pair-inputs">
-                      <input
-                        type="text"
-                        className="form-control"
-                        value={pair.left}
-                        onChange={(e) => handleMatchingPairChange(index, 'left', e.target.value)}
-                        placeholder="Left item"
-                        required
-                      />
-                      <span className="pair-connector">→</span>
-                      <input
-                        type="text"
-                        className="form-control"
-                        value={pair.right}
-                        onChange={(e) => handleMatchingPairChange(index, 'right', e.target.value)}
-                        placeholder="Right item"
-                        required
-                      />
-                    </div>
-                    
-                    <button 
-                      type="button"
-                      className="btn btn-sm btn-outline-danger"
-                      onClick={() => removeMatchingPair(index)}
-                    >
-                      <i className="fas fa-trash"></i>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-            
-            {questionData.questionType === 'fill_in_blanks' && (
-              <div className="blanks-section">
-                <div className="section-header">
-                  <h5>Blanks</h5>
-                  <button 
-                    type="button"
-                    className="btn btn-sm btn-outline-primary"
-                    onClick={addBlank}
+                    Remove
+                  </Button>
+                </Col>
+              </Row>
+            ))}
+            <Button variant="outline-primary" onClick={addBlank}>
+              Add Blank
+            </Button>
+          </div>
+        );
+      
+      case 'sequence':
+        return (
+          <div className="sequence-container">
+            {questionData.sequenceOptions.map((option, index) => (
+              <InputGroup key={option.id} className="mb-3">
+                <InputGroup.Text>{index + 1}</InputGroup.Text>
+                <FormControl
+                  placeholder="Sequence item"
+                  value={option.text}
+                  onChange={(e) => handleSequenceOptionChange(index, e.target.value)}
+                />
+                <Button 
+                  variant="outline-danger" 
+                  onClick={() => removeSequenceOption(index)}
+                >
+                  Remove
+                </Button>
+              </InputGroup>
+            ))}
+            <Button variant="outline-primary" onClick={addSequenceOption}>
+              Add Sequence Item
+            </Button>
+          </div>
+        );
+      
+      case 'true_false':
+        return (
+          <div className="true-false-container">
+            <Form.Check
+              type="radio"
+              id="true-option"
+              name="truefalse"
+              label="True"
+              checked={questionData.options[0]?.isCorrect}
+              onChange={() => {
+                setQuestionData(prev => ({
+                  ...prev,
+                  options: [
+                    { id: 1, text: 'True', isCorrect: true },
+                    { id: 2, text: 'False', isCorrect: false }
+                  ]
+                }));
+              }}
+              className="mb-2"
+            />
+            <Form.Check
+              type="radio"
+              id="false-option"
+              name="truefalse"
+              label="False"
+              checked={questionData.options[1]?.isCorrect}
+              onChange={() => {
+                setQuestionData(prev => ({
+                  ...prev,
+                  options: [
+                    { id: 1, text: 'True', isCorrect: false },
+                    { id: 2, text: 'False', isCorrect: true }
+                  ]
+                }));
+              }}
+            />
+          </div>
+        );
+      
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="question-editor">
+      {error && <Alert variant="danger">{error}</Alert>}
+      
+      <Form onSubmit={handleSubmit}>
+        <Card className="mb-4">
+          <Card.Header>Question Settings</Card.Header>
+          <Card.Body>
+            <Row>
+              <Col md={6}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Question Type</Form.Label>
+                  <Form.Select
+                    name="type"
+                    value={questionData.type}
+                    onChange={handleChange}
                   >
-                    <i className="fas fa-plus"></i> Add Blank
-                  </button>
-                </div>
-                
-                <div className="blanks-instruction">
-                  <p>
-                    <i className="fas fa-info-circle"></i> In your question text, use {'{1}'}, {'{2}'}, etc. to indicate blank positions
-                  </p>
-                </div>
-                
-                {questionData.blanks.map((blank, index) => (
-                  <div key={index} className="blank-item">
-                    <div className="blank-inputs">
-                      <div className="blank-position">
-                        <label>Position</label>
-                        <input
-                          type="number"
-                          className="form-control"
-                          value={blank.position}
-                          onChange={(e) => handleBlankChange(index, 'position', e.target.value)}
-                          min="1"
-                          required
-                        />
-                      </div>
-                      <div className="blank-answer">
-                        <label>Correct Answer</label>
-                        <input
-                          type="text"
-                          className="form-control"
-                          value={blank.answer}
-                          onChange={(e) => handleBlankChange(index, 'answer', e.target.value)}
-                          placeholder="Answer for blank"
-                          required
-                        />
-                      </div>
-                    </div>
-                    
-                    <button 
-                      type="button"
-                      className="btn btn-sm btn-outline-danger"
-                      onClick={() => removeBlank(index)}
-                    >
-                      <i className="fas fa-trash"></i>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
+                    <option value="multiple_choice">Multiple Choice</option>
+                    <option value="multiple_answer">Multiple Answer</option>
+                    <option value="true_false">True/False</option>
+                    <option value="fill_in_blank">Fill in the Blank</option>
+                    <option value="matching">Matching</option>
+                    <option value="sequence">Sequence</option>
+                    <option value="hotspot">Hotspot</option>
+                    <option value="drawing">Drawing</option>
+                    <option value="drag_drop">Drag and Drop</option>
+                  </Form.Select>
+                </Form.Group>
+              </Col>
+              <Col md={3}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Points</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="points"
+                    value={questionData.points}
+                    onChange={handleChange}
+                    min="1"
+                  />
+                </Form.Group>
+              </Col>
+              <Col md={3}>
+                <Form.Group className="mb-3">
+                  <Form.Label>Time Limit (seconds)</Form.Label>
+                  <Form.Control
+                    type="number"
+                    name="timeLimit"
+                    value={questionData.timeLimit}
+                    onChange={handleChange}
+                    min="10"
+                  />
+                </Form.Group>
+              </Col>
+            </Row>
             
-            {questionData.questionType === 'drag_and_drop' && (
-              <DragAndDropQuestionEditor
-                questionData={questionData}
-                onChange={(updatedData) => setQuestionData(updatedData)}
+            <Form.Group className="mb-3">
+              <Form.Check
+                type="checkbox"
+                label="Required Question"
+                name="required"
+                checked={questionData.required}
+                onChange={handleChange}
               />
-            )}
-            
-            {questionData.questionType === 'hotspot' && (
-              <HotspotQuestionEditor
-                questionData={questionData}
-                onChange={(updatedData) => setQuestionData(updatedData)}
+            </Form.Group>
+          </Card.Body>
+        </Card>
+        
+        <Card className="mb-4">
+          <Card.Header>Question Content</Card.Header>
+          <Card.Body>
+            <Form.Group className="mb-3">
+              <Form.Label>Question Text</Form.Label>
+              <Form.Control
+                as="textarea"
+                rows={3}
+                name="text"
+                value={questionData.text}
+                onChange={handleChange}
+                placeholder="Enter your question here"
               />
-            )}
+            </Form.Group>
             
-            {questionData.questionType === 'drawing' && (
-              <DrawingQuestionEditor
-                questionData={questionData}
-                onChange={(updatedData) => setQuestionData(updatedData)}
-              />
-            )}
-            
-            <div className="form-row">
-              <div className="form-group">
-                <label htmlFor="points">Points</label>
-                <input
-                  id="points"
-                  name="points"
-                  type="number"
-                  className="form-control"
-                  value={questionData.points}
-                  onChange={handleInputChange}
-                  min="1"
-                  required
+            <Form.Group className="mb-4">
+              <Form.Label>Question Image (optional)</Form.Label>
+              <div className="d-flex align-items-center">
+                <Form.Control
+                  type="file"
+                  accept="image/*"
+                  onChange={handleImageUpload}
+                  className="me-2"
                 />
+                {previewUrl && (
+                  <Button 
+                    variant="outline-danger" 
+                    size="sm"
+                    onClick={removeImage}
+                  >
+                    Remove
+                  </Button>
+                )}
               </div>
-              
-              <div className="form-group checkbox-group">
-                <input
-                  id="isRequired"
-                  name="isRequired"
-                  type="checkbox"
-                  checked={questionData.isRequired}
-                  onChange={handleInputChange}
-                />
-                <label htmlFor="isRequired">Required question</label>
-              </div>
-            </div>
+              {previewUrl && (
+                <div className="mt-3">
+                  <img 
+                    src={previewUrl} 
+                    alt="Question" 
+                    style={{ maxWidth: '100%', maxHeight: '200px' }} 
+                  />
+                </div>
+              )}
+            </Form.Group>
             
-            <div className="form-group">
-              <label htmlFor="explanation">Explanation (Optional)</label>
-              <textarea
-                id="explanation"
-                name="explanation"
-                className="form-control"
-                value={questionData.explanation}
-                onChange={handleInputChange}
-                placeholder="Explanation for the correct answer"
+            {renderQuestionForm()}
+            
+            <Form.Group className="mt-4">
+              <Form.Label>Explanation (shown after answering)</Form.Label>
+              <Form.Control
+                as="textarea"
                 rows={2}
+                name="explanation"
+                value={questionData.explanation}
+                onChange={handleChange}
+                placeholder="Explain the correct answer"
               />
-            </div>
-            
-            <div className="modal-footer">
-              <button 
-                type="button"
-                className="btn btn-secondary"
-                onClick={onCancel}
-              >
-                Cancel
-              </button>
-              <button 
-                type="submit"
-                className="btn btn-primary"
-                disabled={loading}
-              >
-                {loading ? 'Saving...' : question ? 'Update Question' : 'Add Question'}
-              </button>
-            </div>
-          </form>
+            </Form.Group>
+          </Card.Body>
+        </Card>
+        
+        <div className="d-flex justify-content-between">
+          <Button variant="secondary" onClick={onCancel} disabled={loading}>
+            Cancel
+          </Button>
+          <Button variant="primary" type="submit" disabled={loading}>
+            {loading ? 'Saving...' : 'Save Question'}
+          </Button>
         </div>
-      </div>
+      </Form>
     </div>
   );
 };

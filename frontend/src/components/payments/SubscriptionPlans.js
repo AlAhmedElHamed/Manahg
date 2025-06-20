@@ -5,6 +5,8 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faTimes, faArrowUp, faArrowDown, faCreditCard, faInfoCircle, faDownload, faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
+ 
+
 
 // Error Boundary Component
 class ErrorBoundary extends Component {
@@ -81,124 +83,56 @@ const SubscriptionPlans = () => {
     try {
       setLoading(true);
       
-      // Use mock data instead of API calls
-      // Mock subscription tiers
+      // Use mock data instead of API
       const mockTiers = [
         {
-          _id: 'free',
-          name: 'Free',
-          description: 'Basic access to the platform',
-          monthlyPrice: 0,
-          annualPrice: 0,
-          features: [
-            { name: '1 course', included: true },
-            { name: 'Basic analytics', included: true },
-            { name: 'Email support', included: true },
-            { name: 'Custom domain', included: false },
-            { name: 'White labeling', included: false }
-          ],
-          slug: 'free',
-          recommended: false,
+          id: 'basic',
+          name: 'Basic',
+          price: 9.99,
+          features: ['Feature 1', 'Feature 2'],
           popular: false
         },
         {
-          _id: 'basic',
-          name: 'Basic',
-          description: 'Essential features for beginners',
-          monthlyPrice: 29,
-          annualPrice: 290,
-          features: [
-            { name: '10 courses', included: true },
-            { name: 'Standard analytics', included: true },
-            { name: 'Priority email support', included: true },
-            { name: 'Custom domain', included: true },
-            { name: 'White labeling', included: false }
-          ],
-          slug: 'basic',
-          recommended: false,
+          id: 'pro',
+          name: 'Professional',
+          price: 19.99,
+          features: ['Feature 1', 'Feature 2', 'Feature 3', 'Feature 4'],
           popular: true
         },
         {
-          _id: 'pro',
-          name: 'Professional',
-          description: 'Advanced features for professionals',
-          monthlyPrice: 79,
-          annualPrice: 790,
-          features: [
-            { name: 'Unlimited courses', included: true },
-            { name: 'Advanced analytics', included: true },
-            { name: '24/7 support', included: true },
-            { name: 'Custom domain', included: true },
-            { name: 'White labeling', included: true }
-          ],
-          slug: 'professional',
-          recommended: true,
-          popular: false
-        },
-        {
-          _id: 'enterprise',
+          id: 'enterprise',
           name: 'Enterprise',
-          description: 'Complete solution for organizations',
-          monthlyPrice: 199,
-          annualPrice: 1990,
-          features: [
-            { name: 'Unlimited everything', included: true },
-            { name: 'Dedicated support', included: true },
-            { name: 'Custom integrations', included: true },
-            { name: 'SSO', included: true },
-            { name: 'API access', included: true }
-          ],
-          slug: 'enterprise',
-          recommended: false,
+          price: 49.99,
+          features: ['All Features', 'Premium Support'],
           popular: false
         }
       ];
       
       setTiers(mockTiers);
       
-      // Mock tier comparison data
       const mockComparison = {
-        tiers: [
-          { id: 'free', name: 'Free', slug: 'free', monthlyPrice: 0 },
-          { id: 'basic', name: 'Basic', slug: 'basic', monthlyPrice: 29 },
-          { id: 'pro', name: 'Professional', slug: 'professional', monthlyPrice: 79 },
-          { id: 'enterprise', name: 'Enterprise', slug: 'enterprise', monthlyPrice: 199 }
-        ],
-        features: {
-          'Number of courses': { free: '1', basic: '10', professional: 'Unlimited', enterprise: 'Unlimited' },
-          'Video hosting': { free: '1GB', basic: '10GB', professional: '100GB', enterprise: 'Unlimited' },
-          'Course completion certificates': { free: 'No', basic: 'Yes', professional: 'Yes', enterprise: 'Yes' },
-          'Custom domain': { free: 'No', basic: 'Yes', professional: 'Yes', enterprise: 'Yes' },
-          'White labeling': { free: 'No', basic: 'No', professional: 'Yes', enterprise: 'Yes' },
-          'Affiliate program': { free: 'No', basic: 'Yes', professional: 'Yes', enterprise: 'Yes' },
-          'Support channel': { free: 'Email', basic: 'Priority email', professional: '24/7 chat', enterprise: 'Dedicated manager' },
-          'Response time': { free: '48 hours', basic: '24 hours', professional: '4 hours', enterprise: '1 hour' }
-        }
+        support: { basic: 'Email', pro: '24 hours', enterprise: '1 hour' },
+        storage: { basic: '10GB', pro: '50GB', enterprise: 'Unlimited' },
+        users: { basic: '1', pro: '5', enterprise: 'Unlimited' }
       };
       
       setComparison(mockComparison);
       
-      // Mock current user's subscription if logged in
-      if (currentUser) {
-        const mockSubscription = {
-          id: 'sub_123456',
-          status: 'active',
-          tier: mockTiers[1], // Basic plan
-          tierId: 'basic',
-          startDate: '2023-01-01T00:00:00.000Z',
-          endDate: '2024-01-01T00:00:00.000Z',
-          billingCycle: 'monthly',
-          currentPeriodEnd: '2023-06-01T00:00:00.000Z',
-          amount: 29
-        };
-        
-        setCurrentSubscription(mockSubscription);
-      }
+      // Mock current user's subscription
+      const mockSubscription = {
+        id: 'pro-monthly',
+        name: 'Professional Monthly',
+        status: 'active',
+        renewalDate: '2025-07-13T00:00:00.000Z',
+        amount: 29
+      };
       
-      setLoading(false);
+      setCurrentSubscription(mockSubscription);
     } catch (err) {
       console.error('Error setting up mock subscription data:', err);
       setError('Failed to load subscription information');
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -326,16 +260,12 @@ const SubscriptionPlans = () => {
       
       // Mock subscription process
       setTimeout(() => {
-        // Update current subscription with selected tier
+        // Update current subscription
         const newSubscription = {
-          id: 'sub_' + Math.random().toString(36).substr(2, 9),
+          id: selectedTier.id,
+          name: selectedTier.name,
           status: 'active',
-          tier: selectedTier,
-          tierId: selectedTier._id,
-          startDate: new Date().toISOString(),
-          endDate: new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString(),
-          billingCycle: billingCycle,
-          currentPeriodEnd: new Date(new Date().setMonth(new Date().getMonth() + 1)).toISOString(),
+          renewalDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString(),
           amount: discountedPrice
         };
         

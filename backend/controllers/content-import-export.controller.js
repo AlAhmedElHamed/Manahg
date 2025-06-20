@@ -24,7 +24,7 @@ const storage = multer.diskStorage({
 
 const fileFilter = (req, file, cb) => {
   // Accept only specific file types
-  const allowedTypes = ['.json', '.csv', '.xml', '.zip'];
+  const allowedTypes = mockData.content_import_export_controller_allowedTypes;
   const ext = path.extname(file.originalname).toLowerCase();
   
   if (allowedTypes.includes(ext)) {
@@ -118,6 +118,8 @@ class ContentImportExportController {
         res.status(500).json({
           success: false,
           message: 'Failed to create import job',
+ 
+
           error: error.message
         });
       }

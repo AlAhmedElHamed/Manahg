@@ -7,95 +7,15 @@ const axios = require('axios');
 const qs = require('querystring');
 const { Issuer, generators, custom } = require('openid-client');
 const saml = require('saml2-js');
+ 
+
 
 // JWT Secret from environment variables
 const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key';
 const JWT_EXPIRATION = process.env.JWT_EXPIRATION || '24h';
 
 // Frontend URL for redirects
-const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
-
-/**
- * Controller for handling SSO callbacks
- */
-const ssoCallbackController = {
-  /**
-   * Handle OAuth2 callback
-   */
-  async handleOAuth2Callback(req, res) {
-    try {
-      const { code, state } = req.query;
-      const { ssoProviderId, oauthState } = req.session;
-      
-      // Validate state parameter
-      if (!state || state !== oauthState) {
-        return res.redirect(`${FRONTEND_URL}/auth/error?error=invalid_state`);
-      }
-      
-      // Find SSO provider
-      const provider = await SSOProvider.findById(ssoProviderId);
-      
-      if (!provider || !provider.enabled || provider.type !== 'oauth2') {
-        return res.redirect(`${FRONTEND_URL}/auth/error?error=invalid_provider`);
-      }
-      
-      // Exchange code for tokens
-      const tokenResponse = await axios.post(
-        provider.oauth2Config.tokenURL,
-        qs.stringify({
-          grant_type: 'authorization_code',
-          code,
-          redirect_uri: provider.callbackURL,
-          client_id: provider.oauth2Config.clientId,
-          client_secret: provider.oauth2Config.clientSecret
-        }),
-        {
-          headers: {
-            'Content-Type': 'application/x-www-form-urlencoded'
-          }
-        }
-      );
-      
-      const { access_token, refresh_token, expires_in } = tokenResponse.data;
-      
-      // Get user info
-      const userInfoResponse = await axios.get(provider.oauth2Config.userInfoURL, {
-        headers: {
-          Authorization: `Bearer ${access_token}`
-        }
-      });
-      
-      const userInfo = userInfoResponse.data;
-      
-      // Extract user data using field mappings
-      const providerId = userInfo[provider.oauth2Config.fieldMappings.id];
-      const email = userInfo[provider.oauth2Config.fieldMappings.email];
-      const firstName = userInfo[provider.oauth2Config.fieldMappings.firstName] || '';
-      const lastName = userInfo[provider.oauth2Config.fieldMappings.lastName] || '';
-      const profileImage = userInfo[provider.oauth2Config.fieldMappings.profileImage] || null;
-      
-      if (!providerId || !email) {
-        return res.redirect(`${FRONTEND_URL}/auth/error?error=missing_user_info`);
-      }
-      
-      // Check domain restrictions
-      if (!provider.isValidDomain(email)) {
-        return res.redirect(`${FRONTEND_URL}/auth/error?error=domain_not_allowed`);
-      }
-      
-      // Find existing identity
-      let identity = await UserIdentity.findByProviderAndProviderId('oauth2', providerId);
-      let user;
-      
-      if (identity) {
-        // User already exists, update identity
-        user = identity.user;
-        
-        // Update credentials
-        identity.credentials = {
-          accessToken: access_token,
-          refreshToken: refresh_token,
-          expiresAt: expires_in ? new Date(Date.now() + expires_in * 1000) : null
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhoconst ssoCallbackController = mockData.ssoCallback_controller_ssoCallbackController;_in ? new Date(Date.now() + expires_in * 1000) : null
         };
         
         // Update profile data

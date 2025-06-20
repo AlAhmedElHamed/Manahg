@@ -1,10 +1,14 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import { useTranslation } from 'react-i18next';
 import { Container, Row, Col, Card, Table, Form, Button, Modal, Alert, Spinner, Badge, Tabs, Tab, InputGroup } from 'react-bootstrap';
-import axios from 'axios';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faShield, faEdit, faTrash, faPlus, faCheck, faTimes, faInfoCircle, faSave, faSearch, faFilter, faDownload, faLock } from '@fortawesome/free-solid-svg-icons';
+import AdminService from '../../services/admin.service';
+
+
 
 const PermissionManagement = () => {
+  const { t } = useTranslation('admin');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [permissions, setPermissions] = useState([]);
@@ -26,89 +30,32 @@ const PermissionManagement = () => {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
 
   
-const fetchData = useCallback(async () => {
-      try {
-        setLoading(true);
-        
-        // In a real implementation, these would be actual API calls
-        // For this demo, we'll simulate the data
-        
-        // Simulate API call for permissions
-        setTimeout(() => {
-          const mockPermissions = [
-            // Course permissions
-            { id: 1, name: 'create:course', category: 'course', description: 'Create courses', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 2, name: 'edit:course', category: 'course', description: 'Edit courses', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 3, name: 'delete:course', category: 'course', description: 'Delete courses', isCustom: false, availableTiers: ['Enterprise'] },
-            { id: 4, name: 'view:course', category: 'course', description: 'View courses', isCustom: false, availableTiers: ['Free', 'Basic', 'Professional', 'Enterprise'] },
-            
-            // User permissions
-            { id: 5, name: 'manage:users', category: 'user', description: 'Manage users', isCustom: false, availableTiers: ['Enterprise'] },
-            { id: 6, name: 'edit:profile', category: 'user', description: 'Edit profile', isCustom: false, availableTiers: ['Free', 'Basic', 'Professional', 'Enterprise'] },
-            { id: 7, name: 'assign:roles', category: 'user', description: 'Assign roles to users', isCustom: false, availableTiers: ['Enterprise'] },
-            
-            // Content permissions
-            { id: 8, name: 'create:content', category: 'content', description: 'Create content', isCustom: false, availableTiers: ['Basic', 'Professional', 'Enterprise'] },
-            { id: 9, name: 'edit:content', category: 'content', description: 'Edit content', isCustom: false, availableTiers: ['Basic', 'Professional', 'Enterprise'] },
-            { id: 10, name: 'delete:content', category: 'content', description: 'Delete content', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            
-            // Enrollment permissions
-            { id: 11, name: 'enroll:course', category: 'enrollment', description: 'Enroll in courses', isCustom: false, availableTiers: ['Free', 'Basic', 'Professional', 'Enterprise'] },
-            { id: 12, name: 'manage:enrollments', category: 'enrollment', description: 'Manage enrollments', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            
-            // Analytics permissions
-            { id: 13, name: 'view:analytics', category: 'analytics', description: 'View analytics', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 14, name: 'export:analytics', category: 'analytics', description: 'Export analytics', isCustom: false, availableTiers: ['Enterprise'] },
-            
-            // Team permissions
-            { id: 15, name: 'manage:team', category: 'team', description: 'Manage team', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 16, name: 'view:team:analytics', category: 'team', description: 'View team analytics', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            
-            // Funnel permissions
-            { id: 17, name: 'create:funnel', category: 'funnel', description: 'Create funnels', isCustom: false, availableTiers: ['Basic', 'Professional', 'Enterprise'] },
-            { id: 18, name: 'edit:funnel', category: 'funnel', description: 'Edit funnels', isCustom: false, availableTiers: ['Basic', 'Professional', 'Enterprise'] },
-            { id: 19, name: 'delete:funnel', category: 'funnel', description: 'Delete funnels', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 20, name: 'view:funnel', category: 'funnel', description: 'View funnels', isCustom: false, availableTiers: ['Free', 'Basic', 'Professional', 'Enterprise'] },
-            
-            // Affiliate permissions
-            { id: 21, name: 'manage:affiliates', category: 'affiliate', description: 'Manage affiliates', isCustom: false, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 22, name: 'view:commissions', category: 'affiliate', description: 'View commissions', isCustom: false, availableTiers: ['Basic', 'Professional', 'Enterprise'] },
-            { id: 23, name: 'create:affiliate:links', category: 'affiliate', description: 'Create affiliate links', isCustom: false, availableTiers: ['Basic', 'Professional', 'Enterprise'] },
-            
-            // Subscription permissions
-            { id: 24, name: 'manage:subscriptions', category: 'subscription', description: 'Manage subscriptions', isCustom: false, availableTiers: ['Enterprise'] },
-            { id: 25, name: 'view:billing', category: 'subscription', description: 'View billing information', isCustom: false, availableTiers: ['Free', 'Basic', 'Professional', 'Enterprise'] },
-            
-            // Custom permissions
-            { id: 26, name: 'custom:export:students', category: 'custom', description: 'Export student data', isCustom: true, availableTiers: ['Professional', 'Enterprise'] },
-            { id: 27, name: 'custom:advanced:reporting', category: 'custom', description: 'Access advanced reporting', isCustom: true, availableTiers: ['Enterprise'] },
-            { id: 28, name: 'custom:bulk:email', category: 'custom', description: 'Send bulk emails', isCustom: true, availableTiers: ['Professional', 'Enterprise'] }
-          ];
-          
-          setPermissions(mockPermissions);
-          setFilteredPermissions(mockPermissions);
-          
-          // Extract unique categories
-          const categories = [...new Set(mockPermissions.map(p => p.category))];
-          setPermissionCategories(categories);
-          
-          // Subscription tiers
-          setSubscriptionTiers([
-            { id: 1, name: 'Free', description: 'Free tier with limited features' },
-            { id: 2, name: 'Basic', description: 'Basic tier with essential features' },
-            { id: 3, name: 'Professional', description: 'Professional tier with advanced features' },
-            { id: 4, name: 'Enterprise', description: 'Enterprise tier with all features' }
-          ]);
-          
-          setLoading(false);
-        }, 1000);
-        
-      } catch (err) {
-        console.error('Error fetching permission management data:', err);
-        setError('Failed to load permission management data');
-        setLoading(false);
-      }
-    }, []);
+  const fetchData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      // Fetch permissions data from API
+      const permissionsData = await AdminService.getPermissions();
+      
+      // Set permissions state
+      setPermissions(permissionsData.permissions || []);
+      setFilteredPermissions(permissionsData.permissions || []);
+      
+      // Extract unique categories
+      const categories = [...new Set(permissionsData.permissions.map(p => p.category))];
+      setPermissionCategories(categories);
+      
+      // Set subscription tiers
+      setSubscriptionTiers(permissionsData.subscriptionTiers || []);
+      
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching permissions data:', err);
+      setError('Failed to load permissions data. Please try again.');
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     fetchData();
@@ -157,102 +104,147 @@ const fetchData = useCallback(async () => {
     setShowDeleteConfirm(true);
   };
 
-  const confirmDeletePermission = () => {
-    // In a real implementation, you would make an API call to delete the permission
-    // For this demo, we'll update the local state
-    
-    const updatedPermissions = permissions.filter(p => p.id !== selectedPermission.id);
-    setPermissions(updatedPermissions);
-    setFilteredPermissions(updatedPermissions.filter(permission => {
-      const matchesSearch = 
-        permission.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        permission.description.toLowerCase().includes(searchTerm.toLowerCase());
+  const confirmDeletePermission = async () => {
+    try {
+      setLoading(true);
       
-      const matchesCategory = categoryFilter === 'all' || permission.category === categoryFilter;
+      // Make API call to delete the permission
+      await AdminService.deletePermission(selectedPermission.id);
       
-      return matchesSearch && matchesCategory;
-    }));
+      // Update local state after successful deletion
+      const updatedPermissions = permissions.filter(p => p.id !== selectedPermission.id);
+      setPermissions(updatedPermissions);
+      setFilteredPermissions(updatedPermissions.filter(permission => {
+        const matchesSearch = 
+          permission.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          permission.description.toLowerCase().includes(searchTerm.toLowerCase());
+        
+        const matchesCategory = categoryFilter === 'all' || permission.category === categoryFilter;
+        
+        return matchesSearch && matchesCategory;
+      }));
+      
+      setError('');
+    } catch (err) {
+      console.error('Error deleting permission:', err);
+      setError('Failed to delete permission. Please try again.');
+    } finally {
+      setLoading(false);
+    }
     
     setShowDeleteConfirm(false);
   };
 
-  const handleSaveNewPermission = () => {
-    // Validate permission name format (lowercase with colons)
-    if (!/^[a-z]+:[a-z]+(:[a-z]+)*$/.test(newPermission.name)) {
-      alert('Permission name must be in format: scope:action or scope:action:resource (all lowercase with colons)');
-      return;
+  const handleSaveNewPermission = async () => {
+    try {
+      // Validate permission name format (lowercase with colons)
+      if (!/^[a-z]+:[a-z]+(:[a-z]+)*$/.test(newPermission.name)) {
+        setError('Permission name must be in format: scope:action or scope:action:resource (all lowercase with colons)');
+        return;
+      }
+      
+      setLoading(true);
+      
+      // Prepare permission data for API
+      const permissionData = {
+        name: newPermission.name,
+        description: newPermission.description,
+        category: newPermission.category,
+        defaultRoles: newPermission.defaultRoles || [],
+        custom: true,
+        availableTiers: newPermission.availableTiers || []
+      };
+      
+      // Make API call to create the permission
+      const response = await AdminService.createPermission(permissionData);
+      const newPermissionObj = response.permission;
+      
+      // Update local state with the new permission
+      const updatedPermissions = [...permissions, newPermissionObj];
+      setPermissions(updatedPermissions);
+      
+      // Update filtered permissions if the new permission matches current filters
+      const matchesSearch = 
+        newPermissionObj.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+        newPermissionObj.description.toLowerCase().includes(searchTerm.toLowerCase());
+      
+      const matchesCategory = categoryFilter === 'all' || newPermissionObj.category === categoryFilter;
+      
+      if (matchesSearch && matchesCategory) {
+        setFilteredPermissions([...filteredPermissions, newPermissionObj]);
+      }
+      
+      // Add category if it's new
+      if (!permissionCategories.includes(newPermissionObj.category)) {
+        setPermissionCategories([...permissionCategories, newPermissionObj.category]);
+      }
+      
+      setError('');
+      setShowAddModal(false);
+    } catch (err) {
+      console.error('Error creating permission:', err);
+      setError('Failed to create permission. Please try again.');
+    } finally {
+      setLoading(false);
     }
-    
-    // In a real implementation, you would make an API call to create the permission
-    // For this demo, we'll update the local state
-    
-    const newPermissionObj = {
-      id: permissions.length + 1,
-      ...newPermission
-    };
-    
-    const updatedPermissions = [...permissions, newPermissionObj];
-    setPermissions(updatedPermissions);
-    
-    // Update filtered permissions if the new permission matches current filters
-    const matchesSearch = 
-      newPermissionObj.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      newPermissionObj.description.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesCategory = categoryFilter === 'all' || newPermissionObj.category === categoryFilter;
-    
-    if (matchesSearch && matchesCategory) {
-      setFilteredPermissions([...filteredPermissions, newPermissionObj]);
-    }
-    
-    // Add category if it's new
-    if (!permissionCategories.includes(newPermissionObj.category)) {
-      setPermissionCategories([...permissionCategories, newPermissionObj.category]);
-    }
-    
-    setShowAddModal(false);
   };
 
-  const handleUpdatePermission = () => {
-    // Validate permission name format (lowercase with colons)
-    if (!/^[a-z]+:[a-z]+(:[a-z]+)*$/.test(newPermission.name)) {
-      alert('Permission name must be in format: scope:action or scope:action:resource (all lowercase with colons)');
-      return;
-    }
-    
-    // In a real implementation, you would make an API call to update the permission
-    // For this demo, we'll update the local state
-    
-    const updatedPermissions = permissions.map(p => {
-      if (p.id === selectedPermission.id) {
-        return {
-          ...p,
-          name: newPermission.name,
-          description: newPermission.description,
-          category: newPermission.category,
-          availableTiers: newPermission.availableTiers
-        };
+  const handleUpdatePermission = async () => {
+    try {
+      // Validate permission name format (lowercase with colons)
+      if (!/^[a-z]+:[a-z]+(:[a-z]+)*$/.test(newPermission.name)) {
+        setError('Permission name must be in format: scope:action or scope:action:resource (all lowercase with colons)');
+        return;
       }
-      return p;
-    });
-    
-    setPermissions(updatedPermissions);
-    setFilteredPermissions(updatedPermissions.filter(permission => {
-      const matchesSearch = 
-        permission.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        permission.description.toLowerCase().includes(searchTerm.toLowerCase());
       
-      const matchesCategory = categoryFilter === 'all' || permission.category === categoryFilter;
+      setLoading(true);
       
-      return matchesSearch && matchesCategory;
-    }));
-    
-    // Add category if it's new
-    if (!permissionCategories.includes(newPermission.category)) {
-      setPermissionCategories([...permissionCategories, newPermission.category]);
+      // Prepare permission data for API
+      const permissionData = {
+        name: newPermission.name,
+        description: newPermission.description,
+        category: newPermission.category,
+        availableTiers: newPermission.availableTiers
+      };
+      
+      // Make API call to update the permission
+      await AdminService.updatePermission(selectedPermission.id, permissionData);
+      
+      // Update local state after successful update
+      const updatedPermissions = permissions.map(p => {
+        if (p.id === selectedPermission.id) {
+          return {
+            ...p,
+            ...permissionData
+          };
+        }
+        return p;
+      });
+      
+      setPermissions(updatedPermissions);
+      setFilteredPermissions(updatedPermissions.filter(permission => {
+        const matchesSearch = 
+          permission.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          permission.description.toLowerCase().includes(searchTerm.toLowerCase());
+        
+        const matchesCategory = categoryFilter === 'all' || permission.category === categoryFilter;
+        
+        return matchesSearch && matchesCategory;
+      }));
+      
+      // Add category if it's new
+      if (!permissionCategories.includes(newPermission.category)) {
+        setPermissionCategories([...permissionCategories, newPermission.category]);
+      }
+      
+      setError('');
+      setShowEditModal(false);
+    } catch (err) {
+      console.error('Error updating permission:', err);
+      setError('Failed to update permission. Please try again.');
+    } finally {
+      setLoading(false);
     }
-    
-    setShowEditModal(false);
   };
 
   const handleTierToggle = (tier) => {
@@ -273,7 +265,7 @@ const fetchData = useCallback(async () => {
     return (
       <Card className="shadow mb-4">
         <Card.Header className="py-3 d-flex flex-row align-items-center justify-content-between">
-          <h6 className="m-0 font-weight-bold text-primary">Permission Management</h6>
+          <h6 className="m-0 font-weight-bold text-primary">{t('admin.permissionManagement')}</h6>
           <div className="d-flex">
             <InputGroup className="me-2" style={{ maxWidth: '200px' }}>
               <InputGroup.Text>
@@ -281,7 +273,7 @@ const fetchData = useCallback(async () => {
               </InputGroup.Text>
               <Form.Control
                 type="text"
-                placeholder="Search..."
+                placeholder={t('admin.search') || "Search..."}
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -292,13 +284,13 @@ const fetchData = useCallback(async () => {
               style={{ maxWidth: '150px' }}
               className="me-2"
             >
-              <option value="all">All Categories</option>
+              <option value="all">{t('admin.allCategories')}</option>
               {permissionCategories.map((category, index) => (
                 <option key={index} value={category}>{category}</option>
               ))}
             </Form.Select>
             <Button variant="primary" onClick={handleAddPermission}>
-              <FontAwesomeIcon icon={faPlus} className="me-1" /> Add Permission
+              <FontAwesomeIcon icon={faPlus} className="me-1" /> {t('admin.addPermission') || "Add Permission"}
             </Button>
           </div>
         </Card.Header>
@@ -306,12 +298,12 @@ const fetchData = useCallback(async () => {
           <Table responsive hover>
             <thead>
               <tr>
-                <th>Name</th>
-                <th>Description</th>
-                <th>Category</th>
-                <th>Type</th>
-                <th>Available In Tiers</th>
-                <th>Actions</th>
+                <th>{t('admin.permissionName')}</th>
+                <th>{t('admin.permissionDescription')}</th>
+                <th>{t('admin.permissionCategory')}</th>
+                <th>{t('admin.permissionType')}</th>
+                <th>{t('admin.availableInTiers')}</th>
+                <th>{t('admin.actionsColumn')}</th>
               </tr>
             </thead>
             <tbody>
@@ -328,9 +320,9 @@ const fetchData = useCallback(async () => {
                   </td>
                   <td>
                     {permission.isCustom ? (
-                      <Badge bg="warning">Custom</Badge>
+                      <Badge bg="warning">{t('admin.customPermission')}</Badge>
                     ) : (
-                      <Badge bg="secondary">System</Badge>
+                      <Badge bg="secondary">{t('admin.systemPermission')}</Badge>
                     )}
                   </td>
                   <td>
@@ -346,7 +338,7 @@ const fetchData = useCallback(async () => {
                         text={tier === 'Free' ? 'dark' : 'white'}
                         className="me-1"
                       >
-                        {tier}
+                        {t(`admin.tier${tier}`) || tier}
                       </Badge>
                     ))}
                   </td>
@@ -375,7 +367,7 @@ const fetchData = useCallback(async () => {
           </Table>
           {filteredPermissions.length === 0 && (
             <div className="text-center py-3">
-              <p className="text-muted">No permissions found matching your search criteria.</p>
+              <p className="text-muted">{t('admin.noPermissionsFound')}</p>
             </div>
           )}
         </Card.Body>
@@ -396,7 +388,7 @@ const fetchData = useCallback(async () => {
     return (
       <Card className="shadow mb-4">
         <Card.Header className="py-3">
-          <h6 className="m-0 font-weight-bold text-primary">Permission Mapping by Subscription Tier</h6>
+          <h6 className="m-0 font-weight-bold text-primary">{t('admin.permissionMappingByTier')}</h6>
         </Card.Header>
         <Card.Body>
           <Tabs defaultActiveKey="Free" className="mb-3">
@@ -415,7 +407,7 @@ const fetchData = useCallback(async () => {
                     
                     return (
                       <div key={category} className="mb-4">
-                        <h6 className="text-capitalize border-bottom pb-2">{category} Permissions</h6>
+                        <h6 className="text-capitalize border-bottom pb-2">{category} {t('admin.permissions')}</h6>
                         <Row>
                           {categoryPermissions.map(permission => (
                             <Col md={4} key={permission.id} className="mb-2">
@@ -447,7 +439,7 @@ const fetchData = useCallback(async () => {
         <Spinner animation="border" role="status">
           <span className="visually-hidden">Loading...</span>
         </Spinner>
-        <p className="mt-3">Loading permission management data...</p>
+        <p className="mt-3">{t('admin.loadingPermissionData')}</p>
       </Container>
     );
   }
@@ -468,15 +460,15 @@ const fetchData = useCallback(async () => {
       <div className="d-sm-flex align-items-center justify-content-between mb-4">
         <h1 className="h3 mb-0 text-gray-800">
           <FontAwesomeIcon icon={faLock} className="me-2" />
-          Permission Management
+          {t('admin.permissionManagement')}
         </h1>
       </div>
       
       <Tabs defaultActiveKey="permissions" className="mb-4">
-        <Tab eventKey="permissions" title="Permissions List">
+        <Tab eventKey="permissions" title={t('admin.permissionsList')}>
           {renderPermissionTable()}
         </Tab>
-        <Tab eventKey="mapping" title="Tier Mapping">
+        <Tab eventKey="mapping" title={t('admin.tierMapping')}>
           {renderPermissionMappingTable()}
         </Tab>
       </Tabs>
@@ -484,7 +476,7 @@ const fetchData = useCallback(async () => {
       {/* Add Permission Modal */}
       <Modal show={showAddModal} onHide={() => setShowAddModal(false)}>
         <Modal.Header closeButton>
-          <Modal.Title>Add New Permission</Modal.Title>
+          <Modal.Title>{t('admin.addNewPermission')}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Form>
@@ -497,7 +489,7 @@ const fetchData = useCallback(async () => {
                 onChange={(e) => setNewPermission({...newPermission, name: e.target.value})}
               />
               <Form.Text className="text-muted">
-                Use format: scope:action or scope:action:resource (all lowercase with colons)
+                {t('admin.permissionNameFormat')}
               </Form.Text>
             </Form.Group>
             

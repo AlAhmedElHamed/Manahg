@@ -5,6 +5,8 @@ import { useParams } from 'react-router-dom';
 import { Bar, Pie, Line } from 'react-chartjs-2';
 import { Chart, registerables } from 'chart.js';
 import { FaExclamationTriangle, FaCheckCircle, FaUser, FaCalendarAlt, FaClock, FaBook } from 'react-icons/fa';
+ 
+
 
 // Register Chart.js components
 Chart.register(...registerables);
@@ -97,41 +99,7 @@ const PredictiveAnalytics = () => {
   const renderRiskDistribution = () => {
     if (!dropoutRiskData || !dropoutRiskData.riskDistribution) return null;
     
-    const { riskDistribution } = dropoutRiskData;
-    
-    const chartData = {
-      labels: ['Low Risk', 'Medium Risk', 'High Risk'],
-      datasets: [
-        {
-          data: [
-            riskDistribution.lowRisk,
-            riskDistribution.mediumRisk,
-            riskDistribution.highRisk
-          ],
-          backgroundColor: [
-            'rgba(40, 167, 69, 0.7)',
-            'rgba(255, 193, 7, 0.7)',
-            'rgba(220, 53, 69, 0.7)'
-          ],
-          borderColor: [
-            'rgba(40, 167, 69, 1)',
-            'rgba(255, 193, 7, 1)',
-            'rgba(220, 53, 69, 1)'
-          ],
-          borderWidth: 1
-        }
-      ]
-    };
-    
-    const chartOptions = {
-      responsive: true,
-      plugins: {
-        legend: {
-          position: 'right',
-        },
-        title: {
-          display: true,
-          text: 'Student Risk Distribution'
+    const { const chartData = mockData.PredictiveAnalytics_chartData;        boconst chartOptions = mockData.PredictiveAnalytics_chartOptions;ent Risk Distribution'
         }
       }
     };
@@ -181,43 +149,7 @@ const PredictiveAnalytics = () => {
   const renderRiskFactors = () => {
     if (!dropoutRiskData || !dropoutRiskData.riskFactors) return null;
     
-    const { riskFactors } = dropoutRiskData;
-    
-    const chartData = {
-      labels: Object.keys(riskFactors).map(key => {
-        const label = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
-        return label;
-      }),
-      datasets: [
-        {
-          label: 'Impact Weight',
-          data: Object.values(riskFactors),
-          backgroundColor: 'rgba(54, 162, 235, 0.5)',
-          borderColor: 'rgba(54, 162, 235, 1)',
-          borderWidth: 1
-        }
-      ]
-    };
-    
-    const chartOptions = {
-      indexAxis: 'y',
-      responsive: true,
-      plugins: {
-        legend: {
-          display: false,
-        },
-        title: {
-          display: true,
-          text: 'Risk Factor Impact'
-        }
-      },
-      scales: {
-        x: {
-          beginAtZero: true,
-          max: 100,
-          title: {
-            display: true,
-            text: 'Impact Weight (%)'
+    conconst chartData = mockData.PredictiveAnalytics_chartData;        boconst chartOptions = mockData.PredictiveAnalytics_chartOptions;eight (%)'
           }
         }
       }
@@ -310,38 +242,7 @@ const PredictiveAnalytics = () => {
   const renderStudentDetails = () => {
     if (!selectedStudent || !studentRiskData) return null;
     
-    const { student, riskAssessment, engagementMetrics, progressMetrics, recommendedActions } = studentRiskData;
-    
-    // Prepare engagement trend data
-    const engagementTrendData = {
-      labels: riskAssessment.engagementTrend.map(point => formatDate(point.date)),
-      datasets: [
-        {
-          label: 'Engagement Score',
-          data: riskAssessment.engagementTrend.map(point => point.score),
-          fill: false,
-          backgroundColor: 'rgba(75, 192, 192, 0.2)',
-          borderColor: 'rgba(75, 192, 192, 1)',
-          tension: 0.1
-        }
-      ]
-    };
-    
-    const engagementOptions = {
-      responsive: true,
-      plugins: {
-        title: {
-          display: true,
-          text: 'Engagement Trend'
-        }
-      },
-      scales: {
-        y: {
-          beginAtZero: true,
-          max: 100,
-          title: {
-            display: true,
-            text: 'Engagement Score'
+    const { student, riskAssessment, engagementMetrics, progressMetrics, recommendedActions } = studentRiskData;const engagementTrendData = mockData.PredictiveAnalytics_engagementTrendData;          const engagementOptions = mockData.PredictiveAnalytics_engagementOptions;ent Score'
           }
         }
       }
@@ -472,45 +373,14 @@ const PredictiveAnalytics = () => {
     if (!completionPredictions) return null;
     
     const { predictedCompletionRates, timeToCompletionDistribution, moduleCompletionPredictions } = completionPredictions;
-    
-    // Prepare completion rate chart data
-    const completionRateData = {
-      labels: ['Will Complete', 'May Drop Out', 'Likely to Drop Out'],
-      datasets: [
-        {
-          data: [
-            predictedCompletionRates.willComplete,
-            predictedCompletionRates.mayDropOut,
-            predictedCompletionRates.likelyToDropOut
-          ],
-          backgroundColor: [
-            'rgba(40, 167, 69, 0.7)',
-            'rgba(255, 193, 7, 0.7)',
-            'rgba(220, 53, 69, 0.7)'
-          ],
-          borderColor: [
-            'rgba(40, 167, 69, 1)',
-            'rgba(255, 193, 7, 1)',
-            'rgba(220, 53, 69, 1)'
-          ],
-          borderWidth: 1
+    const completionRateData = mockData.PredictiveAnalytics_completionRateData;        borderWidth: 1
         }
       ]
     };
     
     // Prepare time to completion chart data
     const timeLabels = Object.keys(timeToCompletionDistribution);
-    const timeData = Object.values(timeToCompletionDistribution);
-    
-    const timeToCompletionData = {
-      labels: timeLabels,
-      datasets: [
-        {
-          label: 'Students',
-          data: timeData,
-          backgroundColor: 'rgba(54, 162, 235, 0.5)',
-          borderColor: 'rgba(54, 162, 235, 1)',
-          borderWidth: 1
+    const timeData = Object.const timeToCompletionData = mockData.PredictiveAnalytics_timeToCompletionData;        borderWidth: 1
         }
       ]
     };
@@ -518,24 +388,7 @@ const PredictiveAnalytics = () => {
     // Prepare module completion chart data
     const moduleLabels = moduleCompletionPredictions.map(module => module.title);
     const completionRates = moduleCompletionPredictions.map(module => module.predictedCompletionRate);
-    const dropoutRates = moduleCompletionPredictions.map(module => module.predictedDropoutRate);
-    
-    const moduleCompletionData = {
-      labels: moduleLabels,
-      datasets: [
-        {
-          label: 'Predicted Completion Rate',
-          data: completionRates,
-          backgroundColor: 'rgba(40, 167, 69, 0.5)',
-          borderColor: 'rgba(40, 167, 69, 1)',
-          borderWidth: 1
-        },
-        {
-          label: 'Predicted Dropout Rate',
-          data: dropoutRates,
-          backgroundColor: 'rgba(220, 53, 69, 0.5)',
-          borderColor: 'rgba(220, 53, 69, 1)',
-          borderWidth: 1
+    const dropoutRates = moduleCompletionPredictions.map(moconst moduleCompletionData = mockData.PredictiveAnalytics_moduleCompletionData;        borderWidth: 1
         }
       ]
     };

@@ -1,6 +1,9 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaPlus, FaEdit, FaTrash, FaKey, FaEye, FaEyeSlash, FaHistory, FaExclamationTriangle, FaCheck, FaChartLine } from 'react-icons/fa';
+import axios from 'axios';
 import './APIManagement.css';
+ 
+
 
 const APIManagement = () => {
   const [activeTab, setActiveTab] = useState('keys');
@@ -14,121 +17,23 @@ const APIManagement = () => {
   
   // Fetch API keys, usage stats, and rate limits
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockApiKeys = [
-      {
-        id: 'api_key_1',
-        name: 'Production API Key',
-        key: 'pk_live_5f7e8d9c3b2a1f6e0d4c8b7a',
-        created: '2025-01-15T10:30:00',
-        lastUsed: '2025-05-22T14:45:00',
-        status: 'active',
-        permissions: ['read', 'write'],
-        ipRestrictions: ['192.168.1.100', '192.168.1.101'],
-        requestCount: 15782,
-        endpoints: {
-          '/api/courses': 4231,
-          '/api/users': 3654,
-          '/api/analytics': 2897,
-          '/api/content': 5000
-        }
-      },
-      {
-        id: 'api_key_2',
-        name: 'Test Environment',
-        key: 'pk_test_3a2b1c4d5e6f7g8h9i0j',
-        created: '2025-02-10T09:15:00',
-        lastUsed: '2025-05-21T11:20:00',
-        status: 'active',
-        permissions: ['read'],
-        ipRestrictions: [],
-        requestCount: 5421,
-        endpoints: {
-          '/api/courses': 1245,
-          '/api/users': 987,
-          '/api/analytics': 1789,
-          '/api/content': 1400
-        }
-      },
-      {
-        id: 'api_key_3',
-        name: 'Partner Integration',
-        key: 'pk_partner_9i8h7g6f5e4d3c2b1a',
-        created: '2025-03-05T14:20:00',
-        lastUsed: '2025-04-15T16:30:00',
-        status: 'revoked',
-        permissions: ['read', 'write'],
-        ipRestrictions: ['203.0.113.10'],
-        requestCount: 3254,
-        endpoints: {
-          '/api/courses': 987,
-          '/api/users': 654,
-          '/api/analytics': 432,
-          '/api/content': 1181
-        }
+    const fetchApiData = async () => {
+      try {
+        const [apiKeysResponse, usageStatsResponse, rateLimitsResponse] = await Promise.all([
+          axios.get('/api/integration/api-keys'),
+          axios.get('/api/integration/usage-stats'),
+          axios.get('/api/integration/rate-limits')
+        ]);
+        
+        setApiKeys(apiKeysResponse.data);
+        setUsageStats(usageStatsResponse.data);
+        setRateLimits(rateLimitsResponse.data);
+      } catch (error) {
+        console.error('Error fetching API management data:', error);
       }
-    ];
-    
-    const mockUsageStats = {
-      totalRequests: 24457,
-      requestsToday: 1243,
-      averageResponseTime: 187, // ms
-      errorRate: 1.2, // percentage
-      topEndpoints: [
-        { endpoint: '/api/content', count: 7581 },
-        { endpoint: '/api/courses', count: 6463 },
-        { endpoint: '/api/users', count: 5295 },
-        { endpoint: '/api/analytics', count: 5118 }
-      ],
-      requestsOverTime: [
-        { date: '2025-05-16', count: 1102 },
-        { date: '2025-05-17', count: 998 },
-        { date: '2025-05-18', count: 876 },
-        { date: '2025-05-19', count: 1243 },
-        { date: '2025-05-20', count: 1321 },
-        { date: '2025-05-21', count: 1187 },
-        { date: '2025-05-22', count: 1243 }
-      ]
     };
     
-    const mockRateLimits = [
-      {
-        id: 1,
-        name: 'Default',
-        requestsPerMinute: 60,
-        burstLimit: 100,
-        applyTo: 'all',
-        isDefault: true
-      },
-      {
-        id: 2,
-        name: 'Premium Tier',
-        requestsPerMinute: 120,
-        burstLimit: 200,
-        applyTo: 'role:premium',
-        isDefault: false
-      },
-      {
-        id: 3,
-        name: 'Partner Access',
-        requestsPerMinute: 180,
-        burstLimit: 300,
-        applyTo: 'role:partner',
-        isDefault: false
-      },
-      {
-        id: 4,
-        name: 'Analytics Endpoints',
-        requestsPerMinute: 30,
-        burstLimit: 50,
-        applyTo: 'endpoint:/api/analytics/*',
-        isDefault: false
-      }
-    ];
-    
-    setApiKeys(mockApiKeys);
-    setUsageStats(mockUsageStats);
-    setRateLimits(mockRateLimits);
+    fetchApiData();
   }, []);
   
   // Format date

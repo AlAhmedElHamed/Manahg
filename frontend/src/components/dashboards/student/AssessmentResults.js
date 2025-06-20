@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './AssessmentResults.css';
+ 
+
 
 const AssessmentResults = ({ studentId }) => {
   const [assessments, setAssessments] = useState([]);
@@ -15,126 +17,10 @@ const fetchAssessmentData = useCallback(async () => { {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock assessment data
-      const mockAssessments = [
-        {
-          id: 1,
-          title: 'React Fundamentals - Final Quiz',
-          course: 'React Fundamentals',
-          type: 'quiz',
-          score: 85,
-          maxScore: 100,
-          completedAt: new Date(Date.now() - 3600000 * 24 * 2),
-          duration: '45 minutes',
-          questions: 20,
-          correctAnswers: 17,
-          status: 'completed',
-          instructor: 'Sarah Johnson',
-          feedback: 'Good understanding of core concepts. Work on advanced hooks and context API.'
-        },
-        {
-          id: 2,
-          title: 'JavaScript ES6 Features Assessment',
-          course: 'Advanced JavaScript',
-          type: 'test',
-          score: 92,
-          maxScore: 100,
-          completedAt: new Date(Date.now() - 3600000 * 24 * 5),
-          duration: '60 minutes',
-          questions: 25,
-          correctAnswers: 23,
-          status: 'completed',
-          instructor: 'Michael Chen',
-          feedback: 'Excellent work! Your understanding of ES6 features is comprehensive.'
-        },
-        {
-          id: 3,
-          title: 'Node.js API Development - Midterm',
-          course: 'Node.js Microservices',
-          type: 'exam',
-          score: 78,
-          maxScore: 100,
-          completedAt: new Date(Date.now() - 3600000 * 24 * 10),
-          duration: '90 minutes',
-          questions: 30,
-          correctAnswers: 23,
-          status: 'completed',
-          instructor: 'Michael Chen',
-          feedback: 'Good grasp of REST principles. Need improvement in error handling and middleware concepts.'
-        },
-        {
-          id: 4,
-          title: 'CSS Grid and Flexbox Challenge',
-          course: 'Modern CSS Layouts',
-          type: 'assignment',
-          score: 88,
-          maxScore: 100,
-          completedAt: new Date(Date.now() - 3600000 * 24 * 15),
-          duration: 'N/A',
-          questions: null,
-          correctAnswers: null,
-          status: 'completed',
-          instructor: 'Emily Rodriguez',
-          feedback: 'Your layouts are well-structured. Consider adding more responsive breakpoints for better mobile experience.'
+      await new Promise(resolve => setTimeout(resolve, 800));const mockAssessments = mockData.AssessmentResults_mockAssessments;better mobile experience.'
         }
       ];
-      
-      // Mock performance data
-      const mockPerformanceData = {
-        overall: {
-          average: 85.75,
-          highest: 92,
-          lowest: 78,
-          totalCompleted: 4,
-          improvement: 7.2
-        },
-        byType: {
-          quiz: { average: 85, count: 1 },
-          test: { average: 92, count: 1 },
-          exam: { average: 78, count: 1 },
-          assignment: { average: 88, count: 1 }
-        },
-        bySubject: {
-          'React': { average: 85, count: 1 },
-          'JavaScript': { average: 92, count: 1 },
-          'Node.js': { average: 78, count: 1 },
-          'CSS': { average: 88, count: 1 }
-        },
-        recentTrend: [
-          { date: new Date(Date.now() - 3600000 * 24 * 30), score: 72 },
-          { date: new Date(Date.now() - 3600000 * 24 * 25), score: 75 },
-          { date: new Date(Date.now() - 3600000 * 24 * 15), score: 88 },
-          { date: new Date(Date.now() - 3600000 * 24 * 10), score: 78 },
-          { date: new Date(Date.now() - 3600000 * 24 * 5), score: 92 },
-          { date: new Date(Date.now() - 3600000 * 24 * 2), score: 85 }
-        ],
-        strengthsAndWeaknesses: {
-          strengths: [
-            { topic: 'JavaScript ES6 Features', proficiency: 92 },
-            { topic: 'CSS Layout Techniques', proficiency: 88 },
-            { topic: 'React Component Lifecycle', proficiency: 85 }
-          ],
-          weaknesses: [
-            { topic: 'Node.js Error Handling', proficiency: 65 },
-            { topic: 'Advanced React Hooks', proficiency: 70 },
-            { topic: 'API Authentication', proficiency: 72 }
-          ]
-        }
-      }, []);\n\nconst { t } = useTranslation();
-  
-  useEffect(() => {
-    fetchAssessmentData();
-  }, [studentId, fetchAssessmentData]);
-  
-  
-      
-      setAssessments(mockAssessments);
-      setPerformanceData(mockPerformanceData);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching assessment data:', error);
+const mockPerformanceData = mockData.AssessmentResults_mockPerformanceData; error);
       setLoading(false);
     }
   };
@@ -161,9 +47,7 @@ const fetchAssessmentData = useCallback(async () => { {
     if (score >= 70) return 'average';
     return 'needs-improvement';
   };
-  
-  const renderAssessmentsList = () => {
-    let filteredAssessments = [...assessments];
+  const filteredAssessments = mockData.AssessmentResults_filteredAssessments;    let filteredAssessments = [...assessments];
     
     if (activeTab === 'recent') {
       filteredAssessments.sort((a, b) => b.completedAt - a.completedAt);
@@ -444,3 +328,4 @@ const fetchAssessmentData = useCallback(async () => { {
 };
 
 export default AssessmentResults;
+

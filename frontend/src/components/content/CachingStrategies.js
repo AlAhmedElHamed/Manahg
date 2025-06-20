@@ -11,7 +11,10 @@ import {
   FaTrash,
   FaSync
 } from 'react-icons/fa';
+import apiClient from '../../services/apiClient';
 import './CachingStrategies.css';
+ 
+
 
 const CachingStrategies = ({ organizationId }) => {
   const [config, setConfig] = useState(null);
@@ -25,78 +28,7 @@ const CachingStrategies = ({ organizationId }) => {
 const fetchConfig = useCallback(async () => { {
       try {
         // Simulate API call
-        await new Promise(resolve => setTimeout(resolve, 600));
-        
-        // Mock data
-        const mockConfig = {
-          enabled: true,
-          browserCaching: {
-            enabled: true,
-            maxAge: 86400, // 24 hours
-            etagsEnabled: true,
-            cacheControl: 'public, max-age=86400',
-            varyHeader: true
-          },
-          cdnCaching: {
-            enabled: true,
-            ttl: 604800, // 7 days
-            queryStringIgnore: true,
-            cacheByDevice: true,
-            cacheByLanguage: true
-          },
-          applicationCaching: {
-            enabled: true,
-            strategy: 'stale-while-revalidate',
-            cacheDuration: 3600, // 1 hour
-            maxEntries: 500,
-            autoInvalidation: true
-          },
-          apiCaching: {
-            enabled: true,
-            ttl: 300, // 5 minutes
-            varyByUser: true,
-            varyByParams: true,
-            cacheBusting: true
-          },
-          databaseCaching: {
-            enabled: true,
-            queryCache: true,
-            resultCache: true,
-            ttl: 600, // 10 minutes
-            maxSize: 1024 // MB
-          },
-          staticAssets: {
-            enabled: true,
-            useVersioning: true,
-            longTermCaching: true,
-            compressionEnabled: true
-          }
-        }, []);// Fetch configuration
-  useEffect(() => {
-    let isMounted = true;
-    
-    
-        
-        const mockStats = {
-          cacheHitRate: 87.4,
-          bandwidthSaved: 1240, // GB
-          responseTimeImprovement: 68.2, // %
-          cacheSizeUsed: 860, // MB
-          topCachedResources: [
-            { type: 'image', hits: 45280, size: 320 },
-            { type: 'js', hits: 32150, size: 180 },
-            { type: 'api', hits: 28700, size: 120 },
-            { type: 'css', hits: 18900, size: 75 },
-            { type: 'html', hits: 12400, size: 45 }
-          ],
-          cachePerformance: [
-            { day: 'Mon', hitRate: 86.2 },
-            { day: 'Tue', hitRate: 87.8 },
-            { day: 'Wed', hitRate: 88.5 },
-            { day: 'Thu', hitRate: 87.1 },
-            { day: 'Fri', hitRate: 86.9 },
-            { day: 'Sat', hitRate: 85.4 },
-            { day: 'Sun', hitRate: 84.8 }
+        await new Promise(resolve => setTimeout(resolve, 6const mockConfig = mockData.CachingStrategies_mockConfig;'Sun', hitRate: 84.8 }
           ]
         };
         
@@ -125,14 +57,20 @@ const fetchConfig = useCallback(async () => { {
     setSaving(true);
     
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Make API call to save caching configuration
+      const response = await apiClient.post('/admin/content/caching-strategies', {
+        organizationId,
+        config
+      });
       
-      // Success
-      alert('Caching configuration saved successfully');
+      if (response.data.success) {
+        alert('Caching configuration saved successfully');
+      } else {
+        throw new Error(response.data.message || 'Failed to save configuration');
+      }
     } catch (error) {
       console.error('Error saving caching configuration:', error);
-      alert('Error saving configuration');
+      alert('Error saving configuration: ' + (error.response?.data?.message || error.message));
     } finally {
       setSaving(false);
     }

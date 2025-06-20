@@ -13,9 +13,11 @@ import {
 } from 'recharts';
 import { useTranslation } from 'react-i18next';
 import useFormatting from '../../../localization/useFormatting';
+ 
+
 
 const EngagementChart = ({ data, timeRange = '30d' }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatDate, formatNumber } = useFormatting();
   const [chartType, setChartType] = useState('line');
   const [metrics, setMetrics] = useState(['activeUsers', 'lessonViews']);
@@ -32,13 +34,13 @@ const EngagementChart = ({ data, timeRange = '30d' }) => {
   
   const chartData = formatChartData(data);
   
-  // Available metrics for selection
+  // Define available metrics from real data
   const availableMetrics = [
-    { id: 'activeUsers', name: t('analytics.activeUsers'), color: '#8884d8' },
-    { id: 'courseCompletions', name: t('analytics.courseCompletions'), color: '#82ca9d' },
-    { id: 'lessonViews', name: t('analytics.lessonViews'), color: '#ffc658' },
-    { id: 'quizAttempts', name: t('analytics.quizAttempts'), color: '#ff8042' },
-    { id: 'quizCompletions', name: t('analytics.quizCompletions'), color: '#0088fe' }
+    { id: 'activeUsers', name: t('analytics.activeUsers'), color: '#2196F3' },
+    { id: 'lessonViews', name: t('analytics.lessonViews'), color: '#4CAF50' },
+    { id: 'completions', name: t('analytics.completions'), color: '#FF9800' },
+    { id: 'timeSpent', name: t('analytics.timeSpent'), color: '#9C27B0' },
+    { id: 'interactions', name: t('analytics.interactions'), color: '#F44336' }
   ];
   
   // Handle metric selection
@@ -229,3 +231,4 @@ const EngagementChart = ({ data, timeRange = '30d' }) => {
 };
 
 export default EngagementChart;
+

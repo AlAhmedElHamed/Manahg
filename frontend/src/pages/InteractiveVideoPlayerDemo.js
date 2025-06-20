@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import InteractiveVideoPlayer from '../components/media/InteractiveVideoPlayer';
 import './InteractiveVideoPlayerDemo.css';
+ 
+
 
 /**
  * Interactive Video Player Demo Page
@@ -76,53 +78,37 @@ const InteractiveVideoPlayerDemo = () => {
   };
 
   // Get demo lesson based on provider
-  const getDemoLesson = (provider) => {
+  const getDemoVideo = (provider) => {
     const demoVideos = {
       youtube: {
-        id: 'demo-youtube',
-        title: 'YouTube Demo Video',
-        description: 'This is a demo video from YouTube.',
-        video: {
-          provider: 'youtube',
-          videoId: 'dQw4w9WgXcQ', // Sample YouTube video
-          videoUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-          thumbnailUrl: 'https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg',
+        id: 'dQw4w9WgXcQ',
+        title: 'Demo YouTube Video',
+        provider: 'youtube',
+        metadata: {
           duration: 212
         }
       },
       vimeo: {
-        id: 'demo-vimeo',
-        title: 'Vimeo Demo Video',
-        description: 'This is a demo video from Vimeo.',
-        video: {
-          provider: 'vimeo',
-          videoId: '76979871', // Sample Vimeo video
-          videoUrl: 'https://vimeo.com/76979871',
-          thumbnailUrl: 'https://i.vimeocdn.com/video/452001751_1280x720.jpg',
-          duration: 60
-        }
-      },
-      wistia: {
-        id: 'demo-wistia',
-        title: 'Wistia Demo Video',
-        description: 'This is a demo video from Wistia.',
-        video: {
-          provider: 'wistia',
-          videoId: 'abcdef1234', // Replace with actual Wistia video ID
-          videoUrl: 'https://wistia.com/medias/abcdef1234',
-          thumbnailUrl: 'https://embed-ssl.wistia.com/deliveries/abcdef1234.jpg',
+        id: '76979871',
+        title: 'Demo Vimeo Video',
+        provider: 'vimeo',
+        metadata: {
           duration: 180
         }
       },
-      'self-hosted': {
-        id: 'demo-self-hosted',
-        title: 'Self-Hosted Demo Video',
-        description: 'This is a demo self-hosted video.',
-        video: {
-          provider: 'self-hosted',
-          videoId: 'sample-video',
-          videoUrl: 'https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4',
-          thumbnailUrl: 'https://sample-videos.com/img/Sample-jpg-image-500kb.jpg',
+      wistia: {
+        id: 'abcde12345',
+        title: 'Demo Wistia Video',
+        provider: 'wistia',
+        metadata: {
+          duration: 120
+        }
+      },
+      local: {
+        id: '/videos/sample.mp4',
+        title: 'Demo Local Video',
+        provider: 'local',
+        metadata: {
           duration: 10
         }
       }

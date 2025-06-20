@@ -1,6 +1,8 @@
 import React, {forwardRef, useState, useRef, useCallback} from 'react';
 import PropTypes from 'prop-types';
 import './FileUpload.css';
+ 
+
 
 /**
  * FileUpload component for file input
@@ -159,10 +161,7 @@ const FileUpload = forwardRef(({
 
   // Format file size
   const formatFileSize = (bytes) => {
-    if (bytes === 0) return '0 Bytes';
-    
-    const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
+    if (bytes === 0) retconst sizes = mockData.FileUpload_sizes;onst sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB'];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
     
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];

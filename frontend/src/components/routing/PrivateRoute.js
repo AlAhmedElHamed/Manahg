@@ -1,27 +1,27 @@
 import React, {useEffect, useState, useCallback} from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import mockAuth from '../../utils/mockAuth';
 import setAuthToken from '../../utils/setAuthToken';
+import AuthService from '../../services/auth.service';
 import PropTypes from 'prop-types';
 
-const PrivateRoute = ({ children, requiredRole }) => {
-  const { t } = useTranslation();
+const PrivateRoute = ({ element, children, requiredRole }) => {
+  const { t } = useTranslation(['courses', 'common']);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [hasRequiredRole, setHasRequiredRole] = useState(true); // Default to true if no role required
   const [loading, setLoading] = useState(true);
   const [currentUser, setCurrentUser] = useState(null);
 
   
-const checkAuth = useCallback(() => {
+const checkAuth = useCallback(async () => {
       try {
-        // Use our mockAuth helper to check if user is authenticated
-        const isAuth = mockAuth.isAuthenticated();
+        // Use AuthService to check if user is authenticated
+        const isAuth = AuthService.isAuthenticated();
         console.log('Authentication check:', isAuth ? 'Authenticated' : 'Not authenticated');
         
         if (isAuth) {
-          // Get the current user
-          const user = mockAuth.getCurrentUser();
+          // Get the current user using AuthService
+          const user = await AuthService.getCurrentUser();
           console.log('Current user:', user?.name || 'Unknown');
           console.log('User role:', user?.role || 'No role');
           
@@ -41,7 +41,13 @@ const checkAuth = useCallback(() => {
             
             // Handle array of roles
             if (Array.isArray(requiredRole)) {
-              if (requiredRole.includes(user?.role) || (user?.role === 'superadmin')) {
+              // Special case: demo users can access student dashboard
+              if (user?.role === 'demo' && requiredRole.includes('student')) {
+                console.log('Demo user accessing student dashboard - access granted');
+                setHasRequiredRole(true);
+              }
+              // Regular role check
+              else if (requiredRole.includes(user?.role) || (user?.role === 'superadmin')) {
                 console.log(`User has one of the required roles: ${requiredRole.join(', ')} - access granted`);
                 setHasRequiredRole(true);
               } else {
@@ -99,7 +105,7 @@ const checkAuth = useCallback(() => {
     return (
       <div className="auth-loading">
         <div className="spinner"></div>
-        <p>{t('common.loading')}</p>
+        <p>{t('common:common.loading')}</p>
       </div>
     );
   }
@@ -113,29 +119,41 @@ const checkAuth = useCallback(() => {
   if (!hasRequiredRole) {
     return (
       <div className="unauthorized-access">
-        <h2>{t('common.unauthorized')}</h2>
-        <p>{t('common.unauthorized_message')}</p>
+        <h2>{t('common:common.unauthorized')}</h2>
+        <p>{t('common:common.unauthorized_message')}</p>
         <p>
-          {t('common.required_role')}: <strong>{Array.isArray(requiredRole) ? requiredRole.join(', ') : requiredRole}</strong><br />
-          {t('common.your_role')}: <strong>{currentUser?.role || 'none'}</strong>
+          {t('common:common.required_role')}: <strong>{Array.isArray(requiredRole) ? requiredRole.join(', ') : requiredRole}</strong><br />
+          {t('common:common.your_role')}: <strong>{currentUser?.role || 'none'}</strong>
         </p>
         <button 
           className="btn btn-primary" 
           onClick={() => window.history.back()}
         >
-          {t('common.go_back')}
+          {t('common:common.go_back')}
         </button>
       </div>
     );
   }
 
-  // If authenticated and has required role, render the protected component
-  return children;
+  // If authenticated and has required role, render the element or children
+  if (isAuthenticated && hasRequiredRole) {
+    // If element prop is provided, render it
+    if (element) {
+      return element;
+    }
+    // If children are provided, render them
+    if (children) {
+      return children;
+    }
+    // If neither element nor children are provided, render the Outlet for nested routes
+    return <Outlet />;
+  }
 };
 
 // PropTypes validation
 PrivateRoute.propTypes = {
-  children: PropTypes.node.isRequired,
+  element: PropTypes.element,
+  children: PropTypes.node,
   requiredRole: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.arrayOf(PropTypes.string)
@@ -144,7 +162,10 @@ PrivateRoute.propTypes = {
 
 // Default props
 PrivateRoute.defaultProps = {
+  element: null,
+  children: null,
   requiredRole: null
 };
 
 export default PrivateRoute;
+

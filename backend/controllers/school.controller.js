@@ -5,6 +5,8 @@ const User = require('../models/user.model');
 const Course = require('../models/course.model');
 const { errorHandler } = require('../utils/errorHandler');
 const schoolEventService = require('../services/schoolEvent.service');
+ 
+
 
 /**
  * Create a new school
@@ -68,16 +70,7 @@ exports.createSchool = async (req, res) => {
     primaryAdmin.school = school._id;
     primaryAdmin.isSchoolAdmin = true;
     primaryAdmin.schoolRole = 'admin';
-    primaryAdmin.role = 'school_admin';
-    
-    // Add school admin permissions
-    const schoolAdminPermissions = [
-      'manage:school',
-      'manage:school:teachers',
-      'manage:school:students',
-      'manage:school:courses',
-      'view:school:analytics',
-      'manage:school:settings',
+    primaryAdmin.rolconst schoolAdminPermissions = mockData.school_controller_schoolAdminPermissions;anage:school:settings',
       'manage:school:subscription'
     ];
     
@@ -271,12 +264,7 @@ exports.deleteSchool = async (req, res) => {
 exports.getSchoolTeachers = async (req, res) => {
   try {
     const { id } = req.params;
-    const { page = 1, limit = 10, search } = req.query;
-    
-    const query = { 
-      school: id,
-      $or: [
-        { role: 'instructor' },
+const query = mockData.school_controller_query; 'instructor' },
         { schoolRole: 'teacher' }
       ]
     };
@@ -320,12 +308,7 @@ exports.getSchoolTeachers = async (req, res) => {
 exports.getSchoolStudents = async (req, res) => {
   try {
     const { id } = req.params;
-    const { page = 1, limit = 10, search } = req.query;
-    
-    const query = { 
-      school: id,
-      $or: [
-        { role: 'student' },
+const query = mockData.school_controller_query;le: 'student' },
         { schoolRole: 'student' }
       ]
     };
@@ -453,13 +436,7 @@ exports.addTeacherToSchool = async (req, res) => {
     
     // Update user
     user.school = school._id;
-    user.schoolRole = 'teacher';
-    
-    // Add teacher permissions
-    const teacherPermissions = [
-      'create:course',
-      'edit:course',
-      'view:course',
+    userconst teacherPermissions = mockData.school_controller_teacherPermissions;view:course',
       'create:content',
       'edit:content'
     ];
@@ -557,11 +534,7 @@ exports.removeTeacherFromSchool = async (req, res) => {
  */
 exports.updateTeacherRole = async (req, res) => {
   try {
-    const { id, userId } = req.params;
-    const { role } = req.body;
-    
-    // Validate role
-    const validRoles = ['teacher', 'lead_teacher', 'department_head', 'curriculum_developer'];
+    const { id, userId } = req.paraconst validRoles = mockData.school_controller_validRoles;her', 'lead_teacher', 'department_head', 'curriculum_developer'];
     if (!validRoles.includes(role)) {
       return res.status(400).json({ message: 'Invalid role specified' });
     }
@@ -632,10 +605,7 @@ exports.updateTeacherPermissions = async (req, res) => {
     
     // Check if user is associated with this school
     if (!teacher.school || teacher.school.toString() !== id) {
-      return res.status(400).json({ message: 'Teacher is not associated with this school' });
-    }
-    
-    // Store old permissions for event tracking
+      return res.status(400).json({ message: 'Teacher is not associated with this school' })const oldPermissions = mockData.school_controller_oldPermissions;ent tracking
     const oldPermissions = [...teacher.permissions];
     
     // Update teacher permissions

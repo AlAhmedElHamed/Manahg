@@ -1,0 +1,474 @@
+# Artillery Performance Testing Configuration for Marketplace Application
+# This configuration tests various marketplace scenarios under different load conditions
+
+config:
+  target: 'https://marketplace.example.com'
+  phases:
+    # Warm-up phase
+    - duration: 60
+      arrivalRate: 5
+      name: "Warm-up"
+    # Ramp-up phase
+    - duration: 300
+      arrivalRate: 10
+      rampTo: 50
+      name: "Ramp-up"
+    # Sustained load phase
+    - duration: 600
+      arrivalRate: 50
+      name: "Sustained Load"
+    # Peak load phase
+    - duration: 180
+      arrivalRate: 100
+      name: "Peak Load"
+    # Cool-down phase
+    - duration: 120
+      arrivalRate: 100
+      rampTo: 10
+      name: "Cool-down"
+  
+  # Global configuration
+  timeout: 30
+  
+  # HTTP configuration
+  http:
+    timeout: 30
+    pool: 50
+    maxSockets: 50
+  
+  # Payload configuration
+  payload:
+    path: "./test-data.csv"
+    fields:
+      - "username"
+      - "email"
+      - "search_term"
+      - "category"
+      - "course_id"
+  
+  # Variables for dynamic data
+  variables:
+    search_terms:
+      - "javascript"
+      - "python"
+      - "react"
+      - "machine learning"
+      - "web development"
+      - "data science"
+      - "artificial intelligence"
+      - "blockchain"
+      - "cybersecurity"
+      - "cloud computing"
+    
+    categories:
+      - "programming"
+      - "data-science"
+      - "business"
+      - "design"
+      - "marketing"
+      - "technology"
+    
+    user_agents:
+      - "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+      - "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
+      - "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36"
+  
+  # Plugins
+  plugins:
+    metrics-by-endpoint:
+      useOnlyRequestNames: true
+    
+    # Custom metrics plugin
+    publish-metrics:
+      - type: prometheus
+        pushgateway: 'http://prometheus-pushgateway:9091'
+        prefix: 'artillery'
+        tags:
+          - 'environment:production'
+          - 'service:marketplace'
+    
+    # Ensure plugin for SLA validation
+    ensure:
+      thresholds:
+        - http.response_time.p95: 2000  # 95th percentile < 2s
+        - http.response_time.p99: 5000  # 99th percentile < 5s
+        - http.request_rate: 45         # At least 45 req/s
+        - http.codes.200: 95            # 95% success rate
+        - http.codes.4xx: 3             # Max 3% client errors
+        - http.codes.5xx: 1             # Max 1% server errors
+  
+  # Custom processors
+  processor: "./processors.js"
+
+scenarios:
+  # Anonymous user browsing scenario (60% of traffic)
+  - name: "Anonymous Browsing"
+    weight: 60
+    flow:
+      - get:
+          url: "/"
+          name: "Homepage"
+          headers:
+            User-Agent: "{{ user_agents[$randomNumber(0, 2)] }}"
+          capture:
+            - json: "$.csrf_token"
+              as: "csrf_token"
+          expect:
+            - statusCode: 200
+            - contentType: "text/html"
+      
+      - think: 2
+      
+      - get:
+          url: "/api/courses/featured"
+          name: "Featured Courses API"
+          expect:
+            - statusCode: 200
+            - hasProperty: "results"
+      
+      - think: 3
+      
+      - get:
+          url: "/search?q={{ search_terms[$randomNumber(0, 9)] }}"
+          name: "Search Courses"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      - get:
+          url: "/api/search?q={{ search_terms[$randomNumber(0, 9)] }}&page=1&limit=20"
+          name: "Search API"
+          expect:
+            - statusCode: 200
+            - hasProperty: "results"
+      
+      - think: 1
+      
+      - get:
+          url: "/categories/{{ categories[$randomNumber(0, 5)] }}"
+          name: "Browse Category"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      - get:
+          url: "/api/courses/{{ course_id }}"
+          name: "Course Detail API"
+          expect:
+            - statusCode: 200
+            - hasProperty: "id"
+            - hasProperty: "title"
+  
+  # Registered user scenario (25% of traffic)
+  - name: "Registered User Journey"
+    weight: 25
+    flow:
+      # Login
+      - post:
+          url: "/api/auth/login"
+          name: "User Login"
+          headers:
+            Content-Type: "application/json"
+            X-CSRFToken: "{{ csrf_token }}"
+          json:
+            username: "{{ username }}"
+            password: "testpassword123"
+          capture:
+            - json: "$.access_token"
+              as: "access_token"
+            - json: "$.user.id"
+              as: "user_id"
+          expect:
+            - statusCode: 200
+            - hasProperty: "access_token"
+      
+      - think: 1
+      
+      # Get personalized recommendations
+      - get:
+          url: "/api/recommendations/for-you"
+          name: "Personalized Recommendations"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+          expect:
+            - statusCode: 200
+            - hasProperty: "recommendations"
+      
+      - think: 3
+      
+      # Browse courses with authentication
+      - get:
+          url: "/api/courses?category={{ categories[$randomNumber(0, 5)] }}&page=1&limit=20"
+          name: "Authenticated Browse"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      # View course details
+      - get:
+          url: "/api/courses/{{ course_id }}"
+          name: "Authenticated Course View"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+          expect:
+            - statusCode: 200
+      
+      - think: 5
+      
+      # Add to wishlist
+      - post:
+          url: "/api/wishlist"
+          name: "Add to Wishlist"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+            Content-Type: "application/json"
+          json:
+            course_id: "{{ course_id }}"
+          expect:
+            - statusCode: [200, 201]
+      
+      - think: 2
+      
+      # View user dashboard
+      - get:
+          url: "/api/user/dashboard"
+          name: "User Dashboard"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+          expect:
+            - statusCode: 200
+            - hasProperty: "enrolled_courses"
+            - hasProperty: "wishlist"
+  
+  # Course enrollment scenario (10% of traffic)
+  - name: "Course Enrollment"
+    weight: 10
+    flow:
+      # Login first
+      - post:
+          url: "/api/auth/login"
+          name: "Login for Enrollment"
+          headers:
+            Content-Type: "application/json"
+          json:
+            username: "{{ username }}"
+            password: "testpassword123"
+          capture:
+            - json: "$.access_token"
+              as: "access_token"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      # Get course details
+      - get:
+          url: "/api/courses/{{ course_id }}"
+          name: "Course Details for Enrollment"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+          capture:
+            - json: "$.price"
+              as: "course_price"
+          expect:
+            - statusCode: 200
+      
+      - think: 10  # User considers purchase
+      
+      # Create payment intent
+      - post:
+          url: "/api/payments/create-intent"
+          name: "Create Payment Intent"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+            Content-Type: "application/json"
+          json:
+            course_id: "{{ course_id }}"
+            amount: "{{ course_price }}"
+          capture:
+            - json: "$.client_secret"
+              as: "payment_secret"
+          expect:
+            - statusCode: 200
+            - hasProperty: "client_secret"
+      
+      - think: 5  # Payment processing time
+      
+      # Complete enrollment (simulate successful payment)
+      - post:
+          url: "/api/enrollments"
+          name: "Complete Enrollment"
+          headers:
+            Authorization: "Bearer {{ access_token }}"
+            Content-Type: "application/json"
+          json:
+            course_id: "{{ course_id }}"
+            payment_intent_id: "{{ payment_secret }}"
+          expect:
+            - statusCode: [200, 201]
+            - hasProperty: "enrollment_id"
+  
+  # Vendor dashboard scenario (3% of traffic)
+  - name: "Vendor Dashboard"
+    weight: 3
+    flow:
+      # Vendor login
+      - post:
+          url: "/api/auth/login"
+          name: "Vendor Login"
+          headers:
+            Content-Type: "application/json"
+          json:
+            username: "vendor_{{ username }}"
+            password: "vendorpassword123"
+          capture:
+            - json: "$.access_token"
+              as: "vendor_token"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      # Get vendor dashboard
+      - get:
+          url: "/api/vendor/dashboard"
+          name: "Vendor Dashboard"
+          headers:
+            Authorization: "Bearer {{ vendor_token }}"
+          expect:
+            - statusCode: 200
+            - hasProperty: "analytics"
+            - hasProperty: "courses"
+      
+      - think: 5
+      
+      # Get course analytics
+      - get:
+          url: "/api/vendor/analytics/courses"
+          name: "Course Analytics"
+          headers:
+            Authorization: "Bearer {{ vendor_token }}"
+          expect:
+            - statusCode: 200
+      
+      - think: 3
+      
+      # Get revenue analytics
+      - get:
+          url: "/api/vendor/analytics/revenue?period=30d"
+          name: "Revenue Analytics"
+          headers:
+            Authorization: "Bearer {{ vendor_token }}"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      # Update course listing
+      - put:
+          url: "/api/vendor/courses/{{ course_id }}"
+          name: "Update Course"
+          headers:
+            Authorization: "Bearer {{ vendor_token }}"
+            Content-Type: "application/json"
+          json:
+            title: "Updated Course Title"
+            description: "Updated description"
+          expect:
+            - statusCode: 200
+  
+  # Admin operations scenario (1% of traffic)
+  - name: "Admin Operations"
+    weight: 1
+    flow:
+      # Admin login
+      - post:
+          url: "/api/auth/login"
+          name: "Admin Login"
+          headers:
+            Content-Type: "application/json"
+          json:
+            username: "admin"
+            password: "adminpassword123"
+          capture:
+            - json: "$.access_token"
+              as: "admin_token"
+          expect:
+            - statusCode: 200
+      
+      - think: 2
+      
+      # Get admin dashboard
+      - get:
+          url: "/api/admin/dashboard"
+          name: "Admin Dashboard"
+          headers:
+            Authorization: "Bearer {{ admin_token }}"
+          expect:
+            - statusCode: 200
+      
+      - think: 3
+      
+      # Get pending reviews
+      - get:
+          url: "/api/admin/reviews/pending"
+          name: "Pending Reviews"
+          headers:
+            Authorization: "Bearer {{ admin_token }}"
+          expect:
+            - statusCode: 200
+      
+      - think: 5
+      
+      # Get system metrics
+      - get:
+          url: "/api/admin/metrics/system"
+          name: "System Metrics"
+          headers:
+            Authorization: "Bearer {{ admin_token }}"
+          expect:
+            - statusCode: 200
+  
+  # Search-heavy scenario (1% of traffic)
+  - name: "Search Heavy User"
+    weight: 1
+    flow:
+      - loop:
+          - get:
+              url: "/api/search?q={{ search_terms[$randomNumber(0, 9)] }}&page={{ $randomNumber(1, 5) }}&limit=20"
+              name: "Heavy Search"
+              expect:
+                - statusCode: 200
+          - think: 1
+        count: 10
+      
+      # Test search suggestions
+      - get:
+          url: "/api/search/suggestions?q={{ search_terms[$randomNumber(0, 9)][:3] }}"
+          name: "Search Suggestions"
+          expect:
+            - statusCode: 200
+            - hasProperty: "suggestions"
+      
+      # Test advanced search
+      - get:
+          url: "/api/search/advanced?q={{ search_terms[$randomNumber(0, 9)] }}&category={{ categories[$randomNumber(0, 5)] }}&price_min=0&price_max=100"
+          name: "Advanced Search"
+          expect:
+            - statusCode: 200
+
+# Custom functions for data processing
+before:
+  flow:
+    - log: "Starting performance test for Marketplace application"
+    - function: "generateTestData"
+
+after:
+  flow:
+    - log: "Performance test completed"
+    - function: "generateReport"

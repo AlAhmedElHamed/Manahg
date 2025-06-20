@@ -17,63 +17,12 @@
 
 const fs = require('fs');
 const path = require('path');
+ 
+
 
 // Configuration
 const rootDir = path.join(__dirname, '..');
-const outputFile = path.join(__dirname, 'cleanup-recommendations.md');
-
-// Categories to analyze
-const categories = [
-  {
-    name: 'Server Variants',
-    files: [
-      'server.js',
-      'server-core.js',
-      'server-dev.js',
-      'server-auth.js',
-      'test-server.js',
-      'server-dev-template.js'
-    ],
-    basePath: rootDir
-  },
-  {
-    name: 'Authentication Files',
-    files: [
-      'middleware/auth.js',
-      'middleware/auth.middleware.js',
-      'middleware/authorize.js',
-      'controllers/auth.controller.js',
-      'controllers/oauth.controller.js',
-      'server-auth.js'
-    ],
-    basePath: rootDir
-  },
-  {
-    name: 'Rate Limiting',
-    files: [
-      'middleware/rateLimit.js',
-      'middleware/rateLimiter.js',
-      'controllers/rateLimitMonitoring.controller.js',
-      'routes/rateLimitMonitoring.routes.js',
-      'rateLimitingExample.js'
-    ],
-    basePath: rootDir
-  },
-  {
-    name: 'Content Dripping Routes',
-    files: [
-      'routes/content-dripping.routes.js',
-      'routes/content-dripping.routes.fixed.js'
-    ],
-    basePath: rootDir
-  },
-  {
-    name: 'Subscription Tier Routes',
-    files: [
-      'routes/subscription-tiers.js',
-      'routes/subscription-tiers.simple.js',
-      'routes/subscriptionTier.routes.js',
-      'routes/subscriptionTier.routes.new.js'
+const outputFile = path.join(__dconst categories = mockData.cleanupDuplicates_categories;bscriptionTier.routes.new.js'
     ],
     basePath: rootDir
   }

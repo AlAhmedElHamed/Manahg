@@ -3,6 +3,8 @@ import { useDashboardState, dashboardActions } from '../../../contexts/Dashboard
 import { FaBell, FaCheck, FaTrash, FaEllipsisH, FaCog, FaClock, FaExclamationTriangle, FaInfoCircle, FaCheckCircle } from 'react-icons/fa';
 import NotificationPreferences from './NotificationPreferences';
 import './NotificationSystem.css';
+ 
+
 
 const NotificationSystem = () => {
   const { state, dispatch } = useDashboardState();
@@ -14,191 +16,7 @@ const NotificationSystem = () => {
   
   
 const mockWebSocketSetup = useCallback(() => { {
-      // Simulate receiving a new notification after 5 seconds
-      setTimeout(() => {
-        const newNotification = {
-          id: Date.now(),
-          type: 'success',
-          title: 'Real-time Notification',
-          message: 'This is a real-time notification delivered via WebSocket.',
-          timestamp: new Date().toISOString(),
-          read: false,
-          actionable: false,
-          category: 'system',
-          priority: 'medium'
-        }, []);// Fetch notifications on mount
-  const fetchNotifications = useCallback(() => {
-    // In a real app, this would be an API call
-    const mockNotifications = [
-      {
-        id: 1,
-        type: 'info',
-        title: 'System Update',
-        message: 'The system will be updated tonight at 2 AM. Expect 10 minutes of downtime.',
-        timestamp: new Date(Date.now() - 1000 * 60 * 30).toISOString(), // 30 minutes ago
-        read: false,
-        actionable: false,
-        category: 'system',
-        priority: 'medium'
-      },
-      {
-        id: 2,
-        type: 'success',
-        title: 'Export Completed',
-        message: 'Your user data export has been completed successfully.',
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(), // 2 hours ago
-        read: false,
-        actionable: true,
-        action: {
-          label: 'Download',
-          url: '#'
-        },
-        category: 'activity',
-        priority: 'low'
-      },
-      {
-        id: 3,
-        type: 'warning',
-        title: 'Storage Limit',
-        message: 'You are approaching your storage limit (85% used).',
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(), // 5 hours ago
-        read: true,
-        actionable: true,
-        action: {
-          label: 'Upgrade',
-          url: '#'
-        },
-        category: 'account',
-        priority: 'medium'
-      },
-      {
-        id: 4,
-        type: 'error',
-        title: 'Failed Login Attempts',
-        message: 'Multiple failed login attempts detected from IP 192.168.1.1',
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(), // 1 day ago
-        read: true,
-        actionable: true,
-        action: {
-          label: 'Review',
-          url: '#'
-        },
-        category: 'security',
-        priority: 'high'
-      },
-      {
-        id: 5,
-        type: 'info',
-        title: 'New Feature Available',
-        message: 'Check out our new analytics dashboard with improved visualizations.',
-        timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2).toISOString(), // 2 days ago
-        read: true,
-        actionable: false,
-        category: 'system',
-        priority: 'low'
-      }
-    ];
-    
-    setNotifications(mockNotifications);
-    
-    // Update unread count in state
-    const unreadCount = mockNotifications.filter(notification => !notification.read).length;
-    dispatch(dashboardActions.setUnreadCount(unreadCount));
-  }, [dispatch]);
-  
-  useEffect(() => {
-    fetchNotifications();
-    
-    // Set up polling for new notifications
-    const intervalId = setInterval(fetchNotifications, 30000); // Poll every 30 seconds
-    
-    // Set up WebSocket for real-time notifications
-    // This is a mock implementation
-    
-        
-        // Add the new notification to the list
-        setNotifications(prev => [newNotification, ...prev]);
-        
-        // Update unread count
-        dispatch(dashboardActions.setUnreadCount(prev => prev + 1));
-        
-        // Show a browser notification if supported
-        if (Notification.permission === 'granted') {
-          new Notification('New Notification', {
-            body: newNotification.message,
-            icon: '/favicon.ico'
-          });
-        }
-      }, 5000);
-    };
-    
-    // Request notification permission
-    if (Notification.permission !== 'granted' && Notification.permission !== 'denied') {
-      Notification.requestPermission();
-    }
-    
-    mockWebSocketSetup();
-    
-    return () => clearInterval(intervalId);
-  }, [fetchNotifications, dispatch, mockWebSocketSetup]);
-  
-
-  
-  // Toggle notification panel
-  const toggleNotificationPanel = () => {
-    setIsOpen(!isOpen);
-    
-    if (!isOpen) {
-      // Mark all as read when opening
-      markAllAsRead();
-    }
-  };
-  
-  // Mark all notifications as read
-  const markAllAsRead = () => {
-    const updatedNotifications = notifications.map(notification => ({
-      ...notification,
-      read: true
-    }));
-    
-    setNotifications(updatedNotifications);
-    dispatch(dashboardActions.markNotificationsRead());
-  };
-  
-  // Mark a single notification as read
-  const markAsRead = (id) => {
-    const updatedNotifications = notifications.map(notification => 
-      notification.id === id ? { ...notification, read: true } : notification
-    );
-    
-    setNotifications(updatedNotifications);
-    
-    // Update unread count
-    const unreadCount = updatedNotifications.filter(notification => !notification.read).length;
-    dispatch(dashboardActions.setUnreadCount(unreadCount));
-  };
-  
-  // Delete a notification
-  const deleteNotification = (id) => {
-    const updatedNotifications = notifications.filter(notification => notification.id !== id);
-    setNotifications(updatedNotifications);
-    
-    // Update unread count
-    const unreadCount = updatedNotifications.filter(notification => !notification.read).length;
-    dispatch(dashboardActions.setUnreadCount(unreadCount));
-  };
-  
-  // Filter notifications
-  const getFilteredNotifications = () => {
-    let filtered;
-    
-    // Apply type/status filter
-    switch (filter) {
-      case 'unread':
-        filtered = notifications.filter(notification => !notification.read);
-        break;
-      case 'read':
-        filtered = notifications.filter(notification => notification.read);
+      // Simulate receiving a new notification afteconst newNotification = mockData.NotificationSystem_newNotification;        filtered = notifications.filter(notification => notification.read);
         break;
       case 'info':
         filtered = notifications.filter(notification => notification.type === 'info');
@@ -258,12 +76,7 @@ const mockWebSocketSetup = useCallback(() => { {
   };
   
   // Group by type
-  const groupNotificationsByType = (notifications) => {
-    const groups = {
-      info: { title: 'Information', items: [] },
-      success: { title: 'Success', items: [] },
-      warning: { title: 'Warnings', items: [] },
-      error: { title: 'Errors', items: [] }
+  const groupNconst groups = mockData.NotificationSystem_groups;  error: { title: 'Errors', items: [] }
     };
     
     notifications.forEach(notification => {
@@ -276,11 +89,7 @@ const mockWebSocketSetup = useCallback(() => { {
   };
   
   // Group by priority
-  const groupNotificationsByPriority = (notifications) => {
-    const groups = {
-      high: { title: 'High Priority', items: [] },
-      medium: { title: 'Medium Priority', items: [] },
-      low: { title: 'Low Priority', items: [] }
+  const groupNotifconst groups = mockData.NotificationSystem_groups;w: { title: 'Low Priority', items: [] }
     };
     
     notifications.forEach(notification => {
@@ -293,12 +102,7 @@ const mockWebSocketSetup = useCallback(() => { {
   };
   
   // Group by category
-  const groupNotificationsByCategory = (notifications) => {
-    const groups = {
-      system: { title: 'System', items: [] },
-      security: { title: 'Security', items: [] },
-      account: { title: 'Account', items: [] },
-      activity: { title: 'Activity', items: [] }
+  const groupNotifconst groups = mockData.NotificationSystem_groups;ivity: { title: 'Activity', items: [] }
     };
     
     notifications.forEach(notification => {
@@ -315,13 +119,7 @@ const mockWebSocketSetup = useCallback(() => { {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const yesterday = new Date(today - 86400000).getTime();
-    const thisWeek = new Date(today - 6 * 86400000).getTime();
-    
-    const groups = {
-      today: { title: 'Today', items: [] },
-      yesterday: { title: 'Yesterday', items: [] },
-      thisWeek: { title: 'This Week', items: [] },
-      older: { title: 'Older', items: [] }
+    const thisWeek = new Daconst groups = mockData.NotificationSystem_groups;   older: { title: 'Older', items: [] }
     };
     
     notifications.forEach(notification => {

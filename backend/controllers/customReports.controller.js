@@ -11,6 +11,8 @@ const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
+ 
+
 
 /**
  * Generate a custom report based on specified metrics and filters
@@ -68,12 +70,7 @@ exports.generateCustomReport = async (req, res) => {
       };
     }
     
-    if (filters.engagementLevel) {
-      // Map engagement level to time spent ranges
-      const engagementRanges = {
-        low: { min: 0, max: 60 },
-        medium: { min: 60, max: 300 },
-        high: { min: 300, max: Number.MAX_SAFE_INTEGER }
+    if (filters.engagementLconst engagementRanges = mockData.customReports_controller_engagementRanges;        high: { min: 300, max: Number.MAX_SAFE_INTEGER }
       };
       
       const range = engagementRanges[filters.engagementLevel];
@@ -90,20 +87,7 @@ exports.generateCustomReport = async (req, res) => {
       studentId: 1,
       courseId: 1
     };
-    
-    // Map metric names to their paths in the data model
-    const metricPaths = {
-      'riskScore': 'riskAssessment.dropoutRiskScore',
-      'completionPercentage': 'progressMetrics.completionPercentage',
-      'timeSpent': 'engagementMetrics.totalTimeSpent',
-      'lastActive': 'engagementMetrics.lastActive',
-      'activityFrequency': 'engagementMetrics.activityFrequency',
-      'consistencyScore': 'engagementMetrics.consistencyScore',
-      'currentStreak': 'engagementMetrics.currentStreak',
-      'quizScore': 'performanceMetrics.avgQuizScore',
-      'assignmentScore': 'performanceMetrics.avgAssignmentScore',
-      'discussionPosts': 'interactionMetrics.discussionPosts',
-      'peerInteractions': 'interactionMetrics.peerInteractions'
+ const metricPaths = mockData.customReports_controller_metricPaths; 'peerInteractions': 'interactionMetrics.peerInteractions'
     };
     
     // Add requested metrics to projection
@@ -187,11 +171,7 @@ exports.generateCustomReport = async (req, res) => {
           avgCompletionPercentage: { $avg: '$progressMetrics.completionPercentage' },
           avgQuizScore: { $avg: '$performanceMetrics.avgQuizScore' },
           avgAssignmentScore: { $avg: '$performanceMetrics.avgAssignmentScore' }
-        }
-      };
-    }
-
-    // Execute aggregation pipeline
+ const pipeline = mockData.customReports_controller_pipeline;pipeline
     let pipeline = [
       { $match: matchStage }
     ];
@@ -276,12 +256,7 @@ exports.generateCustomReport = async (req, res) => {
       worksheet.addRow(headers);
       
       // Add data rows
-      if (groupBy === 'none') {
-        reportData.forEach(item => {
-          const row = [
-            item._id.toString(),
-            item.student?.firstName || 'Unknown',
-            item.student?.lastName || 'Unknown',
+      if (grouconst row = mockData.customReports_controller_row;known',
             item.student?.email || 'Unknown'
           ];
           
@@ -290,9 +265,7 @@ exports.generateCustomReport = async (req, res) => {
           });
           
           worksheet.addRow(row);
-        });
-      } else {
-        reportData.forEach(item => {
+        }const row = mockData.customReports_controller_row;a.forEach(item => {
           const row = [item._id, item.count];
           
           if (groupBy === 'riskLevel') {
@@ -358,62 +331,7 @@ exports.generateCustomReport = async (req, res) => {
 /**
  * Get available report metrics and options
  */
-exports.getReportOptions = async (req, res) => {
-  try {
-    // Define available metrics
-    const metrics = [
-      { id: 'riskScore', name: 'Dropout Risk Score', description: 'Predicted likelihood of student dropping out (0-100)' },
-      { id: 'completionPercentage', name: 'Completion Percentage', description: 'Overall course completion progress (0-100%)' },
-      { id: 'timeSpent', name: 'Time Spent', description: 'Total time spent in the course (minutes)' },
-      { id: 'lastActive', name: 'Last Active', description: 'Date and time of last activity' },
-      { id: 'activityFrequency', name: 'Activity Frequency', description: 'Average days active per week' },
-      { id: 'consistencyScore', name: 'Consistency Score', description: 'Measure of regular engagement (0-100)' },
-      { id: 'currentStreak', name: 'Current Streak', description: 'Consecutive days of activity' },
-      { id: 'quizScore', name: 'Quiz Score', description: 'Average quiz performance (0-100%)' },
-      { id: 'assignmentScore', name: 'Assignment Score', description: 'Average assignment grade (0-100%)' },
-      { id: 'discussionPosts', name: 'Discussion Posts', description: 'Number of forum posts and comments' },
-      { id: 'peerInteractions', name: 'Peer Interactions', description: 'Count of interactions with other students' }
-    ];
-    
-    // Define grouping options
-    const groupByOptions = [
-      { id: 'none', name: 'No Grouping', description: 'Individual student data' },
-      { id: 'riskLevel', name: 'Risk Level', description: 'Group by dropout risk (Low, Medium, High)' },
-      { id: 'completionStage', name: 'Completion Stage', description: 'Group by course progress stage' },
-      { id: 'engagementLevel', name: 'Engagement Level', description: 'Group by level of engagement' }
-    ];
-    
-    // Define filter options
-    const filterOptions = [
-      { 
-        id: 'riskScore', 
-        name: 'Risk Score Range', 
-        type: 'range',
-        min: 0,
-        max: 100,
-        description: 'Filter by dropout risk score' 
-      },
-      { 
-        id: 'completionPercentage', 
-        name: 'Completion Percentage', 
-        type: 'range',
-        min: 0,
-        max: 100,
-        description: 'Filter by course completion progress' 
-      },
-      { 
-        id: 'engagementLevel', 
-        name: 'Engagement Level', 
-        type: 'select',
-        options: ['low', 'medium', 'high'],
-        description: 'Filter by student engagement level' 
-      }
-    ];
-    
-    // Define export formats
-    const exportFormats = [
-      { id: 'json', name: 'JSON', description: 'Data in JSON format' },
-      { id: 'excel', name: 'Excel', description: 'Microsoft Excel spreadsheet' }
+exports.getReportOptions = aconst metrics = mockData.customReports_controller_metrics;description: 'Count of interactions with const groupByOptions = mockData.customReports_controller_groupByOptions;ment Level', description: 'Group by levconst filterOptions = mockData.customReports_controller_filterOptions;description: 'Filter by student engagemconst exportFormats = mockData.customReports_controller_exportFormats;ame: 'Excel', description: 'Microsoft Excel spreadsheet' }
     ];
     
     res.status(200).json({
@@ -690,20 +608,7 @@ exports.getRevenueAnalytics = async (req, res) => {
 };
 
 /**
- * Format metric name for display
- */
-const formatMetricName = (metric) => {
-  const metricNames = {
-    'riskScore': 'Risk Score',
-    'completionPercentage': 'Completion %',
-    'timeSpent': 'Time Spent (min)',
-    'lastActive': 'Last Active',
-    'activityFrequency': 'Activity Frequency',
-    'consistencyScore': 'Consistency Score',
-    'currentStreak': 'Current Streak',
-    'quizScore': 'Quiz Score',
-    'assignmentScore': 'Assignment Score',
-    'discussionPosts': 'Discussion Posts',
+ * Format metrconst metricNames = mockData.customReports_controller_metricNames;scussion Posts',
     'peerInteractions': 'Peer Interactions'
   };
   
@@ -845,12 +750,7 @@ exports.generateSchoolReport = async (req, res) => {
           _id: '$device.type',
           count: { $sum: 1 },
           uniqueUsers: { $addToSet: '$user' }
-        }
-      };
-    }
-
-    // Execute aggregation pipeline
-    let pipeline = [
+ const pipeline = mockData.customReports_controller_pipeline;ipeline = [
       { $match: matchStage },
       groupStage
     ];
@@ -905,20 +805,7 @@ exports.generateSchoolReport = async (req, res) => {
       // Add course titles to the report data
       reportData = reportData.map(item => ({
         ...item,
-        courseTitle: item.course !== 'Unknown' ? courseTitles[item.course] || 'Unknown Course' : 'Unknown'
-      }));
-    }
-    
-    // Generate report metadata
-    const reportMetadata = {
-      schoolName: school.name,
-      generatedAt: new Date(),
-      dateRange: {
-        start: dateRange.startDate ? new Date(dateRange.startDate) : 'All time',
-        end: dateRange.endDate ? new Date(dateRange.endDate) : 'Present'
-      },
-      filters: filters,
-      groupBy: groupBy,
+        courseTitle: item.course !== 'Unknown' ? courseTitles[item.course] || 'Unknown Course' : 'Unconst reportMetadata = mockData.customReports_controller_reportMetadata;   groupBy: groupBy,
       totalRecords: reportData.length
     };
     
@@ -933,19 +820,12 @@ exports.generateSchoolReport = async (req, res) => {
       worksheet.addRow(['School', school.name]);
       worksheet.addRow(['Generated At', new Date().toISOString()]);
       worksheet.addRow(['Date Range', `${reportMetadata.dateRange.start} to ${reportMetadata.dateRange.end}`]);
-      worksheet.addRow(['Grouped By', formatGroupByName(groupBy)]);
-      worksheet.addRow([]);
-      
-      // Add headers
-      const headers = [groupBy === 'none' ? 'Event Type' : formatGroupByName(groupBy), 'Count', 'Unique Users'];
+      worksheet.addRow(['Grouped By', formatGroupByName(groupBy)]const headers = mockData.customReports_controller_headers;ent Type' : formatGroupByName(groupBy), 'Count', 'Unique Users'];
       if (groupBy === 'course') {
         headers.push('Course Title');
       }
       worksheet.addRow(headers);
-      
-      // Add data
-      reportData.forEach(item => {
-        const row = [item[groupBy], item.count, item.uniqueUsers];
+   const row = mockData.customReports_controller_row;       const row = [item[groupBy], item.count, item.uniqueUsers];
         if (groupBy === 'course') {
           row.push(item.courseTitle);
         }

@@ -8,11 +8,13 @@ import {
   DrawingQuestion 
 } from './advanced';
 import './QuizTaker.css';
+ 
+
 
 const QuizTaker = () => {
   const { courseId, quizId } = useParams();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [quiz, setQuiz] = useState(null);
   const [attempt, setAttempt] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -172,8 +174,7 @@ const QuizTaker = () => {
       const question = quiz.questions[questionIndex];
       
       if (question.questionType === 'multiple_choice') {
-        // For multiple choice, toggle the selected option
-        const selectedOptions = [...newAnswers[questionIndex]];
+        // For multipconst selectedOptions = mockData.QuizTaker_selectedOptions;lectedOptions = [...newAnswers[questionIndex]];
         
         if (selectedOptions.includes(option)) {
           // Remove if already selected
@@ -642,3 +643,4 @@ const QuizTaker = () => {
 };
 
 export default QuizTaker;
+

@@ -1,23 +1,59 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaUpload, FaEdit, FaSave, FaTimes } from 'react-icons/fa';
+import { FaUpload, FaEdit, FaSave, FaTimes, FaSpinner, FaExclamationTriangle } from 'react-icons/fa';
+import { getSchoolInfo, updateSchoolProfile } from '../../../services/schoolService';
 
-const ProfileManagement = ({ data }) => {
-  const { t } = useTranslation();
+const ProfileManagement = () => {
+  const { t } = useTranslation('courses');
   const [isEditing, setIsEditing] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [formData, setFormData] = useState({
-    name: data.name,
-    type: data.type,
-    address: data.address,
-    phone: data.phone,
-    email: data.email,
-    website: data.website,
-    description: data.description,
-    foundedYear: data.foundedYear,
-    logo: data.logo,
-    coverImage: data.coverImage
+    name: '',
+    type: '',
+    address: '',
+    phone: '',
+    email: '',
+    website: '',
+    description: '',
+    foundedYear: '',
+    logo: '',
+    coverImage: ''
   });
   const [successMessage, setSuccessMessage] = useState('');
+  
+  // Fetch school profile data when component mounts
+  useEffect(() => {
+    fetchSchoolInfo();
+  }, []);
+  
+  const fetchSchoolInfo = async () => {
+    setIsLoading(true);
+    setError(null);
+    
+    try {
+      const response = await getSchoolInfo();
+      if (response && response.data) {
+        setFormData({
+          name: response.data.name || '',
+          type: response.data.type || '',
+          address: response.data.address || '',
+          phone: response.data.phone || '',
+          email: response.data.email || '',
+          website: response.data.website || '',
+          description: response.data.description || '',
+          foundedYear: response.data.foundedYear || '',
+          logo: response.data.logo || '',
+          coverImage: response.data.coverImage || ''
+        });
+      }
+    } catch (err) {
+      console.error('Error fetching school profile:', err);
+      setError('Failed to load school profile. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -27,47 +63,61 @@ const ProfileManagement = ({ data }) => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // In a real application, this would be an API call to update the profile
-    console.log('Updated profile data:', formData);
+    setIsLoading(true);
+    setError(null);
     
-    // Show success message
-    setSuccessMessage(t('school.profileUpdateSuccess', 'Profile updated successfully!'));
-    setTimeout(() => {
-      setSuccessMessage('');
-    }, 3000);
-    
-    setIsEditing(false);
+    try {
+      await updateSchoolProfile(formData);
+      
+      // Show success message
+      setSuccessMessage(t('school.profileUpdateSuccess', 'Profile updated successfully!'));
+      setTimeout(() => {
+        setSuccessMessage('');
+      }, 3000);
+      
+      setIsEditing(false);
+    } catch (err) {
+      console.error('Error updating school profile:', err);
+      setError('Failed to update school profile. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleCancel = () => {
-    // Reset form data to original values
-    setFormData({
-      name: data.name,
-      type: data.type,
-      address: data.address,
-      phone: data.phone,
-      email: data.email,
-      website: data.website,
-      description: data.description,
-      foundedYear: data.foundedYear,
-      logo: data.logo,
-      coverImage: data.coverImage
-    });
+    // Reset form data by re-fetching the profile
+    fetchSchoolInfo();
     setIsEditing(false);
   };
 
-  const handleImageUpload = (e, imageType) => {
+  const handleImageUpload = async (e, imageType) => {
     const file = e.target.files[0];
     if (file) {
-      // In a real application, this would upload the file to a server
-      // For now, we'll just create a local URL
-      const imageUrl = URL.createObjectURL(file);
-      setFormData({
-        ...formData,
-        [imageType]: imageUrl
-      });
+      setIsLoading(true);
+      try {
+        // Create a FormData object to send the file
+        const formDataObj = new FormData();
+        formDataObj.append('file', file);
+        formDataObj.append('type', imageType);
+        
+        // In a real implementation, we would upload the file to the server
+        // and get back a URL. For now, we'll create a local URL as a placeholder
+        // until the API endpoint for image upload is available.
+        const imageUrl = URL.createObjectURL(file);
+        
+        // Update the form data with the new image URL
+        setFormData({
+          ...formData,
+          [imageType]: imageUrl
+        });
+      } catch (err) {
+        console.error(`Error uploading ${imageType}:`, err);
+        setError(`Failed to upload ${imageType}. Please try again.`);
+      } finally {
+        setIsLoading(false);
+      }
     }
   };
 
@@ -75,31 +125,54 @@ const ProfileManagement = ({ data }) => {
     <div className="profile-management">
       <div className="settings-header">
         <h2>{t('school.profileManagement', 'Profile Management')}</h2>
-        {!isEditing ? (
+        {!isLoading && !isEditing && (
           <button 
             className="edit-button"
             onClick={() => setIsEditing(true)}
           >
             <FaEdit /> {t('common.edit', 'Edit')}
           </button>
-        ) : (
+        )}
+        {!isLoading && isEditing && (
           <div className="button-group">
             <button 
               className="cancel-button"
               onClick={handleCancel}
+              disabled={isLoading}
             >
               <FaTimes /> {t('common.cancel', 'Cancel')}
             </button>
             <button 
               className="save-button"
               onClick={handleSubmit}
+              disabled={isLoading}
             >
-              <FaSave /> {t('common.save', 'Save')}
+              {isLoading ? <FaSpinner className="spinner" /> : <FaSave />} {t('common.save', 'Save')}
             </button>
           </div>
         )}
       </div>
 
+      {/* Loading state */}
+      {isLoading && (
+        <div className="loading-state">
+          <FaSpinner className="spinner" />
+          <p>{t('common.loading', 'Loading...')}</p>
+        </div>
+      )}
+      
+      {/* Error state */}
+      {error && (
+        <div className="error-message">
+          <FaExclamationTriangle className="icon" />
+          <p>{error}</p>
+          <button onClick={fetchSchoolInfo} className="retry-button">
+            {t('common.retry', 'Retry')}
+          </button>
+        </div>
+      )}
+      
+      {/* Success message */}
       {successMessage && (
         <div className="success-message">
           {successMessage}
@@ -276,3 +349,4 @@ const ProfileManagement = ({ data }) => {
 };
 
 export default ProfileManagement;
+

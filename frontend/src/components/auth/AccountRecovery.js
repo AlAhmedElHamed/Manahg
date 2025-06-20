@@ -1,9 +1,14 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import AuthFooter from './AuthFooter';
 import './AccountRecovery.css';
 
+
 const AccountRecovery = () => {
+  const { t, i18n } = useTranslation('auth');
+  
   const [activeTab, setActiveTab] = useState('email');
   const [securityQuestions, setSecurityQuestions] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -28,9 +33,9 @@ const AccountRecovery = () => {
       const res = await axios.get('/api/recovery/security-questions');
       setSecurityQuestions(res.data.questions);
     } catch (err) {
-      setError('Failed to load security questions');
+      setError(t('failedToLoadSecurityQuestions'));
     }
-  }, []);
+  }, [t]);
 
   const handleTabChange = useCallback((tab) => {
     setActiveTab(tab);
@@ -39,7 +44,7 @@ const AccountRecovery = () => {
   // Fetch security questions on component mount
   useEffect(() => {
     fetchSecurityQuestions();
-  }, []);
+  }, [fetchSecurityQuestions]);
   
   // Reset success and error messages when tab changes
   useEffect(() => {
@@ -53,7 +58,7 @@ const AccountRecovery = () => {
     e.preventDefault();
     
     if (!recoveryEmail) {
-      return setError('Please enter a recovery email');
+      return setError(t('enterRecoveryEmail'));
     }
     
     try {
@@ -64,7 +69,7 @@ const AccountRecovery = () => {
       
       setSuccess(res.data.message);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to set up recovery email');
+      setError(err.response?.data?.message || t('failedToSetupRecoveryEmail'));
     } finally {
       setLoading(false);
     }
@@ -74,7 +79,7 @@ const AccountRecovery = () => {
     e.preventDefault();
     
     if (!recoveryPhone) {
-      return setError('Please enter a recovery phone number');
+      return setError(t('enterRecoveryPhone'));
     }
     
     try {
@@ -85,7 +90,7 @@ const AccountRecovery = () => {
       
       setSuccess(res.data.message);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to set up recovery phone');
+      setError(err.response?.data?.message || t('failedToSetupRecoveryPhone'));
     } finally {
       setLoading(false);
     }
@@ -106,14 +111,14 @@ const AccountRecovery = () => {
     // Validate all questions have answers
     for (const q of selectedQuestions) {
       if (!q.question || !q.answer) {
-        return setError('Please select all questions and provide answers');
+        return setError(t('selectAllQuestionsAndAnswers'));
       }
     }
     
     // Check for duplicate questions
     const questionSet = new Set(selectedQuestions.map(q => q.question));
     if (questionSet.size !== selectedQuestions.length) {
-      return setError('Please select different questions for each entry');
+      return setError(t('selectDifferentQuestions'));
     }
     
     try {
@@ -126,7 +131,7 @@ const AccountRecovery = () => {
       
       setSuccess(res.data.message);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to set up security questions');
+      setError(err.response?.data?.message || t('failedToSetupSecurityQuestions'));
     } finally {
       setLoading(false);
     }
@@ -151,7 +156,7 @@ const AccountRecovery = () => {
       
       setSuccess(res.data.message);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to set up two-factor authentication');
+      setError(err.response?.data?.message || t('failedToSetup2FA'));
     } finally {
       setLoading(false);
     }
@@ -161,7 +166,7 @@ const AccountRecovery = () => {
     e.preventDefault();
     
     if (!verificationCode) {
-      return setError('Please enter the verification code');
+      return setError(t('enterVerificationCode'));
     }
     
     try {
@@ -175,7 +180,7 @@ const AccountRecovery = () => {
       setSecret('');
       setVerificationCode('');
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to verify two-factor authentication');
+      setError(err.response?.data?.message || t('failedToVerify2FA'));
     } finally {
       setLoading(false);
     }
@@ -190,7 +195,7 @@ const AccountRecovery = () => {
       
       setSuccess(res.data.message);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to disable two-factor authentication');
+      setError(err.response?.data?.message || t('failedToDisable2FA'));
     } finally {
       setLoading(false);
     }
@@ -198,9 +203,9 @@ const AccountRecovery = () => {
   
   return (
     <div className="account-recovery-container">
-      <h2>Account Recovery Options</h2>
+      <h2>{t('accountRecoveryOptions')}</h2>
       <p className="recovery-intro">
-        Set up recovery options to help you regain access to your account if you get locked out.
+        {t('recoveryOptionsDescription')}
       </p>
       
       {error && <div className="alert alert-danger">{error}</div>}
@@ -211,52 +216,52 @@ const AccountRecovery = () => {
           className={`tab-btn ${activeTab === 'email' ? 'active' : ''}`}
           onClick={() => handleTabChange('email')}
         >
-          Recovery Email
+          {t('recoveryEmail')}
         </button>
         <button 
           className={`tab-btn ${activeTab === 'phone' ? 'active' : ''}`}
           onClick={() => handleTabChange('phone')}
         >
-          Recovery Phone
+          {t('recoveryPhone')}
         </button>
         <button 
           className={`tab-btn ${activeTab === 'questions' ? 'active' : ''}`}
           onClick={() => handleTabChange('questions')}
         >
-          Security Questions
+          {t('securityQuestions')}
         </button>
         <button 
           className={`tab-btn ${activeTab === '2fa' ? 'active' : ''}`}
           onClick={() => handleTabChange('2fa')}
         >
-          Two-Factor Auth
+          {t('twoFactorAuth')}
         </button>
       </div>
       
       <div className="recovery-content">
         {activeTab === 'email' && (
           <div className="recovery-tab-content">
-            <h3>Set Up Recovery Email</h3>
-            <p>Add a secondary email address that can be used to recover your account.</p>
+            <h3>{t('setupRecoveryEmail')}</h3>
+            <p>{t('recoveryEmailDescription')}</p>
             
             <form onSubmit={handleRecoveryEmailSubmit}>
               <div className="form-group">
-                <label htmlFor="recoveryEmail">Recovery Email</label>
+                <label htmlFor="recoveryEmail">{t('recoveryEmail')}</label>
                 <input
                   type="email"
                   id="recoveryEmail"
                   value={recoveryEmail}
                   onChange={(e) => setRecoveryEmail(e.target.value)}
-                  placeholder="Enter recovery email"
+                  placeholder={t('enterRecoveryEmailPlaceholder')}
                   required
                 />
                 <small className="form-text text-muted">
-                  This email should be different from your primary account email.
+                  {t('recoveryEmailHint')}
                 </small>
               </div>
               
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Saving...' : 'Save Recovery Email'}
+                {loading ? t('saving') : t('saveRecoveryEmail')}
               </button>
             </form>
           </div>
@@ -264,27 +269,27 @@ const AccountRecovery = () => {
         
         {activeTab === 'phone' && (
           <div className="recovery-tab-content">
-            <h3>Set Up Recovery Phone</h3>
-            <p>Add a phone number that can be used to recover your account.</p>
+            <h3>{t('setupRecoveryPhone')}</h3>
+            <p>{t('recoveryPhoneDescription')}</p>
             
             <form onSubmit={handleRecoveryPhoneSubmit}>
               <div className="form-group">
-                <label htmlFor="recoveryPhone">Recovery Phone</label>
+                <label htmlFor="recoveryPhone">{t('recoveryPhone')}</label>
                 <input
                   type="tel"
                   id="recoveryPhone"
                   value={recoveryPhone}
                   onChange={(e) => setRecoveryPhone(e.target.value)}
-                  placeholder="Enter recovery phone number"
+                  placeholder={t('enterRecoveryPhonePlaceholder')}
                   required
                 />
                 <small className="form-text text-muted">
-                  Enter your phone number with country code (e.g., +1 555 123 4567).
+                  {t('recoveryPhoneHint')}
                 </small>
               </div>
               
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Saving...' : 'Save Recovery Phone'}
+                {loading ? t('saving') : t('saveRecoveryPhone')}
               </button>
             </form>
           </div>
@@ -292,20 +297,20 @@ const AccountRecovery = () => {
         
         {activeTab === 'questions' && (
           <div className="recovery-tab-content">
-            <h3>Set Up Security Questions</h3>
-            <p>Choose security questions and provide answers that you'll remember.</p>
+            <h3>{t('setupSecurityQuestions')}</h3>
+            <p>{t('securityQuestionsDescription')}</p>
             
             <form onSubmit={handleSecurityQuestionsSubmit}>
               {selectedQuestions.map((q, index) => (
                 <div className="form-group security-question" key={index}>
-                  <label htmlFor={`question-${index}`}>Security Question {index + 1}</label>
+                  <label htmlFor={`question-${index}`}>{t('securityQuestion')} {index + 1}</label>
                   <select
                     id={`question-${index}`}
                     value={q.question}
                     onChange={(e) => handleSecurityQuestionChange(index, 'question', e.target.value)}
                     required
                   >
-                    <option value="">Select a question</option>
+                    <option value="">{t('selectQuestion')}</option>
                     {securityQuestions.map((question, i) => (
                       <option key={i} value={question}>
                         {question}
@@ -313,20 +318,20 @@ const AccountRecovery = () => {
                     ))}
                   </select>
                   
-                  <label htmlFor={`answer-${index}`}>Your Answer</label>
+                  <label htmlFor={`answer-${index}`}>{t('yourAnswer')}</label>
                   <input
                     type="text"
                     id={`answer-${index}`}
                     value={q.answer}
                     onChange={(e) => handleSecurityQuestionChange(index, 'answer', e.target.value)}
-                    placeholder="Enter your answer"
+                    placeholder={t('enterAnswerPlaceholder')}
                     required
                   />
                 </div>
               ))}
               
               <button type="submit" className="btn btn-primary" disabled={loading}>
-                {loading ? 'Saving...' : 'Save Security Questions'}
+                {loading ? t('saving') : t('saveSecurityQuestions')}
               </button>
             </form>
           </div>
@@ -334,59 +339,59 @@ const AccountRecovery = () => {
         
         {activeTab === '2fa' && (
           <div className="recovery-tab-content">
-            <h3>Set Up Two-Factor Authentication</h3>
-            <p>Add an extra layer of security to your account with two-factor authentication.</p>
+            <h3>{t('setup2FA')}</h3>
+            <p>{t('twoFactorDescription')}</p>
             
             {qrCode ? (
               <div className="two-factor-setup">
-                <h4>Scan QR Code</h4>
-                <p>Scan this QR code with your authenticator app:</p>
+                <h4>{t('scanQRCode')}</h4>
+                <p>{t('scanQRCodeInstructions')}</p>
                 <div className="qr-code">
                   <img src={qrCode} alt="QR Code for 2FA" />
                 </div>
                 
                 <div className="manual-setup">
-                  <h4>Manual Setup</h4>
-                  <p>If you can't scan the QR code, enter this code manually in your app:</p>
+                  <h4>{t('manualSetup')}</h4>
+                  <p>{t('manualSetupInstructions')}</p>
                   <div className="secret-key">{secret}</div>
                 </div>
                 
                 <form onSubmit={handleVerifyTwoFactor} className="verify-form">
                   <div className="form-group">
-                    <label htmlFor="verificationCode">Verification Code</label>
+                    <label htmlFor="verificationCode">{t('verificationCode')}</label>
                     <input
                       type="text"
                       id="verificationCode"
                       value={verificationCode}
                       onChange={(e) => setVerificationCode(e.target.value)}
-                      placeholder="Enter the 6-digit code"
+                      placeholder={t('enter6DigitCode')}
                       required
                     />
                   </div>
                   
                   <button type="submit" className="btn btn-primary" disabled={loading}>
-                    {loading ? 'Verifying...' : 'Verify Setup'}
+                    {loading ? t('verifying') : t('verifySetup')}
                   </button>
                 </form>
               </div>
             ) : (
               <form onSubmit={handleTwoFactorSetup}>
                 <div className="form-group">
-                  <label htmlFor="twoFactorMethod">Authentication Method</label>
+                  <label htmlFor="twoFactorMethod">{t('authenticationMethod')}</label>
                   <select
                     id="twoFactorMethod"
                     value={twoFactorMethod}
                     onChange={(e) => setTwoFactorMethod(e.target.value)}
                     required
                   >
-                    <option value="email">Email</option>
-                    <option value="phone">SMS</option>
-                    <option value="app">Authenticator App</option>
+                    <option value="email">{t('email')}</option>
+                    <option value="phone">{t('sms')}</option>
+                    <option value="app">{t('authenticatorApp')}</option>
                   </select>
                 </div>
                 
                 <button type="submit" className="btn btn-primary" disabled={loading}>
-                  {loading ? 'Setting Up...' : 'Set Up Two-Factor Authentication'}
+                  {loading ? t('settingUp') : t('setup2FA')}
                 </button>
                 
                 <button 
@@ -395,7 +400,7 @@ const AccountRecovery = () => {
                   onClick={handleDisableTwoFactor}
                   disabled={loading}
                 >
-                  Disable Two-Factor Authentication
+                  {t('disable2FA')}
                 </button>
               </form>
             )}
@@ -403,11 +408,14 @@ const AccountRecovery = () => {
         )}
       </div>
       
-      <div className="recovery-footer">
-        <Link to="/dashboard" className="btn btn-outline">Back to Dashboard</Link>
+      <div className="recovery-links">
+        <Link to="/dashboard" className="btn btn-outline">{t('common.backToDashboard')}</Link>
       </div>
+      
+      <AuthFooter />
     </div>
   );
 };
 
 export default AccountRecovery;
+

@@ -1,142 +1,75 @@
-import React, {useState, useCallback} from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Container, Row, Col, Card, Nav, Tab, Button } from 'react-bootstrap';
+import { Container, Row, Col, Card, Nav, Tab, Button, Spinner, Alert } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 import { 
   FaComments, FaEnvelope, FaUsers, FaQuestionCircle, 
   FaBullhorn, FaSearch, FaChartBar
 } from 'react-icons/fa';
-import LanguageSelector from '../../components/common/LanguageSelector';
+import axios from 'axios';
 import './CommunityPage.css';
 
+// Language selector component
+const LanguageSelector = ({ variant }) => {
+  const { i18n } = useTranslation();
+  
+  const changeLanguage = (event) => {
+    i18n.changeLanguage(event.target.value);
+  };
+  
+  return (
+    <div className="language-selector">
+      <select className="form-select" onChange={changeLanguage} value={i18n.language}>
+        <option value="en">English</option>
+        <option value="es">Spanish</option>
+        <option value="fr">French</option>
+      </select>
+    </div>
+  );
+};
+
 const CommunityPage = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation(['common', 'community']);
+  
   const [activeTab, setActiveTab] = useState('overview');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   
-  // Mock data for recent activity
-  const recentActivity = [
-    {
-      id: 1,
-      type: 'forum',
-      title: 'New topic in Course Discussion',
-      user: 'Sarah Johnson',
-      time: '2 hours ago',
-      link: '/community/forums/1'
-    },
-    {
-      id: 2,
-      type: 'message',
-      title: 'New message from Michael Brown',
-      user: 'Michael Brown',
-      time: '3 hours ago',
-      link: '/community/messages/2'
-    },
-    {
-      id: 3,
-      type: 'group',
-      title: 'New group created: Advanced JavaScript',
-      user: 'David Wilson',
-      time: '5 hours ago',
-      link: '/community/groups/1'
-    },
-    {
-      id: 4,
-      type: 'qa',
-      title: 'Your question was answered',
-      user: 'Emily Davis',
-      time: '1 day ago',
-      link: '/community/qa/1'
-    },
-    {
-      id: 5,
-      type: 'forum',
-      title: 'Your topic received a new reply',
-      user: 'Robert Martinez',
-      time: '1 day ago',
-      link: '/community/forums/1/topics/3'
-    }
-  ];
+  // State for community data
+  const [recentActivity, setRecentActivity] = useState([]);
+  const [trendingTopics, setTrendingTopics] = useState([]);
+  const [popularGroups, setPopularGroups] = useState([]);
+  const [topContributors, setTopContributors] = useState([]);
   
-  // Mock data for trending topics
-  const trendingTopics = [
-    {
-      id: 1,
-      title: 'How to approach the final project?',
-      replies: 24,
-      views: 156,
-      link: '/community/forums/1/topics/1'
-    },
-    {
-      id: 2,
-      title: 'Study group for Module 3',
-      replies: 12,
-      views: 89,
-      link: '/community/forums/1/topics/3'
-    },
-    {
-      id: 3,
-      title: 'Resources for advanced topics',
-      replies: 31,
-      views: 178,
-      link: '/community/forums/1/topics/4'
-    }
-  ];
-  
-  // Mock data for popular groups
-  const popularGroups = [
-    {
-      id: 1,
-      name: 'JavaScript Enthusiasts',
-      members: 45,
-      activity: 'High',
-      link: '/community/groups/1'
-    },
-    {
-      id: 2,
-      name: 'UI/UX Design Group',
-      members: 32,
-      activity: 'Medium',
-      link: '/community/groups/2'
-    },
-    {
-      id: 3,
-      name: 'Data Science Club',
-      members: 28,
-      activity: 'High',
-      link: '/community/groups/3'
-    }
-  ];
-  
-  // Mock data for top contributors
-  const topContributors = [
-    {
-      id: 1,
-      name: 'Sarah Johnson',
-      role: 'Instructor',
-      posts: 156,
-      likes: 423,
-      avatar: 'https://picsum.photos/40',
-      link: '/community/profile/102'
-    },
-    {
-      id: 2,
-      name: 'Michael Brown',
-      role: 'Student',
-      posts: 89,
-      likes: 217,
-      avatar: 'https://picsum.photos/40',
-      link: '/community/profile/103'
-    },
-    {
-      id: 3,
-      name: 'David Wilson',
-      role: 'Teaching Assistant',
-      posts: 112,
-      likes: 345,
-      avatar: 'https://picsum.photos/40',
-      link: '/community/profile/104'
-    }
-  ];
+  // Fetch community data from API
+  useEffect(() => {
+    const fetchCommunityData = async () => {
+      try {
+        setLoading(true);
+        
+        // Fetch all required data in parallel
+        const [activityResponse, topicsResponse, groupsResponse, contributorsResponse] = await Promise.all([
+          axios.get('/api/community/activity'),
+          axios.get('/api/community/trending-topics'),
+          axios.get('/api/community/popular-groups'),
+          axios.get('/api/community/top-contributors')
+        ]);
+        
+        setRecentActivity(activityResponse.data);
+        setTrendingTopics(topicsResponse.data);
+        setPopularGroups(groupsResponse.data);
+        setTopContributors(contributorsResponse.data);
+        
+        setLoading(false);
+      } catch (err) {
+        setError('Failed to load community data');
+        setLoading(false);
+        console.error('Error fetching community data:', err);
+      }
+    };
+    
+    fetchCommunityData();
+  }, []);
   
   // Get icon for activity type
   const getActivityIcon = (type) => {
@@ -154,17 +87,54 @@ const CommunityPage = () => {
     }
   };
   
+  // Show loading spinner while data is being fetched
+  if (loading) {
+    return (
+      <Container fluid className="community-page d-flex justify-content-center align-items-center" style={{ minHeight: '50vh' }}>
+        <div className="text-center">
+          <Spinner animation="border" role="status" variant="primary" />
+          <p className="mt-3">Loading community data...</p>
+        </div>
+      </Container>
+    );
+  }
+  
+  // Show error message if data fetching failed
+  if (error) {
+    return (
+      <Container fluid className="community-page">
+        <Alert variant="danger">
+          <Alert.Heading>Error loading community data</Alert.Heading>
+          <p>{error}</p>
+          <Button variant="outline-danger" onClick={() => window.location.reload()}>
+            Try Again
+          </Button>
+        </Alert>
+      </Container>
+    );
+  }
+  
   return (
-    <Container className="community-page">
-      <div className="community-header">
-        <div className="header-content">
+    <Container fluid className="community-page">
+      <Row className="community-header">
+        <Col>
           <h1>{t('community.communityTitle')}</h1>
           <p>{t('community.communityDescription')}</p>
-        </div>
-        <div className="header-actions">
+        </Col>
+        <Col xs="auto" className="d-flex align-items-center">
+          <div className="search-box me-3">
+            <input 
+              type="text" 
+              placeholder={t('community.searchPlaceholder')} 
+              className="form-control"
+            />
+            <Button variant="primary">
+              <FaSearch /> {t('community.searchCommunity')}
+            </Button>
+          </div>
           <LanguageSelector variant="dropdown" />
-        </div>
-      </div>
+        </Col>
+      </Row>
       
       <div className="community-navigation">
         <Tab.Container activeKey={activeTab} onSelect={setActiveTab}>
@@ -180,66 +150,48 @@ const CommunityPage = () => {
                       </Nav.Link>
                     </Nav.Item>
                     <Nav.Item>
-                      <Nav.Link as={Link} to="/community/forums" className="nav-link-custom">
+                      <Nav.Link eventKey="forums" className="nav-link-custom">
                         <FaComments className="nav-icon" />
                         {t('community.forums')}
                       </Nav.Link>
                     </Nav.Item>
                     <Nav.Item>
-                      <Nav.Link as={Link} to="/community/messages" className="nav-link-custom">
+                      <Nav.Link eventKey="messages" className="nav-link-custom">
                         <FaEnvelope className="nav-icon" />
                         {t('community.messages')}
                       </Nav.Link>
                     </Nav.Item>
                     <Nav.Item>
-                      <Nav.Link as={Link} to="/community/groups" className="nav-link-custom">
+                      <Nav.Link eventKey="groups" className="nav-link-custom">
                         <FaUsers className="nav-icon" />
                         {t('community.groups')}
                       </Nav.Link>
                     </Nav.Item>
                     <Nav.Item>
-                      <Nav.Link as={Link} to="/community/qa" className="nav-link-custom">
+                      <Nav.Link eventKey="qa" className="nav-link-custom">
                         <FaQuestionCircle className="nav-icon" />
                         {t('community.qaSection')}
                       </Nav.Link>
                     </Nav.Item>
                   </Nav>
-                  
-                  <div className="search-community">
-                    <h5>{t('community.searchCommunity')}</h5>
-                    <div className="search-box">
-                      <input 
-                        type="text" 
-                        placeholder={t('community.searchPlaceholder')} 
-                        className="form-control"
-                      />
-                      <Button variant="primary" className="search-btn">
-                        <FaSearch />
-                      </Button>
-                    </div>
-                  </div>
                 </Card.Body>
               </Card>
               
-              <Card className="top-contributors-card">
+              <Card className="mt-4">
                 <Card.Header>{t('community.topContributors')}</Card.Header>
-                <Card.Body>
-                  <ul className="contributors-list">
+                <Card.Body className="p-0">
+                  <ul className="contributor-list">
                     {topContributors.map(contributor => (
                       <li key={contributor.id} className="contributor-item">
                         <Link to={contributor.link} className="contributor-link">
-                          <img 
-                            src={contributor.avatar} 
-                            alt={contributor.name} 
-                            className="contributor-avatar"
-                          />
+                          <img src={contributor.avatar} alt={contributor.name} className="contributor-avatar" />
                           <div className="contributor-info">
-                            <h6 className="contributor-name">{contributor.name}</h6>
-                            <p className="contributor-role">{contributor.role}</p>
-                          </div>
-                          <div className="contributor-stats">
-                            <span className="posts-count">{contributor.posts}</span>
-                            <span className="likes-count">{contributor.likes}</span>
+                            <h5>{contributor.name}</h5>
+                            <p>{contributor.role}</p>
+                            <div className="contributor-stats">
+                              <span>{contributor.posts} posts</span>
+                              <span>{contributor.likes} likes</span>
+                            </div>
                           </div>
                         </Link>
                       </li>
@@ -254,48 +206,46 @@ const CommunityPage = () => {
                 <Tab.Pane eventKey="overview">
                   <Row>
                     <Col lg={8}>
-                      <Card className="recent-activity-card">
-                        <Card.Header>{t('community.recentActivity')}</Card.Header>
-                        <Card.Body>
+                      <Card className="mb-4">
+                        <Card.Header className="d-flex justify-content-between align-items-center">
+                          <h3>{t('community.recentActivity')}</h3>
+                          <Link to="/community/activity" className="btn btn-sm btn-outline-primary">
+                            {t('community.viewAllActivity')}
+                          </Link>
+                        </Card.Header>
+                        <Card.Body className="p-0">
                           <ul className="activity-list">
                             {recentActivity.map(activity => (
                               <li key={activity.id} className="activity-item">
                                 <Link to={activity.link} className="activity-link">
                                   {getActivityIcon(activity.type)}
                                   <div className="activity-content">
-                                    <h6 className="activity-title">{activity.title}</h6>
-                                    <p className="activity-meta">
+                                    <h5>{activity.title}</h5>
+                                    <div className="activity-meta">
                                       <span className="activity-user">{activity.user}</span>
                                       <span className="activity-time">{activity.time}</span>
-                                    </p>
+                                    </div>
                                   </div>
                                 </Link>
                               </li>
                             ))}
                           </ul>
-                          <div className="view-all-link">
-                            <Link to="/community/activity">{t('community.viewAllActivity')}</Link>
-                          </div>
                         </Card.Body>
                       </Card>
                     </Col>
                     
                     <Col lg={4}>
-                      <Card className="trending-topics-card">
+                      <Card className="mb-4">
                         <Card.Header>{t('community.trendingTopics')}</Card.Header>
-                        <Card.Body>
-                          <ul className="topics-list">
+                        <Card.Body className="p-0">
+                          <ul className="trending-list">
                             {trendingTopics.map(topic => (
-                              <li key={topic.id} className="topic-item">
-                                <Link to={topic.link} className="topic-link">
-                                  <h6 className="topic-title">{topic.title}</h6>
-                                  <div className="topic-stats">
-                                    <span className="replies-count">
-                                      {t('community.replies', { count: topic.replies })}
-                                    </span>
-                                    <span className="views-count">
-                                      {t('community.views', { count: topic.views })}
-                                    </span>
+                              <li key={topic.id} className="trending-item">
+                                <Link to={topic.link} className="trending-link">
+                                  <h5>{topic.title}</h5>
+                                  <div className="trending-meta">
+                                    <span>{t('community.replies', { count: topic.replies })}</span>
+                                    <span>{t('community.views', { count: topic.views })}</span>
                                   </div>
                                 </Link>
                               </li>
@@ -304,54 +254,62 @@ const CommunityPage = () => {
                         </Card.Body>
                       </Card>
                       
-                      <Card className="popular-groups-card">
+                      <Card>
                         <Card.Header>{t('community.popularGroups')}</Card.Header>
-                        <Card.Body>
+                        <Card.Body className="p-0">
                           <ul className="groups-list">
                             {popularGroups.map(group => (
                               <li key={group.id} className="group-item">
                                 <Link to={group.link} className="group-link">
-                                  <h6 className="group-name">{group.name}</h6>
-                                  <div className="group-stats">
-                                    <span className="members-count">
-                                      {t('community.members', { count: group.members })}
-                                    </span>
-                                    <span className={`activity-level ${group.activity.toLowerCase()}`}>
-                                      {group.activity}
-                                    </span>
+                                  <h5>{group.name}</h5>
+                                  <div className="group-meta">
+                                    <span>{group.members} members</span>
+                                    <span>Activity: {group.activity}</span>
                                   </div>
                                 </Link>
                               </li>
                             ))}
                           </ul>
-                          <div className="view-all-link">
-                            <Link to="/community/groups">{t('community.viewAllGroups')}</Link>
-                          </div>
                         </Card.Body>
                       </Card>
                     </Col>
                   </Row>
-                  
-                  <Row>
-                    <Col>
-                      <Card className="community-cta-card">
-                        <Card.Body>
-                          <div className="cta-content">
-                            <h4>{t('community.joinDiscussion')}</h4>
-                            <p>{t('community.joinDiscussionText')}</p>
-                            <div className="cta-buttons">
-                              <Button as={Link} to="/community/forums" variant="primary">
-                                {t('community.browseForum')}
-                              </Button>
-                              <Button as={Link} to="/community/groups" variant="outline-primary">
-                                {t('community.findGroup')}
-                              </Button>
-                            </div>
-                          </div>
-                        </Card.Body>
-                      </Card>
-                    </Col>
-                  </Row>
+                </Tab.Pane>
+                
+                <Tab.Pane eventKey="forums">
+                  <Card>
+                    <Card.Body>
+                      <h3>Forums content will be loaded here</h3>
+                      <p>This section will display forum categories and recent topics.</p>
+                    </Card.Body>
+                  </Card>
+                </Tab.Pane>
+                
+                <Tab.Pane eventKey="messages">
+                  <Card>
+                    <Card.Body>
+                      <h3>Messages content will be loaded here</h3>
+                      <p>This section will display your conversations.</p>
+                    </Card.Body>
+                  </Card>
+                </Tab.Pane>
+                
+                <Tab.Pane eventKey="groups">
+                  <Card>
+                    <Card.Body>
+                      <h3>Groups content will be loaded here</h3>
+                      <p>This section will display your groups and recommended groups.</p>
+                    </Card.Body>
+                  </Card>
+                </Tab.Pane>
+                
+                <Tab.Pane eventKey="qa">
+                  <Card>
+                    <Card.Body>
+                      <h3>Q&A content will be loaded here</h3>
+                      <p>This section will display questions and answers.</p>
+                    </Card.Body>
+                  </Card>
                 </Tab.Pane>
               </Tab.Content>
             </Col>

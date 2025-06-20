@@ -3,84 +3,29 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Card, Button, Badge, Form, InputGroup } from 'react-bootstrap';
 import { FaSearch, FaComments, FaEye, FaRegClock } from 'react-icons/fa';
+import CommunityService from '../../../services/community.service';
 import './ForumList.css';
 
-// Mock data for forums - in a real app, this would come from an API
-const mockForums = [
-  {
-    id: 1,
-    title: 'Course Discussion',
-    description: 'General discussion about course content and materials',
-    totalTopics: 124,
-    totalPosts: 1458,
-    lastActivity: '2025-05-10T14:30:00',
-    category: 'general',
-    isPopular: true
-  },
-  {
-    id: 2,
-    title: 'Technical Support',
-    description: 'Get help with technical issues related to the platform',
-    totalTopics: 87,
-    totalPosts: 643,
-    lastActivity: '2025-05-11T09:15:00',
-    category: 'support',
-    isPopular: false
-  },
-  {
-    id: 3,
-    title: 'Study Groups',
-    description: 'Find and join study groups for collaborative learning',
-    totalTopics: 56,
-    totalPosts: 312,
-    lastActivity: '2025-05-09T18:45:00',
-    category: 'collaboration',
-    isPopular: true
-  },
-  {
-    id: 4,
-    title: 'Career Opportunities',
-    description: 'Discuss job opportunities and career advancement',
-    totalTopics: 42,
-    totalPosts: 189,
-    lastActivity: '2025-05-08T11:20:00',
-    category: 'career',
-    isPopular: false
-  },
-  {
-    id: 5,
-    title: 'Introductions',
-    description: 'Introduce yourself to the community',
-    totalTopics: 210,
-    totalPosts: 532,
-    lastActivity: '2025-05-11T16:05:00',
-    category: 'general',
-    isPopular: true
-  },
-  {
-    id: 6,
-    title: 'Course Feedback',
-    description: 'Share your feedback about courses and instructors',
-    totalTopics: 98,
-    totalPosts: 427,
-    lastActivity: '2025-05-10T20:30:00',
-    category: 'feedback',
-    isPopular: false
-  }
-];
-
 const ForumList = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [forums, setForums] = useState([]);
   const [filteredForums, setFilteredForums] = useState([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   
-  // Simulate API call to fetch forums
+  // Fetch forums from API
   useEffect(() => {
-    // In a real app, this would be an API call
-    setForums(mockForums);
-    setFilteredForums(mockForums);
+    const fetchForums = async () => {
+      try {
+        const forumsData = await CommunityService.getForums();
+        setForums(forumsData);
+        setFilteredForums(forumsData);
+      } catch (error) {
+        console.error('Error fetching forums:', error);
+      }
+    };
+    
+    fetchForums();
   }, []);
   
   // Filter forums based on search term and category
@@ -209,3 +154,4 @@ const ForumList = () => {
 };
 
 export default ForumList;
+

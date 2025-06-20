@@ -4,7 +4,7 @@ import PropTypes from 'prop-types';
 import './TranslationStats.css';
 
 const TranslationStats = ({ stats, languages, onSelectLanguage }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('admin');
   
   // Sort languages by completion percentage (descending)
   const sortedStats = [...stats].sort((a, b) => {
@@ -177,3 +177,4 @@ TranslationStats.propTypes = {
 };
 
 export default TranslationStats;
+

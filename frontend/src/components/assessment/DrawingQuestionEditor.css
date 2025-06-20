@@ -1,0 +1,73 @@
+.drawing-question-editor {
+  margin-bottom: 20px;
+}
+
+.drawing-canvas-container {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 15px;
+  margin-top: 15px;
+  background-color: #f9f9f9;
+}
+
+.drawing-canvas {
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  cursor: crosshair;
+}
+
+.drawing-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.drawing-tool {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.drawing-tool.active {
+  background-color: #007bff;
+  color: white;
+  border-color: #0056b3;
+}
+
+.color-picker-container {
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+.brush-size-slider {
+  width: 100%;
+  max-width: 200px;
+  margin-bottom: 15px;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.reference-image {
+  max-width: 100%;
+  margin-bottom: 15px;
+  border: 1px solid #ddd;
+}
+
+.drawing-instructions {
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f0f0f0;
+  border-left: 4px solid #007bff;
+}

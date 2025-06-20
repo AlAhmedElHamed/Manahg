@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaServer, FaNetworkWired, FaClock, FaHistory, FaTrash, FaSync, FaEdit, FaSave, FaUndo } from 'react-icons/fa';
 import './ContentCaching.css';
+ 
+
 
 const ContentCaching = () => {
   const [cachingSettings, setCachingSettings] = useState({});
@@ -21,61 +23,7 @@ const handleSettingChange = useCallback((field, value) => { {
           }
         }, []);// Fetch caching settings and stats
   useEffect(() => {
-    // Mock data - would be replaced with API calls
-    const mockCachingSettings = {
-      enabled: true,
-      strategy: 'adaptive', // static, adaptive, aggressive
-      ttl: 3600, // seconds
-      maxCacheSize: 500, // MB
-      preloadPopularContent: true,
-      browserCaching: true,
-      cdnCaching: true,
-      serverCaching: true,
-      purgeOnUpdate: true,
-      excludedPaths: [
-        '/api/user/*',
-        '/api/admin/*',
-        '/checkout/*'
-      ],
-      contentTypes: {
-        images: true,
-        videos: true,
-        documents: true,
-        html: true,
-        css: true,
-        javascript: true
-      },
-      customHeaders: {
-        'Cache-Control': 'public, max-age=3600',
-        'Surrogate-Control': 'max-age=86400'
-      }
-    };
-    
-    const mockCacheStats = {
-      hitRate: 78.5, // percentage
-      missRate: 21.5, // percentage
-      cacheSize: 342.7, // MB
-      itemsInCache: 8742,
-      averageResponseTime: {
-        cached: 45, // ms
-        uncached: 320 // ms
-      },
-      bandwidthSaved: 12.8, // GB
-      requestsServed: {
-        fromCache: 124563,
-        fromOrigin: 34128
-      },
-      topCachedResources: [
-        { path: '/assets/images/hero.jpg', hits: 12453, size: 2.1 },
-        { path: '/assets/videos/intro.mp4', hits: 8932, size: 15.7 },
-        { path: '/assets/css/main.css', hits: 7845, size: 0.2 },
-        { path: '/assets/js/app.js', hits: 7532, size: 1.8 },
-        { path: '/course/javascript-basics', hits: 6234, size: 0.5 }
-      ],
-      recentPurges: [
-        { path: '/course/react-advanced', timestamp: '2025-05-22T14:30:00', reason: 'Content update' },
-        { path: '/assets/css/*', timestamp: '2025-05-21T09:15:00', reason: 'Style changes' },
-        { path: '/api/courses/*', timestamp: '2025-05-20T16:45:00', reason: 'API update' }
+    // Mocconst mockCachingSettings = mockData.ContentCaching_mockCachingSettings;gate-Controlconst mockCacheStats = mockData.ContentCaching_mockCacheStats;45:00', reason: 'API update' }
       ]
     };
     

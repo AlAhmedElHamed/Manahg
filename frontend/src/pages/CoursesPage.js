@@ -1,50 +1,32 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import { Container, Row, Col, Card, Button, Badge, Form, InputGroup } from 'react-bootstrap';
+import { Container, Row, Col, Card, Button, Badge, Form, InputGroup, Spinner, Alert } from 'react-bootstrap';
 import { FaPlus, FaSearch, FaFilter, FaEllipsisV, FaEye, FaEdit, FaTrash } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import axios from 'axios';
 
 const CoursesPage = () => {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
-    // Simulate loading courses data
-    setTimeout(() => {
-      setCourses([
-        {
-          id: 1,
-          title: 'Complete Web Development Bootcamp',
-          description: 'Learn HTML, CSS, JavaScript, React, Node.js and more',
-          students: 1245,
-          revenue: 24900,
-          status: 'published',
-          lastUpdated: '2025-05-01',
-          image: 'https://picsum.photos/300/200'
-        },
-        {
-          id: 2,
-          title: 'Digital Marketing Masterclass',
-          description: 'Learn SEO, social media marketing, email marketing and more',
-          students: 876,
-          revenue: 17520,
-          status: 'published',
-          lastUpdated: '2025-04-15',
-          image: 'https://picsum.photos/300/200'
-        },
-        {
-          id: 3,
-          title: 'Mobile App Development with Flutter',
-          description: 'Build cross-platform mobile apps with Flutter and Dart',
-          students: 0,
-          revenue: 0,
-          status: 'draft',
-          lastUpdated: '2025-05-10',
-          image: 'https://picsum.photos/300/200'
-        }
-      ]);
-      setLoading(false);
-    }, 1000);
+    const fetchCourses = async () => {
+      try {
+        setLoading(true);
+        setError('');
+        
+        const response = await axios.get('/api/courses');
+        setCourses(response.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching courses:', err);
+        setError('Failed to load courses. Please try again later.');
+        setLoading(false);
+      }
+    };
+    
+    fetchCourses();
   }, []);
 
   const filteredCourses = courses.filter(course => 
@@ -72,20 +54,46 @@ const CoursesPage = () => {
           </Button>
         </Link>
       </div>
-
-      <Row className="mb-4">
-        <Col md={6}>
-          <InputGroup>
-            <InputGroup.Text>
-              <FaSearch />
-            </InputGroup.Text>
-            <Form.Control
-              placeholder="Search courses..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
-          </InputGroup>
-        </Col>
+      
+      {/* Display error message if there's an error */}
+      {error && (
+        <Alert variant="danger" className="my-3">
+          <Alert.Heading>Error</Alert.Heading>
+          <p>{error}</p>
+          <div className="d-flex justify-content-end">
+            <Button 
+              onClick={() => window.location.reload()} 
+              variant="outline-danger"
+            >
+              Retry
+            </Button>
+          </div>
+        </Alert>
+      )}
+      
+      {/* Display loading spinner when loading */}
+      {loading ? (
+        <div className="text-center my-5">
+          <Spinner animation="border" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </Spinner>
+          <p className="mt-2">Loading courses...</p>
+        </div>
+      ) : (
+        <>
+          <Row className="mb-4">
+            <Col md={6}>
+              <InputGroup>
+                <InputGroup.Text>
+                  <FaSearch />
+                </InputGroup.Text>
+                <Form.Control
+                  placeholder="Search courses..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </InputGroup>
+            </Col>
         <Col md={6} className="d-flex justify-content-end">
           <Button variant="outline-secondary" className="me-2">
             <FaFilter className="me-2" /> Filter
@@ -174,6 +182,8 @@ const CoursesPage = () => {
             </Link>
           )}
         </div>
+      )}
+        </>
       )}
     </Container>
   );

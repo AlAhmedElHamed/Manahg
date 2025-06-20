@@ -1,11 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FaDownload, FaSearch, FaFileInvoiceDollar } from 'react-icons/fa';
+import { FaDownload, FaSearch, FaFileInvoiceDollar, FaSpinner } from 'react-icons/fa';
+import { getBillingHistory, downloadInvoice } from '../../../services/schoolService';
 
-const BillingHistory = ({ billingHistory }) => {
-  const { t } = useTranslation();
+const BillingHistory = () => {
+  const { t } = useTranslation('courses');
+  const [billingHistory, setBillingHistory] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(null);
+  
+  useEffect(() => {
+    const fetchBillingHistory = async () => {
+      setIsLoading(true);
+      setError(null);
+      try {
+        const data = await getBillingHistory();
+        setBillingHistory(data || []);
+      } catch (err) {
+        console.error('Error fetching billing history:', err);
+        setError(t('school.billingHistoryError', 'Failed to load billing history'));
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    
+    fetchBillingHistory();
+  }, [t]);
 
   // Filter billing history based on search term and status filter
   const filteredHistory = billingHistory.filter(invoice => {
@@ -47,6 +71,63 @@ const BillingHistory = ({ billingHistory }) => {
         return '';
     }
   };
+  
+  const handleDownload = async (invoiceId, fileName) => {
+    setIsDownloading(true);
+    setDownloadError(null);
+    
+    try {
+      const blob = await downloadInvoice(invoiceId);
+      
+      // Create a URL for the blob
+      const url = window.URL.createObjectURL(blob);
+      
+      // Create a temporary link element
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', fileName || `invoice-${invoiceId}.pdf`);
+      
+      // Append to the document, click it, and remove it
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      
+      // Clean up the URL object
+      window.URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error('Error downloading invoice:', err);
+      setDownloadError(t('school.downloadError', 'Failed to download invoice'));
+      // Show error message to user
+      alert(t('school.downloadError', 'Failed to download invoice'));
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="loading-container">
+        <FaSpinner className="loading-spinner" />
+        <p>{t('school.loadingBillingHistory', 'Loading billing history...')}</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <div className="error-message">
+          <p>{error}</p>
+          <button 
+            className="retry-button"
+            onClick={() => window.location.reload()}
+          >
+            {t('school.retry', 'Retry')}
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="billing-history">
@@ -109,13 +190,14 @@ const BillingHistory = ({ billingHistory }) => {
                     </span>
                   </td>
                   <td>
-                    <a 
-                      href={invoice.downloadUrl} 
+                    <button 
                       className="download-button"
                       title={t('school.downloadInvoice', 'Download Invoice')}
+                      onClick={() => handleDownload(invoice.id, `invoice-${invoice.id}.pdf`)}
+                      disabled={isDownloading}
                     >
-                      <FaDownload />
-                    </a>
+                      {isDownloading ? <FaSpinner className="spinner" /> : <FaDownload />}
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -130,9 +212,38 @@ const BillingHistory = ({ billingHistory }) => {
           <p>
             {t('school.billingQuestionsText', 'If you have any questions about your billing or need assistance with your subscription, please contact our support team.')}
           </p>
-          <button className="contact-support-button">
-            {t('school.contactSupport', 'Contact Support')}
-          </button>
+          <div className="billing-actions-container">
+            <button 
+              className="contact-support-button"
+              onClick={() => window.location.href = '/support'}
+            >
+              {t('school.contactSupport', 'Contact Support')}
+            </button>
+            <button 
+              className="refresh-button"
+              onClick={() => {
+                setIsLoading(true);
+                setError(null);
+                getBillingHistory()
+                  .then(data => {
+                    setBillingHistory(data || []);
+                    setIsLoading(false);
+                  })
+                  .catch(err => {
+                    console.error('Error refreshing billing history:', err);
+                    setError(t('school.billingHistoryError', 'Failed to load billing history'));
+                    setIsLoading(false);
+                  });
+              }}
+              disabled={isLoading}
+            >
+              {isLoading ? (
+                <FaSpinner className="spinner" />
+              ) : (
+                t('school.refresh', 'Refresh')
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -140,3 +251,4 @@ const BillingHistory = ({ billingHistory }) => {
 };
 
 export default BillingHistory;
+

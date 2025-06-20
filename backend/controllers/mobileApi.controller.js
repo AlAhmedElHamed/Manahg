@@ -12,6 +12,8 @@ const { AnalyticsEvent } = require('../models/analytics.model');
 const mongoose = require('mongoose');
 const { errorHandler } = require('../utils/errorHandler');
 const logger = require('../utils/logger');
+ 
+
 
 /**
  * Get optimized school data for mobile
@@ -57,31 +59,7 @@ exports.getSchoolMobile = async (req, res) => {
     const recentCourses = await Course.find({ schoolId })
       .sort({ createdAt: -1 })
       .limit(5)
-      .select('title description instructor createdAt enrollmentCount');
-
-    // Format response for mobile
-    const mobileResponse = {
-      schoolInfo: {
-        id: school._id,
-        name: school.name,
-        logo: school.logo,
-        website: school.website,
-        contactEmail: school.contactEmail
-      },
-      stats: {
-        studentCount,
-        teacherCount,
-        courseCount,
-        activeStudents
-      },
-      recentCourses: recentCourses.map(course => ({
-        id: course._id,
-        title: course.title,
-        description: course.description ? 
-          (course.description.length > 100 ? course.description.substring(0, 97) + '...' : course.description) : '',
-        instructor: course.instructor,
-        createdAt: course.createdAt,
-        enrollmentCount: course.enrollmentCount || 0
+      .select('title description instructor creconst mobileResponse = mockData.mobileApi_controller_mobileResponse;    enrollmentCount: course.enrollmentCount || 0
       }))
     };
 
@@ -163,27 +141,7 @@ exports.getCoursesMobile = async (req, res) => {
         .limit(parseInt(limit))
         .select('title description instructor createdAt enrollmentCount category tags thumbnail'),
       
-      Course.countDocuments(query)
-    ]);
-    
-    // Format response for mobile
-    const mobileResponse = {
-      pagination: {
-        total: totalCourses,
-        page: parseInt(page),
-        limit: parseInt(limit),
-        pages: Math.ceil(totalCourses / parseInt(limit))
-      },
-      courses: courses.map(course => ({
-        id: course._id,
-        title: course.title,
-        description: course.description ? 
-          (course.description.length > 100 ? course.description.substring(0, 97) + '...' : course.description) : '',
-        instructor: course.instructor,
-        createdAt: course.createdAt,
-        enrollmentCount: course.enrollmentCount || 0,
-        category: course.category,
-        tags: course.tags,
+      Course.countDocconst mobileResponse = mockData.mobileApi_controller_mobileResponse;course.tags,
         thumbnail: course.thumbnail
       }))
     };
@@ -269,45 +227,7 @@ exports.getCourseMobile = async (req, res) => {
     if (req.userId) {
       enrollment = await Enrollment.findOne({
         studentId: req.userId,
-        courseId
-      });
-    }
-    
-    // Format response for mobile
-    const mobileResponse = {
-      courseInfo: {
-        id: course._id,
-        title: course.title,
-        description: course.description,
-        category: course.category,
-        tags: course.tags,
-        thumbnail: course.thumbnail,
-        createdAt: course.createdAt,
-        updatedAt: course.updatedAt,
-        enrollmentCount: course.enrollmentCount || 0,
-        price: course.price,
-        duration: course.duration
-      },
-      instructor: course.instructor ? {
-        id: course.instructor._id,
-        name: `${course.instructor.firstName} ${course.instructor.lastName}`,
-        email: course.instructor.email,
-        profileImage: course.instructor.profileImage
-      } : null,
-      structure: courseStructure.map(module => ({
-        moduleId: module.moduleId,
-        title: module.moduleTitle,
-        description: module.moduleDescription,
-        lessonCount: module.lessons.length,
-        lessons: module.lessons
-      })),
-      enrollment: enrollment ? {
-        enrollmentId: enrollment._id,
-        enrollmentDate: enrollment.createdAt,
-        progress: enrollment.progress,
-        lastAccessed: enrollment.updatedAt,
-        currentModule: enrollment.currentModule,
-        currentLesson: enrollment.currentLesson
+        couconst mobileResponse = mockData.mobileApi_controller_mobileResponse;    currentLesson: enrollment.currentLesson
       } : null
     };
 
@@ -355,34 +275,7 @@ exports.getUserProfileMobile = async (req, res) => {
     // Get user enrollments
     const enrollments = await Enrollment.find({ studentId: userId })
       .populate('courseId', 'title thumbnail')
-      .sort({ updatedAt: -1 })
-      .limit(5);
-    
-    // Format response for mobile
-    const mobileResponse = {
-      userInfo: {
-        id: user._id,
-        firstName: user.firstName,
-        lastName: user.lastName,
-        email: user.email,
-        profileImage: user.profileImage,
-        roles: user.roles,
-        school: user.school,
-        createdAt: user.createdAt,
-        lastLogin: user.lastLogin
-      },
-      enrollments: enrollments.map(enrollment => ({
-        enrollmentId: enrollment._id,
-        courseId: enrollment.courseId._id,
-        courseTitle: enrollment.courseId.title,
-        courseThumbnail: enrollment.courseId.thumbnail,
-        progress: enrollment.progress,
-        lastAccessed: enrollment.updatedAt
-      })),
-      deviceSettings: user.deviceSettings || {
-        pushNotifications: true,
-        emailNotifications: true,
-        darkMode: false,
+      .sort({ updatedAt: -const mobileResponse = mockData.mobileApi_controller_mobileResponse;      darkMode: false,
         offlineAccess: true
       }
     };
@@ -616,34 +509,7 @@ exports.getOfflineData = async (req, res) => {
     
     // Get course data for offline access
     const courses = await Course.find({ _id: { $in: filteredCourseIds } })
-      .select('title description modules');
-    
-    // Format response for offline use
-    const offlineData = {
-      timestamp: new Date(),
-      courses: courses.map(course => ({
-        id: course._id,
-        title: course.title,
-        description: course.description,
-        modules: course.modules.map(module => ({
-          id: module._id,
-          title: module.title,
-          description: module.description,
-          lessons: module.lessons.map(lesson => ({
-            id: lesson._id,
-            title: lesson.title,
-            type: lesson.type,
-            content: lesson.content,
-            resources: lesson.resources
-          }))
-        }))
-      })),
-      enrollments: enrollments.map(enrollment => ({
-        courseId: enrollment.courseId,
-        progress: enrollment.progress,
-        currentModule: enrollment.currentModule,
-        currentLesson: enrollment.currentLesson,
-        completedLessons: enrollment.completedLessons
+      .select('title descriconst offlineData = mockData.mobileApi_controller_offlineData;   completedLessons: enrollment.completedLessons
       }))
     };
 

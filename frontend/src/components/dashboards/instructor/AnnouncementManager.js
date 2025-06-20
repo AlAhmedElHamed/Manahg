@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './AnnouncementManager.css';
+ 
+
 
 const AnnouncementManager = ({ instructorId }) => {
   const [announcements, setAnnouncements] = useState([]);
@@ -24,72 +26,7 @@ const fetchData = useCallback(async () => { {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock data
-      const mockCourses = [
-        { id: 'course-1', name: 'React Fundamentals' },
-        { id: 'course-2', name: 'Advanced JavaScript' },
-        { id: 'course-3', name: 'Node.js Microservices' },
-        { id: 'course-4', name: 'Full Stack Development' },
-        { id: 'course-5', name: 'Web Design Principles' }
-      ];
-      
-      const mockAnnouncements = [
-        {
-          id: 'ann-1',
-          title: 'New Course Module Released',
-          content: 'We have just released a new module on React Hooks. Check it out in the course materials section!',
-          targetCourses: ['course-1'],
-          publishDate: '2025-05-15',
-          expiryDate: '2025-06-15',
-          priority: 'high',
-          status: 'published',
-          createdAt: '2025-05-14',
-          updatedAt: '2025-05-14',
-          views: 156,
-          responses: 12
-        },
-        {
-          id: 'ann-2',
-          title: 'Upcoming Live Session',
-          content: 'Join us for a live Q&A session on Advanced JavaScript concepts this Friday at 3 PM EST.',
-          targetCourses: ['course-2'],
-          publishDate: '2025-05-20',
-          expiryDate: '2025-05-25',
-          priority: 'normal',
-          status: 'scheduled',
-          createdAt: '2025-05-18',
-          updatedAt: '2025-05-18',
-          views: 0,
-          responses: 0
-        },
-        {
-          id: 'ann-3',
-          title: 'Course Survey',
-          content: 'Please take a moment to fill out our course feedback survey. Your input helps us improve the learning experience!',
-          targetCourses: ['course-1', 'course-2', 'course-3', 'course-4', 'course-5'],
-          publishDate: '2025-05-10',
-          expiryDate: '2025-05-30',
-          priority: 'normal',
-          status: 'published',
-          createdAt: '2025-05-09',
-          updatedAt: '2025-05-09',
-          views: 320,
-          responses: 78
-        },
-        {
-          id: 'ann-4',
-          title: 'Platform Maintenance',
-          content: 'The platform will be undergoing maintenance on Sunday, May 26th from 2 AM to 5 AM EST. During this time, the course materials will be temporarily unavailable.',
-          targetCourses: ['course-1', 'course-2', 'course-3', 'course-4', 'course-5'],
-          publishDate: '2025-05-23',
-          expiryDate: '2025-05-27',
-          priority: 'high',
-          status: 'draft',
-          createdAt: '2025-05-22',
-          updatedAt: '2025-05-22',
-          views: 0,
+      await new Promise(resolve => setTimeout(resoconst mockCourses = mockData.AnnouncementManager_mockCourses;e-5', name: 'Webconst mockAnnouncements = mockData.AnnouncementManager_mockAnnouncements;0,
           responses: 0
         }
       ];
@@ -101,7 +38,7 @@ const fetchData = useCallback(async () => { {
       console.error('Error fetching announcement data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation();
+  }, []);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
@@ -213,14 +150,7 @@ const fetchData = useCallback(async () => { {
         ...formData,
         updatedAt: new Date().toISOString().split('T')[0]
       });
-    } else {
-      // Create new announcement
-      const newAnnouncement = {
-        id: `ann-${Date.now()}`,
-        ...formData,
-        createdAt: new Date().toISOString().split('T')[0],
-        updatedAt: new Date().toISOString().split('T')[0],
-        views: 0,
+    } econst newAnnouncement = mockData.AnnouncementManager_newAnnouncement;      views: 0,
         responses: 0
       };
       
@@ -645,3 +575,4 @@ const fetchData = useCallback(async () => { {
 };
 
 export default AnnouncementManager;
+

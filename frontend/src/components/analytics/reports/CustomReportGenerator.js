@@ -16,9 +16,11 @@ import {
   Cell
 } from 'recharts';
 import useFormatting from '../../../localization/useFormatting';
+ 
+
 
 const CustomReportGenerator = ({ analyticsData }) => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { formatCurrency, formatNumber, formatDate } = useFormatting();
   
   // State for report configuration
@@ -36,10 +38,10 @@ const CustomReportGenerator = ({ analyticsData }) => {
   
   // Available data sources
   const dataSources = [
-    { value: 'sales', label: t('analytics.salesAndRevenue') },
-    { value: 'engagement', label: t('analytics.studentEngagement') },
-    { value: 'funnels', label: t('analytics.funnelConversion') },
-    { value: 'courses', label: t('analytics.coursePerformance') }
+    { value: 'sales', label: t('analytics.sales') },
+    { value: 'engagement', label: t('analytics.engagement') },
+    { value: 'courses', label: t('analytics.courses') },
+    { value: 'users', label: t('analytics.users') }
   ];
   
   // Available metrics based on data source
@@ -90,15 +92,16 @@ const CustomReportGenerator = ({ analyticsData }) => {
     { value: '30d', label: t('analytics.last30Days') },
     { value: '90d', label: t('analytics.last90Days') },
     { value: '6m', label: t('analytics.last6Months') },
-    { value: '1y', label: t('analytics.lastYear') },
-    { value: 'all', label: t('analytics.allTime') }
+    { value: '1y', label: t('analytics.lastYear') }
   ];
   
   // Available grouping options
   const groupByOptions = [
     { value: 'day', label: t('analytics.byDay') },
     { value: 'week', label: t('analytics.byWeek') },
-    { value: 'month', label: t('analytics.byMonth') }
+    { value: 'month', label: t('analytics.byMonth') },
+    { value: 'course', label: t('analytics.byCourse') },
+    { value: 'category', label: t('analytics.byCategory') }
   ];
   
   // Handle input change
@@ -115,16 +118,19 @@ const CustomReportGenerator = ({ analyticsData }) => {
   
   // Handle metric toggle
   const handleMetricToggle = (metric) => {
-    const metrics = [...reportConfig.metrics];
-    const index = metrics.indexOf(metric);
+    const updatedMetrics = [...reportConfig.metrics];
+    const index = updatedMetrics.indexOf(metric);
     
     if (index === -1) {
-      metrics.push(metric);
+      updatedMetrics.push(metric);
     } else {
-      metrics.splice(index, 1);
+      updatedMetrics.splice(index, 1);
     }
     
-    setReportConfig({ ...reportConfig, metrics });
+    setReportConfig({
+      ...reportConfig,
+      metrics: updatedMetrics
+    });
   };
   
   // Generate report data based on configuration
@@ -244,8 +250,9 @@ const CustomReportGenerator = ({ analyticsData }) => {
     }
     
     const { chartType, metrics, dataSource } = generatedReport.config;
-    const data = generatedReport.data;
-    const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8'];
+    
+    // Chart colors
+    const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82CA9D'];
     
     // Custom tooltip
     const CustomTooltip = ({ active, payload, label }) => {
@@ -288,7 +295,7 @@ const CustomReportGenerator = ({ analyticsData }) => {
       case 'bar':
         return (
           <ResponsiveContainer width="100%" height={400}>
-            <BarChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+            <BarChart data={generatedReport.data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey={dataSource === 'sales' || dataSource === 'engagement' ? 'date' : 'name'} />
               <YAxis />
@@ -308,7 +315,7 @@ const CustomReportGenerator = ({ analyticsData }) => {
       case 'line':
         return (
           <ResponsiveContainer width="100%" height={400}>
-            <LineChart data={data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+            <LineChart data={generatedReport.data} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey={dataSource === 'sales' || dataSource === 'engagement' ? 'date' : 'name'} />
               <YAxis />
@@ -329,7 +336,7 @@ const CustomReportGenerator = ({ analyticsData }) => {
       case 'pie':
         // For pie chart, we can only use one metric
         const metric = metrics[0];
-        const pieData = data.map(item => ({
+        const pieData = generatedReport.data.map(item => ({
           name: item.name || item.date,
           value: item[metric]
         }));
@@ -583,3 +590,4 @@ const CustomReportGenerator = ({ analyticsData }) => {
 };
 
 export default CustomReportGenerator;
+

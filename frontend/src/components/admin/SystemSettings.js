@@ -1,6 +1,7 @@
 import React, {useState, useCallback} from 'react';
 import { Card, Form, Button, Row, Col, Tab, Nav, Alert } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { useTranslation } from 'react-i18next';
 import { 
   faSave, 
   faCog, 
@@ -14,6 +15,7 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 
 const SystemSettings = () => {
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('general');
   const [settings, setSettings] = useState({
     general: {
@@ -83,13 +85,13 @@ const SystemSettings = () => {
   const handleSave = (e) => {
     e.preventDefault();
     // In a real app, this would save to the backend
-    alert('Settings saved successfully!');
+    alert(t('admin.systemSettings.settingsSaved'));
   };
 
   return (
     <>
       <div className="d-flex justify-content-between align-items-center mb-4">
-        <h4>System Settings</h4>
+        <h4>{t('admin.systemSettings.title')}</h4>
       </div>
 
       <Row>
@@ -100,31 +102,31 @@ const SystemSettings = () => {
                 <Nav.Item>
                   <Nav.Link eventKey="general" className="rounded-0 border-bottom">
                     <FontAwesomeIcon icon={faCog} className="me-2" />
-                    General
+                    {t('admin.systemSettings.general')}
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item>
                   <Nav.Link eventKey="email" className="rounded-0 border-bottom">
                     <FontAwesomeIcon icon={faEnvelope} className="me-2" />
-                    Email
+                    {t('admin.systemSettings.email')}
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item>
                   <Nav.Link eventKey="security" className="rounded-0 border-bottom">
                     <FontAwesomeIcon icon={faShieldAlt} className="me-2" />
-                    Security
+                    {t('admin.systemSettings.security')}
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item>
                   <Nav.Link eventKey="api" className="rounded-0 border-bottom">
                     <FontAwesomeIcon icon={faServer} className="me-2" />
-                    API
+                    {t('admin.systemSettings.api')}
                   </Nav.Link>
                 </Nav.Item>
                 <Nav.Item>
                   <Nav.Link eventKey="storage" className="rounded-0 border-bottom">
                     <FontAwesomeIcon icon={faCloudUploadAlt} className="me-2" />
-                    Storage
+                    {t('admin.systemSettings.storage')}
                   </Nav.Link>
                 </Nav.Item>
               </Nav>
@@ -137,12 +139,12 @@ const SystemSettings = () => {
             <Card.Body>
               <Tab.Content>
                 <Tab.Pane eventKey="general" active={activeTab === 'general'}>
-                  <h5 className="mb-4">General Settings</h5>
+                  <h5 className="mb-4">{t('admin.systemSettings.generalSettings')}</h5>
                   <Form onSubmit={handleSave}>
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Site Name</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.siteName')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.general.siteName} 
@@ -152,7 +154,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Admin Email</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.adminEmail')}</Form.Label>
                           <Form.Control 
                             type="email" 
                             value={settings.general.adminEmail} 
@@ -162,7 +164,7 @@ const SystemSettings = () => {
                       </Col>
                     </Row>
                     <Form.Group className="mb-3">
-                      <Form.Label>Site Description</Form.Label>
+                      <Form.Label>{t('admin.systemSettings.siteDescription')}</Form.Label>
                       <Form.Control 
                         as="textarea" 
                         rows={2}
@@ -173,7 +175,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Support Email</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.supportEmail')}</Form.Label>
                           <Form.Control 
                             type="email" 
                             value={settings.general.supportEmail} 
@@ -183,7 +185,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Default Language</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.defaultLanguage')}</Form.Label>
                           <Form.Select
                             value={settings.general.defaultLanguage}
                             onChange={(e) => handleInputChange('general', 'defaultLanguage', e.target.value)}
@@ -200,7 +202,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Default Timezone</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.defaultTimezone')}</Form.Label>
                           <Form.Select
                             value={settings.general.defaultTimezone}
                             onChange={(e) => handleInputChange('general', 'defaultTimezone', e.target.value)}
@@ -218,7 +220,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Logo URL</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.logoUrl')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.general.logoUrl} 
@@ -229,18 +231,18 @@ const SystemSettings = () => {
                     </Row>
                     <Button variant="primary" type="submit">
                       <FontAwesomeIcon icon={faSave} className="me-2" />
-                      Save General Settings
+                      {t('admin.systemSettings.saveSettings')}
                     </Button>
                   </Form>
                 </Tab.Pane>
 
                 <Tab.Pane eventKey="email" active={activeTab === 'email'}>
-                  <h5 className="mb-4">Email Settings</h5>
+                  <h5 className="mb-4">{t('admin.systemSettings.emailSettings')}</h5>
                   <Form onSubmit={handleSave}>
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>SMTP Host</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.smtpHost')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.email.smtpHost} 
@@ -250,7 +252,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>SMTP Port</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.smtpPort')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.email.smtpPort} 
@@ -262,7 +264,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>SMTP Username</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.smtpUsername')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.email.smtpUsername} 
@@ -272,7 +274,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>SMTP Password</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.smtpPassword')}</Form.Label>
                           <Form.Control 
                             type="password" 
                             value={settings.email.smtpPassword} 
@@ -284,7 +286,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={4}>
                         <Form.Group className="mb-3">
-                          <Form.Label>SMTP Encryption</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.smtpEncryption')}</Form.Label>
                           <Form.Select
                             value={settings.email.smtpEncryption}
                             onChange={(e) => handleInputChange('email', 'smtpEncryption', e.target.value)}
@@ -297,7 +299,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={4}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Sender Name</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.senderName')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.email.senderName} 
@@ -307,7 +309,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={4}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Sender Email</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.senderEmail')}</Form.Label>
                           <Form.Control 
                             type="email" 
                             value={settings.email.senderEmail} 
@@ -320,7 +322,7 @@ const SystemSettings = () => {
                       <Form.Check 
                         type="checkbox"
                         id="enableEmailQueue"
-                        label="Enable Email Queue"
+                        label={t('admin.systemSettings.enableEmailQueue')}
                         checked={settings.email.enableEmailQueue}
                         onChange={() => handleCheckboxChange('email', 'enableEmailQueue')}
                       />
@@ -330,19 +332,19 @@ const SystemSettings = () => {
                     </Form.Group>
                     <Button variant="primary" type="submit">
                       <FontAwesomeIcon icon={faSave} className="me-2" />
-                      Save Email Settings
+                      {t('admin.systemSettings.saveSettings')}
                     </Button>
                   </Form>
                 </Tab.Pane>
 
                 <Tab.Pane eventKey="security" active={activeTab === 'security'}>
-                  <h5 className="mb-4">Security Settings</h5>
+                  <h5 className="mb-4">{t('admin.systemSettings.securitySettings')}</h5>
                   <Form onSubmit={handleSave}>
                     <Form.Group className="mb-3">
                       <Form.Check 
                         type="checkbox"
                         id="enableTwoFactor"
-                        label="Enable Two-Factor Authentication"
+                        label={t('admin.systemSettings.enableTwoFactor')}
                         checked={settings.security.enableTwoFactor}
                         onChange={() => handleCheckboxChange('security', 'enableTwoFactor')}
                       />
@@ -355,7 +357,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Minimum Password Length</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.passwordMinLength')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="6"
@@ -370,21 +372,21 @@ const SystemSettings = () => {
                           <Form.Check 
                             type="checkbox"
                             id="passwordRequireUppercase"
-                            label="Require uppercase letter"
+                            label={t('admin.systemSettings.passwordRequireUppercase')}
                             checked={settings.security.passwordRequireUppercase}
                             onChange={() => handleCheckboxChange('security', 'passwordRequireUppercase')}
                           />
                           <Form.Check 
                             type="checkbox"
                             id="passwordRequireNumber"
-                            label="Require number"
+                            label={t('admin.systemSettings.passwordRequireNumber')}
                             checked={settings.security.passwordRequireNumber}
                             onChange={() => handleCheckboxChange('security', 'passwordRequireNumber')}
                           />
                           <Form.Check 
                             type="checkbox"
                             id="passwordRequireSymbol"
-                            label="Require special character"
+                            label={t('admin.systemSettings.passwordRequireSymbol')}
                             checked={settings.security.passwordRequireSymbol}
                             onChange={() => handleCheckboxChange('security', 'passwordRequireSymbol')}
                           />
@@ -396,7 +398,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={4}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Session Timeout (minutes)</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.sessionTimeout')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="5"
@@ -407,7 +409,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={4}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Max Login Attempts</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.maxLoginAttempts')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="3"
@@ -418,7 +420,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={4}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Lockout Duration (minutes)</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.lockoutDuration')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="5"
@@ -431,19 +433,19 @@ const SystemSettings = () => {
                     
                     <Button variant="primary" type="submit">
                       <FontAwesomeIcon icon={faSave} className="me-2" />
-                      Save Security Settings
+                      {t('admin.systemSettings.saveSettings')}
                     </Button>
                   </Form>
                 </Tab.Pane>
 
                 <Tab.Pane eventKey="api" active={activeTab === 'api'}>
-                  <h5 className="mb-4">API Settings</h5>
+                  <h5 className="mb-4">{t('admin.systemSettings.apiSettings')}</h5>
                   <Form onSubmit={handleSave}>
                     <Form.Group className="mb-3">
                       <Form.Check 
                         type="checkbox"
                         id="enableApiAccess"
-                        label="Enable API Access"
+                        label={t('admin.systemSettings.enableApiAccess')}
                         checked={settings.api.enableApiAccess}
                         onChange={() => handleCheckboxChange('api', 'enableApiAccess')}
                       />
@@ -455,7 +457,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>API Rate Limit (requests per minute)</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.apiRateLimit')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="10"
@@ -466,7 +468,7 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>API Token Expiration (days)</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.apiTokenExpiration')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="1"
@@ -481,7 +483,7 @@ const SystemSettings = () => {
                       <Form.Check 
                         type="checkbox"
                         id="logApiRequests"
-                        label="Log API Requests"
+                        label={t('admin.systemSettings.logApiRequests')}
                         checked={settings.api.logApiRequests}
                         onChange={() => handleCheckboxChange('api', 'logApiRequests')}
                       />
@@ -497,24 +499,24 @@ const SystemSettings = () => {
                     
                     <Button variant="primary" type="submit">
                       <FontAwesomeIcon icon={faSave} className="me-2" />
-                      Save API Settings
+                      {t('admin.systemSettings.saveSettings')}
                     </Button>
                   </Form>
                 </Tab.Pane>
 
                 <Tab.Pane eventKey="storage" active={activeTab === 'storage'}>
-                  <h5 className="mb-4">Storage Settings</h5>
+                  <h5 className="mb-4">{t('admin.systemSettings.storageSettings')}</h5>
                   <Form onSubmit={handleSave}>
                     <Form.Group className="mb-3">
-                      <Form.Label>Storage Provider</Form.Label>
+                      <Form.Label>{t('admin.systemSettings.storageProvider')}</Form.Label>
                       <Form.Select
                         value={settings.storage.storageProvider}
                         onChange={(e) => handleInputChange('storage', 'storageProvider', e.target.value)}
                       >
-                        <option value="local">Local Storage</option>
-                        <option value="s3">Amazon S3</option>
-                        <option value="gcs">Google Cloud Storage</option>
-                        <option value="azure">Azure Blob Storage</option>
+                        <option value="local">{t('admin.systemSettings.localStorage')}</option>
+                        <option value="s3">{t('admin.systemSettings.amazonS3')}</option>
+                        <option value="gcs">{t('admin.systemSettings.googleCloudStorage')}</option>
+                        <option value="azure">{t('admin.systemSettings.azureBlobStorage')}</option>
                       </Form.Select>
                     </Form.Group>
                     
@@ -522,7 +524,7 @@ const SystemSettings = () => {
                       <Row>
                         <Col md={6}>
                           <Form.Group className="mb-3">
-                            <Form.Label>S3 Region</Form.Label>
+                            <Form.Label>{t('admin.systemSettings.s3Region')}</Form.Label>
                             <Form.Control 
                               type="text" 
                               value={settings.storage.s3Region} 
@@ -532,7 +534,7 @@ const SystemSettings = () => {
                         </Col>
                         <Col md={6}>
                           <Form.Group className="mb-3">
-                            <Form.Label>S3 Bucket</Form.Label>
+                            <Form.Label>{t('admin.systemSettings.s3Bucket')}</Form.Label>
                             <Form.Control 
                               type="text" 
                               value={settings.storage.s3Bucket} 
@@ -546,7 +548,7 @@ const SystemSettings = () => {
                     <Row>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Maximum Upload Size (MB)</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.maxUploadSize')}</Form.Label>
                           <Form.Control 
                             type="number" 
                             min="1"
@@ -557,14 +559,14 @@ const SystemSettings = () => {
                       </Col>
                       <Col md={6}>
                         <Form.Group className="mb-3">
-                          <Form.Label>Allowed File Types</Form.Label>
+                          <Form.Label>{t('admin.systemSettings.allowedFileTypes')}</Form.Label>
                           <Form.Control 
                             type="text" 
                             value={settings.storage.allowedFileTypes} 
                             onChange={(e) => handleInputChange('storage', 'allowedFileTypes', e.target.value)}
                           />
                           <Form.Text className="text-muted">
-                            Comma-separated list of file extensions
+                            {t('admin.systemSettings.fileExtensionsHint')}
                           </Form.Text>
                         </Form.Group>
                       </Col>
@@ -572,7 +574,7 @@ const SystemSettings = () => {
                     
                     <Button variant="primary" type="submit">
                       <FontAwesomeIcon icon={faSave} className="me-2" />
-                      Save Storage Settings
+                      {t('admin.systemSettings.saveSettings')}
                     </Button>
                   </Form>
                 </Tab.Pane>
@@ -586,3 +588,4 @@ const SystemSettings = () => {
 };
 
 export default SystemSettings;
+

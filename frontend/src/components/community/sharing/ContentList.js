@@ -1,123 +1,38 @@
-import React, {useState, useCallback} from 'react';
+import React, {useState, useEffect, useCallback} from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import axios from 'axios';
 import './ContentList.css';
 
 const ContentList = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState('all');
   const [sortBy, setSortBy] = useState('recent');
-
-  // Mock data for shared content
-  const mockSharedContent = [
-    {
-      id: 1,
-      title: 'Complete React Project Structure Guide',
-      description: 'A comprehensive guide to organizing your React projects for scalability and maintainability.',
-      type: 'article',
-      thumbnail: 'https://picsum.photos/300/200',
-      author: {
-        id: 101,
-        name: 'John Doe',
-        avatar: 'https://picsum.photos/40'
-      },
-      createdAt: '2025-05-10T14:30:00',
-      likes: 45,
-      comments: 12,
-      shares: 8,
-      tags: ['react', 'project-structure', 'best-practices']
-    },
-    {
-      id: 2,
-      title: 'JavaScript Array Methods Cheat Sheet',
-      description: 'A downloadable PDF with all the essential JavaScript array methods and examples.',
-      type: 'resource',
-      thumbnail: 'https://picsum.photos/300/200',
-      author: {
-        id: 102,
-        name: 'Sarah Johnson',
-        avatar: 'https://picsum.photos/40'
-      },
-      createdAt: '2025-05-09T10:15:00',
-      likes: 67,
-      comments: 5,
-      shares: 23,
-      tags: ['javascript', 'arrays', 'cheat-sheet']
-    },
-    {
-      id: 3,
-      title: 'Introduction to GraphQL',
-      description: 'A beginner-friendly video tutorial on GraphQL basics and how to use it with React.',
-      type: 'video',
-      thumbnail: 'https://picsum.photos/300/200',
-      duration: '18:45',
-      author: {
-        id: 103,
-        name: 'Michael Chen',
-        avatar: 'https://picsum.photos/40'
-      },
-      createdAt: '2025-05-08T16:45:00',
-      likes: 32,
-      comments: 9,
-      shares: 6,
-      tags: ['graphql', 'api', 'tutorial']
-    },
-    {
-      id: 4,
-      title: 'CSS Grid Layout Examples',
-      description: 'A collection of practical CSS Grid layout examples with code snippets.',
-      type: 'code',
-      thumbnail: 'https://picsum.photos/300/200',
-      author: {
-        id: 104,
-        name: 'Emily Rodriguez',
-        avatar: 'https://picsum.photos/40'
-      },
-      createdAt: '2025-05-07T09:30:00',
-      likes: 51,
-      comments: 14,
-      shares: 11,
-      tags: ['css', 'grid', 'layout']
-    },
-    {
-      id: 5,
-      title: 'Node.js Performance Optimization Tips',
-      description: 'Learn how to improve the performance of your Node.js applications with these practical tips.',
-      type: 'article',
-      thumbnail: 'https://picsum.photos/300/200',
-      author: {
-        id: 105,
-        name: 'David Kim',
-        avatar: 'https://picsum.photos/40'
-      },
-      createdAt: '2025-05-06T13:20:00',
-      likes: 29,
-      comments: 7,
-      shares: 5,
-      tags: ['node.js', 'performance', 'optimization']
-    },
-    {
-      id: 6,
-      title: 'React Hooks Diagram',
-      description: 'A visual diagram explaining the React hooks lifecycle and relationships.',
-      type: 'resource',
-      thumbnail: 'https://picsum.photos/300/200',
-      author: {
-        id: 102,
-        name: 'Sarah Johnson',
-        avatar: 'https://picsum.photos/40'
-      },
-      createdAt: '2025-05-05T11:10:00',
-      likes: 83,
-      comments: 16,
-      shares: 34,
-      tags: ['react', 'hooks', 'diagram']
-    }
-  ];
+  const [sharedContent, setSharedContent] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  
+  // Fetch shared content from API
+  useEffect(() => {
+    const fetchSharedContent = async () => {
+      setLoading(true);
+      try {
+        const response = await axios.get('/api/community/sharing/content');
+        setSharedContent(response.data);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching shared content:', err);
+        setError(err.message || 'Failed to load shared content');
+        setLoading(false);
+      }
+    };
+    
+    fetchSharedContent();
+  }, []);
 
   // Filter content based on search query and type
-  const filteredContent = mockSharedContent.filter(content => {
+  const filteredContent = sharedContent.filter(content => {
     const matchesSearch = 
       content.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
       content.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -176,6 +91,28 @@ const ContentList = () => {
     }
   };
 
+  if (loading) {
+    return (
+      <div className="content-list-container loading-state">
+        <div className="loading-spinner">Loading...</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="content-list-container error-state">
+        <div className="error-message">
+          <h2>{t('common:errors.somethingWentWrong')}</h2>
+          <p>{error}</p>
+          <button onClick={() => window.location.reload()}>
+            {t('common:actions.tryAgain')}
+          </button>
+        </div>
+      </div>
+    );
+  }
+  
   return (
     <div className="content-list-container">
       <div className="content-list-header">

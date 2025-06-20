@@ -1,0 +1,247 @@
+.user-settings-container {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.user-settings-header {
+  margin-bottom: 2rem;
+}
+
+.user-settings-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.user-settings-header p {
+  color: var(--text-secondary);
+}
+
+.user-settings-content {
+  display: flex;
+  gap: 2rem;
+  background-color: var(--bg-card);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.user-settings-sidebar {
+  flex: 0 0 250px;
+  background-color: var(--bg-sidebar);
+  padding: 1.5rem 0;
+}
+
+.settings-tabs {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.settings-tab {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.settings-tab:hover {
+  background-color: var(--bg-hover);
+}
+
+.settings-tab.active {
+  background-color: var(--bg-active);
+  border-left: 4px solid var(--primary-color);
+}
+
+.settings-tab-icon {
+  margin-right: 1rem;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.settings-tab.active .settings-tab-icon {
+  color: var(--primary-color);
+}
+
+.user-settings-main {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.settings-tab-content {
+  max-width: 800px;
+}
+
+.settings-tab-content h2 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-size: 1.5rem;
+}
+
+.settings-description {
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+}
+
+.settings-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.settings-section:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.settings-section h3 {
+  font-size: 1.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.settings-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.settings-item-info {
+  flex: 1;
+  padding-right: 2rem;
+}
+
+.settings-item-info h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.1rem;
+}
+
+.settings-item-info p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.settings-item-control {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--bg-inactive);
+  transition: .4s;
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background-color: var(--primary-color);
+}
+
+input:focus + .toggle-slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(26px);
+}
+
+/* Select and Button Styles */
+.settings-select {
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  min-width: 150px;
+}
+
+.settings-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.settings-button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .user-settings-content {
+    flex-direction: column;
+  }
+  
+  .user-settings-sidebar {
+    flex: 0 0 auto;
+  }
+  
+  .settings-tabs {
+    display: flex;
+    overflow-x: auto;
+  }
+  
+  .settings-tab {
+    flex: 0 0 auto;
+    padding: 0.75rem 1rem;
+  }
+  
+  .settings-item {
+    flex-direction: column;
+  }
+  
+  .settings-item-info {
+    padding-right: 0;
+    margin-bottom: 1rem;
+  }
+}

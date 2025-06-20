@@ -5,31 +5,11 @@
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
-
-// Directories to scan for imports
-const dirsToScan = [
-  'controllers',
-  'routes',
-  'models',
+const { mockData } = require('../froconst dirsToScan = mockData.checkMissingDependencies_dirsToScan; 'models',
   'middleware',
   'utils',
   'services',
-  'config'
-];
-
-// Known internal modules (to avoid false positives)
-const internalModules = [
-  './config',
-  '../config',
-  './models',
-  '../models',
-  './controllers',
-  '../controllers',
-  './routes',
-  '../routes',
-  './middleware',
-  '../middleware',
-  './utils',
+  'const internalModules = mockData.checkMissingDependencies_internalModules;
   '../utils',
   './services',
   '../services',

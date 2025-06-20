@@ -4,6 +4,7 @@ import axios from 'axios';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 
+
 const ScheduleForm = ({ initialData, onSubmit, onCancel, isEditing = false }) => {
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -53,7 +54,6 @@ const ScheduleForm = ({ initialData, onSubmit, onCancel, isEditing = false }) =>
     if (isEditing && initialData) {
       const { recurrence } = initialData;
       
-      // Convert date strings to Date objects
       const updatedRecurrence = {
         ...recurrence,
         startDate: recurrence.startDate ? new Date(recurrence.startDate) : new Date(),
@@ -95,6 +95,26 @@ const ScheduleForm = ({ initialData, onSubmit, onCancel, isEditing = false }) =>
     });
   };
 
+  const handleDaysOfWeekChange = (dayIndex) => {
+    const updatedDaysOfWeek = [...formData.recurrence.daysOfWeek];
+    
+    // If day is already selected, remove it; otherwise add it
+    const existingIndex = updatedDaysOfWeek.indexOf(dayIndex);
+    if (existingIndex !== -1) {
+      updatedDaysOfWeek.splice(existingIndex, 1);
+    } else {
+      updatedDaysOfWeek.push(dayIndex);
+    }
+    
+    setFormData({
+      ...formData,
+      recurrence: {
+        ...formData.recurrence,
+        daysOfWeek: updatedDaysOfWeek
+      }
+    });
+  };
+
   const handleDateChange = (date, field) => {
     setFormData({
       ...formData,
@@ -105,7 +125,7 @@ const ScheduleForm = ({ initialData, onSubmit, onCancel, isEditing = false }) =>
     });
   };
 
-  const handleDaysOfWeekChange = (day) => {
+  const handleDayToggle = (day) => {
     const currentDays = [...formData.recurrence.daysOfWeek];
     const index = currentDays.indexOf(day);
     

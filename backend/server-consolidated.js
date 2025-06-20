@@ -194,6 +194,8 @@ function safelyLoadRoutes(routePath, mountPath) {
     
     // Try to require the route module
     const routeModule = require(routePath);
+ 
+
     
     // Check if the route module is a valid router
     if (!routeModule || typeof routeModule !== 'function' || !routeModule.stack) {
@@ -253,23 +255,9 @@ try {
   const routeFiles = fs.readdirSync(routesDir)
     .filter(file => file.endsWith('.js') && !file.includes('.test.js'));
   
-  logger.info(`Found ${routeFiles.length} route files to load...`);
-  
-  // Core routes to load first (if they exist)
-  const coreRoutes = [
-    'auth.routes.js',
-    'courses.routes.js',
-    'lessons.routes.js',
+  logger.info(`Found ${routeFiles.length} route files tconst coreRoutes = mockData.server_consolidated_coreRoutes;',
     'users.routes.js',
-    'subscription-tiers.routes.js'
-  ];
-  
-  // Known problematic routes to skip
-  const skipRoutes = [
-    'auditLog.routes.js',      // Mongoose model compilation issue
-    'cache.routes.js',         // Redis dependency missing
-    'ltiProvider.routes.js',   // Redis dependency missing
-    'rateLimitingExample.js',  // Example file not meant to be loaded
+    'subscription-const skipRoutes = mockData.server_consolidated_skipRoutes;LimitingExample.js',  // Example file not meant to be loaded
   ];
   
   let loadedCount = 0;

@@ -1,6 +1,8 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './FeedbackManagement.css';
+ 
+
 
 const FeedbackManagement = ({ instructorId }) => {
   const [feedback, setFeedback] = useState([]);
@@ -16,147 +18,10 @@ const fetchFeedbackData = useCallback(async () => { {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      
-      // Mock feedback data
-      const mockFeedback = [
-        {
-          id: 1,
-          course: 'React Fundamentals',
-          student: {
-            id: 101,
-            name: 'Emily Rodriguez',
-            avatar: '/assets/images/avatars/student1.jpg'
-          },
-          rating: 4.5,
-          title: 'Great course with practical examples',
-          content: 'I really enjoyed this course. The examples were practical and helped me understand React concepts better. The instructor explained everything clearly and the pace was perfect for me. I especially liked the sections on hooks and context API.',
-          sentiment: 'positive',
-          date: new Date(Date.now() - 3600000 * 24 * 2),
-          status: 'unresponded',
-          public: true,
-          tags: ['positive', 'content', 'teaching'],
-          response: null
-        },
-        {
-          id: 2,
-          course: 'Advanced JavaScript',
-          student: {
-            id: 102,
-            name: 'David Wilson',
-            avatar: '/assets/images/avatars/student2.jpg'
-          },
-          rating: 3.0,
-          title: 'Good content but needs more examples',
-          content: 'The course content is solid and covers advanced JavaScript concepts well. However, I felt that some sections could use more practical examples. The theoretical explanations were good, but I learn better by doing. Would appreciate more hands-on exercises for complex topics like closures and prototypal inheritance.',
-          sentiment: 'neutral',
-          date: new Date(Date.now() - 3600000 * 24 * 5),
-          status: 'responded',
-          public: true,
-          tags: ['neutral', 'content', 'exercises'],
-          response: {
-            content: 'Thank you for your feedback, David! I appreciate your suggestion about adding more practical examples. I\'m currently working on additional exercises for the sections on closures and prototypal inheritance, which will be added in the next course update. Please let me know if you have any specific topics you\'d like to see more examples for.',
-            date: new Date(Date.now() - 3600000 * 24 * 4),
-            public: true
-          }
-        },
-        {
-          id: 3,
-          course: 'Node.js Microservices',
-          student: {
-            id: 103,
-            name: 'Alex Johnson',
-            avatar: '/assets/images/avatars/student3.jpg'
-          },
-          rating: 2.0,
-          title: 'Content is outdated',
-          content: 'I was disappointed to find that much of the course content is outdated. Several of the libraries used in the examples have deprecated methods, and the Node.js version used is several versions behind the current LTS. This made it difficult to follow along as I had to constantly look up the current way of doing things. Please update the course content.',
-          sentiment: 'negative',
-          date: new Date(Date.now() - 3600000 * 24 * 7),
-          status: 'responded',
-          public: true,
-          tags: ['negative', 'outdated', 'technical'],
-          response: {
-            content: 'Hi Alex, thank you for bringing this to my attention. You\'re right that some of the content needs updating. I\'m currently in the process of revising the entire course to use the latest Node.js LTS version and updated libraries. The first modules of the updated content should be available within the next two weeks. I apologize for the inconvenience this has caused you.',
-            date: new Date(Date.now() - 3600000 * 24 * 6),
-            public: true
-          }
-        },
-        {
-          id: 4,
-          course: 'React Fundamentals',
-          student: {
-            id: 104,
-            name: 'Sophia Lee',
-            avatar: '/assets/images/avatars/student4.jpg'
-          },
-          rating: 5.0,
-          title: 'Best React course I\'ve taken!',
-          content: 'This is hands down the best React course I\'ve taken. The instructor explains concepts clearly and the projects are well-designed to reinforce learning. I especially appreciated the section on performance optimization, which is often overlooked in other courses. The course structure makes it easy to follow along and build a solid understanding of React.',
-          sentiment: 'positive',
-          date: new Date(Date.now() - 3600000 * 24 * 3),
-          status: 'unresponded',
-          public: true,
-          tags: ['positive', 'content', 'structure'],
-          response: null
-        },
-        {
-          id: 5,
-          course: 'Node.js Microservices',
-          student: {
-            id: 105,
-            name: 'James Wilson',
-            avatar: '/assets/images/avatars/student5.jpg'
-          },
-          rating: 1.5,
-          title: 'Too advanced without proper prerequisites',
-          content: 'This course jumps into advanced concepts without properly explaining the prerequisites. It assumes too much prior knowledge and doesn\'t build a proper foundation. I found myself constantly pausing to look up basic concepts that should have been covered. The pace is also too fast, making it difficult to follow along. I would not recommend this for beginners to Node.js.',
-          sentiment: 'negative',
-          date: new Date(Date.now() - 3600000 * 24 * 10),
-          status: 'unresponded',
-          public: true,
-          tags: ['negative', 'pacing', 'prerequisites'],
+      await new Promise(resolve => setTimeout(resolve, 800)const mockFeedback = mockData.FeedbackManagement_mockFeedback;
           response: null
         }
-      ];
-      
-      // Mock stats data
-      const mockStats = {
-        averageRating: 3.2,
-        totalFeedback: 5,
-        sentimentBreakdown: {
-          positive: 2,
-          neutral: 1,
-          negative: 2
-        },
-        responseRate: 40,
-        courseRatings: {
-          'React Fundamentals': 4.75,
-          'Advanced JavaScript': 3.0,
-          'Node.js Microservices': 1.75
-        },
-        recentTrend: [
-          { date: new Date(Date.now() - 3600000 * 24 * 30), rating: 3.0 },
-          { date: new Date(Date.now() - 3600000 * 24 * 25), rating: 3.2 },
-          { date: new Date(Date.now() - 3600000 * 24 * 20), rating: 2.8 },
-          { date: new Date(Date.now() - 3600000 * 24 * 15), rating: 3.0 },
-          { date: new Date(Date.now() - 3600000 * 24 * 10), rating: 2.5 },
-          { date: new Date(Date.now() - 3600000 * 24 * 5), rating: 3.0 },
-          { date: new Date(Date.now() - 3600000 * 24 * 1), rating: 3.2 }
-        ]
-      }, []);\n\nconst { t } = useTranslation();
-  
-  useEffect(() => {
-    fetchFeedbackData();
-  }, [instructorId, fetchFeedbackData]);
-  
-  
-      
-      setFeedback(mockFeedback);
-      setStats(mockStats);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching feedback data:', error);
+   const mockStats = mockData.FeedbackManagement_mockStats; error);
       setLoading(false);
     }
   };
@@ -187,15 +52,7 @@ const fetchFeedbackData = useCallback(async () => { {
           } 
         : item
     );
-    
-    setFeedback(updatedFeedback);
-    
-    const updatedSelectedFeedback = {
-      ...selectedFeedback,
-      status: 'responded',
-      response: {
-        content: responseText,
-        date: new Date(),
+    const updatedSelectedFeedback = mockData.FeedbackManagement_updatedSelectedFeedback; Date(),
         public: true
       }
     };
@@ -238,8 +95,7 @@ const fetchFeedbackData = useCallback(async () => { {
         return 'fas fa-question-circle';
     }
   };
-  
-  const renderFeedbackList = () => {
+const filteredFeedback = mockData.FeedbackManagement_filteredFeedback;=> {
     let filteredFeedback = [...feedback];
     
     if (activeTab === 'unresponded') {
@@ -619,3 +475,4 @@ const fetchFeedbackData = useCallback(async () => { {
 };
 
 export default FeedbackManagement;
+

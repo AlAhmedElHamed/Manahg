@@ -1,600 +1,344 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import './AssessmentManagement.css';
+import { getAssessments, getQuestionBank, deleteAssessment, createAssessment, updateAssessment } from '../../../services/assessmentService';
 
 const AssessmentManagement = ({ instructorId }) => {
+  const { t } = useTranslation();
   const [assessments, setAssessments] = useState([]);
   const [selectedAssessment, setSelectedAssessment] = useState(null);
   const [questionBank, setQuestionBank] = useState([]);
   const [activeTab, setActiveTab] = useState('all');
   const [loading, setLoading] = useState(true);
   
-  
-const fetchAssessmentData = useCallback(async () => { {
+  const fetchAssessmentData = useCallback(async () => {
     try {
       setLoading(true);
       
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));
+      // Fetch real assessment data from API
+      const assessmentData = await getAssessments({
+        instructorId,
+        limit: 100
+      });
       
-      // Mock assessment data
-      const mockAssessments = [
-        {
-          id: 1,
-          title: 'React Fundamentals - Final Quiz',
-          course: 'React Fundamentals',
-          type: 'quiz',
-          status: 'published',
-          createdAt: new Date(Date.now() - 3600000 * 24 * 15),
-          updatedAt: new Date(Date.now() - 3600000 * 24 * 5),
-          questions: 20,
-          timeLimit: 45, // minutes
-          passingScore: 70,
-          attempts: 2,
-          completions: 87,
-          averageScore: 82,
-          description: 'Final assessment covering all React fundamentals concepts.',
-          settings: {
-            randomizeQuestions: true,
-            showResults: 'after_submission',
-            allowReview: true,
-            requiresPassing: true
-          }
-        },
-        {
-          id: 2,
-          title: 'JavaScript ES6 Features Assessment',
-          course: 'Advanced JavaScript',
-          type: 'test',
-          status: 'published',
-          createdAt: new Date(Date.now() - 3600000 * 24 * 30),
-          updatedAt: new Date(Date.now() - 3600000 * 24 * 10),
-          questions: 25,
-          timeLimit: 60,
-          passingScore: 75,
-          attempts: 1,
-          completions: 65,
-          averageScore: 78,
-          description: 'Comprehensive assessment of ES6+ JavaScript features.',
-          settings: {
-            randomizeQuestions: true,
-            showResults: 'after_deadline',
-            allowReview: false,
-            requiresPassing: true
-          }
-        },
-        {
-          id: 3,
-          title: 'Node.js API Development - Midterm',
-          course: 'Node.js Microservices',
-          type: 'exam',
-          status: 'published',
-          createdAt: new Date(Date.now() - 3600000 * 24 * 20),
-          updatedAt: new Date(Date.now() - 3600000 * 24 * 20),
-          questions: 30,
-          timeLimit: 90,
-          passingScore: 70,
-          attempts: 1,
-          completions: 42,
-          averageScore: 75,
-          description: 'Midterm exam covering Node.js API development concepts.',
-          settings: {
-            randomizeQuestions: false,
-            showResults: 'after_grading',
-            allowReview: true,
-            requiresPassing: true
-          }
-        },
-        {
-          id: 4,
-          title: 'CSS Grid and Flexbox Challenge',
-          course: 'Modern CSS Layouts',
-          type: 'assignment',
-          status: 'published',
-          createdAt: new Date(Date.now() - 3600000 * 24 * 25),
-          updatedAt: new Date(Date.now() - 3600000 * 24 * 25),
-          questions: null,
-          timeLimit: null,
-          passingScore: 60,
-          attempts: null,
-          completions: 38,
-          averageScore: 82,
-          description: 'Practical assignment to build responsive layouts using CSS Grid and Flexbox.',
-          settings: {
-            randomizeQuestions: false,
-            showResults: 'after_grading',
-            allowReview: true,
-            requiresPassing: false
-          }
-        },
-        {
-          id: 5,
-          title: 'React Performance Optimization Quiz',
-          course: 'Advanced React Patterns',
-          type: 'quiz',
-          status: 'draft',
-          createdAt: new Date(Date.now() - 3600000 * 24 * 3),
-          updatedAt: new Date(Date.now() - 3600000 * 24 * 1),
-          questions: 15,
-          timeLimit: 30,
-          passingScore: 70,
-          attempts: 2,
-          completions: 0,
-          averageScore: 0,
-          description: 'Quiz on React performance optimization techniques.',
-          settings: {
-            randomizeQuestions: true,
-            showResults: 'after_submission',
-            allowReview: true,
-            requiresPassing: false
-          }
-        }
-      ];
+      // Fetch real question bank data from API
+      const questionBankData = await getQuestionBank();
       
-      // Mock question bank data
-      const mockQuestionBank = [
-        {
-          id: 101,
-          question: 'What is the purpose of React\'s useEffect hook?',
-          type: 'multiple_choice',
-          difficulty: 'medium',
-          category: 'React Hooks',
-          tags: ['hooks', 'lifecycle', 'effects'],
-          createdAt: new Date(Date.now() - 3600000 * 24 * 30),
-          options: [
-            { id: 1, text: 'To handle side effects in functional components', correct: true },
-            { id: 2, text: 'To create state variables in class components', correct: false },
-            { id: 3, text: 'To optimize rendering performance', correct: false },
-            { id: 4, text: 'To define component props', correct: false }
-          ]
-        },
-        {
-          id: 102,
-          question: 'Which of the following is NOT a JavaScript primitive type?',
-          type: 'multiple_choice',
-          difficulty: 'easy',
-          category: 'JavaScript Basics',
-          tags: ['primitives', 'types', 'javascript'],
-          createdAt: new Date(Date.now() - 3600000 * 24 * 45),
-          options: [
-            { id: 1, text: 'String', correct: false },
-            { id: 2, text: 'Number', correct: false },
-            { id: 3, text: 'Object', correct: true },
-            { id: 4, text: 'Boolean', correct: false }
-          ]
-        },
-        {
-          id: 103,
-          question: 'Explain the concept of closures in JavaScript and provide an example.',
-          type: 'essay',
-          difficulty: 'hard',
-          category: 'JavaScript Advanced',
-          tags: ['closures', 'scope', 'functions'],
-          createdAt: new Date(Date.now() - 3600000 * 24 * 60),
-          sampleAnswer: 'A closure is the combination of a function bundled together with references to its surrounding state (the lexical environment). In JavaScript, closures are created every time a function is created, at function creation time. Example: function createCounter() { let count = 0; return function() { return ++count; }, []);\n\nconst { t } = useTranslation();
-  
-  useEffect(() => {
-    fetchAssessmentData();
-  }, [instructorId, fetchAssessmentData]);
-  
-   }'
-        },
-        {
-          id: 104,
-          question: 'What is the correct way to create a Node.js HTTP server?',
-          type: 'code',
-          difficulty: 'medium',
-          category: 'Node.js Basics',
-          tags: ['node', 'server', 'http'],
-          createdAt: new Date(Date.now() - 3600000 * 24 * 20),
-          sampleAnswer: 'const http = require(\'http\');\n\nconst server = http.createServer((req, res) => {\n  res.statusCode = 200;\n  res.setHeader(\'Content-Type\', \'text/plain\');\n  res.end(\'Hello World\');\n});\n\nserver.listen(3000, \'localhost\', () => {\n  console.log(\'Server running at http://localhost:3000/\');\n});'
-        }
-      ];
+      // Set state with fetched data
+      setAssessments(assessmentData || []);
+      setQuestionBank(questionBankData || []);
       
-      setAssessments(mockAssessments);
-      setQuestionBank(mockQuestionBank);
+      // If no assessment is selected and we have assessments, select the first one
+      if (!selectedAssessment && assessmentData && assessmentData.length > 0) {
+        setSelectedAssessment(assessmentData[0]);
+      }
+      
       setLoading(false);
     } catch (error) {
       console.error('Error fetching assessment data:', error);
       setLoading(false);
+      
+      // Fallback to empty arrays if API fails
+      setAssessments([]);
+      setQuestionBank([]);
     }
-  };
+  }, [instructorId, selectedAssessment]);
+  
+  useEffect(() => {
+    fetchAssessmentData();
+  }, [fetchAssessmentData]);
   
   const handleTabChange = (tab) => {
     setActiveTab(tab);
-    setSelectedAssessment(null);
   };
   
-  const handleAssessmentSelect = (assessment) => {
+  const handleSelectAssessment = (assessment) => {
     setSelectedAssessment(assessment);
   };
   
-  const formatDate = (date) => {
-    return date.toLocaleDateString(undefined, { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric' 
-    });
-  };
-  
-  const getAssessmentTypeIcon = (type) => {
-    switch (type) {
-      case 'quiz':
-        return 'fas fa-clipboard-check';
-      case 'test':
-        return 'fas fa-file-alt';
-      case 'exam':
-        return 'fas fa-book-open';
-      case 'assignment':
-        return 'fas fa-tasks';
-      default:
-        return 'fas fa-question-circle';
+  const handleCreateAssessment = async (newAssessmentData) => {
+    try {
+      setLoading(true);
+      
+      // Call API to create assessment
+      const createdAssessment = await createAssessment({
+        ...newAssessmentData,
+        instructorId
+      });
+      
+      // Update local state
+      setAssessments(prev => [...prev, createdAssessment]);
+      setSelectedAssessment(createdAssessment);
+      setLoading(false);
+      
+      return { success: true, assessment: createdAssessment };
+    } catch (error) {
+      console.error('Error creating assessment:', error);
+      setLoading(false);
+      return { success: false, error };
     }
   };
   
-  const renderAssessmentsList = () => {
-    let filteredAssessments = [...assessments];
-    
-    if (activeTab === 'published') {
-      filteredAssessments = filteredAssessments.filter(assessment => 
-        assessment.status === 'published'
+  const handleUpdateAssessment = async (id, updatedData) => {
+    try {
+      setLoading(true);
+      
+      // Call API to update assessment
+      const updatedAssessment = await updateAssessment(id, updatedData);
+      
+      // Update local state
+      setAssessments(prev => 
+        prev.map(assessment => 
+          assessment.id === id ? updatedAssessment : assessment
+        )
       );
-    } else if (activeTab === 'drafts') {
-      filteredAssessments = filteredAssessments.filter(assessment => 
-        assessment.status === 'draft'
-      );
-    } else if (activeTab === 'archived') {
-      filteredAssessments = filteredAssessments.filter(assessment => 
-        assessment.status === 'archived'
-      );
+      
+      if (selectedAssessment && selectedAssessment.id === id) {
+        setSelectedAssessment(updatedAssessment);
+      }
+      
+      setLoading(false);
+      return { success: true, assessment: updatedAssessment };
+    } catch (error) {
+      console.error(`Error updating assessment ${id}:`, error);
+      setLoading(false);
+      return { success: false, error };
     }
-    
-    return (
-      <div className="assessments-list">
-        {filteredAssessments.length === 0 ? (
-          <div className="empty-list-message">
-            {activeTab === 'all' 
-              ? t('instructor.assessments.noAssessments') 
-              : activeTab === 'published'
-                ? t('instructor.assessments.noPublished')
-                : activeTab === 'drafts'
-                  ? t('instructor.assessments.noDrafts')
-                  : t('instructor.assessments.noArchived')}
-          </div>
-        ) : (
-          filteredAssessments.map(assessment => (
-            <div 
-              key={assessment.id} 
-              className={`assessment-item ${selectedAssessment?.id === assessment.id ? 'selected' : ''}`}
-              onClick={() => handleAssessmentSelect(assessment)}
-            >
-              <div className="assessment-type-icon">
-                <i className={getAssessmentTypeIcon(assessment.type)}></i>
-              </div>
-              <div className="assessment-info">
-                <div className="assessment-title">{assessment.title}</div>
-                <div className="assessment-meta">
-                  <span className="assessment-course">{assessment.course}</span>
-                  <span className="assessment-type">{assessment.type}</span>
-                </div>
-                <div className="assessment-stats">
-                  {assessment.questions && (
-                    <span className="assessment-questions">
-                      <i className="fas fa-question-circle"></i> {assessment.questions} {t('instructor.assessments.questions')}
-                    </span>
-                  )}
-                  {assessment.completions > 0 && (
-                    <span className="assessment-completions">
-                      <i className="fas fa-users"></i> {assessment.completions} {t('instructor.assessments.completions')}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="assessment-status">
-                <span className={`status-badge status-${assessment.status}`}>
-                  {assessment.status}
-                </span>
-                <div className="assessment-date">
-                  {formatDate(assessment.updatedAt)}
-                </div>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    );
   };
   
-  const renderQuestionBankList = () => {
-    return (
-      <div className="question-bank-list">
-        {questionBank.length === 0 ? (
-          <div className="empty-list-message">
-            {t('instructor.assessments.noQuestions')}
-          </div>
-        ) : (
-          questionBank.map(question => (
-            <div 
-              key={question.id} 
-              className="question-item"
-            >
-              <div className="question-type-icon">
-                {question.type === 'multiple_choice' && <i className="fas fa-list-ul"></i>}
-                {question.type === 'essay' && <i className="fas fa-paragraph"></i>}
-                {question.type === 'code' && <i className="fas fa-code"></i>}
-              </div>
-              <div className="question-info">
-                <div className="question-text">{question.question}</div>
-                <div className="question-meta">
-                  <span className={`question-difficulty difficulty-${question.difficulty}`}>
-                    {question.difficulty}
-                  </span>
-                  <span className="question-category">{question.category}</span>
-                </div>
-                <div className="question-tags">
-                  {question.tags.map((tag, index) => (
-                    <span key={index} className="question-tag">{tag}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="question-actions">
-                <button className="action-btn">
-                  <i className="fas fa-plus"></i>
-                </button>
-                <button className="action-btn">
-                  <i className="fas fa-edit"></i>
-                </button>
-              </div>
-            </div>
-          ))
-        )}
-      </div>
-    );
-  };
-  
-  const renderAssessmentDetail = () => {
-    if (!selectedAssessment) {
-      return (
-        <div className="empty-state">
-          <div className="empty-icon">📝</div>
-          <h3>{t('instructor.assessments.selectAssessment')}</h3>
-          <p>{t('instructor.assessments.selectAssessmentDesc')}</p>
-        </div>
-      );
+  const handleDeleteAssessment = async (id) => {
+    try {
+      setLoading(true);
+      
+      // Call API to delete assessment
+      const success = await deleteAssessment(id);
+      
+      if (success) {
+        // Update local state
+        const updatedAssessments = assessments.filter(assessment => assessment.id !== id);
+        setAssessments(updatedAssessments);
+        
+        // If the deleted assessment was selected, select another one
+        if (selectedAssessment && selectedAssessment.id === id) {
+          setSelectedAssessment(updatedAssessments.length > 0 ? updatedAssessments[0] : null);
+        }
+      }
+      
+      setLoading(false);
+      return { success };
+    } catch (error) {
+      console.error(`Error deleting assessment ${id}:`, error);
+      setLoading(false);
+      return { success: false, error };
     }
-    
-    return (
-      <div className="assessment-detail">
-        <div className="detail-header">
-          <h3>{selectedAssessment.title}</h3>
-          <div className="detail-type">
-            <i className={getAssessmentTypeIcon(selectedAssessment.type)}></i> {selectedAssessment.type}
-          </div>
-        </div>
-        
-        <div className="detail-course">{selectedAssessment.course}</div>
-        
-        <div className="detail-section">
-          <div className="section-label">{t('instructor.assessments.description')}</div>
-          <div className="description-content">
-            {selectedAssessment.description}
-          </div>
-        </div>
-        
-        <div className="detail-section">
-          <div className="section-label">{t('instructor.assessments.settings')}</div>
-          <div className="settings-grid">
-            <div className="setting-item">
-              <div className="setting-label">{t('instructor.assessments.questions')}</div>
-              <div className="setting-value">{selectedAssessment.questions || 'N/A'}</div>
-            </div>
-            <div className="setting-item">
-              <div className="setting-label">{t('instructor.assessments.timeLimit')}</div>
-              <div className="setting-value">
-                {selectedAssessment.timeLimit 
-                  ? `${selectedAssessment.timeLimit} ${t('instructor.assessments.minutes')}` 
-                  : t('instructor.assessments.noLimit')}
-              </div>
-            </div>
-            <div className="setting-item">
-              <div className="setting-label">{t('instructor.assessments.passingScore')}</div>
-              <div className="setting-value">{selectedAssessment.passingScore}%</div>
-            </div>
-            <div className="setting-item">
-              <div className="setting-label">{t('instructor.assessments.attempts')}</div>
-              <div className="setting-value">
-                {selectedAssessment.attempts 
-                  ? selectedAssessment.attempts 
-                  : t('instructor.assessments.unlimited')}
-              </div>
-            </div>
-            <div className="setting-item">
-              <div className="setting-label">{t('instructor.assessments.randomize')}</div>
-              <div className="setting-value">
-                {selectedAssessment.settings.randomizeQuestions 
-                  ? t('instructor.assessments.yes') 
-                  : t('instructor.assessments.no')}
-              </div>
-            </div>
-            <div className="setting-item">
-              <div className="setting-label">{t('instructor.assessments.showResults')}</div>
-              <div className="setting-value">{selectedAssessment.settings.showResults}</div>
-            </div>
-          </div>
-        </div>
-        
-        {selectedAssessment.completions > 0 && (
-          <div className="detail-section">
-            <div className="section-label">{t('instructor.assessments.performance')}</div>
-            <div className="performance-stats">
-              <div className="stat-item">
-                <div className="stat-value">{selectedAssessment.completions}</div>
-                <div className="stat-label">{t('instructor.assessments.completions')}</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-value">{selectedAssessment.averageScore}%</div>
-                <div className="stat-label">{t('instructor.assessments.averageScore')}</div>
-              </div>
-              <div className="stat-item">
-                <div className="stat-value">
-                  {Math.round((selectedAssessment.averageScore >= selectedAssessment.passingScore 
-                    ? selectedAssessment.completions * 0.85 
-                    : selectedAssessment.completions * 0.65))}
-                </div>
-                <div className="stat-label">{t('instructor.assessments.passed')}</div>
-              </div>
-            </div>
-          </div>
-        )}
-        
-        <div className="detail-actions">
-          <button className="action-btn primary">
-            <i className="fas fa-edit"></i> {t('instructor.assessments.edit')}
-          </button>
-          {selectedAssessment.status === 'draft' ? (
-            <button className="action-btn success">
-              <i className="fas fa-check-circle"></i> {t('instructor.assessments.publish')}
-            </button>
-          ) : selectedAssessment.status === 'published' ? (
-            <button className="action-btn warning">
-              <i className="fas fa-archive"></i> {t('instructor.assessments.archive')}
-            </button>
-          ) : (
-            <button className="action-btn success">
-              <i className="fas fa-redo"></i> {t('instructor.assessments.republish')}
-            </button>
-          )}
-          <button className="action-btn">
-            <i className="fas fa-copy"></i> {t('instructor.assessments.duplicate')}
-          </button>
-          <button className="action-btn danger">
-            <i className="fas fa-trash"></i> {t('instructor.assessments.delete')}
-          </button>
-        </div>
-      </div>
-    );
   };
   
-  if (loading) {
-    return (
-      <div className="assessment-management-loading">
-        <div className="loading-spinner"></div>
-        <div className="loading-text">{t('instructor.assessments.loading')}</div>
-      </div>
-    );
-  }
+  // Filter assessments based on active tab
+  const filteredAssessments = assessments.filter(assessment => {
+    if (activeTab === 'all') return true;
+    if (activeTab === 'published') return assessment.status === 'published';
+    if (activeTab === 'draft') return assessment.status === 'draft';
+    if (activeTab === 'archived') return assessment.status === 'archived';
+    return true;
+  });
   
   return (
     <div className="assessment-management">
-      <div className="assessment-header">
-        <h2>{t('instructor.assessments.title')}</h2>
-        <div className="header-actions">
-          <button className="new-assessment-btn">
-            <i className="fas fa-plus"></i> {t('instructor.assessments.newAssessment')}
-          </button>
-          <button className="import-questions-btn">
-            <i className="fas fa-file-import"></i> {t('instructor.assessments.importQuestions')}
-          </button>
-        </div>
+      <div className="assessment-management__header">
+        <h2>{t('Assessments & Quizzes')}</h2>
+        <button className="btn btn-primary">
+          {t('Create New Assessment')}
+        </button>
       </div>
       
-      <div className="assessment-tabs">
+      <div className="assessment-management__tabs">
         <button 
-          className={`tab-btn ${activeTab === 'all' ? 'active' : ''}`}
+          className={`tab ${activeTab === 'all' ? 'active' : ''}`}
           onClick={() => handleTabChange('all')}
         >
-          <i className="fas fa-th-list"></i> {t('instructor.assessments.all')}
+          {t('All')}
         </button>
         <button 
-          className={`tab-btn ${activeTab === 'published' ? 'active' : ''}`}
+          className={`tab ${activeTab === 'published' ? 'active' : ''}`}
           onClick={() => handleTabChange('published')}
         >
-          <i className="fas fa-check-circle"></i> {t('instructor.assessments.published')}
+          {t('Published')}
         </button>
         <button 
-          className={`tab-btn ${activeTab === 'drafts' ? 'active' : ''}`}
-          onClick={() => handleTabChange('drafts')}
+          className={`tab ${activeTab === 'draft' ? 'active' : ''}`}
+          onClick={() => handleTabChange('draft')}
         >
-          <i className="fas fa-edit"></i> {t('instructor.assessments.drafts')}
+          {t('Drafts')}
         </button>
         <button 
-          className={`tab-btn ${activeTab === 'archived' ? 'active' : ''}`}
+          className={`tab ${activeTab === 'archived' ? 'active' : ''}`}
           onClick={() => handleTabChange('archived')}
         >
-          <i className="fas fa-archive"></i> {t('instructor.assessments.archived')}
-        </button>
-        <button 
-          className={`tab-btn ${activeTab === 'question-bank' ? 'active' : ''}`}
-          onClick={() => handleTabChange('question-bank')}
-        >
-          <i className="fas fa-database"></i> {t('instructor.assessments.questionBank')}
+          {t('Archived')}
         </button>
       </div>
       
-      <div className="assessment-content">
-        {activeTab === 'question-bank' ? (
-          <div className="question-bank-container">
-            <div className="question-bank-header">
-              <div className="search-container">
-                <input 
-                  type="text" 
-                  placeholder={t('instructor.assessments.searchQuestions')} 
-                  className="search-input"
-                />
-                <button className="search-btn">
-                  <i className="fas fa-search"></i>
-                </button>
-              </div>
-              <div className="filter-container">
-                <select className="filter-select">
-                  <option value="all">{t('instructor.assessments.allTypes')}</option>
-                  <option value="multiple_choice">{t('instructor.assessments.multipleChoice')}</option>
-                  <option value="essay">{t('instructor.assessments.essay')}</option>
-                  <option value="code">{t('instructor.assessments.code')}</option>
-                </select>
-                <select className="filter-select">
-                  <option value="all">{t('instructor.assessments.allDifficulties')}</option>
-                  <option value="easy">{t('instructor.assessments.easy')}</option>
-                  <option value="medium">{t('instructor.assessments.medium')}</option>
-                  <option value="hard">{t('instructor.assessments.hard')}</option>
-                </select>
-              </div>
-              <button className="new-question-btn">
-                <i className="fas fa-plus"></i> {t('instructor.assessments.newQuestion')}
-              </button>
-            </div>
-            {renderQuestionBankList()}
+      <div className="assessment-management__content">
+        {loading ? (
+          <div className="loading-spinner">
+            <span>{t('Loading...')}</span>
           </div>
         ) : (
-          <div className="assessments-grid">
-            <div className="assessments-sidebar">
-              <div className="sidebar-header">
-                <div className="search-container">
-                  <input 
-                    type="text" 
-                    placeholder={t('instructor.assessments.searchAssessments')} 
-                    className="search-input"
-                  />
-                  <button className="search-btn">
-                    <i className="fas fa-search"></i>
-                  </button>
+          <>
+            <div className="assessment-list">
+              <h3>{t('Your Assessments')}</h3>
+              
+              {filteredAssessments.length === 0 ? (
+                <div className="empty-state">
+                  <p>{t('No assessments found.')}</p>
+                  {activeTab !== 'all' && (
+                    <p>{t('Try changing your filter or create a new assessment.')}</p>
+                  )}
                 </div>
-                <div className="filter-container">
-                  <select className="filter-select">
-                    <option value="all">{t('instructor.assessments.allCourses')}</option>
-                    <option value="React Fundamentals">React Fundamentals</option>
-                    <option value="Advanced JavaScript">Advanced JavaScript</option>
-                    <option value="Node.js Microservices">Node.js Microservices</option>
-                  </select>
+              ) : (
+                <ul>
+                  {filteredAssessments.map(assessment => (
+                    <li 
+                      key={assessment.id}
+                      className={`assessment-item ${selectedAssessment && selectedAssessment.id === assessment.id ? 'selected' : ''}`}
+                      onClick={() => handleSelectAssessment(assessment)}
+                    >
+                      <div className="assessment-item__title">
+                        {assessment.title}
+                      </div>
+                      <div className="assessment-item__meta">
+                        <span className={`status status-${assessment.status}`}>
+                          {assessment.status}
+                        </span>
+                        <span className="question-count">
+                          {assessment.questionCount || 0} {t('questions')}
+                        </span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            
+            <div className="assessment-detail">
+              {selectedAssessment ? (
+                <>
+                  <div className="assessment-detail__header">
+                    <h3>{selectedAssessment.title}</h3>
+                    <div className="actions">
+                      <button className="btn btn-secondary">
+                        {t('Edit')}
+                      </button>
+                      <button 
+                        className="btn btn-danger"
+                        onClick={() => handleDeleteAssessment(selectedAssessment.id)}
+                      >
+                        {t('Delete')}
+                      </button>
+                    </div>
+                  </div>
+                  
+                  <div className="assessment-detail__content">
+                    <div className="detail-section">
+                      <h4>{t('Description')}</h4>
+                      <p>{selectedAssessment.description || t('No description provided.')}</p>
+                    </div>
+                    
+                    <div className="detail-section">
+                      <h4>{t('Settings')}</h4>
+                      <div className="settings-grid">
+                        <div className="setting">
+                          <span className="label">{t('Time Limit')}:</span>
+                          <span className="value">
+                            {selectedAssessment.timeLimit 
+                              ? `${selectedAssessment.timeLimit} ${t('minutes')}` 
+                              : t('No limit')}
+                          </span>
+                        </div>
+                        <div className="setting">
+                          <span className="label">{t('Passing Score')}:</span>
+                          <span className="value">
+                            {selectedAssessment.passingScore 
+                              ? `${selectedAssessment.passingScore}%` 
+                              : t('Not set')}
+                          </span>
+                        </div>
+                        <div className="setting">
+                          <span className="label">{t('Attempts Allowed')}:</span>
+                          <span className="value">
+                            {selectedAssessment.maxAttempts 
+                              ? selectedAssessment.maxAttempts 
+                              : t('Unlimited')}
+                          </span>
+                        </div>
+                        <div className="setting">
+                          <span className="label">{t('Randomize Questions')}:</span>
+                          <span className="value">
+                            {selectedAssessment.randomizeQuestions 
+                              ? t('Yes') 
+                              : t('No')}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <div className="detail-section">
+                      <h4>{t('Questions')}</h4>
+                      {selectedAssessment.questions && selectedAssessment.questions.length > 0 ? (
+                        <ul className="question-list">
+                          {selectedAssessment.questions.map((question, index) => (
+                            <li key={question.id || index} className="question-item">
+                              <div className="question-number">#{index + 1}</div>
+                              <div className="question-content">
+                                <div className="question-text">{question.text}</div>
+                                <div className="question-type">{question.type}</div>
+                              </div>
+                              <div className="question-points">
+                                {question.points || 1} {t('points')}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p>{t('No questions added to this assessment yet.')}</p>
+                      )}
+                    </div>
+                  </div>
+                </>
+              ) : (
+                <div className="empty-state">
+                  <p>{t('Select an assessment to view details.')}</p>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+      </div>
+      
+      <div className="assessment-management__question-bank">
+        <h3>{t('Question Bank')}</h3>
+        {questionBank.length === 0 ? (
+          <p>{t('Your question bank is empty.')}</p>
+        ) : (
+          <div className="question-bank-categories">
+            {questionBank.map(category => (
+              <div key={category.id} className="question-bank-category">
+                <h4>{category.title}</h4>
+                <div className="question-count">
+                  {category.questionCount} {t('questions')}
+                </div>
+                <div className="category-tags">
+                  {category.categories && category.categories.map(tag => (
+                    <span key={tag} className="category-tag">{tag}</span>
+                  ))}
                 </div>
               </div>
-              {renderAssessmentsList()}
-            </div>
-            <div className="assessment-detail-panel">
-              {renderAssessmentDetail()}
-            </div>
+            ))}
           </div>
         )}
+        <button className="btn btn-secondary">
+          {t('Manage Question Bank')}
+        </button>
       </div>
     </div>
   );

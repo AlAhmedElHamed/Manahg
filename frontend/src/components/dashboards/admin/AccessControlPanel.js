@@ -18,9 +18,11 @@ import {
 import { useAccessControl, ROLES } from '../../../contexts/AccessControlContext';
 import RoleHierarchy from '../../common/access-control/RoleHierarchy';
 import './AccessControlPanel.css';
+ 
+
 
 const AccessControlPanel = () => {
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { userRoles, hasRoleLevel } = useAccessControl();
   const [activeTab, setActiveTab] = useState('permissions');
   const [loading, setLoading] = useState(true);
@@ -46,47 +48,7 @@ const handlePermissionToggle = useCallback((resourceId, roleName, action) => { {
       return;
     }
     
-    // Update permission matrix
-    setPermissionMatrix(prev => {
-      const updated = { ...prev }, []);\n\nconst fetchAccessControlData = useCallback(async () => { {
-      try {
-        setLoading(true);
-        
-        // In a real implementation, these would be API calls
-        // For now, we'll use mock data
-        
-        // Mock resources
-        const mockResources = [
-          { id: 'dashboard', name: 'Dashboard', description: 'Main dashboard access' },
-          { id: 'courses', name: 'Courses', description: 'Course management' },
-          { id: 'users', name: 'Users', description: 'User management' },
-          { id: 'analytics', name: 'Analytics', description: 'Analytics and reporting' },
-          { id: 'settings', name: 'Settings', description: 'System settings' },
-          { id: 'billing', name: 'Billing', description: 'Billing and subscriptions' },
-          { id: 'content', name: 'Content', description: 'Content management' },
-          { id: 'integrations', name: 'Integrations', description: 'Third-party integrations' }
-        ];
-        
-        // Mock roles (using the predefined ROLES from context)
-        const mockRoles = Object.values(ROLES);
-        
-        // Mock permission matrix
-        const mockPermissionMatrix = {}, []);// Fetch initial data
-  useEffect(() => {
-    
-        mockResources.forEach(resource => {
-          mockPermissionMatrix[resource.id] = {};
-          mockRoles.forEach(role => {
-            mockPermissionMatrix[resource.id][role.name] = {
-              view: role.level >= 1, // Everyone except guest can view most resources
-              create: role.level >= 2, // Instructors and above can create
-              edit: role.level >= 2, // Instructors and above can edit
-              delete: role.level >= 4 // Only admins and super admins can delete
-            };
-            
-            // Special cases
-            if (resource.id === 'settings' || resource.id === 'integrations') {
-              mockPermissionMatrix[resource.id][role.name].view = role.level >= 4;
+    // Update permission maconst updated = mockData.AccessControlPanel_updated;role.name].view = role.level >= 4;
               mockPermissionMatrix[resource.id][role.name].edit = role.level >= 5;
             }
             
@@ -95,14 +57,7 @@ const handlePermissionToggle = useCallback((resourceId, roleName, action) => { {
               mockPermissionMatrix[resource.id][role.name].create = role.level >= 4;
             }
           });
-        });
-        
-        // Mock tenants
-        const mockTenants = [
-          { id: 'default', name: 'Default', description: 'Main organization' },
-          { id: 'acme', name: 'ACME Corp', description: 'ACME Corporation' },
-          { id: 'globex', name: 'Globex', description: 'Globex Corporation' },
-          { id: 'initech', name: 'Initech', description: 'Initech Industries' }
+        }const mockTenants = mockData.AccessControlPanel_mockTenants;description: 'Initech Industries' }
         ];
         
         // Set state with mock data
@@ -526,3 +481,4 @@ const handlePermissionToggle = useCallback((resourceId, roleName, action) => { {
 };
 
 export default AccessControlPanel;
+

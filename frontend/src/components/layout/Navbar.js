@@ -23,7 +23,7 @@ const Navbar = ({ toggleSidebar, id }) => {
   const [userInfo, setUserInfo] = useState(null);
   
   const { language, changeLanguage } = useLanguage();
-  const { t } = useTranslation();
+  const { t } = useTranslation('courses');
   const { currentUser, logout } = useAuth();
   const navigate = useNavigate();
   
@@ -308,3 +308,4 @@ const Navbar = ({ toggleSidebar, id }) => {
 };
 
 export default Navbar;
+
