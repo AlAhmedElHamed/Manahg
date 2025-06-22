@@ -1,0 +1,640 @@
+/* Discussion Detail Page Styles */
+.discussion-detail {
+  padding: 20px;
+  background-color: var(--bs-light);
+  min-height: 100vh;
+}
+
+/* Discussion Card */
+.discussion-card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.discussion-card .card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom: none;
+  padding: 20px;
+}
+
+.discussion-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.discussion-meta {
+  margin-top: 15px;
+}
+
+.author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.author-name {
+  font-weight: 600;
+  color: white;
+}
+
+.author-reputation {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.9rem;
+}
+
+.discussion-timestamp {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.85rem;
+  margin-top: 2px;
+}
+
+.discussion-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.discussion-actions .btn-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  padding: 5px 8px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.discussion-actions .btn-link:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.bookmark-btn.bookmarked {
+  color: #ffc107 !important;
+}
+
+/* Discussion Content */
+.discussion-content {
+  padding: 20px 0;
+}
+
+.discussion-text {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #333;
+}
+
+.discussion-text h1,
+.discussion-text h2,
+.discussion-text h3,
+.discussion-text h4,
+.discussion-text h5,
+.discussion-text h6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.discussion-text p {
+  margin-bottom: 1rem;
+}
+
+.discussion-text ul,
+.discussion-text ol {
+  margin-bottom: 1rem;
+  padding-left: 2rem;
+}
+
+.discussion-text li {
+  margin-bottom: 0.5rem;
+}
+
+.discussion-text code {
+  background-color: #f8f9fa;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.9em;
+}
+
+.discussion-text pre {
+  background-color: #f8f9fa;
+  padding: 15px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.discussion-text blockquote {
+  border-left: 4px solid #007bff;
+  padding-left: 1rem;
+  margin: 1rem 0;
+  font-style: italic;
+  color: #666;
+}
+
+.discussion-tags {
+  border-top: 1px solid #e9ecef;
+  padding-top: 15px;
+}
+
+.tag-badge {
+  font-size: 0.8rem;
+  padding: 4px 8px;
+  border-radius: 12px;
+  background-color: #e9ecef !important;
+  color: #495057 !important;
+  border: 1px solid #dee2e6;
+}
+
+.tag-badge:hover {
+  background-color: #dee2e6 !important;
+  cursor: pointer;
+}
+
+/* Vote Actions */
+.discussion-vote-actions,
+.reply-vote-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vote-btn {
+  color: #6c757d;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.vote-btn:hover {
+  color: #495057;
+  background-color: #f8f9fa;
+  border-color: #dee2e6;
+}
+
+.vote-btn.voted {
+  color: #007bff;
+  background-color: rgba(0, 123, 255, 0.1);
+  border-color: rgba(0, 123, 255, 0.2);
+}
+
+.category-badge {
+  font-size: 0.8rem;
+  padding: 4px 12px;
+  border-radius: 12px;
+  color: white !important;
+}
+
+/* Replies Section */
+.replies-card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.replies-card .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 15px 20px;
+}
+
+.replies-list {
+  padding: 0;
+}
+
+.reply-item {
+  border-bottom: 1px solid #e9ecef;
+  padding: 20px;
+  position: relative;
+}
+
+.reply-item:last-child {
+  border-bottom: none;
+}
+
+.reply-item.depth-1 {
+  margin-left: 40px;
+  border-left: 3px solid #e9ecef;
+  background-color: #fafbfc;
+}
+
+.reply-item.depth-2 {
+  margin-left: 80px;
+  border-left: 3px solid #dee2e6;
+  background-color: #f5f6f7;
+}
+
+.reply-item.depth-3 {
+  margin-left: 120px;
+  border-left: 3px solid #ced4da;
+  background-color: #f0f1f2;
+}
+
+.reply-content {
+  position: relative;
+}
+
+.reply-header {
+  display: flex;
+  justify-content: between;
+  align-items: flex-start;
+  margin-bottom: 15px;
+}
+
+.reply-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #e9ecef;
+}
+
+.reply-author-info {
+  flex-grow: 1;
+}
+
+.reply-author-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.reply-reputation {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.reply-timestamp {
+  color: #6c757d;
+  font-size: 0.8rem;
+  margin-top: 2px;
+}
+
+.reply-actions {
+  margin-left: auto;
+}
+
+.reply-actions .dropdown-toggle {
+  color: #6c757d;
+  text-decoration: none;
+  border: none;
+  background: none;
+  padding: 2px 8px;
+}
+
+.reply-actions .dropdown-toggle:hover {
+  color: #495057;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.reply-body {
+  margin-bottom: 15px;
+}
+
+.reply-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #333;
+}
+
+.reply-text code {
+  background-color: #f8f9fa;
+  padding: 2px 4px;
+  border-radius: 3px;
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.9em;
+}
+
+.reply-text pre {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 10px 0;
+  font-size: 0.9rem;
+}
+
+.reply-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reply-children {
+  margin-top: 15px;
+  border-top: 1px solid #e9ecef;
+  padding-top: 15px;
+}
+
+/* Role Badges */
+.role-badge {
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Sidebar */
+.author-card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+}
+
+.author-card .card-header {
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #dee2e6;
+  padding: 12px 15px;
+}
+
+.author-profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #e9ecef;
+}
+
+.author-stats {
+  display: flex;
+  justify-content: space-around;
+  border-top: 1px solid #e9ecef;
+  padding-top: 15px;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-item strong {
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.related-discussions {
+  padding: 0;
+}
+
+.related-item {
+  padding: 10px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.related-item:last-child {
+  border-bottom: none;
+}
+
+.related-title {
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.related-title:hover {
+  color: #0056b3;
+  text-decoration: underline;
+}
+
+/* Editor Toolbar */
+.editor-toolbar {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.editor-toolbar .btn {
+  padding: 4px 8px;
+  font-size: 0.8rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .discussion-detail {
+    padding: 10px;
+  }
+  
+  .discussion-card .card-header {
+    padding: 15px;
+  }
+  
+  .discussion-title {
+    font-size: 1.3rem;
+  }
+  
+  .discussion-actions {
+    flex-direction: column;
+    gap: 5px;
+  }
+  
+  .reply-item.depth-1 {
+    margin-left: 20px;
+  }
+  
+  .reply-item.depth-2 {
+    margin-left: 40px;
+  }
+  
+  .reply-item.depth-3 {
+    margin-left: 60px;
+  }
+  
+  .author-stats {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .editor-toolbar {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .discussion-meta {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .reply-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .reply-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .discussion-vote-actions,
+  .reply-vote-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .discussion-detail {
+    background-color: #1a1a1a;
+    color: #e9ecef;
+  }
+  
+  .discussion-card,
+  .replies-card,
+  .author-card {
+    background-color: #2d2d2d;
+    border-color: #404040;
+  }
+  
+  .discussion-card .card-header {
+    background: linear-gradient(135deg, #4a5568 0%, #553c9a 100%);
+  }
+  
+  .replies-card .card-header,
+  .author-card .card-header {
+    background-color: #3a3a3a;
+    border-color: #505050;
+  }
+  
+  .reply-item {
+    border-color: #404040;
+  }
+  
+  .reply-item.depth-1 {
+    background-color: #252525;
+    border-left-color: #404040;
+  }
+  
+  .reply-item.depth-2 {
+    background-color: #222;
+    border-left-color: #505050;
+  }
+  
+  .reply-item.depth-3 {
+    background-color: #1f1f1f;
+    border-left-color: #606060;
+  }
+  
+  .discussion-text,
+  .reply-text {
+    color: #e9ecef;
+  }
+  
+  .discussion-text code,
+  .reply-text code {
+    background-color: #3a3a3a;
+    color: #e9ecef;
+  }
+  
+  .discussion-text pre,
+  .reply-text pre {
+    background-color: #2d2d2d;
+    border: 1px solid #404040;
+  }
+  
+  .tag-badge {
+    background-color: #404040 !important;
+    color: #e9ecef !important;
+    border-color: #505050;
+  }
+  
+  .vote-btn {
+    color: #adb5bd;
+  }
+  
+  .vote-btn:hover {
+    color: #e9ecef;
+    background-color: #3a3a3a;
+    border-color: #505050;
+  }
+  
+  .vote-btn.voted {
+    color: #66b3ff;
+    background-color: rgba(102, 179, 255, 0.1);
+    border-color: rgba(102, 179, 255, 0.2);
+  }
+  
+  .author-name,
+  .reply-author-name {
+    color: #e9ecef;
+  }
+  
+  .related-title {
+    color: #66b3ff;
+  }
+  
+  .related-title:hover {
+    color: #99ccff;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .discussion-detail {
+    background: white;
+    color: black;
+  }
+  
+  .discussion-actions,
+  .reply-actions,
+  .discussion-vote-actions,
+  .reply-vote-actions,
+  .editor-toolbar {
+    display: none;
+  }
+  
+  .discussion-card,
+  .replies-card {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  
+  .reply-item {
+    page-break-inside: avoid;
+  }
+}
+
+/* Accessibility */
+.vote-btn:focus,
+.bookmark-btn:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.reply-item:focus-within {
+  background-color: rgba(0, 123, 255, 0.05);
+}
+
+/* Animation */
+.reply-item {
+  transition: background-color 0.2s ease;
+}
+
+.vote-btn {
+  transition: all 0.2s ease;
+}
+
+.bookmark-btn {
+  transition: color 0.2s ease;
+}
+
+.tag-badge {
+  transition: background-color 0.2s ease;
+}
+
+.related-title {
+  transition: color 0.2s ease;
+}

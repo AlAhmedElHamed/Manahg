@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useRef, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+import communicationService from '../../../services/communicationService';
 import './MessagingSystem.css';
  
 
@@ -14,29 +15,26 @@ const MessagingSystem = ({ instructorId }) => {
   const [unreadCount, setUnreadCount] = useState(0);
   
   
-const fetchData = useCallback(async () => { {
+const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resoconst mockConversations = mockData.MessagingSystem_mockConversations;            }
-          ]
-        }
-      ];
+      // Fetch conversations from backend
+      const conversationsData = await communicationService.getConversations(instructorId);
       
       // Sort conversations by last message time (newest first)
-      mockConversations.sort((a, b) => 
+      const sortedConversations = (conversationsData.conversations || []).sort((a, b) => 
         new Date(b.lastMessageTime) - new Date(a.lastMessageTime)
       );
       
-      setConversations(mockConversations);
-      setFilteredConversations(mockConversations);
+      setConversations(sortedConversations);
+      setFilteredConversations(sortedConversations);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching messaging data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst messagesEndRef = useRef(null);
+  }, [instructorId]);\n\nconst messagesEndRef = useRef(null);
   const { t } = useTranslation('courses');
   
   useEffect(() => {
@@ -98,33 +96,46 @@ const fetchData = useCallback(async () => { {
     setMessage(e.target.value);
   };
   
-  const handleSendMessage = (e) => {
+  const handleSendMessage = async (e) => {
     e.preventDefault();
     
-    if (!message.trim(const newMessage = mockData.MessagingSystem_newMessage;    timestamconst updatedMessages = mockData.MessagingSystem_updatedMessages;[...selectedConversation.messages, newMessage];
+    if (!message.trim() || !selectedConversation) return;
     
-    const updatedConversation = {
-      ...selectedConversation,
-      messages: updatedMessages,
-      lastMessageTime: newMessage.timestamp
-    };
-    
-    // Update conversations list
-    const updatedConversations = conversations.map(conv => 
-      conv.id === selectedConversation.id ? updatedConversation : conv
-    );
-    
-    // Sort conversations by last message time (newest first)
-    updatedConversations.sort((a, b) => 
-      new Date(b.lastMessageTime) - new Date(a.lastMessageTime)
-    );
-    
-    setConversations(updatedConversations);
-    setSelectedConversation(updatedConversation);
-    setMessage('');
-    
-    // Scroll to bottom after sending message
-    setTimeout(scrollToBottom, 100);
+    try {
+      const newMessage = await communicationService.sendMessage(
+        instructorId,
+        selectedConversation.id,
+        message.trim()
+      );
+      
+      const updatedMessages = [...selectedConversation.messages, newMessage];
+      
+      const updatedConversation = {
+        ...selectedConversation,
+        messages: updatedMessages,
+        lastMessageTime: newMessage.timestamp
+      };
+      
+      // Update conversations list
+      const updatedConversations = conversations.map(conv => 
+        conv.id === selectedConversation.id ? updatedConversation : conv
+      );
+      
+      // Sort conversations by last message time (newest first)
+      updatedConversations.sort((a, b) => 
+        new Date(b.lastMessageTime) - new Date(a.lastMessageTime)
+      );
+      
+      setConversations(updatedConversations);
+      setSelectedConversation(updatedConversation);
+      setMessage('');
+      
+      // Scroll to bottom after sending message
+      setTimeout(scrollToBottom, 100);
+    } catch (error) {
+      console.error('Error sending message:', error);
+      alert(t('instructor.messaging.sendError'));
+    }
   };
   
   const handleSearchChange = (e) => {

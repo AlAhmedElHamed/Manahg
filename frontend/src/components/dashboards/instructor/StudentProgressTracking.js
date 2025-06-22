@@ -15,7 +15,9 @@ const StudentProgressTracking = ({ instructorId }) => {
   const [activeTab, setActiveTab] = useState('overview');
   
   
-const fetchData = useCallback(async () => { {
+const { t } = useTranslation('courses');
+  
+  const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
@@ -35,15 +37,15 @@ const fetchData = useCallback(async () => { {
       console.error('Error fetching data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation('courses');
+  }, []);
   
   useEffect(() => {
     fetchData();
   }, [instructorId, fetchData]);
   
-  
- const studentNames = mockData.StudentProgressTracking_studentNames;ris', 'Ameliconst courses = mockData.StudentProgressTracking_courses;k Development', 'Web Design Principles'
-    ];
+  const generateMockStudents = () => {
+    const studentNames = ['John Doe', 'Jane Smith', 'Mike Johnson', 'Sarah Davis', 'Chris Wilson', 'Emily Brown', 'David Miller', 'Lisa Garcia', 'Tom Anderson', 'Maria Rodriguez', 'James Taylor', 'Jennifer Martinez', 'Robert Lee', 'Michelle White', 'Kevin Harris', 'Amelia Thompson'];
+    const courses = ['React Fundamentals', 'JavaScript Advanced', 'Node.js Basics', 'Python for Beginners', 'Data Science Intro', 'Machine Learning', 'Web Development', 'Mobile App Development', 'Database Design', 'UI/UX Design', 'DevOps Essentials', 'Cybersecurity Basics', 'Cloud Computing', 'Blockchain Development', 'Web Design Principles'];
     
     return Array.from({ length: 16 }, (_, i) => {
       // Assign 1-3 courses to each student
@@ -203,7 +205,8 @@ const fetchData = useCallback(async () => { {
     };
   };
   
-  // Filter and search functioconst filtered = mockData.StudentProgressTracking_filtered;ts = () => {
+  // Filter and search functions
+  const getFilteredStudents = () => {
     let filtered = [...students];
     
     // Filter by course

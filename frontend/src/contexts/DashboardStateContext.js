@@ -3,8 +3,23 @@ import React, {createContext, useContext, useReducer, useEffect, useCallback} fr
 
 
 // Create the context
-const DashboardStateCconst initialState = mockData.DashboardStateContext_initialState;tions: 0,
-    systemStatus:const ACTION_TYPES = mockData.DashboardStateContext_ACTION_TYPES;nce
+const DashboardStateContext = createContext();
+
+const initialState = {
+  sidebarCollapsed: false,
+  activeTab: 'overview',
+  darkMode: false,
+  notifications: 0,
+  systemStatus: 'online',
+  filters: {}
+};
+
+const ACTION_TYPES = {
+  TOGGLE_SIDEBAR: 'TOGGLE_SIDEBAR',
+  SET_ACTIVE_TAB: 'SET_ACTIVE_TAB',
+  TOGGLE_DARK_MODE: 'TOGGLE_DARK_MODE',
+  SET_FILTER: 'SET_FILTER',
+  RESET_FILTERS: 'RESET_FILTERS',
   LOAD_SAVED_STATE: 'LOAD_SAVED_STATE'
 };
 
@@ -142,7 +157,7 @@ const dashboardReducer = (state, action) => {
         }
       };
       
-const newItems = mockData.DashboardStateContext_newItems;[action.payload, ...state.notifications.items];
+const newItems = [action.payload, ...state.notifications.items];
       return {
         ...state,
         notifications: {
@@ -225,7 +240,19 @@ export const DashboardStateProvider = ({ children }) => {
   );
 };
 
-// Custom hook for using the dashboarconst dashboardActions = mockData.DashboardStateContext_dashboardActions;TE_REAL_TIME_DATA,
+// Custom hook for using the dashboard context
+export const useDashboardState = () => {
+  const context = useContext(DashboardStateContext);
+  if (!context) {
+    throw new Error('useDashboardState must be used within a DashboardStateProvider');
+  }
+  return context;
+};
+
+// Dashboard actions
+export const dashboardActions = {
+  updateRealTimeData: (data) => ({
+    type: 'UPDATE_REAL_TIME_DATA',
     payload: data
   })
 };

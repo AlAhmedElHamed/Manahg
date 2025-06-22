@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FaLink, FaMoneyBillWave, FaUsers, FaChartLine, FaExternalLinkAlt, FaCopy } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
+import { analyticsService } from '../../../services/analyticsService';
 
 const AffiliateDashboard = () => {
   const { t } = useTranslation('affiliate');
@@ -23,16 +24,22 @@ const AffiliateDashboard = () => {
     const fetchAffiliateData = async () => {
       setLoading(true);
       try {
-        // Fetch affiliate stats
-        const statsResponse = await axios.get('/api/affiliate/dashboard/stats');
-        setAffiliateStats(statsResponse.data);
+        // Fetch data in parallel from both sources
+        const [statsResponse, productsResponse, payoutsResponse, analyticsData] = await Promise.all([
+          axios.get('/api/affiliate/dashboard/stats'),
+          axios.get('/api/affiliate/products'),
+          axios.get('/api/affiliate/payouts'),
+          analyticsService.getAffiliateAnalytics()
+        ]);
         
-        // Fetch promoted products
-        const productsResponse = await axios.get('/api/affiliate/products');
+        // Merge analytics data with affiliate stats
+        const enhancedStats = {
+          ...statsResponse.data,
+          ...analyticsData
+        };
+        
+        setAffiliateStats(enhancedStats);
         setPromotedProducts(productsResponse.data);
-        
-        // Fetch payout history
-        const payoutsResponse = await axios.get('/api/affiliate/payouts');
         setPayoutHistory(payoutsResponse.data);
         
         setLoading(false);
@@ -44,6 +51,11 @@ const AffiliateDashboard = () => {
     };
     
     fetchAffiliateData();
+    
+    // Set up data refresh interval (5 minutes)
+    const interval = setInterval(fetchAffiliateData, 5 * 60 * 1000);
+    
+    return () => clearInterval(interval);
   }, []);
 
   // Copy affiliate link to clipboard

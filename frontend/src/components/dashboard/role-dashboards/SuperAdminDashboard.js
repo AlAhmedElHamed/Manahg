@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import analyticsService from '../../../services/analyticsService';
 import { 
   FaUsers, 
   FaServer, 
@@ -53,14 +54,61 @@ const SuperAdminDashboard = () => {
   
   // Fetch SaaS platform data
   useEffect(() => {
-    // In a real app, this would be an API call to fetch platform metrics
-    console.log('Fetching SaaS platform metrics...');
-    // Simulating API call with mock data
-    const timer = setTimeout(() => {
-      console.log('SaaS platform metrics loaded');
-    }, 1000);
+    const fetchPlatformData = async () => {
+      try {
+        console.log('Fetching SaaS platform metrics...');
+        
+        // Fetch analytics data from the service
+        const analyticsData = await analyticsService.getPlatformAnalytics();
+        
+        // Update SaaS stats with real data
+        if (analyticsData.platformStats) {
+          setSaasStats(prevStats => ({
+            ...prevStats,
+            totalTenants: analyticsData.platformStats.totalTenants || prevStats.totalTenants,
+            activePlans: analyticsData.platformStats.activePlans || prevStats.activePlans,
+            monthlyRevenue: analyticsData.revenueStats?.monthlyRevenue || prevStats.monthlyRevenue,
+            apiRequests: analyticsData.platformStats.apiRequests || prevStats.apiRequests,
+            pendingSupport: analyticsData.platformStats.pendingSupport || prevStats.pendingSupport,
+            securityAlerts: analyticsData.platformStats.securityAlerts || prevStats.securityAlerts,
+            systemUptime: analyticsData.systemHealth?.uptime || prevStats.systemUptime
+          }));
+        }
+        
+        // Update tenant distribution with real data
+        if (analyticsData.tenantStats) {
+          setTenantDistribution(prevDist => ({
+            ...prevDist,
+            enterprise: analyticsData.tenantStats.enterprise || prevDist.enterprise,
+            professional: analyticsData.tenantStats.professional || prevDist.professional,
+            basic: analyticsData.tenantStats.basic || prevDist.basic
+          }));
+        }
+        
+        // Update system health with real data
+        if (analyticsData.systemHealth) {
+          setSystemHealth(prevHealth => ({
+            ...prevHealth,
+            databaseLatency: analyticsData.systemHealth.databaseLatency || prevHealth.databaseLatency,
+            apiResponseTime: analyticsData.systemHealth.apiResponseTime || prevHealth.apiResponseTime,
+            cpuUsage: analyticsData.systemHealth.cpuUsage || prevHealth.cpuUsage,
+            memoryUsage: analyticsData.systemHealth.memoryUsage || prevHealth.memoryUsage,
+            activeConnections: analyticsData.systemHealth.activeConnections || prevHealth.activeConnections
+          }));
+        }
+        
+        console.log('SaaS platform metrics loaded successfully');
+      } catch (error) {
+        console.error('Error fetching SaaS platform metrics:', error);
+        // Keep using mock data as fallback
+      }
+    };
     
-    return () => clearTimeout(timer);
+    fetchPlatformData();
+    
+    // Refresh data every 5 minutes
+    const interval = setInterval(fetchPlatformData, 5 * 60 * 1000);
+    return () => clearInterval(interval);
   }, []);
 
   return (

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:intl/intl.dart';
 import '../../../data/models/analytics_model.dart';
 
 class UserEngagementChart extends StatelessWidget {
@@ -49,7 +50,7 @@ class UserEngagementChart extends StatelessWidget {
             if (index >= 0 && index < usersByPeriod.length) {
               final data = usersByPeriod[index];
               return BarTooltipItem(
-                '${data.label}\n${data.value.toInt()} users',
+                '${DateFormat('MM/dd').format(data.timestamp)}\n${data.value.toInt()} users',
                 const TextStyle(color: Colors.white),
               );
             }
@@ -121,7 +122,7 @@ class UserEngagementChart extends StatelessWidget {
 
     return SideTitleWidget(
       axisSide: meta.axisSide,
-      child: Text(usersByPeriod[index].label, style: style),
+      child: Text(DateFormat('MM/dd').format(usersByPeriod[index].timestamp), style: style),
     );
   }
 

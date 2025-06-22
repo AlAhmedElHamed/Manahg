@@ -12,6 +12,7 @@ import {
   getTeacherPerformanceAnalytics,
   getCoursePopularityAnalytics
 } from '../../../services/schoolService';
+import analyticsService from '../../../services/analyticsService';
 import './analytics.css';
 import RevenueAnalytics from './RevenueAnalytics';
 import EngagementAnalytics from './EngagementAnalytics';
@@ -35,29 +36,55 @@ const SchoolAnalyticsDashboard = () => {
       setIsLoading(true);
       setError(null);
       try {
-        // Fetch overview data
-        const overview = await getSchoolAnalytics(dateRange);
-        setOverviewData(overview);
+        // Fetch overview data using analytics service
+        const [overview, schoolAnalytics] = await Promise.all([
+          getSchoolAnalytics(dateRange),
+          analyticsService.getSchoolAnalytics(dateRange)
+        ]);
+        
+        // Merge data from both sources
+        const mergedOverview = {
+          ...overview,
+          ...schoolAnalytics,
+          totalRevenue: schoolAnalytics.revenueStats?.totalRevenue || overview.totalRevenue,
+          totalStudents: schoolAnalytics.studentStats?.totalStudents || overview.totalStudents,
+          totalTeachers: schoolAnalytics.teacherStats?.totalTeachers || overview.totalTeachers,
+          totalCourses: schoolAnalytics.courseStats?.totalCourses || overview.totalCourses
+        };
+        
+        setOverviewData(mergedOverview);
 
         // Fetch data for the active tab
         if (activeTab === 'revenue' || activeTab === 'overview') {
-          const revenue = await getRevenueAnalytics(dateRange);
-          setRevenueData(revenue);
+          const [revenue, revenueAnalytics] = await Promise.all([
+            getRevenueAnalytics(dateRange),
+            analyticsService.getRevenueAnalytics(dateRange)
+          ]);
+          setRevenueData({ ...revenue, ...revenueAnalytics });
         }
         
         if (activeTab === 'engagement' || activeTab === 'overview') {
-          const engagement = await getEngagementAnalytics(dateRange);
-          setEngagementData(engagement);
+          const [engagement, engagementAnalytics] = await Promise.all([
+            getEngagementAnalytics(dateRange),
+            analyticsService.getStudentEngagementAnalytics(dateRange)
+          ]);
+          setEngagementData({ ...engagement, ...engagementAnalytics });
         }
         
         if (activeTab === 'teachers' || activeTab === 'overview') {
-          const teachers = await getTeacherPerformanceAnalytics(dateRange);
-          setTeacherData(teachers);
+          const [teachers, teacherAnalytics] = await Promise.all([
+            getTeacherPerformanceAnalytics(dateRange),
+            analyticsService.getInstructorAnalytics(dateRange)
+          ]);
+          setTeacherData({ ...teachers, ...teacherAnalytics });
         }
         
         if (activeTab === 'courses' || activeTab === 'overview') {
-          const courses = await getCoursePopularityAnalytics(dateRange);
-          setCourseData(courses);
+          const [courses, courseAnalytics] = await Promise.all([
+            getCoursePopularityAnalytics(dateRange),
+            analyticsService.getCourseAnalytics(dateRange)
+          ]);
+          setCourseData({ ...courses, ...courseAnalytics });
         }
       } catch (error) {
         console.error('Error fetching analytics data:', error);

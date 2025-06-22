@@ -139,42 +139,42 @@ class AuthExceptionFactory {
     switch (code.toLowerCase()) {
       case 'invalid_credentials':
       case 'invalid_email_or_password':
-        return InvalidCredentialsException(message);
+        return InvalidCredentialsException(message ?? 'Invalid email or password');
       case 'user_not_found':
-        return UserNotFoundException(message);
+        return UserNotFoundException(message ?? 'User account not found');
       case 'account_disabled':
       case 'account_suspended':
-        return AccountDisabledException(message);
+        return AccountDisabledException(message ?? 'Account has been disabled or suspended');
       case 'email_not_verified':
-        return EmailNotVerifiedException(message);
+        return EmailNotVerifiedException(message ?? 'Email address is not verified');
       case 'token_expired':
-        return TokenExpiredException(message);
+        return TokenExpiredException(message ?? 'Access token has expired');
       case 'refresh_token_invalid':
       case 'refresh_token_expired':
-        return RefreshTokenException(message);
+        return RefreshTokenException(message ?? 'Refresh token is invalid or expired');
       case 'insufficient_permissions':
       case 'access_denied':
-        return InsufficientPermissionsException(message);
+        return InsufficientPermissionsException(message ?? 'Insufficient permissions');
       case 'session_expired':
-        return SessionExpiredException(message);
+        return SessionExpiredException(message ?? 'Session has expired');
       case 'too_many_attempts':
       case 'rate_limit_exceeded':
-        return TooManyAttemptsException(message);
+        return TooManyAttemptsException(message ?? 'Too many login attempts');
       case 'network_error':
       case 'connection_error':
-        return NetworkException(message);
+        return NetworkException(message ?? 'Network connection error');
       case 'server_error':
       case 'internal_server_error':
-        return ServerException(message);
+        return ServerException(message ?? 'Server error occurred');
       case 'timeout':
       case 'request_timeout':
-        return TimeoutException(message);
+        return TimeoutException(message ?? 'Request timed out');
       case 'validation_error':
         return ValidationException(message ?? 'Validation failed');
       case 'biometric_error':
-        return BiometricException(message);
+        return BiometricException(message ?? 'Biometric authentication failed');
       case 'unsupported_device':
-        return UnsupportedDeviceException(message);
+        return UnsupportedDeviceException(message ?? 'This device is not supported for this feature');
       default:
         return AuthException(message ?? 'An authentication error occurred', code: code);
     }

@@ -36,7 +36,7 @@ async function seedUsers() {
     }
     
     // Create test users for different roles
-    const roles = ['instructor', 'student', 'affiliate'];
+    const roles = ['instructor', 'student', 'affiliate', 'school_admin', 'superadmin'];
     const users = [];
     
     for (const role of roles) {

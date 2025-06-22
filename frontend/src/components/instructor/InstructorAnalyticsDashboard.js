@@ -1,49 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Form, Button } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { 
-  faChartLine, 
-  faUsers, 
-  faGraduationCap, 
-  faClock,
-  faCalendarAlt,
-  faDownload,
-  faChartPie,
-  faChartBar,
-  faChartArea
-} from '@fortawesome/free-solid-svg-icons';
+import { faUsers, faGraduationCap, faChartPie, faClock, faDownload } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
-import './InstructorAnalyticsDashboard.css';
+import analyticsService from '../../services/analyticsService';
 
-// Import mock chart components
-// In a real app, you would use a charting library like Chart.js, Recharts, etc.
-const LineChart = () => (
-  <div className="chart-placeholder line-chart">
-    <FontAwesomeIcon icon={faChartLine} size="3x" />
-    <p>Line Chart Placeholder</p>
-  </div>
-);
-
-const BarChart = () => (
-  <div className="chart-placeholder bar-chart">
-    <FontAwesomeIcon icon={faChartBar} size="3x" />
-    <p>Bar Chart Placeholder</p>
-  </div>
-);
-
-const PieChart = () => (
-  <div className="chart-placeholder pie-chart">
-    <FontAwesomeIcon icon={faChartPie} size="3x" />
-    <p>Pie Chart Placeholder</p>
-  </div>
-);
-
-const AreaChart = () => (
-  <div className="chart-placeholder area-chart">
-    <FontAwesomeIcon icon={faChartArea} size="3x" />
-    <p>Area Chart Placeholder</p>
-  </div>
-);
+// Placeholder chart components
+import LineChart from '../charts/LineChart';
+import PieChart from '../charts/PieChart';
+import BarChart from '../charts/BarChart';
+import AreaChart from '../charts/AreaChart';
 
 /**
  * InstructorAnalyticsDashboard component
@@ -54,7 +20,7 @@ const AreaChart = () => (
  * @returns {JSX.Element} The rendered InstructorAnalyticsDashboard component
  */
 const InstructorAnalyticsDashboard = () => {
-  const { t } = useTranslation('courses');
+  const { t } = useTranslation();
   const [selectedCourse, setSelectedCourse] = useState('all');
   const [dateRange, setDateRange] = useState('30');
   const [courses, setCourses] = useState([]);
@@ -64,27 +30,57 @@ const InstructorAnalyticsDashboard = () => {
     completionRate: 0,
     averageEngagement: 0
   });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for demonstration
+  const fetchAnalyticsData = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+
+      // Fetch instructor analytics data
+      const instructorData = await analyticsService.getInstructorAnalytics({
+        timeRange: dateRange === 'all' ? 'all_time' : `${dateRange}d`,
+        courseId: selectedCourse !== 'all' ? selectedCourse : undefined
+      });
+
+      // Fetch student engagement data
+      const engagementData = await analyticsService.getStudentEngagementAnalytics({
+        timeRange: dateRange === 'all' ? 'all_time' : `${dateRange}d`,
+        courseId: selectedCourse !== 'all' ? selectedCourse : undefined
+      });
+
+      // Fetch course data for dropdown
+      const courseData = await analyticsService.getInstructorCourses();
+
+      // Update courses
+      setCourses(courseData?.courses || []);
+
+      // Update stats from fetched data
+      setStats({
+        totalStudents: instructorData?.totalStudents || 0,
+        activeStudents: engagementData?.activeStudents || 0,
+        completionRate: Math.round(instructorData?.completionRate || 0),
+        averageEngagement: Math.round(engagementData?.averageEngagement || 0)
+      });
+    } catch (err) {
+      console.error('Error fetching instructor analytics:', err);
+      setError(err.message);
+      // Fallback to basic data structure
+      setStats({
+        totalStudents: 0,
+        activeStudents: 0,
+        completionRate: 0,
+        averageEngagement: 0
+      });
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    // In a real app, this would be an API call
-    const mockCourses = [
-      { id: 1, name: 'Introduction to React' },
-      { id: 2, name: 'Advanced JavaScript Patterns' },
-      { id: 3, name: 'Full Stack Development with MERN' },
-      { id: 4, name: 'CSS Animations and Transitions' }
-    ];
-    
-    setCourses(mockCourses);
-    
-    // Set initial stats
-    setStats({
-      totalStudents: 465,
-      activeStudents: 328,
-      completionRate: 72,
-      averageEngagement: 84
-    });
-  }, []);
+    fetchAnalyticsData();
+  }, [selectedCourse, dateRange]);
 
   const handleCourseChange = (e) => {
     setSelectedCourse(e.target.value);
@@ -115,8 +111,46 @@ const InstructorAnalyticsDashboard = () => {
 
   const handleDateRangeChange = (e) => {
     setDateRange(e.target.value);
-    // In a real app, this would trigger an API call to get updated stats
   };
+
+  const handleExportReport = async () => {
+    try {
+      await analyticsService.exportInstructorAnalyticsReport({
+        timeRange: dateRange === 'all' ? 'all_time' : `${dateRange}d`,
+        courseId: selectedCourse !== 'all' ? selectedCourse : undefined,
+        format: 'pdf'
+      });
+    } catch (err) {
+      console.error('Error exporting report:', err);
+    }
+  };
+
+  if (loading) {
+    return (
+      <Container fluid className="instructor-analytics-dashboard">
+        <div className="text-center py-5">
+          <div className="spinner-border" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="mt-2">{t('common.loading', 'Loading...')}</p>
+        </div>
+      </Container>
+    );
+  }
+
+  if (error) {
+    return (
+      <Container fluid className="instructor-analytics-dashboard">
+        <div className="alert alert-danger" role="alert">
+          <h4>{t('common.error', 'Error')}</h4>
+          <p>{error}</p>
+          <Button variant="outline-danger" onClick={fetchAnalyticsData}>
+            {t('common.retry', 'Retry')}
+          </Button>
+        </div>
+      </Container>
+     );
+   }
 
   return (
     <Container fluid className="instructor-analytics-dashboard">
@@ -146,7 +180,7 @@ const InstructorAnalyticsDashboard = () => {
           </Form.Select>
         </Col>
         <Col md={4} className="text-end">
-          <Button variant="outline-secondary">
+          <Button variant="outline-secondary" onClick={handleExportReport}>
             <FontAwesomeIcon icon={faDownload} className="me-2" />
             {t('instructor.analyticsDashboard.exportReport', 'Export Report')}
           </Button>

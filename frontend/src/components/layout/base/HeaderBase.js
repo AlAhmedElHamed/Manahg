@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, {useState, useCallback} from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useLanguage } from '../../../contexts/LanguageContext';
+import ThemeSwitcher from '../../common/ThemeSwitcher';
 import { 
   FaUser, 
   FaBell, 
@@ -117,6 +118,10 @@ const HeaderBase = ({
 
       <div className="header-right">
         {extraControls}
+        
+        <div className="header-theme">
+          <ThemeSwitcher variant="icon" className="header-theme-switcher" />
+        </div>
         
         <div className="header-language">
           <button 

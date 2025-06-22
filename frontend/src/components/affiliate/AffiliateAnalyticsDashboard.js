@@ -15,7 +15,7 @@ import {
   faInfoCircle
 } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
-import { getAffiliateAnalytics, getAffiliateStats } from '../../services/affiliateService';
+import analyticsService from '../../services/analyticsService';
 import { useAuth } from '../../contexts/AuthContext';
 import './AffiliateAnalyticsDashboard.css';
 
@@ -84,30 +84,46 @@ const AffiliateAnalyticsDashboard = () => {
       setError(null);
       
       try {
-        // Fetch affiliate stats
-        const statsData = await getAffiliateStats(user.id, { dateRange });
+        // Fetch comprehensive affiliate analytics
+        const [affiliateData, conversionData, trafficData] = await Promise.all([
+          analyticsService.getAffiliateAnalytics({ 
+            affiliateId: user.id, 
+            timeRange: `${dateRange}d`,
+            campaign: campaignFilter !== 'all' ? campaignFilter : undefined
+          }),
+          analyticsService.getConversionTrackingAnalytics({ 
+            affiliateId: user.id, 
+            timeRange: `${dateRange}d`
+          }),
+          analyticsService.getMarketingAnalytics({ 
+            affiliateId: user.id, 
+            timeRange: `${dateRange}d`
+          })
+        ]);
+        
+        // Set stats from affiliate data
         setStats({
-          clicks: statsData.clicks?.total || 0,
-          conversions: statsData.referrals?.converted || 0,
-          revenue: statsData.earnings?.total || 0,
-          conversionRate: statsData.referrals?.conversionRate || 0
+          clicks: affiliateData.clicks?.total || 0,
+          conversions: affiliateData.conversions?.total || 0,
+          revenue: affiliateData.revenue?.total || 0,
+          conversionRate: affiliateData.conversionRate || 0
         });
         
-        // Fetch detailed analytics
-        const analyticsResponse = await getAffiliateAnalytics(user.id, { 
-          dateRange,
-          campaign: campaignFilter !== 'all' ? campaignFilter : undefined
+        // Set analytics data
+        setAnalyticsData({
+          ...affiliateData,
+          conversionData,
+          trafficData
         });
-        setAnalyticsData(analyticsResponse);
         
-        // Set top referrals from analytics data
-        if (analyticsResponse.conversionData?.byProduct) {
-          setTopReferrals(analyticsResponse.conversionData.byProduct);
+        // Set top referrals from conversion data
+        if (conversionData.byProduct) {
+          setTopReferrals(conversionData.byProduct);
         }
         
-        // Set traffic sources from analytics data
-        if (analyticsResponse.conversionData?.bySource) {
-          setTrafficSources(analyticsResponse.conversionData.bySource);
+        // Set traffic sources from traffic data
+        if (trafficData.sources) {
+          setTrafficSources(trafficData.sources);
         }
         
       } catch (err) {

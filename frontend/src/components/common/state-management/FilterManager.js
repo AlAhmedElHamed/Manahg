@@ -17,7 +17,7 @@ const FilterManager = ({
   const [showSaveDialog, setShowSaveDialog] = useState(false);
   
   
-const loadSavedFilters = useCallback(() => { {
+const loadSavedFilters = useCallback(() => {
       try {
         const saved = localStorage.getItem(`savedFilters_${view}`);
         if (saved) {
@@ -26,7 +26,9 @@ const loadSavedFilters = useCallback(() => { {
       } catch (error) {
         console.error('Error loading saved filters:', error);
       }
-    }, []);// Get current filters for this view
+    }, [view]);
+
+  // Get current filters for this view
   const currentFilters = state.filters[view] || {};
   
   // Load saved filters from localStorage
@@ -71,7 +73,10 @@ const loadSavedFilters = useCallback(() => { {
     const newSavedFilter = {
       id: Date.now(),
       name: filterName,
-      filconst updatedFilters = mockData.FilterManager_updatedFilters;tedFilters = [...savedFilters, newSavedFilter];
+      filters: currentFilters
+    };
+    
+    const updatedFilters = [...savedFilters, newSavedFilter];
     saveFiltersToStorage(updatedFilters);
     
     setFilterName('');

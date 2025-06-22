@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import studentCourseService from '../../services/studentCourseService';
 import { Container, Row, Col, Card, Button, Form, Tabs, Tab, Badge, ProgressBar } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -31,122 +32,44 @@ const StudentEnrolledCourses = () => {
   const [categoryFilter, setCategoryFilter] = useState('all');
   const [courses, setCourses] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for demonstration
+  // Load student courses and continue learning data
   useEffect(() => {
-    // In a real app, this would be an API call
-    const mockCategories = [
-      { id: 1, name: 'Web Development' },
-      { id: 2, name: 'Data Science' },
-      { id: 3, name: 'Design' },
-      { id: 4, name: 'Business' },
-      { id: 5, name: 'Marketing' }
-    ];
-    
-    const mockCourses = [
-      {
-        id: 1,
-        title: 'Introduction to React',
-        instructor: 'John Smith',
-        category: 'Web Development',
-        categoryId: 1,
-        thumbnail: 'https://via.placeholder.com/300x200?text=React',
-        enrollmentDate: '2025-05-15',
-        progress: 65,
-        status: 'inProgress',
-        nextLesson: 'React Hooks',
-        rating: 4.8,
-        totalLessons: 24,
-        completedLessons: 16,
-        expiryDate: '2026-05-15'
-      },
-      {
-        id: 2,
-        title: 'Advanced JavaScript Patterns',
-        instructor: 'Sarah Johnson',
-        category: 'Web Development',
-        categoryId: 1,
-        thumbnail: 'https://via.placeholder.com/300x200?text=JavaScript',
-        enrollmentDate: '2025-04-20',
-        progress: 42,
-        status: 'inProgress',
-        nextLesson: 'Factory Patterns',
-        rating: 4.9,
-        totalLessons: 32,
-        completedLessons: 13,
-        expiryDate: '2026-04-20'
-      },
-      {
-        id: 3,
-        title: 'Python for Data Science',
-        instructor: 'Michael Brown',
-        category: 'Data Science',
-        categoryId: 2,
-        thumbnail: 'https://via.placeholder.com/300x200?text=Python',
-        enrollmentDate: '2025-03-10',
-        progress: 100,
-        status: 'completed',
-        nextLesson: null,
-        rating: 4.7,
-        totalLessons: 28,
-        completedLessons: 28,
-        expiryDate: '2026-03-10',
-        certificateUrl: 'https://coursefunnels.com/certificates/python-ds-123'
-      },
-      {
-        id: 4,
-        title: 'UI/UX Design Fundamentals',
-        instructor: 'Emily Davis',
-        category: 'Design',
-        categoryId: 3,
-        thumbnail: 'https://via.placeholder.com/300x200?text=UI/UX',
-        enrollmentDate: '2025-06-01',
-        progress: 15,
-        status: 'inProgress',
-        nextLesson: 'User Research Methods',
-        rating: 4.5,
-        totalLessons: 20,
-        completedLessons: 3,
-        expiryDate: '2026-06-01'
-      },
-      {
-        id: 5,
-        title: 'Digital Marketing Essentials',
-        instructor: 'Robert Wilson',
-        category: 'Marketing',
-        categoryId: 5,
-        thumbnail: 'https://via.placeholder.com/300x200?text=Marketing',
-        enrollmentDate: '2025-02-15',
-        progress: 100,
-        status: 'completed',
-        nextLesson: null,
-        rating: 4.6,
-        totalLessons: 18,
-        completedLessons: 18,
-        expiryDate: '2026-02-15',
-        certificateUrl: 'https://coursefunnels.com/certificates/digital-marketing-456'
-      },
-      {
-        id: 6,
-        title: 'Business Analytics',
-        instructor: 'Jennifer Lee',
-        category: 'Business',
-        categoryId: 4,
-        thumbnail: 'https://via.placeholder.com/300x200?text=Business',
-        enrollmentDate: '2025-01-20',
-        progress: 78,
-        status: 'inProgress',
-        nextLesson: 'Predictive Analytics',
-        rating: 4.4,
-        totalLessons: 22,
-        completedLessons: 17,
-        expiryDate: '2026-01-20'
-      }
-    ];
-    
-    setCategories(mockCategories);
-    setCourses(mockCourses);
+    fetchStudentData();
   }, []);
+
+  const fetchStudentData = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      
+      // Fetch continue learning data (enrolled courses)
+      const continueResponse = await studentCourseService.getContinueLearning();
+      
+      if (continueResponse.success) {
+        setCourses(continueResponse.data.courses || []);
+        // Extract categories from courses
+        const uniqueCategories = [...new Set(continueResponse.data.courses?.map(course => course.category) || [])];
+        setCategories(uniqueCategories.map((name, index) => ({ id: index + 1, name })));
+      } else {
+        // Use fallback data if API fails
+        setCourses(continueResponse.data.courses || []);
+        const uniqueCategories = [...new Set(continueResponse.data.courses?.map(course => course.category) || [])];
+        setCategories(uniqueCategories.map((name, index) => ({ id: index + 1, name })));
+        if (continueResponse.error) {
+          setError(`API unavailable: ${continueResponse.error}. Showing sample data.`);
+        }
+      }
+    } catch (err) {
+      setError('Failed to load courses');
+      setCourses([]);
+      setCategories([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);

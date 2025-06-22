@@ -103,10 +103,62 @@ const AccessAnalytics = () => {
     fetchAnalyticsData();
   };
   
-  const pieChartOptions = mockData.AccessAnalytics_pieChartOptions;
-  const barChartOptions = mockData.AccessAnalytics_barChartOptions;
-  const lineChartOptions = mockData.AccessAnalytics_lineChartOptions;
-  const stackedBarOptions = mockData.AccessAnalytics_stackedBarOptions;
+  const pieChartOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top',
+      },
+      title: {
+        display: true,
+        text: 'Access Distribution'
+      }
+    }
+  };
+  const barChartOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top',
+      },
+      title: {
+        display: true,
+        text: 'Access Analytics'
+      }
+    }
+  };
+  const lineChartOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top',
+      },
+      title: {
+        display: true,
+        text: 'Access Trends'
+      }
+    }
+  };
+  const stackedBarOptions = {
+    responsive: true,
+    plugins: {
+      legend: {
+        position: 'top',
+      },
+      title: {
+        display: true,
+        text: 'Stacked Access Data'
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+      },
+      y: {
+        stacked: true,
+      }
+    }
+  };
 
   if (loading && !roleDistribution.labels) {
     return (

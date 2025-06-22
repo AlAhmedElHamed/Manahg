@@ -121,6 +121,20 @@ const customReportsRoutes = require('./routes/customReports.routes');
 const mobileApiRoutes = require('./routes/mobileApi.routes');
 const notificationRoutes = require('./routes/notification.routes');
 const marketplaceRoutes = require('./routes/marketplace.routes');
+const systemManagementRoutes = require('./routes/systemManagement.routes');
+
+// Dashboard routes
+const adminDashboardRoutes = require('./routes/adminDashboard.routes');
+const studentDashboardRoutes = require('./routes/studentDashboard.routes');
+const instructorDashboardRoutes = require('./routes/instructorDashboard.routes');
+
+// Instructor specific routes
+const instructorAssessmentToolsRoutes = require('./routes/instructorAssessmentTools.routes');
+const courseBuilderRoutes = require('./routes/courseBuilder.routes');
+
+// Core Analytics and User Management routes
+const coreAnalyticsRoutes = require('./routes/coreAnalytics.routes');
+const userManagementRoutes = require('./routes/userManagement.routes');
 
 // Use routes
 app.use('/api/auth', authRoutes);
@@ -156,6 +170,62 @@ app.use('/api/notifications', notificationRoutes);
 
 // Marketplace routes
 app.use('/api/marketplace', marketplaceRoutes);
+
+// Dashboard routes
+app.use('/api/admin/dashboard', adminDashboardRoutes);
+app.use('/api/student/dashboard', studentDashboardRoutes);
+app.use('/api/student/courses', studentDashboardRoutes); // For continue-learning endpoint
+app.use('/api/instructor/dashboard', instructorDashboardRoutes);
+app.use('/api/instructor/analytics', instructorDashboardRoutes); // For course-performance endpoint
+app.use('/api/instructor', instructorDashboardRoutes); // For students endpoint
+
+// Instructor specific routes
+app.use('/api/instructor/assignments', instructorAssessmentToolsRoutes);
+app.use('/api/instructor/quizzes', instructorAssessmentToolsRoutes);
+app.use('/api/instructor/courses', courseBuilderRoutes);
+
+// Core Analytics routes
+app.use('/api/analytics', coreAnalyticsRoutes);
+
+// User Management routes
+app.use('/api/users', userManagementRoutes);
+
+// System Management routes
+app.use('/api/system-management', systemManagementRoutes);
+
+// Admin routes
+const adminRoutes = require('./routes/admin.routes');
+const adminRolePermissionsRoutes = require('./routes/adminRolePermissions.routes');
+const adminEmailMarketingRoutes = require('./routes/adminEmailMarketing.routes');
+const adminEcommerceRoutes = require('./routes/adminEcommerce.routes');
+const adminCommunityRoutes = require('./routes/adminCommunity.routes');
+const adminSettingsRoutes = require('./routes/adminSettings.routes');
+const adminCourseManagementController = require('./controllers/adminCourseManagement.controller');
+const adminAnalyticsController = require('./controllers/adminAnalytics.controller');
+app.use('/api/admin', adminRoutes);
+app.use('/api/admin/roles', adminRolePermissionsRoutes);
+app.use('/api/admin/email-marketing', adminEmailMarketingRoutes);
+app.use('/api/admin/ecommerce', adminEcommerceRoutes);
+app.use('/api/admin/community', adminCommunityRoutes);
+app.use('/api/admin/settings', adminSettingsRoutes);
+
+// Admin course management routes
+app.get('/api/admin/courses/bulk-operations', adminCourseManagementController.bulkCourseOperations);
+app.post('/api/admin/courses/bulk-operations', adminCourseManagementController.bulkCourseOperations);
+app.get('/api/admin/courses/approval-queue', adminCourseManagementController.getCourseApprovalQueue);
+app.post('/api/admin/courses/approval-queue/:courseId/review', adminCourseManagementController.reviewCourseApproval);
+app.get('/api/admin/courses/categories/tree', adminCourseManagementController.getCourseCategories);
+app.post('/api/admin/courses/categories', adminCourseManagementController.createCourseCategory);
+app.get('/api/admin/courses/content-moderation', adminCourseManagementController.getContentModerationQueue);
+app.post('/api/admin/courses/content-moderation/:courseId', adminCourseManagementController.moderateCourseContent);
+
+// Admin analytics routes
+app.post('/api/admin/reports/custom', adminAnalyticsController.buildCustomReport);
+app.get('/api/admin/reports/scheduled', adminAnalyticsController.getScheduledReports);
+app.post('/api/admin/reports/scheduled', adminAnalyticsController.createScheduledReport);
+app.get('/api/admin/reports/export/:reportId', adminAnalyticsController.exportReport);
+app.get('/api/admin/analytics/real-time', adminAnalyticsController.getRealTimeAnalytics);
+app.get('/api/admin/analytics/comparative', adminAnalyticsController.getComparativeAnalytics);
 
 // Record API usage for monitoring
 app.use('/api/', rateLimitMonitoringController.recordApiUsageMiddleware());

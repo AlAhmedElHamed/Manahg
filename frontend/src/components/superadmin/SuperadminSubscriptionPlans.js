@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { 
   FaPlus, FaEdit, FaTrash, FaCopy, FaEye, FaEyeSlash, FaCheck, FaTimes,
   FaSearch, FaFilter, FaSort, FaDownload, FaUpload, FaSync, FaSave,
-  FaDollarSign, FaUsers, FaCrown, FaStar, FaGem, FaRocket, FaShield,
+  FaDollarSign, FaUsers, FaCrown, FaStar, FaGem, FaRocket, FaShieldAlt,
   FaChartLine, FaCog, FaHistory, FaExclamationTriangle, FaSpinner,
   FaCalendarAlt, FaPercentage, FaInfinity, FaLock, FaUnlock, FaBolt,
   FaTh, FaList, FaBook, FaHdd
@@ -382,7 +381,7 @@ const SuperadminSubscriptionPlans = () => {
 
   const getIconComponent = (iconName) => {
     const icons = {
-      FaUsers, FaCrown, FaRocket, FaStar, FaGem, FaShield, FaBolt
+      FaUsers, FaCrown, FaRocket, FaStar, FaGem, FaShieldAlt, FaBolt
     };
     const IconComponent = icons[iconName] || FaUsers;
     return <IconComponent />;
@@ -877,203 +876,8 @@ const SuperadminSubscriptionPlans = () => {
       </div>
     </div>
   );
-      }
-    };
-    
-    fetchData();
-  }, []);
-
-  const handleAddPlan = () => {
-    setShowAddModal(true);
-  };
-
-  const handleEditPlan = (plan) => {
-    setCurrentPlan(plan);
-    setShowEditModal(true);
-  };
-
-  const handleDeletePlan = (plan) => {
-    setCurrentPlan(plan);
-    setShowDeleteModal(true);
-  };
-
-  const renderFeatureCheck = (isIncluded) => {
-    return isIncluded ? (
-      <FontAwesomeIcon icon={faCheck} className="text-success" />
-    ) : (
-      <FontAwesomeIcon icon={faTimes} className="text-danger" />
-    );
-  };
-
-  return (
-    <Container fluid className="superadmin-subscription-plans">
-      <Row className="mb-4">
-        <Col>
-          <h2>
-            <FontAwesomeIcon icon={faCreditCard} className="me-2" />
-            {t('superadmin.subscriptionPlans.title', 'Subscription Plans')}
-          </h2>
-          <p className="text-muted">
-            {t('superadmin.subscriptionPlans.subtitle', 'Manage subscription plans and pricing tiers')}
-          </p>
-        </Col>
-        <Col xs="auto">
-          <Button variant="primary" onClick={handleAddPlan}>
-            <FontAwesomeIcon icon={faPlus} className="me-2" />
-            {t('superadmin.subscriptionPlans.addPlan', 'Add Plan')}
-          </Button>
-        </Col>
-      </Row>
-
-      <Card className="shadow mb-4">
-        <Card.Header>
-          <h5 className="m-0 font-weight-bold">
-            {t('superadmin.subscriptionPlans.availablePlans', 'Available Plans')}
-          </h5>
-        </Card.Header>
-        <Card.Body>
-          {isLoading ? (
-            <div className="text-center py-5">
-              <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
-              </div>
-              <p className="mt-3">{t('superadmin.subscriptionPlans.loading', 'Loading subscription plans...')}</p>
-            </div>
-          ) : plans.length > 0 ? (
-            <div className="table-responsive">
-              <Table hover className="align-middle">
-                <thead>
-                  <tr>
-                    <th>{t('superadmin.subscriptionPlans.name', 'Plan Name')}</th>
-                    <th>{t('superadmin.subscriptionPlans.price', 'Price')}</th>
-                    <th>{t('superadmin.subscriptionPlans.billingCycle', 'Billing Cycle')}</th>
-                    <th>{t('superadmin.subscriptionPlans.users', 'Max Users')}</th>
-                    <th>{t('superadmin.subscriptionPlans.storage', 'Storage')}</th>
-                    <th>{t('superadmin.subscriptionPlans.features', 'Features')}</th>
-                    <th>{t('superadmin.subscriptionPlans.status', 'Status')}</th>
-                    <th>{t('superadmin.subscriptionPlans.actions', 'Actions')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {plans.map(plan => (
-                    <tr key={plan.id}>
-                      <td>
-                        <div className="plan-name">{plan.name}</div>
-                        <div className="plan-description">{plan.description}</div>
-                      </td>
-                      <td>
-                        <div className="plan-price">${plan.price}</div>
-                        <div className="plan-trial">
-                          {plan.trialDays > 0 && `${plan.trialDays} days trial`}
-                        </div>
-                      </td>
-                      <td>{plan.billingCycle}</td>
-                      <td>
-                        <div className="d-flex align-items-center">
-                          <FontAwesomeIcon icon={faUsers} className="me-2 text-secondary" />
-                          {plan.maxUsers}
-                        </div>
-                      </td>
-                      <td>{plan.storage} GB</td>
-                      <td>
-                        <div className="features-list">
-                          <div className="feature-item">
-                            {renderFeatureCheck(plan.features?.advancedAnalytics)} Advanced Analytics
-                          </div>
-                          <div className="feature-item">
-                            {renderFeatureCheck(plan.features?.apiAccess)} API Access
-                          </div>
-                          <div className="feature-item">
-                            {renderFeatureCheck(plan.features?.prioritySupport)} Priority Support
-                          </div>
-                          <Button variant="link" size="sm" className="p-0">
-                            {t('superadmin.subscriptionPlans.viewAll', 'View All')}
-                          </Button>
-                        </div>
-                      </td>
-                      <td>
-                        {plan.isActive ? (
-                          <Badge bg="success">Active</Badge>
-                        ) : (
-                          <Badge bg="secondary">Inactive</Badge>
-                        )}
-                      </td>
-                      <td>
-                        <Button 
-                          variant="light" 
-                          size="sm" 
-                          className="me-2"
-                          onClick={() => handleEditPlan(plan)}
-                        >
-                          <FontAwesomeIcon icon={faEdit} />
-                        </Button>
-                        <Button 
-                          variant="light" 
-                          size="sm"
-                          onClick={() => handleDeletePlan(plan)}
-                        >
-                          <FontAwesomeIcon icon={faTrash} className="text-danger" />
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </Table>
-            </div>
-          ) : (
-            <div className="text-center py-5">
-              <FontAwesomeIcon icon={faTag} className="empty-icon" />
-              <h5 className="mt-3">{t('superadmin.subscriptionPlans.noPlans', 'No subscription plans found')}</h5>
-              <p className="text-muted">
-                {t('superadmin.subscriptionPlans.noPlansYet', 'No subscription plans have been created yet')}
-              </p>
-              <Button variant="primary" onClick={handleAddPlan}>
-                <FontAwesomeIcon icon={faPlus} className="me-2" />
-                {t('superadmin.subscriptionPlans.addFirstPlan', 'Add Your First Plan')}
-              </Button>
-            </div>
-          )}
-        </Card.Body>
-      </Card>
-
-      <Row>
-        <Col md={6}>
-          <Card className="shadow mb-4">
-            <Card.Header>
-              <h5 className="m-0 font-weight-bold">
-                <FontAwesomeIcon icon={faChartLine} className="me-2" />
-                {t('superadmin.subscriptionPlans.planUsage', 'Plan Usage Statistics')}
-              </h5>
-            </Card.Header>
-            <Card.Body>
-              <div className="text-center py-5">
-                <p className="text-muted">
-                  {t('superadmin.subscriptionPlans.noUsageData', 'No usage data available')}
-                </p>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-        <Col md={6}>
-          <Card className="shadow mb-4">
-            <Card.Header>
-              <h5 className="m-0 font-weight-bold">
-                <FontAwesomeIcon icon={faLayerGroup} className="me-2" />
-                {t('superadmin.subscriptionPlans.featureMatrix', 'Feature Matrix')}
-              </h5>
-            </Card.Header>
-            <Card.Body>
-              <div className="text-center py-5">
-                <p className="text-muted">
-                  {t('superadmin.subscriptionPlans.noFeatureMatrix', 'No feature matrix available')}
-                </p>
-              </div>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row>
-    </Container>
-  );
 };
+
+
 
 export default SuperadminSubscriptionPlans;

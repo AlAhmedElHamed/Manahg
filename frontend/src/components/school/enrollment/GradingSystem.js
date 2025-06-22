@@ -15,13 +15,9 @@ import {
 } from 'react-icons/fa';
 import { 
   getCourses, 
-  getStudents, 
-  getGrades, 
-  submitGrade, 
-  updateGrade, 
-  deleteGrade,
-  getGradingScales
+  getStudents
 } from '../../../services/schoolService';
+import gradingService from '../../../services/gradingService';
 import '../students/school-students.css';
 
 /**
@@ -111,11 +107,11 @@ const GradingSystem = () => {
       
       if (editingGradeId) {
         // Update existing grade
-        await updateGrade(editingGradeId, gradeData);
+        await gradingService.updateGrade(editingGradeId, gradeData);
         setSuccessMessage(t('grading.gradeUpdated', 'Grade updated successfully', { ns: 'courses' }));
       } else {
         // Create new grade
-        await submitGrade(gradeData);
+        await gradingService.submitGrade(gradeData);
         setSuccessMessage(t('grading.gradeAdded', 'Grade added successfully', { ns: 'courses' }));
       }
       
@@ -125,7 +121,7 @@ const GradingSystem = () => {
         params.studentId = selectedStudent.id;
       }
       
-      const updatedGrades = await getGrades(params);
+      const updatedGrades = await gradingService.getGrades(params);
       setGrades(updatedGrades || []);
       
       // Close the form
@@ -146,7 +142,7 @@ const GradingSystem = () => {
     setError(null);
     
     try {
-      await deleteGrade(gradeToDelete.id);
+      await gradingService.deleteGrade(gradeToDelete.id);
       
       // Refresh grades
       const params = { courseId: selectedCourse.id };
@@ -154,7 +150,7 @@ const GradingSystem = () => {
         params.studentId = selectedStudent.id;
       }
       
-      const updatedGrades = await getGrades(params);
+      const updatedGrades = await gradingService.getGrades(params);
       setGrades(updatedGrades || []);
       
       setSuccessMessage(t('grading.gradeDeleted', 'Grade deleted successfully', { ns: 'courses' }));
@@ -191,7 +187,7 @@ const GradingSystem = () => {
         
         // Fetch grading scales
         setIsLoadingScales(true);
-        const scalesData = await getGradingScales();
+        const scalesData = await gradingService.getGradingScales();
         setGradingScales(scalesData || []);
         setIsLoadingScales(false);
         
@@ -228,7 +224,7 @@ const GradingSystem = () => {
           params.studentId = selectedStudent.id;
         }
         
-        const gradesData = await getGrades(params);
+        const gradesData = await gradingService.getGrades(params);
         setGrades(gradesData || []);
       } catch (err) {
         console.error('Error fetching grades:', err);

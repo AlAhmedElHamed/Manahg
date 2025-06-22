@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { useDashboardState, dashboardActions } from '../../../contexts/DashboardStateContext';
 import { FaBell, FaCheck, FaTrash, FaEllipsisH, FaCog, FaClock, FaExclamationTriangle, FaInfoCircle, FaCheckCircle } from 'react-icons/fa';
+import communicationService from '../../../services/communicationService';
 import NotificationPreferences from './NotificationPreferences';
 import './NotificationSystem.css';
  
@@ -15,8 +16,88 @@ const NotificationSystem = () => {
   const [showPreferences, setShowPreferences] = useState(false);
   
   
-const mockWebSocketSetup = useCallback(() => { {
-      // Simulate receiving a new notification afteconst newNotification = mockData.NotificationSystem_newNotification;        filtered = notifications.filter(notification => notification.read);
+const fetchNotifications = useCallback(async () => {
+    try {
+      const userId = state.user?.id || 'current-user';
+      const notificationsData = await communicationService.getNotifications(userId);
+      setNotifications(notificationsData.notifications || []);
+    } catch (error) {
+      console.error('Error fetching notifications:', error);
+    }
+  }, [state.user?.id]);
+
+  // Toggle notification panel
+  const toggleNotificationPanel = () => {
+    setIsOpen(!isOpen);
+  };
+
+  // Mark notification as read
+  const markAsRead = async (notificationId) => {
+    try {
+      const userId = state.user?.id || 'current-user';
+      await communicationService.markNotificationAsRead(userId, notificationId);
+      
+      setNotifications(prev => 
+        prev.map(notification => 
+          notification.id === notificationId 
+            ? { ...notification, read: true }
+            : notification
+        )
+      );
+    } catch (error) {
+      console.error('Error marking notification as read:', error);
+    }
+  };
+
+  // Mark all notifications as read
+  const markAllAsRead = async () => {
+    try {
+      const userId = state.user?.id || 'current-user';
+      await communicationService.markAllNotificationsAsRead(userId);
+      
+      setNotifications(prev => 
+        prev.map(notification => ({ ...notification, read: true }))
+      );
+    } catch (error) {
+      console.error('Error marking all notifications as read:', error);
+    }
+  };
+
+  // Delete notification
+  const deleteNotification = async (notificationId) => {
+    try {
+      const userId = state.user?.id || 'current-user';
+      await communicationService.deleteNotification(userId, notificationId);
+      
+      setNotifications(prev => 
+        prev.filter(notification => notification.id !== notificationId)
+      );
+    } catch (error) {
+      console.error('Error deleting notification:', error);
+    }
+  };
+
+  // Initialize component and fetch notifications
+  useEffect(() => {
+    fetchNotifications();
+  }, [fetchNotifications]);
+  
+  // Set up polling for new notifications
+  useEffect(() => {
+    const interval = setInterval(fetchNotifications, 30000); // Poll every 30 seconds
+    return () => clearInterval(interval);
+  }, [fetchNotifications]);
+
+  // Filter notifications
+  const getFilteredNotifications = () => {
+    let filtered;
+    
+    switch (filter) {
+      case 'unread':
+        filtered = notifications.filter(notification => !notification.read);
+        break;
+      case 'read':
+        filtered = notifications.filter(notification => notification.read);
         break;
       case 'info':
         filtered = notifications.filter(notification => notification.type === 'info');
@@ -76,7 +157,12 @@ const mockWebSocketSetup = useCallback(() => { {
   };
   
   // Group by type
-  const groupNconst groups = mockData.NotificationSystem_groups;  error: { title: 'Errors', items: [] }
+  const groupNotificationsByType = (notifications) => {
+    const groups = {
+      info: { title: 'Information', items: [] },
+      success: { title: 'Success', items: [] },
+      warning: { title: 'Warnings', items: [] },
+      error: { title: 'Errors', items: [] }
     };
     
     notifications.forEach(notification => {
@@ -89,7 +175,11 @@ const mockWebSocketSetup = useCallback(() => { {
   };
   
   // Group by priority
-  const groupNotifconst groups = mockData.NotificationSystem_groups;w: { title: 'Low Priority', items: [] }
+  const groupNotificationsByPriority = (notifications) => {
+    const groups = {
+      high: { title: 'High Priority', items: [] },
+      medium: { title: 'Medium Priority', items: [] },
+      low: { title: 'Low Priority', items: [] }
     };
     
     notifications.forEach(notification => {
@@ -102,7 +192,12 @@ const mockWebSocketSetup = useCallback(() => { {
   };
   
   // Group by category
-  const groupNotifconst groups = mockData.NotificationSystem_groups;ivity: { title: 'Activity', items: [] }
+  const groupNotificationsByCategory = (notifications) => {
+    const groups = {
+      system: { title: 'System', items: [] },
+      security: { title: 'Security', items: [] },
+      account: { title: 'Account', items: [] },
+      activity: { title: 'Activity', items: [] }
     };
     
     notifications.forEach(notification => {
@@ -119,7 +214,13 @@ const mockWebSocketSetup = useCallback(() => { {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
     const yesterday = new Date(today - 86400000).getTime();
-    const thisWeek = new Daconst groups = mockData.NotificationSystem_groups;   older: { title: 'Older', items: [] }
+    const thisWeek = new Date(today - 604800000).getTime();
+    
+    const groups = {
+      today: { title: 'Today', items: [] },
+      yesterday: { title: 'Yesterday', items: [] },
+      thisWeek: { title: 'This Week', items: [] },
+      older: { title: 'Older', items: [] }
     };
     
     notifications.forEach(notification => {

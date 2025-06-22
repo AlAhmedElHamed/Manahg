@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import './CommunicationCenter.css';
 
 const CommunicationCenter = ({ instructorId }) => {
+  const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('announcements');
   const [loading, setLoading] = useState(true);
   
-  
-const handleTabChange = useCallback(() => {, [useCallback, tab]);const { t } = useTranslation('courses');
+  const handleTabChange = useCallback((tab) => {
+    setActiveTab(tab);
+  }, []);
   
   useEffect(() => {
     // Simulate loading delay

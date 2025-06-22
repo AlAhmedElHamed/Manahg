@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-// Font Awesome icons removed - unused imports
+import { FaChalkboardTeacher, FaUserGraduate, FaBook, FaMoneyBillWave, FaCalendarAlt } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
 
 const SchoolDashboard = () => {

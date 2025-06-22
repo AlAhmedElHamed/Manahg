@@ -37,6 +37,32 @@ async function seedDatabase() {
     console.log('Starting database seeding...');
     console.log('----------------------------');
     
+    // Create or update superadmin user
+    const superAdminUser = await User.findOne({ email: 'superadmin@coursefunnels.com' });
+    
+    // Hash the password
+    const superAdminSalt = await bcrypt.genSalt(10);
+    const superAdminHashedPassword = await bcrypt.hash('superadmin123', superAdminSalt);
+    
+    if (!superAdminUser) {
+      await User.create({
+        name: 'Super Admin',
+        email: 'superadmin@coursefunnels.com',
+        password: superAdminHashedPassword,
+        role: 'superadmin',
+        isActive: true,
+        isVerified: true
+      });
+      console.log('Created superadmin user');
+    } else {
+      // Update existing user with hashed password
+      superAdminUser.password = superAdminHashedPassword;
+      superAdminUser.isVerified = true;
+      superAdminUser.isActive = true;
+      await superAdminUser.save();
+      console.log('Updated superadmin user with hashed password');
+    }
+    
     // Create or update test admin user
     const adminUser = await User.findOne({ email: 'admin@coursefunnels.com' });
     
@@ -113,6 +139,58 @@ async function seedDatabase() {
       student.isActive = true;
       await student.save();
       console.log('Updated student user with hashed password');
+    }
+    
+    // Create or update test affiliate
+    const affiliate = await User.findOne({ email: 'affiliate@coursefunnels.com' });
+    
+    // Hash the password
+    const affiliateSalt = await bcrypt.genSalt(10);
+    const affiliateHashedPassword = await bcrypt.hash('password123', affiliateSalt);
+    
+    if (!affiliate) {
+      await User.create({
+        name: 'Test Affiliate',
+        email: 'affiliate@coursefunnels.com',
+        password: affiliateHashedPassword,
+        role: 'affiliate',
+        isActive: true,
+        isVerified: true
+      });
+      console.log('Created affiliate user');
+    } else {
+      // Update existing user with hashed password
+      affiliate.password = affiliateHashedPassword;
+      affiliate.isVerified = true;
+      affiliate.isActive = true;
+      await affiliate.save();
+      console.log('Updated affiliate user with hashed password');
+    }
+    
+    // Create or update test school admin
+    const schoolAdmin = await User.findOne({ email: 'schooladmin@coursefunnels.com' });
+    
+    // Hash the password
+    const schoolAdminSalt = await bcrypt.genSalt(10);
+    const schoolAdminHashedPassword = await bcrypt.hash('password123', schoolAdminSalt);
+    
+    if (!schoolAdmin) {
+      await User.create({
+        name: 'Test School Admin',
+        email: 'schooladmin@coursefunnels.com',
+        password: schoolAdminHashedPassword,
+        role: 'school_admin',
+        isActive: true,
+        isVerified: true
+      });
+      console.log('Created school admin user');
+    } else {
+      // Update existing user with hashed password
+      schoolAdmin.password = schoolAdminHashedPassword;
+      schoolAdmin.isVerified = true;
+      schoolAdmin.isActive = true;
+      await schoolAdmin.save();
+      console.log('Updated school admin user with hashed password');
     }
     
     console.log('----------------------------');

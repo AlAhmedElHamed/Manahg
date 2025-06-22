@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+import communicationService from '../../../services/communicationService';
 import './AnnouncementManager.css';
  
 
@@ -21,24 +22,24 @@ const AnnouncementManager = ({ instructorId }) => {
   const [courses, setCourses] = useState([]);
   
   
-const fetchData = useCallback(async () => { {
+const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resoconst mockCourses = mockData.AnnouncementManager_mockCourses;e-5', name: 'Webconst mockAnnouncements = mockData.AnnouncementManager_mockAnnouncements;0,
-          responses: 0
-        }
-      ];
+      // Fetch announcements and courses from backend
+      const [announcementsData, coursesData] = await Promise.all([
+        communicationService.getAnnouncements(instructorId),
+        communicationService.getInstructorCourses(instructorId)
+      ]);
       
-      setCourses(mockCourses);
-      setAnnouncements(mockAnnouncements);
+      setAnnouncements(announcementsData.announcements || []);
+      setCourses(coursesData.courses || []);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching announcement data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation('courses');
+  }, [instructorId]);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
@@ -123,7 +124,7 @@ const fetchData = useCallback(async () => { {
     }
   };
   
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     // Validation
@@ -132,66 +133,77 @@ const fetchData = useCallback(async () => { {
       return;
     }
     
-    if (selectedAnnouncement) {
-      // Update existing announcement
-      const updatedAnnouncements = announcements.map(ann => 
-        ann.id === selectedAnnouncement.id 
-          ? { 
-              ...ann, 
-              ...formData,
-              updatedAt: new Date().toISOString().split('T')[0]
-            } 
-          : ann
-      );
+    try {
+      if (selectedAnnouncement) {
+        // Update existing announcement
+        const updatedAnnouncement = await communicationService.updateAnnouncement(
+          instructorId,
+          selectedAnnouncement.id,
+          formData
+        );
+        
+        const updatedAnnouncements = announcements.map(ann => 
+          ann.id === selectedAnnouncement.id ? updatedAnnouncement : ann
+        );
+        
+        setAnnouncements(updatedAnnouncements);
+        setSelectedAnnouncement(updatedAnnouncement);
+      } else {
+        // Create new announcement
+        const newAnnouncement = await communicationService.createAnnouncement(
+          instructorId,
+          formData
+        );
+        
+        setAnnouncements([newAnnouncement, ...announcements]);
+        setSelectedAnnouncement(newAnnouncement);
+      }
       
-      setAnnouncements(updatedAnnouncements);
-      setSelectedAnnouncement({
-        ...selectedAnnouncement,
-        ...formData,
-        updatedAt: new Date().toISOString().split('T')[0]
-      });
-    } econst newAnnouncement = mockData.AnnouncementManager_newAnnouncement;      views: 0,
-        responses: 0
-      };
-      
-      setAnnouncements([newAnnouncement, ...announcements]);
-      setSelectedAnnouncement(newAnnouncement);
+      setIsEditing(false);
+    } catch (error) {
+      console.error('Error saving announcement:', error);
+      alert(t('instructor.announcements.saveError'));
     }
-    
-    setIsEditing(false);
   };
   
-  const handleDelete = (announcementId) => {
+  const handleDelete = async (announcementId) => {
     if (window.confirm(t('instructor.announcements.confirmDelete'))) {
-      const updatedAnnouncements = announcements.filter(ann => ann.id !== announcementId);
-      setAnnouncements(updatedAnnouncements);
-      
-      if (selectedAnnouncement && selectedAnnouncement.id === announcementId) {
-        setSelectedAnnouncement(null);
-        setIsEditing(false);
+      try {
+        await communicationService.deleteAnnouncement(instructorId, announcementId);
+        
+        const updatedAnnouncements = announcements.filter(ann => ann.id !== announcementId);
+        setAnnouncements(updatedAnnouncements);
+        
+        if (selectedAnnouncement && selectedAnnouncement.id === announcementId) {
+          setSelectedAnnouncement(null);
+          setIsEditing(false);
+        }
+      } catch (error) {
+        console.error('Error deleting announcement:', error);
+        alert(t('instructor.announcements.deleteError'));
       }
     }
   };
   
-  const handlePublish = (announcement) => {
-    const updatedAnnouncements = announcements.map(ann => 
-      ann.id === announcement.id 
-        ? { 
-            ...ann, 
-            status: 'published',
-            updatedAt: new Date().toISOString().split('T')[0]
-          } 
-        : ann
-    );
-    
-    setAnnouncements(updatedAnnouncements);
-    
-    if (selectedAnnouncement && selectedAnnouncement.id === announcement.id) {
-      setSelectedAnnouncement({
-        ...selectedAnnouncement,
-        status: 'published',
-        updatedAt: new Date().toISOString().split('T')[0]
-      });
+  const handlePublish = async (announcement) => {
+    try {
+      const publishedAnnouncement = await communicationService.publishAnnouncement(
+        instructorId,
+        announcement.id
+      );
+      
+      const updatedAnnouncements = announcements.map(ann => 
+        ann.id === announcement.id ? publishedAnnouncement : ann
+      );
+      
+      setAnnouncements(updatedAnnouncements);
+      
+      if (selectedAnnouncement && selectedAnnouncement.id === announcement.id) {
+        setSelectedAnnouncement(publishedAnnouncement);
+      }
+    } catch (error) {
+      console.error('Error publishing announcement:', error);
+      alert(t('instructor.announcements.publishError'));
     }
   };
   

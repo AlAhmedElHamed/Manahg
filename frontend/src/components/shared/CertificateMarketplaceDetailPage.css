@@ -1,0 +1,454 @@
+/* Certificate Marketplace Detail Page Styles */
+.certificate-detail-page {
+  padding: 2rem 0;
+  background-color: var(--bs-light);
+  min-height: 100vh;
+}
+
+.certificate-header {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.certificate-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--bs-dark);
+  margin-bottom: 0.5rem;
+  line-height: 1.2;
+}
+
+.certificate-subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.certificate-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--bs-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.certificate-meta {
+  font-size: 0.95rem;
+  color: var(--bs-secondary);
+}
+
+.certificate-meta svg {
+  color: var(--bs-primary);
+}
+
+.certificate-actions {
+  margin-top: 1rem;
+}
+
+/* Purchase Card */
+.certificate-purchase-card {
+  border: none;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  top: 2rem;
+}
+
+.video-preview {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-preview img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.video-preview:hover img {
+  transform: scale(1.05);
+}
+
+.play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 50%;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.play-overlay:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.price-section {
+  border-bottom: 1px solid var(--bs-border-color);
+  padding-bottom: 1rem;
+}
+
+.current-price {
+  font-weight: 700;
+  margin: 0;
+}
+
+.original-price {
+  font-size: 1.1rem;
+}
+
+.certificate-includes h6 {
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--bs-dark);
+}
+
+.certificate-includes ul {
+  margin: 0;
+}
+
+.certificate-includes li {
+  padding: 0.25rem 0;
+  font-size: 0.9rem;
+}
+
+/* Content Tabs */
+.nav-tabs {
+  border-bottom: 2px solid var(--bs-border-color);
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--bs-secondary);
+  font-weight: 500;
+  padding: 1rem 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.nav-tabs .nav-link:hover {
+  border-color: transparent;
+  color: var(--bs-primary);
+}
+
+.nav-tabs .nav-link.active {
+  background: none;
+  border-color: var(--bs-primary);
+  color: var(--bs-primary);
+  font-weight: 600;
+}
+
+.tab-content {
+  background: white;
+  border-radius: 0 0 12px 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Skills Container */
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Curriculum Section */
+.curriculum-section .card {
+  border: 1px solid var(--bs-border-color);
+  transition: all 0.3s ease;
+}
+
+.curriculum-section .card:hover {
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.lesson-item {
+  border-bottom: 1px solid var(--bs-border-color-translucent);
+  transition: background-color 0.2s ease;
+}
+
+.lesson-item:last-child {
+  border-bottom: none;
+}
+
+.lesson-item:hover {
+  background-color: var(--bs-light);
+  border-radius: 6px;
+  margin: 0 -0.5rem;
+  padding-left: 0.5rem !important;
+  padding-right: 0.5rem !important;
+}
+
+/* Instructor Section */
+.instructor-avatar {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+}
+
+.instructor-stats .stat-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.instructor-stats .stat-item svg {
+  margin-right: 0.5rem;
+}
+
+.instructor-expertise {
+  margin-top: 1rem;
+}
+
+/* Reviews Section */
+.reviews-section .review-avatar {
+  width: 50px;
+  height: 50px;
+  object-fit: cover;
+}
+
+.review-actions {
+  margin-top: 0.5rem;
+}
+
+.rating-input {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+}
+
+/* Related Certificates */
+.related-certificates .card {
+  transition: all 0.3s ease;
+  border: 1px solid var(--bs-border-color);
+}
+
+.related-certificates .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.related-certificates .card-img-top {
+  height: 150px;
+  object-fit: cover;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .certificate-title {
+    font-size: 2rem;
+  }
+  
+  .certificate-purchase-card {
+    position: static !important;
+    margin-top: 2rem;
+  }
+  
+  .tab-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .certificate-detail-page {
+    padding: 1rem 0;
+  }
+  
+  .certificate-header {
+    padding: 1.5rem;
+  }
+  
+  .certificate-title {
+    font-size: 1.75rem;
+  }
+  
+  .certificate-meta {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+  
+  .certificate-actions {
+    flex-direction: column;
+  }
+  
+  .certificate-actions .btn {
+    margin-bottom: 0.5rem;
+  }
+  
+  .nav-tabs .nav-link {
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .instructor-stats {
+    margin-top: 1rem;
+  }
+  
+  .instructor-stats .stat-item {
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .certificate-header {
+    padding: 1rem;
+  }
+  
+  .certificate-title {
+    font-size: 1.5rem;
+  }
+  
+  .certificate-description {
+    font-size: 1rem;
+  }
+  
+  .price-section {
+    text-align: center;
+  }
+  
+  .current-price {
+    font-size: 2rem;
+  }
+  
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  
+  .nav-tabs .nav-link {
+    white-space: nowrap;
+    min-width: auto;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .certificate-detail-page {
+    background-color: var(--bs-dark);
+    color: var(--bs-light);
+  }
+  
+  .certificate-header,
+  .certificate-purchase-card,
+  .tab-content,
+  .curriculum-section .card,
+  .reviews-section .card,
+  .related-certificates .card {
+    background-color: var(--bs-gray-800);
+    border-color: var(--bs-gray-700);
+    color: var(--bs-light);
+  }
+  
+  .certificate-title {
+    color: var(--bs-light);
+  }
+  
+  .lesson-item:hover {
+    background-color: var(--bs-gray-700);
+  }
+  
+  .nav-tabs {
+    border-bottom-color: var(--bs-gray-700);
+  }
+  
+  .price-section {
+    border-bottom-color: var(--bs-gray-700);
+  }
+}
+
+/* Accessibility Improvements */
+.certificate-detail-page *:focus {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.play-overlay:focus {
+  outline: 3px solid var(--bs-warning);
+}
+
+.lesson-item {
+  cursor: pointer;
+}
+
+.lesson-item:focus {
+  background-color: var(--bs-primary-bg-subtle);
+  outline: 2px solid var(--bs-primary);
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading States */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .certificate-detail-page {
+    background: white;
+    color: black;
+  }
+  
+  .certificate-purchase-card,
+  .certificate-actions,
+  .nav-tabs,
+  .btn {
+    display: none;
+  }
+  
+  .tab-content {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}

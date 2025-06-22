@@ -11,6 +11,7 @@ import {
   faGraduationCap
 } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
+import assignmentService from '../../services/assignmentService';
 import './InstructorAssignmentManagement.css';
 
 /**
@@ -28,75 +29,44 @@ const InstructorAssignmentManagement = () => {
   const [filterCourse, setFilterCourse] = useState('all');
   const [activeTab, setActiveTab] = useState('active');
   const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for demonstration
+  // Load assignments and courses data
   useEffect(() => {
-    // In a real app, this would be an API call
-    const mockAssignments = [
-      {
-        id: 1,
-        title: 'Build a React Component',
-        courseId: 1,
-        courseName: 'Introduction to React',
-        status: 'active',
-        dueDate: '2025-07-15',
-        submissionCount: 98,
-        gradedCount: 76,
-        points: 100,
-        type: 'project'
-      },
-      {
-        id: 2,
-        title: 'JavaScript Design Patterns Implementation',
-        courseId: 2,
-        courseName: 'Advanced JavaScript Patterns',
-        status: 'draft',
-        dueDate: '2025-08-01',
-        submissionCount: 0,
-        gradedCount: 0,
-        points: 150,
-        type: 'project'
-      },
-      {
-        id: 3,
-        title: 'MongoDB Schema Design',
-        courseId: 3,
-        courseName: 'Full Stack Development with MERN',
-        status: 'active',
-        dueDate: '2025-07-10',
-        submissionCount: 45,
-        gradedCount: 20,
-        points: 80,
-        type: 'exercise'
-      },
-      {
-        id: 4,
-        title: 'CSS Animation Portfolio',
-        courseId: 4,
-        courseName: 'CSS Animations and Transitions',
-        status: 'archived',
-        dueDate: '2025-04-20',
-        submissionCount: 120,
-        gradedCount: 120,
-        points: 200,
-        type: 'project'
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Fetch assignments for instructor
+        const assignmentsResponse = await assignmentService.getInstructorAssignments();
+        if (assignmentsResponse.success) {
+          setAssignments(assignmentsResponse.data.assignments || []);
+          
+          // Extract unique courses for the filter dropdown
+          const uniqueCourses = [...new Set(assignmentsResponse.data.assignments.map(assignment => assignment.courseId))].map(
+            courseId => {
+              const assignment = assignmentsResponse.data.assignments.find(a => a.courseId === courseId);
+              return {
+                id: courseId,
+                name: assignment.courseName
+              };
+            }
+          );
+          setCourses(uniqueCourses);
+        } else {
+          setError('Failed to load assignments');
+        }
+      } catch (err) {
+        console.error('Error loading assignments:', err);
+        setError('An error occurred while loading assignments');
+      } finally {
+        setLoading(false);
       }
-    ];
-    
-    setAssignments(mockAssignments);
-    
-    // Extract unique courses for the filter dropdown
-    const uniqueCourses = [...new Set(mockAssignments.map(assignment => assignment.courseId))].map(
-      courseId => {
-        const assignment = mockAssignments.find(a => a.courseId === courseId);
-        return {
-          id: courseId,
-          name: assignment.courseName
-        };
-      }
-    );
-    
-    setCourses(uniqueCourses);
+    };
+
+    loadData();
   }, []);
 
   const handleSearch = (e) => {
@@ -147,6 +117,43 @@ const InstructorAssignmentManagement = () => {
     if (submission === 0) return 0;
     return Math.round((graded / submission) * 100);
   };
+
+  if (loading) {
+    return (
+      <Container fluid className="instructor-assignment-management">
+        <Row className="mb-4">
+          <Col>
+            <h2>{t('instructor.assignmentManagement.title', 'Assignment Management')}</h2>
+            <div className="text-center py-5">
+              <div className="spinner-border" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="mt-2">Loading assignments...</p>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
+
+  if (error) {
+    return (
+      <Container fluid className="instructor-assignment-management">
+        <Row className="mb-4">
+          <Col>
+            <h2>{t('instructor.assignmentManagement.title', 'Assignment Management')}</h2>
+            <div className="alert alert-danger" role="alert">
+              <h4 className="alert-heading">Error Loading Assignments</h4>
+              <p>{error}</p>
+              <Button variant="outline-danger" onClick={() => window.location.reload()}>
+                Try Again
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
 
   return (
     <Container fluid className="instructor-assignment-management">

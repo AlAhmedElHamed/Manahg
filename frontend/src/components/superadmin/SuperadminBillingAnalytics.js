@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { 
   FaChartLine, FaDollarSign, FaCreditCard, FaUsers, FaCalendarAlt, 
   FaDownload, FaFilter, FaSearch, FaEye, FaExclamationTriangle,
-  FaArrowUp, FaArrowDown, FaTrendingUp, FaTrendingDown, FaSync,
+  FaArrowUp, FaArrowDown, FaSync,
   FaFileInvoiceDollar, FaChartBar, FaChartPie, FaPiggyBank,
   FaReceipt, FaMoneyBillWave, FaPercentage, FaGlobe, FaTimes
 } from 'react-icons/fa';
@@ -348,7 +348,7 @@ const SuperadminBillingAnalytics = () => {
           className={`tab ${activeTab === 'trends' ? 'active' : ''}`}
           onClick={() => setActiveTab('trends')}
         >
-          <FaTrendingUp className="me-2" />
+          <FaArrowUp className="me-2" />
           {t('Trends')}
         </button>
         <button 
@@ -447,7 +447,7 @@ const SuperadminBillingAnalytics = () => {
 
               <div className="metric-card">
                 <div className="metric-icon conversion">
-                  <FaTrendingUp />
+                  <FaArrowUp />
                 </div>
                 <div className="metric-content">
                   <h3>{analyticsData.overview.conversionRate}%</h3>

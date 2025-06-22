@@ -28,6 +28,7 @@ import {
   FaExpand,
   FaCompress,
   FaTable,
+  FaMicrochip,
   FaList,
   FaThLarge,
   FaDatabase,
@@ -664,7 +665,7 @@ const SuperadminReports = () => {
                 </div>
                 
                 <div className="metric-item">
-                  <FaCpu className="metric-icon" />
+                  <FaMicrochip className="metric-icon" />
                   <div className="metric-content">
                     <span className="metric-label">CPU Usage</span>
                     <span className="metric-value">{formatPercentage(reportData.system?.serverMetrics?.cpuUsage || 0)}</span>

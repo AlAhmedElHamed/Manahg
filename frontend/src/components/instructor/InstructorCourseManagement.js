@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import instructorCourseService from '../../services/instructorCourseService';
 import { Container, Row, Col, Card, Table, Button, Form, Modal, Badge, Tabs, Tab } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
@@ -33,58 +34,36 @@ const InstructorCourseManagement = () => {
   const [currentCourse, setCurrentCourse] = useState(null);
   const [activeTab, setActiveTab] = useState('active');
 
-  // Mock data for demonstration
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Load instructor courses
   useEffect(() => {
-    // In a real app, this would be an API call
-    const mockCourses = [
-      {
-        id: 1,
-        title: 'Introduction to React',
-        description: 'Learn the basics of React development',
-        status: 'published',
-        students: 156,
-        lastUpdated: '2025-06-01',
-        rating: 4.7,
-        modules: 8,
-        duration: '12 hours'
-      },
-      {
-        id: 2,
-        title: 'Advanced JavaScript Patterns',
-        description: 'Master advanced JavaScript design patterns',
-        status: 'draft',
-        students: 0,
-        lastUpdated: '2025-06-15',
-        rating: 0,
-        modules: 12,
-        duration: '18 hours'
-      },
-      {
-        id: 3,
-        title: 'Full Stack Development with MERN',
-        description: 'Build full stack applications with MongoDB, Express, React, and Node.js',
-        status: 'published',
-        students: 89,
-        lastUpdated: '2025-05-20',
-        rating: 4.5,
-        modules: 15,
-        duration: '24 hours'
-      },
-      {
-        id: 4,
-        title: 'CSS Animations and Transitions',
-        description: 'Create engaging user experiences with CSS animations',
-        status: 'archived',
-        students: 210,
-        lastUpdated: '2025-03-10',
-        rating: 4.2,
-        modules: 6,
-        duration: '8 hours'
-      }
-    ];
-    
-    setCourses(mockCourses);
+    fetchCourses();
   }, []);
+
+  const fetchCourses = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await instructorCourseService.getInstructorCourses();
+      
+      if (response.success) {
+        setCourses(response.data.courses || []);
+      } else {
+        // Use fallback data if API fails
+        setCourses(response.data.courses || []);
+        if (response.error) {
+          setError(`API unavailable: ${response.error}. Showing sample data.`);
+        }
+      }
+    } catch (err) {
+      setError('Failed to load courses');
+      setCourses([]);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
@@ -119,24 +98,45 @@ const InstructorCourseManagement = () => {
     setCurrentCourse(null);
   };
 
-  const handleSaveCourse = () => {
-    if (currentCourse.id) {
-      // Update existing course
-      setCourses(courses.map(c => c.id === currentCourse.id ? currentCourse : c));
-    } else {
-      // Add new course
-      const newCourse = {
-        ...currentCourse,
-        id: Math.max(...courses.map(c => c.id), 0) + 1
-      };
-      setCourses([...courses, newCourse]);
+  const handleSaveCourse = async () => {
+    try {
+      setError(null);
+      let response;
+      
+      if (currentCourse.id) {
+        // Update existing course
+        response = await instructorCourseService.saveCourseBuilder(currentCourse.id, currentCourse);
+      } else {
+        // Create new course - using course builder service
+        response = await instructorCourseService.saveCourseBuilder('new', currentCourse);
+      }
+      
+      if (response.success) {
+        await fetchCourses(); // Refresh the courses list
+        handleCloseModal();
+      } else {
+        setError(`Failed to save course: ${response.error}`);
+      }
+    } catch (err) {
+      setError('Failed to save course');
     }
-    handleCloseModal();
   };
 
-  const handleDeleteCourse = (courseId) => {
+  const handleDeleteCourse = async (courseId) => {
     if (window.confirm(t('instructor.courseManagement.confirmDelete'))) {
-      setCourses(courses.filter(c => c.id !== courseId));
+      try {
+        setError(null);
+        // Note: Using unpublishCourse as a soft delete for instructor courses
+        const response = await instructorCourseService.unpublishCourse(courseId);
+        
+        if (response.success) {
+          await fetchCourses(); // Refresh the courses list
+        } else {
+          setError(`Failed to delete course: ${response.error}`);
+        }
+      } catch (err) {
+        setError('Failed to delete course');
+      }
     }
   };
 

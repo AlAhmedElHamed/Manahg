@@ -3,8 +3,8 @@ import {
   Card, Form, Button, Alert, Spinner, 
   OverlayTrigger, Tooltip, Row, Col
 } from 'react-bootstrap';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
+import gradingService from '../../../services/gradingService';
 import './AIGradingSettings.css';
 
 /**
@@ -34,16 +34,16 @@ const AIGradingSettings = ({ quizId, onSave }) => {
       try {
         setLoading(true);
         
-        const response = await axios.get(`/api/quizzes/${quizId}`);
+        const aiGradingSettings = await gradingService.getAIGradingSettings(quizId);
         
-        if (response.data.aiGradingSettings) {
-          setSettings(response.data.aiGradingSettings);
+        if (aiGradingSettings) {
+          setSettings(aiGradingSettings);
         }
         
         setLoading(false);
       } catch (err) {
         console.error('Error loading AI grading settings:', err);
-        setError(err.response?.data?.message || 'Failed to load AI grading settings');
+        setError(err.message || 'Failed to load AI grading settings');
         setLoading(false);
       }
     };
@@ -80,17 +80,17 @@ const AIGradingSettings = ({ quizId, onSave }) => {
       setError('');
       setSuccess('');
       
-      const response = await axios.put(`/api/quizzes/${quizId}/ai-grading-settings`, settings);
+      const savedSettings = await gradingService.updateAIGradingSettings(quizId, settings);
       
       setSuccess('AI grading settings saved successfully');
       setSaving(false);
       
       if (onSave) {
-        onSave(response.data.aiGradingSettings);
+        onSave(savedSettings);
       }
     } catch (err) {
       console.error('Error saving AI grading settings:', err);
-      setError(err.response?.data?.message || 'Failed to save AI grading settings');
+      setError(err.message || 'Failed to save AI grading settings');
       setSaving(false);
     }
   };

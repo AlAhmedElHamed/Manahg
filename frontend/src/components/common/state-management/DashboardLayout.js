@@ -10,7 +10,7 @@ const DashboardLayout = ({ children, availableWidgets = [], editable = true }) =
   const [widgetPositions, setWidgetPositions] = useState({});
   
   
-const handleAddWidget = useCallback((widget) => { {
+const handleAddWidget = useCallback((widget) => {
     // Generate a unique ID for the widget
     const widgetId = `${widget.type}-${Date.now()}`;
     const newWidget = {

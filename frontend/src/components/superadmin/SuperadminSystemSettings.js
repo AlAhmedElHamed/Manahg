@@ -36,7 +36,7 @@ import {
   FaWifi,
   FaHdd,
   FaMemory,
-  FaCpu,
+  FaMicrochip,
   FaNetworkWired,
   FaCalendarAlt,
   FaClock,
@@ -426,7 +426,7 @@ const SuperadminSystemSettings = () => {
               </div>
               <div className="status-metrics">
                 <div className="metric">
-                  <FaCpu className="metric-icon" />
+                  <FaMicrochip className="metric-icon" />
                   <span>CPU: {systemStatus.server?.cpu}%</span>
                 </div>
                 <div className="metric">

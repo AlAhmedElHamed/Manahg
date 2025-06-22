@@ -7,8 +7,8 @@ import {
   FaDollarSign,
   FaGraduationCap,
   FaChalkboardTeacher,
-  FaTrendingUp,
-  FaTrendingDown,
+  FaArrowUp,
+  FaArrowDown,
   FaCalendarAlt,
   FaDownload,
   FaFilter,
@@ -19,7 +19,7 @@ import {
   FaStar,
   FaUserGraduate
 } from 'react-icons/fa';
-import { getSchoolAnalytics, exportAnalyticsReport } from '../../services/schoolService';
+import analyticsService from '../../services/analyticsService';
 
 const SchoolAnalyticsDashboard = () => {
   const { t } = useTranslation('analytics');
@@ -38,127 +38,79 @@ const SchoolAnalyticsDashboard = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const analyticsData = await getSchoolAnalytics(selectedPeriod);
+      // Fetch comprehensive school analytics data
+      const [schoolData, revenueData, engagementData, performanceData] = await Promise.all([
+        analyticsService.getSchoolAnalytics({ timeRange: selectedPeriod }),
+        analyticsService.getSchoolRevenueAnalytics({ timeRange: selectedPeriod }),
+        analyticsService.getStudentEngagementAnalytics({ timeRange: selectedPeriod }),
+        analyticsService.getInstructorPerformanceAnalytics({ timeRange: selectedPeriod })
+      ]);
       
-      setAnalytics(analyticsData.data || {
+      // Transform API data to component format
+      const analyticsData = {
         overview: {
-          totalStudents: 1247,
-          totalInstructors: 89,
-          totalCourses: 156,
-          totalRevenue: 125750,
-          activeStudents: 1089,
-          completedCourses: 342,
-          averageRating: 4.6,
-          enrollmentRate: 78.5
+          totalStudents: schoolData.students?.total || 0,
+          totalInstructors: schoolData.instructors?.total || 0,
+          totalCourses: schoolData.courses?.total || 0,
+          totalRevenue: revenueData.total || 0,
+          activeStudents: schoolData.students?.active || 0,
+          completedCourses: schoolData.courses?.completed || 0,
+          averageRating: schoolData.satisfaction?.average || 0,
+          enrollmentRate: schoolData.enrollment?.rate || 0
         },
         trends: {
           students: {
-            current: 1247,
-            previous: 1156,
-            growth: 7.9
+            current: schoolData.students?.total || 0,
+            previous: schoolData.students?.previous || 0,
+            growth: schoolData.students?.growth || 0
           },
           revenue: {
-            current: 125750,
-            previous: 118200,
-            growth: 6.4
+            current: revenueData.total || 0,
+            previous: revenueData.previous || 0,
+            growth: revenueData.growth || 0
           },
           courses: {
-            current: 156,
-            previous: 142,
-            growth: 9.9
+            current: schoolData.courses?.total || 0,
+            previous: schoolData.courses?.previous || 0,
+            growth: schoolData.courses?.growth || 0
           },
           satisfaction: {
-            current: 4.6,
-            previous: 4.4,
-            growth: 4.5
+            current: schoolData.satisfaction?.average || 0,
+            previous: schoolData.satisfaction?.previous || 0,
+            growth: schoolData.satisfaction?.growth || 0
           }
         },
         studentMetrics: {
-          enrollmentsByMonth: [
-            { month: 'Jan', enrollments: 89 },
-            { month: 'Feb', enrollments: 124 },
-            { month: 'Mar', enrollments: 156 },
-            { month: 'Apr', enrollments: 178 },
-            { month: 'May', enrollments: 203 },
-            { month: 'Jun', enrollments: 189 }
-          ],
+          enrollmentsByMonth: engagementData.enrollmentsByMonth || [],
           completionRates: {
-            overall: 85.2,
-            byCategory: [
-              { category: 'Web Development', rate: 88.5 },
-              { category: 'Data Science', rate: 82.1 },
-              { category: 'Mobile Development', rate: 86.7 },
-              { category: 'Design', rate: 91.3 },
-              { category: 'Business', rate: 79.8 }
-            ]
+            overall: engagementData.completionRate?.overall || 0,
+            byCategory: engagementData.completionRate?.byCategory || []
           },
           demographics: {
-            ageGroups: [
-              { group: '18-24', count: 312, percentage: 25.0 },
-              { group: '25-34', count: 498, percentage: 39.9 },
-              { group: '35-44', count: 287, percentage: 23.0 },
-              { group: '45-54', count: 112, percentage: 9.0 },
-              { group: '55+', count: 38, percentage: 3.1 }
-            ],
-            locations: [
-              { country: 'United States', count: 456, percentage: 36.6 },
-              { country: 'Canada', count: 234, percentage: 18.8 },
-              { country: 'United Kingdom', count: 189, percentage: 15.2 },
-              { country: 'Australia', count: 156, percentage: 12.5 },
-              { country: 'Germany', count: 123, percentage: 9.9 },
-              { country: 'Others', count: 89, percentage: 7.1 }
-            ]
+            ageGroups: engagementData.demographics?.ageGroups || [],
+            locations: engagementData.demographics?.locations || []
           }
         },
         courseMetrics: {
-          popularCourses: [
-            { id: 1, title: 'Advanced React Development', enrollments: 234, rating: 4.8 },
-            { id: 2, title: 'Python for Data Science', enrollments: 198, rating: 4.7 },
-            { id: 3, title: 'Full Stack Web Development', enrollments: 176, rating: 4.6 },
-            { id: 4, title: 'Mobile App Development', enrollments: 145, rating: 4.5 },
-            { id: 5, title: 'UI/UX Design Fundamentals', enrollments: 132, rating: 4.9 }
-          ],
-          categoryPerformance: [
-            { category: 'Web Development', courses: 45, students: 567, revenue: 45600 },
-            { category: 'Data Science', courses: 32, students: 423, revenue: 38700 },
-            { category: 'Mobile Development', courses: 28, students: 345, revenue: 29800 },
-            { category: 'Design', courses: 25, students: 298, revenue: 25400 },
-            { category: 'Business', courses: 26, students: 234, revenue: 21200 }
-          ]
+          popularCourses: schoolData.courses?.popular || [],
+          categoryPerformance: schoolData.courses?.categoryPerformance || []
         },
         instructorMetrics: {
-          topInstructors: [
-            { id: 1, name: 'Jane Doe', courses: 8, students: 245, rating: 4.9, earnings: 15750 },
-            { id: 2, name: 'John Smith', courses: 6, students: 198, rating: 4.8, earnings: 12400 },
-            { id: 3, name: 'Alice Johnson', courses: 7, students: 176, rating: 4.7, earnings: 11200 },
-            { id: 4, name: 'Bob Wilson', courses: 5, students: 145, rating: 4.6, earnings: 9800 },
-            { id: 5, name: 'Carol Brown', courses: 4, students: 132, rating: 4.8, earnings: 8900 }
-          ],
+          topInstructors: performanceData.topInstructors || [],
           performance: {
-            averageRating: 4.6,
-            totalEarnings: 89450,
-            averageStudentsPerInstructor: 14.0,
-            retentionRate: 92.3
+            averageRating: performanceData.averageRating || 0,
+            totalEarnings: performanceData.totalEarnings || 0,
+            averageStudentsPerInstructor: performanceData.averageStudentsPerInstructor || 0,
+            retentionRate: performanceData.retentionRate || 0
           }
         },
         revenueMetrics: {
-          monthlyRevenue: [
-            { month: 'Jan', revenue: 18500 },
-            { month: 'Feb', revenue: 22300 },
-            { month: 'Mar', revenue: 25600 },
-            { month: 'Apr', revenue: 28900 },
-            { month: 'May', revenue: 31200 },
-            { month: 'Jun', revenue: 29800 }
-          ],
-          revenueByCategory: [
-            { category: 'Web Development', revenue: 45600, percentage: 36.3 },
-            { category: 'Data Science', revenue: 38700, percentage: 30.8 },
-            { category: 'Mobile Development', revenue: 29800, percentage: 23.7 },
-            { category: 'Design', revenue: 25400, percentage: 20.2 },
-            { category: 'Business', revenue: 21200, percentage: 16.9 }
-          ]
+          monthlyRevenue: revenueData.monthlyRevenue || [],
+          revenueByCategory: revenueData.revenueByCategory || []
         }
-      });
+      };
+      
+      setAnalytics(analyticsData);
     } catch (err) {
       console.error('Error fetching analytics:', err);
       setError(err.message);
@@ -170,7 +122,7 @@ const SchoolAnalyticsDashboard = () => {
   const handleExportReport = async () => {
     setIsExporting(true);
     try {
-      await exportAnalyticsReport(selectedPeriod);
+      await analyticsService.exportSchoolAnalyticsReport({ timeRange: selectedPeriod });
       alert(t('export.success', 'Analytics report exported successfully'));
     } catch (err) {
       console.error('Error exporting report:', err);
@@ -193,9 +145,9 @@ const SchoolAnalyticsDashboard = () => {
 
   const getTrendIcon = (growth) => {
     return growth > 0 ? (
-      <FaTrendingUp className="h-4 w-4 text-green-600" />
+      <FaArrowUp className="h-4 w-4 text-green-600" />
     ) : (
-      <FaTrendingDown className="h-4 w-4 text-red-600" />
+      <FaArrowDown className="h-4 w-4 text-red-600" />
     );
   };
 

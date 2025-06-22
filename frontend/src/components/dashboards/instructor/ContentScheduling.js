@@ -12,22 +12,50 @@ const ContentScheduling = ({ instructorId }) => {
   const [activeTab, setActiveTab] = useState('upcoming');
   const [calendarView, setCalendarView] = useState('month');
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [searchQuery, setSearchQuery] = useState('');
   
+  // Handle edit content
+  const handleEditContent = (content) => {
+    setSelectedContent(content);
+    // Add edit logic here
+  };
+
+  // Handle delete content
+  const handleDeleteContent = (contentId) => {
+    if (window.confirm('Are you sure you want to delete this content?')) {
+      setScheduledContent(prev => prev.filter(content => content.id !== contentId));
+    }
+  };
   
-const fetchContentData = useCallback(async () => { {
+const fetchContentData = useCallback(async () => {
     try {
       setLoading(true);
       
       // Simulate API call delay
       await new Promise(resolve => setTimeout(resolve, 800));
-     const mockScheduledContent = mockData.ContentScheduling_mockScheduledContent;         prerequisites: []
-        }
-      ];
- const mockDraftContent = mockData.ContentScheduling_mockDraftContent;e: '0.8 MB' }
-          ]
+      
+      const mockScheduledContent = [
+        {
+          id: 1,
+          title: 'Introduction to React',
+          type: 'video',
+          scheduledDate: '2024-01-15',
+          status: 'scheduled',
+          prerequisites: []
         }
       ];
       
+      const mockDraftContent = [
+        {
+          id: 1,
+          title: 'Advanced JavaScript',
+          type: 'document',
+          lastModified: '2024-01-10',
+          size: '0.8 MB'
+        }
+      ];
+      
+      setScheduledContent(mockScheduledContent);
       setScheduledContent(mockScheduledContent);
       setDraftContent(mockDraftContent);
       setLoading(false);
@@ -35,7 +63,9 @@ const fetchContentData = useCallback(async () => { {
       console.error('Error fetching content data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation('courses');
+  }, []);
+
+  const { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchContentData();
@@ -102,7 +132,8 @@ const fetchContentData = useCallback(async () => { {
     }
   };
   
-  cconst filteredContent = mockData.ContentScheduling_filteredContent;   let filteredContent = [...scheduledContent];
+  const getFilteredContent = () => {
+    let filteredContent = [...scheduledContent];
     
     if (activeTab === 'upcoming') {
       filteredContent = filteredContent.filter(content => 
@@ -114,6 +145,12 @@ const fetchContentData = useCallback(async () => { {
       ).sort((a, b) => b.scheduledDate - a.scheduledDate);
     }
     
+    return filteredContent;
+  };
+  
+  const filteredContent = getFilteredContent();
+  
+  const renderContentList = () => {
     return (
       <div className="content-list">
         {filteredContent.length === 0 ? (
@@ -199,7 +236,93 @@ const fetchContentData = useCallback(async () => { {
       </div>
     );
   };
-  
+
+  // Render scheduled content list
+  const renderScheduledContentList = () => {
+    const filteredContent = scheduledContent.filter(content => {
+      if (searchQuery) {
+        return content.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+               content.description.toLowerCase().includes(searchQuery.toLowerCase());
+      }
+      return true;
+    });
+
+    return (
+      <div className="content-list">
+        <div className="content-list-header">
+          <h3>{t('instructor.contentScheduling.scheduledContent')}</h3>
+          <div className="content-search">
+            <input
+              type="text"
+              placeholder={t('instructor.contentScheduling.searchContent')}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="search-input"
+            />
+          </div>
+        </div>
+        
+        <div className="content-items">
+          {filteredContent.length === 0 ? (
+            <div className="no-content">
+              <i className="fas fa-calendar-times"></i>
+              <p>{t('instructor.contentScheduling.noScheduledContent')}</p>
+            </div>
+          ) : (
+            filteredContent.map(content => (
+              <div 
+                key={content.id} 
+                className={`content-item ${selectedContent?.id === content.id ? 'selected' : ''}`}
+                onClick={() => setSelectedContent(content)}
+              >
+                <div className="content-item-header">
+                  <h4>{content.title}</h4>
+                  <span className={`status-badge ${content.status}`}>
+                    {t(`instructor.contentScheduling.${content.status}`)}
+                  </span>
+                </div>
+                
+                <div className="content-item-meta">
+                  <span className="content-type">
+                    <i className={`fas fa-${content.type === 'lesson' ? 'play-circle' : content.type === 'quiz' ? 'question-circle' : 'file-alt'}`}></i>
+                    {t(`instructor.contentScheduling.${content.type}`)}
+                  </span>
+                  <span className="scheduled-date">
+                    <i className="fas fa-calendar"></i>
+                    {new Date(content.scheduledDate).toLocaleDateString()}
+                  </span>
+                </div>
+                
+                <p className="content-description">{content.description}</p>
+                
+                <div className="content-actions">
+                  <button 
+                    className="edit-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleEditContent(content);
+                    }}
+                  >
+                    <i className="fas fa-edit"></i>
+                  </button>
+                  <button 
+                    className="delete-btn"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      handleDeleteContent(content.id);
+                    }}
+                  >
+                    <i className="fas fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+    );
+  };
+
   const renderCalendarView = () => {
     // This is a simplified calendar view for demonstration
     // In a real implementation, this would be a more complex calendar component
@@ -219,7 +342,10 @@ const fetchContentData = useCallback(async () => { {
     
     const monthNames = [
       'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'Octobconst dayNames = mockData.ContentScheduling_dayNames;un', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      'July', 'August', 'September', 'October', 'November', 'December'
+    ];
+    
+    const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     
     const getContentForDate = (date) => {
       return scheduledContent.filter(content => {

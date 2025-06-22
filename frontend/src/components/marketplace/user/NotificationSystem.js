@@ -3,6 +3,7 @@ import { Container, Row, Col, Card, Button, Alert, Spinner, Badge, Dropdown, Toa
 import { FaBell, FaCheck, FaTrash, FaEye, FaEyeSlash, FaFilter, FaCog, FaShoppingCart, FaHeart, FaStar, FaUser, FaExclamationTriangle } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../contexts/AuthContext';
+import communicationService from '../../../services/communicationService';
 import './NotificationSystem.css';
 
 /**
@@ -58,99 +59,15 @@ const NotificationSystem = ({ isDropdown = false, onClose = null }) => {
       setLoading(true);
       setError('');
       
-      // Mock data for development - replace with actual API call
-      const mockNotifications = [
-        {
-          id: 1,
-          type: 'purchase',
-          title: 'Purchase Confirmed',
-          message: 'Your purchase of "Advanced React Development Course" has been confirmed.',
-          data: {
-            itemId: 101,
-            itemTitle: 'Advanced React Development Course',
-            orderId: 'ORD-2024-001'
-          },
-          read: false,
-          createdAt: '2024-01-15T10:30:00Z',
-          actionUrl: '/marketplace/orders/ORD-2024-001'
-        },
-        {
-          id: 2,
-          type: 'favorite',
-          title: 'Item Added to Favorites',
-          message: 'You added "Digital Marketing Masterclass" to your favorites.',
-          data: {
-            itemId: 102,
-            itemTitle: 'Digital Marketing Masterclass'
-          },
-          read: true,
-          createdAt: '2024-01-14T15:45:00Z',
-          actionUrl: '/marketplace/items/102'
-        },
-        {
-          id: 3,
-          type: 'review',
-          title: 'New Review on Your Item',
-          message: 'Someone left a 5-star review on "UI/UX Design Fundamentals".',
-          data: {
-            itemId: 103,
-            itemTitle: 'UI/UX Design Fundamentals',
-            rating: 5,
-            reviewId: 'rev-001'
-          },
-          read: false,
-          createdAt: '2024-01-13T09:20:00Z',
-          actionUrl: '/marketplace/items/103#reviews'
-        },
-        {
-          id: 4,
-          type: 'vendor',
-          title: 'Vendor Application Approved',
-          message: 'Congratulations! Your vendor application has been approved.',
-          data: {
-            vendorId: 'vendor-001'
-          },
-          read: false,
-          createdAt: '2024-01-12T14:00:00Z',
-          actionUrl: '/marketplace/vendor/dashboard'
-        },
-        {
-          id: 5,
-          type: 'system',
-          title: 'Maintenance Scheduled',
-          message: 'System maintenance is scheduled for tonight from 2 AM to 4 AM EST.',
-          data: {
-            maintenanceStart: '2024-01-16T07:00:00Z',
-            maintenanceEnd: '2024-01-16T09:00:00Z'
-          },
-          read: true,
-          createdAt: '2024-01-11T12:00:00Z',
-          actionUrl: null
-        },
-        {
-          id: 6,
-          type: 'purchase',
-          title: 'Download Available',
-          message: 'Your purchased item "Python Programming Bootcamp" is ready for download.',
-          data: {
-            itemId: 104,
-            itemTitle: 'Python Programming Bootcamp',
-            downloadUrl: '/downloads/python-bootcamp.zip'
-          },
-          read: false,
-          createdAt: '2024-01-10T16:30:00Z',
-          actionUrl: '/marketplace/purchases'
-        }
-      ];
+      // Fetch notifications from backend
+      const userId = user?.id || 'current-user';
+      const notificationsData = await communicationService.getNotifications(userId);
       
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      setNotifications(mockNotifications);
+      setNotifications(notificationsData.notifications || []);
       
       // Show toast for new unread notifications (only if not dropdown)
       if (!isDropdown) {
-        const newUnreadNotifications = mockNotifications.filter(n => !n.read);
+        const newUnreadNotifications = (notificationsData.notifications || []).filter(n => !n.read);
         if (newUnreadNotifications.length > 0) {
           setShowToasts(newUnreadNotifications.slice(0, 3)); // Show max 3 toasts
         }
@@ -189,11 +106,8 @@ const NotificationSystem = ({ isDropdown = false, onClose = null }) => {
     try {
       setMarkingAsRead(prev => new Set([...prev, notificationId]));
       
-      // TODO: Replace with actual API call
-      // await api.patch(`/notifications/${notificationId}/read`);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 500));
+      const userId = user?.id || 'current-user';
+      await communicationService.markNotificationAsRead(userId, notificationId);
       
       // Update notification in state
       setNotifications(prev => 
@@ -220,11 +134,8 @@ const NotificationSystem = ({ isDropdown = false, onClose = null }) => {
     try {
       setMarkingAsRead(prev => new Set([...prev, notificationId]));
       
-      // TODO: Replace with actual API call
-      // await api.patch(`/notifications/${notificationId}/unread`);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 500));
+      const userId = user?.id || 'current-user';
+      await communicationService.markNotificationAsUnread(userId, notificationId);
       
       // Update notification in state
       setNotifications(prev => 
@@ -253,11 +164,8 @@ const NotificationSystem = ({ isDropdown = false, onClose = null }) => {
     try {
       setDeleting(prev => new Set([...prev, notificationId]));
       
-      // TODO: Replace with actual API call
-      // await api.delete(`/notifications/${notificationId}`);
-      
-      // Simulate API delay
-      await new Promise(resolve => setTimeout(resolve, 500));
+      const userId = user?.id || 'current-user';
+      await communicationService.deleteNotification(userId, notificationId);
       
       // Remove notification from state
       setNotifications(prev => prev.filter(notification => notification.id !== notificationId));
@@ -276,8 +184,8 @@ const NotificationSystem = ({ isDropdown = false, onClose = null }) => {
 
   const markAllAsRead = async () => {
     try {
-      // TODO: Replace with actual API call
-      // await api.patch('/notifications/mark-all-read');
+      const userId = user?.id || 'current-user';
+      await communicationService.markAllNotificationsAsRead(userId);
       
       // Update all notifications as read
       setNotifications(prev => 

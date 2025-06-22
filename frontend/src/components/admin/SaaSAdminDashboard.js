@@ -16,6 +16,7 @@ import {
 } from 'react-icons/fa';
 import { Row, Col, Card } from 'react-bootstrap';
 import { getDashboardStats, getSystemStatus, getRecentActivity, generateChartData } from '../../services/adminService';
+import analyticsService from '../../services/analyticsService';
 
 // Import the CSS styles
 import './SaaSAdminDashboard.css';
@@ -34,42 +35,40 @@ import SaaSAdminLayout from '../layout/SaaSAdminLayout';
 export const AnalyticsCard = ({ title, value, percentChange, data, color, icon }) => {
   const Icon = icon;
   return (
-    <Card className="analytics-card">
-      <Card.Body>
-        <div className="analytics-card-header">
-          <div className={`icon-container ${color}`}>
-            <Icon />
-          </div>
-          <h5>{title}</h5>
+    <div className="analytics-card">
+      <div className="analytics-card-header">
+        <h5 className="analytics-card-title">{title}</h5>
+        <div className={`icon-container ${color}`}>
+          <Icon />
         </div>
-        <div className="analytics-card-value">{value}</div>
-        <div className="analytics-card-change">
-          {percentChange > 0 ? (
-            <span className="positive"><FaArrowUp /> {percentChange}%</span>
-          ) : (
-            <span className="negative"><FaArrowDown /> {Math.abs(percentChange)}%</span>
-          )}
+      </div>
+      <div className="analytics-card-value">{value}</div>
+      <div className="analytics-card-change">
+        {percentChange > 0 ? (
+          <span className="positive"><FaArrowUp /> {percentChange}%</span>
+        ) : (
+          <span className="negative"><FaArrowDown /> {Math.abs(percentChange)}%</span>
+        )}
           <span className="period">vs. last month</span>
-        </div>
-      </Card.Body>
-    </Card>
+      </div>
+    </div>
   );
 };
 
 export const StatusCard = ({ title, status, icon, color }) => {
   const Icon = icon;
   return (
-    <Card className="status-card">
-      <Card.Body>
-        <div className={`status-icon ${color}`}>
-          <Icon />
-        </div>
-        <h5>{title}</h5>
+    <div className="status-card">
+      <div className={`status-icon ${color}`}>
+        <Icon />
+      </div>
+      <div className="status-content">
+        <h5 className="status-title">{title}</h5>
         <div className={`status-indicator ${status.toLowerCase()}`}>
           {status}
         </div>
-      </Card.Body>
-    </Card>
+      </div>
+    </div>
   );
 };
 
@@ -118,16 +117,44 @@ const SaaSAdminDashboard = () => {
     try {
       setLoading(true);
       
-      // Get dashboard statistics
-      const dashboardStats = await getDashboardStats();
-      setStats(dashboardStats);
+      // Fetch data in parallel from both services
+      const [dashboardStats, analyticsData, status, activity] = await Promise.all([
+        getDashboardStats(),
+        analyticsService.getPlatformAnalytics(),
+        getSystemStatus(),
+        getRecentActivity(5)
+      ]);
       
-      // Get system status
-      const status = await getSystemStatus();
+      // Merge analytics data with dashboard stats
+      const mergedStats = {
+        users: {
+          ...dashboardStats.users,
+          total: analyticsData.userStats?.totalUsers || dashboardStats.users.total,
+          active: analyticsData.userStats?.activeUsers || dashboardStats.users.active,
+          growth: analyticsData.userStats?.growthRate || dashboardStats.users.growth
+        },
+        revenue: {
+          ...dashboardStats.revenue,
+          total: analyticsData.revenueStats?.totalRevenue || dashboardStats.revenue.total,
+          monthly: analyticsData.revenueStats?.monthlyRevenue || dashboardStats.revenue.monthly,
+          growth: analyticsData.revenueStats?.growthRate || dashboardStats.revenue.growth,
+          arpu: analyticsData.revenueStats?.arpu || dashboardStats.revenue.arpu
+        },
+        tenants: {
+          ...dashboardStats.tenants,
+          total: analyticsData.platformStats?.totalTenants || dashboardStats.tenants.total,
+          active: analyticsData.platformStats?.activeTenants || dashboardStats.tenants.active
+        },
+        conversions: {
+          ...dashboardStats.conversions,
+          rate: analyticsData.conversionStats?.conversionRate || dashboardStats.conversions.rate,
+          trials: analyticsData.conversionStats?.trials || dashboardStats.conversions.trials,
+          upgrades: analyticsData.conversionStats?.upgrades || dashboardStats.conversions.upgrades
+        }
+      };
+      
+      setStats(mergedStats);
       setSystemStatus(status);
-      
-      // Get recent activity
-      const activity = await getRecentActivity(5);
       setRecentActivity(activity);
       
       setLoading(false);

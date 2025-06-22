@@ -56,7 +56,7 @@ const ScheduleList = ({ schedules, loading, onUpdate, onDelete }) => {
 
     // Add days of week if available
     const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    if (schedule.recurrence && schedule.recurrence.daysOfWeek) {
+    if (daysOfWeek && daysOfWeek.length > 0) {
       const selectedDays = daysOfWeek.map(day => days[day]).join(', ');
       recurrenceText += ` (${selectedDays})`;
     }

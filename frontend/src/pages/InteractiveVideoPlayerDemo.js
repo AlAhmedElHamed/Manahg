@@ -78,6 +78,24 @@ const InteractiveVideoPlayerDemo = () => {
   };
 
   // Get demo lesson based on provider
+  const getDemoLesson = (provider) => {
+    const demoVideo = getDemoVideo(provider);
+    return {
+      id: `demo-${provider}`,
+      title: demoVideo.title,
+      description: `Demo lesson showcasing ${provider} video integration`,
+      video: {
+        provider: demoVideo.provider,
+        videoId: demoVideo.id,
+        videoUrl: provider === 'youtube' ? `https://www.youtube.com/watch?v=${demoVideo.id}` : 
+                 provider === 'vimeo' ? `https://vimeo.com/${demoVideo.id}` :
+                 `https://example.com/video/${demoVideo.id}`,
+        thumbnailUrl: provider === 'youtube' ? `https://img.youtube.com/vi/${demoVideo.id}/maxresdefault.jpg` : null,
+        duration: demoVideo.metadata.duration
+      }
+    };
+  };
+
   const getDemoVideo = (provider) => {
     const demoVideos = {
       youtube: {

@@ -38,9 +38,15 @@ const ChartComponent = ({
     if (canvasRef.current) {
       const ctx = canvasRef.current.getContext('2d');
       
-      // Mergconst defaultOptions = mockData.Chart_defaultOptions;ect: false,
-          },
-        },
+      // Default options
+      const defaultOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            display: true
+          }
+        }
       };
       
       const mergedOptions = { ...defaultOptions, ...options };

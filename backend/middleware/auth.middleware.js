@@ -29,13 +29,13 @@ const auth = async (req, res, next) => {
 
     // Verify token
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your_jwt_secret');
-    console.log('Auth middleware - Token verified, userId:', decoded.userId);
+    console.log('Auth middleware - Token verified, userId:', decoded.user.id);
     
     // Find user by id
-    const user = await User.findById(decoded.userId);
+    const user = await User.findById(decoded.user.id);
     
     if (!user) {
-      console.log('Auth middleware - User not found for userId:', decoded.userId);
+      console.log('Auth middleware - User not found for userId:', decoded.user.id);
       return res.status(401).json({ message: 'User not found' });
     }
     

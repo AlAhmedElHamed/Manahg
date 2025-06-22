@@ -18,24 +18,33 @@ const LearningProgress = ({ studentId }) => {
   const [loading, setLoading] = useState(true);
   
   
-const fetchProgressData = useCallback(async () => { {
-      try {
-        setLoading(true);
-        
-        // In a real implementation, these would be API calls
-        // For now, we'll use mock data
-        
-     const mockCourses = mockData.LearningProgress_mockCourses;Accessed: '2025-05-22'
-          }
-        ];
+const fetchProgressData = useCallback(async () => {
+    try {
+      setLoading(true);
+      
+      // In a real implementation, these would be API calls
+      // For now, we'll use mock data
+      
+      const mockCourses = [
+        {
+          id: 1,
+          title: 'Web Development Fundamentals',
+          progress: 75,
+          lastAccessed: '2025-05-22'
+        }
+      ];
         
         // Mock learning streak (days in a row)
         const mockLearningStreak = 7;
         
         // Mock time spent (hours)
         const mockTimeSpent = 42;
-      const mockAssessmentScores = mockData.LearningProgress_mockAssessmentScores;n', score: 82, date: '2025-05-20' }
-        ];
+      const mockAssessmentScores = [
+        { id: 1, name: 'React Quiz 1', score: 95, date: '2025-01-15' },
+        { id: 2, name: 'JavaScript Test', score: 88, date: '2025-01-20' },
+        { id: 3, name: 'CSS Assessment', score: 92, date: '2025-01-25' },
+        { id: 4, name: 'Node.js Evaluation', score: 82, date: '2025-05-20' }
+      ];
         
         setCourses(mockCourses);
         setLearningStreak(mockLearningStreak);
@@ -47,7 +56,9 @@ const fetchProgressData = useCallback(async () => { {
         console.error('Error fetching progress data:', error);
         setLoading(false);
       }
-    }, []);\n\nconst { t } = useTranslation('courses');
+    }, []);
+
+  const { t } = useTranslation('courses');
 
   // Fetch student progress data
   useEffect(() => {
@@ -64,7 +75,14 @@ const fetchProgressData = useCallback(async () => { {
     return Math.round(totalProgress / courses.length);
   };
   
-  /const assessmentChartData = mockData.LearningProgress_assessmentChartData;.1)',
+  const assessmentChartData = {
+    labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+    datasets: [
+      {
+        label: 'Assessment Scores',
+        data: [85, 92, 78, 96],
+        borderColor: 'rgba(75, 192, 192, 1)',
+        backgroundColor: 'rgba(75, 192, 192, 0.1)',
         fill: true
       }
     ]

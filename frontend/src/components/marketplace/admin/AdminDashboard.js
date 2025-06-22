@@ -11,10 +11,13 @@ import {
   FaExclamationTriangle,
   FaCheckCircle,
   FaFileAlt,
-  FaDownload
+  FaDownload,
+  FaSpinner,
+  FaSync
 } from 'react-icons/fa';
 import UserManagement from './UserManagement';
 import ContentModeration from './ContentModeration';
+import { getDashboardStats, getSystemHealth, getRecentActivity } from '../../../services/adminService';
 import './AdminDashboard.css';
 
 const AdminDashboard = () => {
@@ -29,8 +32,18 @@ const AdminDashboard = () => {
     monthlyRevenue: 0,
     activeUsers: 0
   });
+  const [systemHealth, setSystemHealth] = useState({
+    status: 'unknown',
+    uptime: 0,
+    memory: { used: 0, total: 0 },
+    cpu: { usage: 0 },
+    database: { status: 'unknown', connections: 0 },
+    services: []
+  });
   const [recentActivity, setRecentActivity] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [refreshing, setRefreshing] = useState(false);
 
   useEffect(() => {
     fetchDashboardData();
@@ -38,7 +51,34 @@ const AdminDashboard = () => {
 
   const fetchDashboardData = async () => {
     try {
-      // Simulate API call with mock data
+      setLoading(true);
+      setError(null);
+      
+      // Fetch all dashboard data in parallel
+      const [statsData, healthData, activityData] = await Promise.all([
+        getDashboardStats(),
+        getSystemHealth(),
+        getRecentActivity({ limit: 10 })
+      ]);
+      
+      // Map API response to component state
+      setStats({
+        totalUsers: statsData.users?.total || 0,
+        totalVendors: statsData.tenants?.total || 0,
+        totalListings: statsData.courses?.total || 0,
+        pendingReports: statsData.system?.pendingReports || 0,
+        monthlyRevenue: statsData.revenue?.monthly || 0,
+        activeUsers: statsData.users?.active || 0
+      });
+      
+      setSystemHealth(healthData);
+      setRecentActivity(activityData);
+      
+    } catch (error) {
+      console.error('Error fetching dashboard data:', error);
+      setError('Failed to load dashboard data. Please try again.');
+      
+      // Fallback to mock data if API fails
       const mockStats = {
         totalUsers: 15420,
         totalVendors: 342,
@@ -88,11 +128,15 @@ const AdminDashboard = () => {
 
       setStats(mockStats);
       setRecentActivity(mockActivity);
-    } catch (error) {
-      console.error('Error fetching dashboard data:', error);
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await fetchDashboardData();
+    setRefreshing(false);
   };
 
   const formatCurrency = (amount) => {
@@ -102,60 +146,56 @@ const AdminDashboard = () => {
     }).format(amount);
   };
 
-  const formatTimeAgo = (timestamp) => {
-    const now = new Date();
-    const diff = now - timestamp;
-    const minutes = Math.floor(diff / (1000 * 60));
-    const hours = Math.floor(diff / (1000 * 60 * 60));
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const formatNumber = (num) => {
+    return new Intl.NumberFormat('en-US').format(num);
+  };
 
-    if (minutes < 60) {
-      return `${minutes} minutes ago`;
-    } else if (hours < 24) {
-      return `${hours} hours ago`;
-    } else {
-      return `${days} days ago`;
+  const getActivityIcon = (type) => {
+    switch (type) {
+      case 'user_registration':
+        return <FaUsers />;
+      case 'vendor_application':
+        return <FaStore />;
+      case 'report':
+        return <FaFlag />;
+      case 'payment':
+        return <FaDollarSign />;
+      case 'listing_approved':
+        return <FaCheckCircle />;
+      default:
+        return <FaFileAlt />;
     }
   };
 
-  const getSeverityIcon = (severity) => {
+  const getSeverityClass = (severity) => {
     switch (severity) {
       case 'error':
-        return <FaExclamationTriangle className="severity-error" />;
+        return 'text-danger';
       case 'warning':
-        return <FaExclamationTriangle className="severity-warning" />;
+        return 'text-warning';
       case 'success':
-        return <FaCheckCircle className="severity-success" />;
+        return 'text-success';
       default:
-        return <FaCheckCircle className="severity-info" />;
+        return 'text-info';
     }
   };
 
-  const handleQuickAction = (action) => {
-    switch (action) {
-      case 'users':
-        setActiveTab('users');
-        break;
-      case 'vendors':
-        navigate('/marketplace/admin/vendors');
-        break;
-      case 'reports':
-        setActiveTab('moderation');
-        break;
-      case 'settings':
-        navigate('/marketplace/admin/settings');
-        break;
-      default:
-        break;
+  const getSystemHealthStatus = () => {
+    if (systemHealth.status === 'healthy') {
+      return { icon: <FaCheckCircle className="text-success" />, text: 'All Systems Operational' };
+    } else if (systemHealth.status === 'warning') {
+      return { icon: <FaExclamationTriangle className="text-warning" />, text: 'Some Issues Detected' };
+    } else {
+      return { icon: <FaExclamationTriangle className="text-danger" />, text: 'System Issues' };
     }
   };
 
   if (loading) {
     return (
       <div className="admin-dashboard">
-        <div className="loading-spinner">
-          <div className="spinner"></div>
-          <p>Loading dashboard...</p>
+        <div className="d-flex justify-content-center align-items-center" style={{ height: '400px' }}>
+          <FaSpinner className="fa-spin fa-2x text-primary" />
+          <span className="ms-2">Loading dashboard...</span>
         </div>
       </div>
     );
@@ -163,192 +203,231 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-dashboard">
-      <div className="dashboard-header">
-        <h1>Admin Dashboard</h1>
-        <p>Welcome back, {user?.name || 'Administrator'}</p>
-      </div>
-
-      {/* Dashboard Tabs */}
-      <div className="admin-dashboard-tabs mb-4">
-        <ul className="nav nav-tabs" role="tablist">
-          <li className="nav-item" role="presentation">
-            <button 
-              className={`nav-link ${activeTab === 'overview' ? 'active' : ''}`}
-              onClick={() => setActiveTab('overview')}
-              type="button"
-              role="tab"
-            >
-              <FaChartLine className="me-2" />Overview
-            </button>
-          </li>
-          <li className="nav-item" role="presentation">
-            <button 
-              className={`nav-link ${activeTab === 'users' ? 'active' : ''}`}
-              onClick={() => setActiveTab('users')}
-              type="button"
-              role="tab"
-            >
-              <FaUsers className="me-2" />User Management
-            </button>
-          </li>
-          <li className="nav-item" role="presentation">
-            <button 
-              className={`nav-link ${activeTab === 'moderation' ? 'active' : ''}`}
-              onClick={() => setActiveTab('moderation')}
-              type="button"
-              role="tab"
-            >
-              <FaFlag className="me-2" />Content Moderation
-            </button>
-          </li>
-        </ul>
-        
-        <div className="tab-content mt-3">
-          {activeTab === 'overview' && (
-            <div className="tab-pane fade show active">
-              <AdminOverview 
-                stats={stats}
-                recentActivity={recentActivity}
-                onQuickAction={handleQuickAction}
-                formatCurrency={formatCurrency}
-                formatTimeAgo={formatTimeAgo}
-                getSeverityIcon={getSeverityIcon}
-              />
-            </div>
-          )}
-          
-          {activeTab === 'users' && (
-            <div className="tab-pane fade show active">
-              <UserManagement />
-            </div>
-          )}
-          
-          {activeTab === 'moderation' && (
-            <div className="tab-pane fade show active">
-              <ContentModeration />
-            </div>
-          )}
+      <div className="dashboard-header d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p className="text-muted">Welcome back, {user?.name || 'Admin'}</p>
         </div>
-      </div>
-    </div>
-  );
-};
-
-// Admin Overview Component
-const AdminOverview = ({ stats, recentActivity, onQuickAction, formatCurrency, formatTimeAgo, getSeverityIcon }) => {
-  return (
-    <>
-      <div className="stats-grid">
-        <div className="stat-card">
-          <div className="stat-icon">
-            <FaUsers />
-          </div>
-          <div className="stat-content">
-            <h3>{stats.totalUsers.toLocaleString()}</h3>
-            <p>Total Users</p>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <FaStore />
-          </div>
-          <div className="stat-content">
-            <h3>{stats.totalVendors}</h3>
-            <p>Active Vendors</p>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <FaChartLine />
-          </div>
-          <div className="stat-content">
-            <h3>{stats.totalListings}</h3>
-            <p>Total Listings</p>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <FaFlag />
-          </div>
-          <div className="stat-content">
-            <h3>{stats.pendingReports}</h3>
-            <p>Pending Reports</p>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <FaDollarSign />
-          </div>
-          <div className="stat-content">
-            <h3>{formatCurrency(stats.monthlyRevenue)}</h3>
-            <p>Monthly Revenue</p>
-          </div>
-        </div>
-
-        <div className="stat-card">
-          <div className="stat-icon">
-            <FaUsers />
-          </div>
-          <div className="stat-content">
-            <h3>{stats.activeUsers}</h3>
-            <p>Active Users</p>
-          </div>
+        <div className="d-flex gap-2">
+          <button 
+            className="btn btn-outline-primary"
+            onClick={handleRefresh}
+            disabled={refreshing}
+          >
+            {refreshing ? <FaSpinner className="fa-spin" /> : <FaSync />}
+            {refreshing ? ' Refreshing...' : ' Refresh'}
+          </button>
         </div>
       </div>
 
-      <div className="dashboard-content">
-        <div className="recent-activity">
-          <h2>Recent Activity</h2>
-          <div className="activity-list">
-            {recentActivity.map(activity => (
-              <div key={activity.id} className={`activity-item ${activity.severity}`}>
-                <div className="activity-icon">
-                  {getSeverityIcon(activity.severity)}
-                </div>
-                <div className="activity-content">
-                  <p>{activity.message}</p>
-                  <span className="activity-time">{formatTimeAgo(activity.timestamp)}</span>
+      {error && (
+        <div className="alert alert-warning alert-dismissible fade show" role="alert">
+          <FaExclamationTriangle className="me-2" />
+          {error}
+          <button 
+            type="button" 
+            className="btn-close" 
+            onClick={() => setError(null)}
+            aria-label="Close"
+          ></button>
+        </div>
+      )}
+
+      {/* Navigation Tabs */}
+      <ul className="nav nav-tabs mb-4">
+        <li className="nav-item">
+          <button
+            className={`nav-link ${activeTab === 'overview' ? 'active' : ''}`}
+            onClick={() => setActiveTab('overview')}
+          >
+            <FaChartLine className="me-2" />
+            Overview
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
+            className={`nav-link ${activeTab === 'users' ? 'active' : ''}`}
+            onClick={() => setActiveTab('users')}
+          >
+            <FaUsers className="me-2" />
+            User Management
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
+            className={`nav-link ${activeTab === 'content' ? 'active' : ''}`}
+            onClick={() => setActiveTab('content')}
+          >
+            <FaFlag className="me-2" />
+            Content Moderation
+          </button>
+        </li>
+        <li className="nav-item">
+          <button
+            className={`nav-link ${activeTab === 'settings' ? 'active' : ''}`}
+            onClick={() => setActiveTab('settings')}
+          >
+            <FaCog className="me-2" />
+            Settings
+          </button>
+        </li>
+      </ul>
+
+      {/* Tab Content */}
+      {activeTab === 'overview' && (
+        <div className="overview-tab">
+          {/* Stats Cards */}
+          <div className="row mb-4">
+            <div className="col-md-3 mb-3">
+              <div className="card stats-card">
+                <div className="card-body">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 className="card-subtitle mb-2 text-muted">Total Users</h6>
+                      <h3 className="card-title mb-0">{formatNumber(stats.totalUsers)}</h3>
+                    </div>
+                    <FaUsers className="stats-icon text-primary" />
+                  </div>
                 </div>
               </div>
-            ))}
+            </div>
+            <div className="col-md-3 mb-3">
+              <div className="card stats-card">
+                <div className="card-body">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 className="card-subtitle mb-2 text-muted">Active Vendors</h6>
+                      <h3 className="card-title mb-0">{formatNumber(stats.totalVendors)}</h3>
+                    </div>
+                    <FaStore className="stats-icon text-success" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-3 mb-3">
+              <div className="card stats-card">
+                <div className="card-body">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 className="card-subtitle mb-2 text-muted">Total Listings</h6>
+                      <h3 className="card-title mb-0">{formatNumber(stats.totalListings)}</h3>
+                    </div>
+                    <FaFileAlt className="stats-icon text-info" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="col-md-3 mb-3">
+              <div className="card stats-card">
+                <div className="card-body">
+                  <div className="d-flex justify-content-between align-items-center">
+                    <div>
+                      <h6 className="card-subtitle mb-2 text-muted">Monthly Revenue</h6>
+                      <h3 className="card-title mb-0">{formatCurrency(stats.monthlyRevenue)}</h3>
+                    </div>
+                    <FaDollarSign className="stats-icon text-warning" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div className="quick-actions">
-          <h2>Quick Actions</h2>
-          <div className="action-buttons">
-            <button className="action-btn primary" onClick={() => onQuickAction('users')}>
-              <FaUsers />
-              <span>Manage Users</span>
-            </button>
-            <button className="action-btn secondary" onClick={() => onQuickAction('vendors')}>
-              <FaStore />
-              <span>Vendor Applications</span>
-            </button>
-            <button className="action-btn warning" onClick={() => onQuickAction('reports')}>
-              <FaFlag />
-              <span>Review Reports</span>
-            </button>
-            <button className="action-btn info" onClick={() => onQuickAction('settings')}>
-              <FaCog />
-              <span>System Settings</span>
-            </button>
-            <button className="action-btn success">
-              <FaDownload />
-              <span>Export Data</span>
-            </button>
-            <button className="action-btn dark">
-              <FaFileAlt />
-              <span>Generate Reports</span>
-            </button>
+          {/* System Health and Recent Activity */}
+          <div className="row">
+            <div className="col-md-6 mb-4">
+              <div className="card">
+                <div className="card-header">
+                  <h5 className="card-title mb-0">
+                    <FaCog className="me-2" />
+                    System Health
+                  </h5>
+                </div>
+                <div className="card-body">
+                  <div className="d-flex align-items-center mb-3">
+                    {getSystemHealthStatus().icon}
+                    <span className="ms-2">{getSystemHealthStatus().text}</span>
+                  </div>
+                  
+                  <div className="system-metrics">
+                    <div className="metric-item mb-2">
+                      <small className="text-muted">Uptime</small>
+                      <div className="fw-bold">{Math.floor(systemHealth.uptime / 3600)} hours</div>
+                    </div>
+                    <div className="metric-item mb-2">
+                      <small className="text-muted">CPU Usage</small>
+                      <div className="fw-bold">{systemHealth.cpu?.usage || 0}%</div>
+                    </div>
+                    <div className="metric-item mb-2">
+                      <small className="text-muted">Memory Usage</small>
+                      <div className="fw-bold">
+                        {Math.round((systemHealth.memory?.used || 0) / 1024 / 1024)} MB / 
+                        {Math.round((systemHealth.memory?.total || 0) / 1024 / 1024)} MB
+                      </div>
+                    </div>
+                    <div className="metric-item">
+                      <small className="text-muted">Database</small>
+                      <div className="fw-bold">
+                        {systemHealth.database?.status || 'Unknown'} 
+                        ({systemHealth.database?.connections || 0} connections)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="col-md-6 mb-4">
+              <div className="card">
+                <div className="card-header">
+                  <h5 className="card-title mb-0">
+                    <FaChartLine className="me-2" />
+                    Recent Activity
+                  </h5>
+                </div>
+                <div className="card-body">
+                  <div className="activity-list">
+                    {recentActivity.length > 0 ? (
+                      recentActivity.map((activity) => (
+                        <div key={activity.id} className="activity-item d-flex align-items-start mb-3">
+                          <div className={`activity-icon me-3 ${getSeverityClass(activity.severity)}`}>
+                            {getActivityIcon(activity.type)}
+                          </div>
+                          <div className="activity-content flex-grow-1">
+                            <div className="activity-message">{activity.message}</div>
+                            <small className="text-muted">
+                              {new Date(activity.timestamp).toLocaleString()}
+                            </small>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <div className="text-center text-muted py-3">
+                        No recent activity
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </>
+      )}
+
+      {activeTab === 'users' && <UserManagement />}
+      {activeTab === 'content' && <ContentModeration />}
+      {activeTab === 'settings' && (
+        <div className="settings-tab">
+          <div className="card">
+            <div className="card-header">
+              <h5 className="card-title mb-0">System Settings</h5>
+            </div>
+            <div className="card-body">
+              <p>System settings management will be implemented here.</p>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 

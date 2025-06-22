@@ -21,19 +21,25 @@ const Dropdown = ({
   onSelect 
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  
-const handleClickOutside = useCallback((event) => { {
-      if (
-        dropdownRef.current && 
-        !dropdownRef.current.contains(event.target) &&
-        triggerRef.current &&
-        !triggerRef.current.contains(event.target)
-      ) {
-        setIsOpen(false);
-      }
-    }, []);
-const handleEscapeKey = useCallback(() => {, [isOpen]);const dropdownRef = useRef(null);
+  const dropdownRef = useRef(null);
   const triggerRef = useRef(null);
+  
+  const handleClickOutside = useCallback((event) => {
+    if (
+      dropdownRef.current && 
+      !dropdownRef.current.contains(event.target) &&
+      triggerRef.current &&
+      !triggerRef.current.contains(event.target)
+    ) {
+      setIsOpen(false);
+    }
+  }, []);
+
+  const handleEscapeKey = useCallback((event) => {
+    if (event.key === 'Escape') {
+      setIsOpen(false);
+    }
+  }, []);
 
   // Close dropdown when clicking outside
   useEffect(() => {

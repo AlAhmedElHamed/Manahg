@@ -18,6 +18,7 @@ import {
   FaEllipsisV
 } from 'react-icons/fa';
 import { getCourseById, approveCourse, rejectCourse } from '../../../services/schoolService';
+import { getRandomName, getRandomEmail, getRandomDate, getRandomReview } from '../../../utils/defaultDataProvider';
 
 const CourseDetail = () => {
   const { id } = useParams();

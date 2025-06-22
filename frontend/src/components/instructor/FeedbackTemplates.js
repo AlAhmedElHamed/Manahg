@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { 
   Container, Row, Col, Card, Button, Form, 
   Spinner, Alert, Modal, Badge, Tab, Tabs
@@ -94,12 +94,12 @@ const FeedbackTemplates = () => {
     setTemplateVariables([...templateVariables, { name: '', description: '', defaultValue: '' }]);
   };
   
-  // Remove variable field - function not currently used
-  // const removeVariable = (index) => {
-  //   const updatedVariables = [...templateVariables];
-  //   updatedVariables.splice(index, 1);
-  //   setTemplateVariables(updatedVariables);
-  // };
+  // Remove variable field
+  const removeVariableField = (index) => {
+    const updatedVariables = [...templateVariables];
+    updatedVariables.splice(index, 1);
+    setTemplateVariables(updatedVariables);
+  };
   
   // Handle variable field change
   const handleVariableChange = (index, field, value) => {

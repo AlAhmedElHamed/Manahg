@@ -2,8 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LineChart, BarChart, PieChart } from '../../common/charts';
 import './PlatformAnalytics.css';
-import AnalyticsService from '../../../services/analytics.service';
-import DashboardService from '../../../services/dashboard.service';
+import analyticsService from '../../../services/analyticsService';
 import { useAuth } from '../../../contexts/AuthContext';
 
 const PlatformAnalytics = () => {
@@ -22,20 +21,51 @@ const PlatformAnalytics = () => {
       setLoading(true);
       setError(null);
         
-      // Get analytics data from backend API
-      const [dashboardData, salesData, engagementData] = await Promise.all([
-        DashboardService.getDashboardAnalytics({ timeRange }),
-        AnalyticsService.getSalesData({ timeRange }),
-        AnalyticsService.getEngagementData({ timeRange })
+      // Get comprehensive analytics data from new service
+      const [platformData, engagementData, revenueData, systemData] = await Promise.all([
+        analyticsService.getPlatformAnalytics({ timeRange }),
+        analyticsService.getUserEngagementAnalytics({ timeRange }),
+        analyticsService.getAdminRevenueAnalytics({ timeRange }),
+        analyticsService.getSystemPerformance({ timeRange })
       ]);
         
       // Transform API data to component format
       const analyticsData = {
-        users: dashboardData.users || {},
-        revenue: salesData.revenue || {},
-        courses: dashboardData.courses || {},
-        system: dashboardData.system || {},
-        engagement: engagementData || {}
+        users: {
+          total: platformData.users?.total || 0,
+          active: platformData.users?.active || 0,
+          newUsers: platformData.users?.newUsers || 0,
+          churnRate: platformData.users?.churnRate || 0,
+          growth: platformData.users?.growth || 0,
+          trend: platformData.users?.trend || 'up'
+        },
+        revenue: {
+          total: revenueData.total || 0,
+          mrr: revenueData.mrr || 0,
+          arr: revenueData.arr || 0,
+          growth: revenueData.growth || 0,
+          trend: revenueData.trend || 'up'
+        },
+        courses: {
+          total: platformData.courses?.total || 0,
+          active: platformData.courses?.active || 0,
+          published: platformData.courses?.published || 0,
+          enrollments: platformData.courses?.enrollments || 0,
+          growth: platformData.courses?.growth || 0,
+          trend: platformData.courses?.trend || 'up'
+        },
+        system: {
+          responseTime: systemData.responseTime || 0,
+          uptime: systemData.uptime || 100,
+          errorRate: systemData.errorRate || 0,
+          throughput: systemData.throughput || 0
+        },
+        engagement: {
+          dailyActiveUsers: engagementData.dailyActiveUsers || 0,
+          sessionDuration: engagementData.sessionDuration || 0,
+          pageViews: engagementData.pageViews || 0,
+          bounceRate: engagementData.bounceRate || 0
+        }
       };
         
       setAnalyticsData(analyticsData);
@@ -52,64 +82,37 @@ const PlatformAnalytics = () => {
     fetchAnalyticsData();
   }, [fetchAnalyticsData]);
   
-  // Helper function to generate timeline data
-  const generateTimelineData = useCallback((range, metric) => {
-    const now = new Date();
-    const data = [];
-    let days;
+  // Generate timeline data for charts from analytics data
+  const generateTimelineData = useCallback((metric) => {
+    if (!analyticsData || !analyticsData[metric]) return [];
     
-    switch (range) {
-      case '7d':
-        days = 7;
-        break;
-      case '30d':
-        days = 30;
-        break;
-      case '90d':
-        days = 90;
-        break;
-      case '1y':
-        days = 365;
-        break;
-      default:
-        days = 30;
+    // Use timeline data from API if available, otherwise generate placeholder
+    const timelineData = analyticsData[metric].timeline || [];
+    
+    if (timelineData.length > 0) {
+      return timelineData.map(item => ({
+        date: item.date,
+        value: item.value
+      }));
     }
     
-    for (let i = days; i >= 0; i--) {
-      const date = new Date(now);
+    // Fallback: generate basic timeline structure
+    const data = [];
+    const days = timeRange === '7d' ? 7 : timeRange === '30d' ? 30 : 90;
+    const baseValue = analyticsData[metric].total || 0;
+    
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date();
       date.setDate(date.getDate() - i);
-      
-      let value;
-      
-      switch (metric) {
-        case 'users':
-          value = 300 + Math.floor(Math.random() * 100);
-          value = Math.floor(value * (1 + (days - i) * 0.01));
-          break;
-        case 'revenue':
-          value = 7000 + Math.floor(Math.random() * 3000);
-          value = Math.floor(value * (1 + (days - i) * 0.003));
-          break;
-        case 'courses':
-          value = 50 + Math.floor(Math.random() * 20);
-          value = Math.floor(value * (1 + (days - i) * 0.002));
-          break;
-        case 'system':
-          // For system metrics like response time (ms)
-          value = 180 + Math.floor(Math.random() * 20);
-          break;
-        default:
-          value = Math.floor(Math.random() * 1000);
-      }
       
       data.push({
         date: date.toISOString().split('T')[0],
-        value
+        value: Math.floor(baseValue / days) // Distribute total evenly
       });
     }
     
     return data;
-  }, []);
+  }, [analyticsData, timeRange]);
   
   const formatCurrency = (value) => {
     return new Intl.NumberFormat('en-US', {

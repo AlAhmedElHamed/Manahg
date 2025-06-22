@@ -29,7 +29,8 @@ import {
   FaDatabase,
   FaChartLine,
   FaFileAlt,
-  FaLock
+  FaLock,
+  FaChalkboardTeacher
 } from 'react-icons/fa';
 import { getSchoolSettings, updateSchoolSettings } from '../../services/schoolService';
 

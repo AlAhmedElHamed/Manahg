@@ -53,6 +53,42 @@ export const getDashboardStats = async (params = {}) => {
 };
 
 /**
+ * Get admin dashboard system health metrics
+ * @returns {Promise<Object>} - System health data
+ */
+export const getSystemHealth = async () => {
+  try {
+    const response = await apiClient.get('/admin/dashboard/system-health');
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching system health:', error);
+    return {
+      status: 'unknown',
+      uptime: 0,
+      memory: { used: 0, total: 0 },
+      cpu: { usage: 0 },
+      database: { status: 'unknown', connections: 0 },
+      services: []
+    };
+  }
+};
+
+/**
+ * Get admin dashboard recent activity
+ * @param {Object} params - Query parameters (limit, offset, etc.)
+ * @returns {Promise<Array>} - Recent activity data
+ */
+export const getRecentActivity = async (params = {}) => {
+  try {
+    const response = await apiClient.get('/admin/dashboard/recent-activity', { params });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching recent activity:', error);
+    return [];
+  }
+};
+
+/**
  * Get subscription plans
  * @returns {Promise<Array>} - Array of subscription plan objects
  */
@@ -119,20 +155,7 @@ export const getSystemStatus = async () => {
   }
 };
 
-/**
- * Get recent activity
- * @param {number} limit - Number of activities to retrieve
- * @returns {Promise<Array>} - Array of activity objects
- */
-export const getRecentActivity = async (limit = 10) => {
-  try {
-    const response = await apiClient.get('/admin/activity', { params: { limit } });
-    return response.data;
-  } catch (error) {
-    console.error('Error fetching recent activity:', error);
-    return [];
-  }
-};
+
 
 /**
  * Generate chart data (helper function for frontend when API is unavailable)
@@ -157,4 +180,106 @@ export const generateChartData = (baseValue = 100, days = 14) => {
   }
   
   return data;
+};
+
+/**
+ * Get all users with pagination and filtering
+ * @param {Object} params - Query parameters (page, limit, search, filters)
+ * @returns {Promise<Object>} - Users data with pagination
+ */
+export const getUsers = async (params = {}) => {
+  try {
+    const response = await apiClient.get('/admin/users', { params });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching users:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get user by ID
+ * @param {string} userId - User ID
+ * @returns {Promise<Object>} - User data
+ */
+export const getUserById = async (userId) => {
+  try {
+    const response = await apiClient.get(`/admin/users/${userId}`);
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching user:', error);
+    throw error;
+  }
+};
+
+/**
+ * Update user
+ * @param {string} userId - User ID
+ * @param {Object} userData - User data to update
+ * @returns {Promise<Object>} - Updated user data
+ */
+export const updateUser = async (userId, userData) => {
+  try {
+    const response = await apiClient.put(`/admin/users/${userId}`, userData);
+    return response.data;
+  } catch (error) {
+    console.error('Error updating user:', error);
+    throw error;
+  }
+};
+
+/**
+ * Delete user
+ * @param {string} userId - User ID
+ * @returns {Promise<Object>} - Deletion result
+ */
+export const deleteUser = async (userId) => {
+  try {
+    const response = await apiClient.delete(`/admin/users/${userId}`);
+    return response.data;
+  } catch (error) {
+    console.error('Error deleting user:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get system settings
+ * @returns {Promise<Object>} - System settings
+ */
+export const getSystemSettings = async () => {
+  try {
+    const response = await apiClient.get('/admin/settings');
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching system settings:', error);
+    throw error;
+  }
+};
+
+/**
+ * Update system settings
+ * @param {Object} settings - Settings to update
+ * @returns {Promise<Object>} - Updated settings
+ */
+export const updateSystemSettings = async (settings) => {
+  try {
+    const response = await apiClient.put('/admin/settings', settings);
+    return response.data;
+  } catch (error) {
+    console.error('Error updating system settings:', error);
+    throw error;
+  }
+};
+
+export default {
+  getDashboardStats,
+  getSystemHealth,
+  getRecentActivity,
+  getUsers,
+  getUserById,
+  updateUser,
+  deleteUser,
+  getSystemSettings,
+  updateSystemSettings
 };

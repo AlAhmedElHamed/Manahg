@@ -1,7 +1,29 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import './FinancialReporting.css';
-import { mockData } from '../utils/mocconst mockRevenueData = mockData.FinancialReporting_mockRevenueData;50, const mockRevenueBySource = mockData.FinancialReporting_mockRevenueBySource;rce:const mockRevenueByCountry = mockData.FinancialReporting_mockRevenueByCountry;ry: const mockTaxes = mockData.FinancialReporting_mockTaxes; 'Inconst mockTransactions = mockData.FinancialReporting_mockTransactions;e: 'Course Purchase', status: 'completed' }
+// Mock data for financial reporting
+const mockRevenueData = [
+  { month: 'Jan', revenue: 12500 },
+  { month: 'Feb', revenue: 15000 },
+  { month: 'Mar', revenue: 18750 }
+];
+
+const mockRevenueBySource = [
+  { source: 'Course Sales', amount: 25000 },
+  { source: 'Subscriptions', amount: 15000 }
+];
+
+const mockRevenueByCountry = [
+  { country: 'USA', revenue: 20000 },
+  { country: 'Canada', revenue: 8000 }
+];
+
+const mockTaxes = [
+  { type: 'Income Tax', amount: 5000 }
+];
+
+const mockTransactions = [
+  { id: 1, type: 'Course Purchase', status: 'completed', amount: 199.99 }
 ];
 
 const FinancialReporting = () => {
@@ -43,7 +65,11 @@ const FinancialReporting = () => {
 
   
 
-const handleTimeRangeChange = useCallback(() => {, [useCallback, range]);const fetchData = useCallback(async () => { {
+const handleTimeRangeChange = useCallback(() => {
+    // Handle time range change logic here
+  }, []);
+
+  const fetchData = useCallback(async () => {
       setLoading(true);
       
       // Simulate delay
@@ -53,7 +79,9 @@ const handleTimeRangeChange = useCallback(() => {, [useCallback, range]);const f
       setRevenueData(mockRevenueData[timeRange]);
       
       setLoading(false);
-    }, []);\n\n  useEffect(() => {
+    }, [timeRange]);
+
+  useEffect(() => {
     // Simulate API call
     
     

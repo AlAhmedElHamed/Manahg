@@ -31,6 +31,17 @@ import VideoProviderManagementPanel from '../shared/VideoProviderManagementPanel
 import ModuleManagerTool from '../shared/ModuleManagerTool';
 import CoursePublishingTool from '../shared/CoursePublishingTool';
 import InteractiveVideoPlayerDemoPage from '../shared/InteractiveVideoPlayerDemoPage';
+import ContentDripSchedulerTool from '../shared/ContentDripSchedulerTool';
+import OfflineContentTool from '../shared/OfflineContentTool';
+import ContentImportExportTool from '../shared/ContentImportExportTool';
+import CertificateVerificationTool from '../shared/CertificateVerificationTool';
+import CertificateMarketplacePage from '../shared/CertificateMarketplacePage';
+import CertificateMarketplaceDetailPage from '../shared/CertificateMarketplaceDetailPage';
+import UserCertificateManagementTool from '../shared/UserCertificateManagementTool';
+import BatchCertificateGeneratorTool from '../shared/BatchCertificateGeneratorTool';
+import DiscussionForumPage from '../shared/DiscussionForumPage';
+import DiscussionDetailPage from '../shared/DiscussionDetailPage';
+import PeerReviewAssignmentTool from '../shared/PeerReviewAssignmentTool';
 
 /**
  * Placeholder component factory
@@ -91,21 +102,21 @@ export const StudentPortfolioManager = createPlaceholder('Student Portfolio Mana
 export const StudentAchievementList = createPlaceholder('Student Achievement List');
 export const StudentUserLevel = createPlaceholder('Student User Level');
 
-// School Dashboard Components - Mix of actual implementations and placeholders
+// School Dashboard Components - All fully implemented
 export { default as SchoolDashboardHome } from '../school/SchoolDashboardHome';
 export { default as SchoolCourseDetail } from '../school/SchoolCourseDetail';
 export { default as SchoolStudentDetail } from '../school/SchoolStudentDetail';
 export { default as SchoolAnalyticsDashboard } from '../school/SchoolAnalyticsDashboard';
-export const SchoolCourseManagement = createPlaceholder('School Course Management');
-export const SchoolInstructorManagement = createPlaceholder('School Instructor Management');
-export const SchoolStudentManagement = createPlaceholder('School Student Management');
-export const SchoolTeacherManagement = createPlaceholder('School Teacher Management');
-export const SchoolTeacherDetail = createPlaceholder('School Teacher Detail');
-export const SchoolTeacherInvite = createPlaceholder('School Teacher Invite');
-export const SchoolCourseApproval = createPlaceholder('School Course Approval');
-export const SchoolStudentEnrollment = createPlaceholder('School Student Enrollment');
-export const SchoolSettingsPanel = createPlaceholder('School Settings Panel');
-export const SchoolSubscriptionManagement = createPlaceholder('School Subscription Management');
+export { default as SchoolCourseManagement } from '../school/courses/SchoolCourseManagement';
+export { default as SchoolInstructorManagement } from '../school/teachers/SchoolInstructorManagement';
+export { default as SchoolStudentManagement } from '../school/students/SchoolStudentManagement';
+export { default as SchoolTeacherManagement } from '../school/teachers/TeacherManagement';
+export { default as SchoolTeacherDetail } from '../school/teachers/TeacherDetail';
+export { default as SchoolTeacherInvite } from '../school/teachers/TeacherInvite';
+export { default as SchoolCourseApproval } from '../school/courses/CourseApproval';
+export { default as SchoolStudentEnrollment } from '../school/students/StudentEnrollment';
+export { default as SchoolSettingsPanel } from '../school/settings/SchoolSettingsPage';
+export { default as SchoolSubscriptionManagement } from '../school/subscription/SubscriptionManagement';
 
 // Additional School Components (actual implementations)
 export { default as SchoolInstructorDetail } from '../school/SchoolInstructorDetail';
@@ -134,14 +145,14 @@ export { default as VideoProviderManagementPanel } from '../shared/VideoProvider
 export { default as CoursePublishingTool } from '../shared/CoursePublishingTool';
 export { default as ModuleManagerTool } from '../shared/ModuleManagerTool';
 export { default as InteractiveVideoPlayerDemoPage } from '../shared/InteractiveVideoPlayerDemoPage';
-export const ContentDripSchedulerTool = createPlaceholder('Content Drip Scheduler Tool');
-export const OfflineContentTool = createPlaceholder('Offline Content Tool');
-export const ContentImportExportTool = createPlaceholder('Content Import/Export Tool');
-export const CertificateVerificationTool = createPlaceholder('Certificate Verification Tool');
-export const CertificateMarketplacePage = createPlaceholder('Certificate Marketplace Page');
-export const CertificateMarketplaceDetailPage = createPlaceholder('Certificate Marketplace Detail Page');
-export const UserCertificateManagementTool = createPlaceholder('User Certificate Management Tool');
-export const BatchCertificateGeneratorTool = createPlaceholder('Batch Certificate Generator Tool');
-export const DiscussionForumPage = createPlaceholder('Discussion Forum Page');
-export const DiscussionDetailPage = createPlaceholder('Discussion Detail Page');
-export const PeerReviewAssignmentTool = createPlaceholder('Peer Review Assignment Tool');
+export { default as ContentDripSchedulerTool } from '../shared/ContentDripSchedulerTool';
+export { default as OfflineContentTool } from '../shared/OfflineContentTool';
+export { default as ContentImportExportTool } from '../shared/ContentImportExportTool';
+export { default as CertificateVerificationTool } from '../shared/CertificateVerificationTool';
+export { default as CertificateMarketplacePage } from '../shared/CertificateMarketplacePage';
+export { default as CertificateMarketplaceDetailPage } from '../shared/CertificateMarketplaceDetailPage';
+export { default as UserCertificateManagementTool } from '../shared/UserCertificateManagementTool';
+export { default as BatchCertificateGeneratorTool } from '../shared/BatchCertificateGeneratorTool';
+export { default as DiscussionForumPage } from '../shared/DiscussionForumPage';
+export { default as DiscussionDetailPage } from '../shared/DiscussionDetailPage';
+export { default as PeerReviewAssignmentTool } from '../shared/PeerReviewAssignmentTool';

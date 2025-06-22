@@ -1678,6 +1678,140 @@ export const getCoursePopularityAnalytics = async (params = {}) => {
 };
 
 /**
+ * Export analytics report
+ * @param {Object} params - Export parameters (format, timeframe, filters, etc.)
+ * @returns {Promise<Object>} - Export result with download URL or file data
+ */
+export const exportAnalyticsReport = async (params = {}) => {
+  try {
+    const response = await apiClient.post('/school/analytics/export', params, {
+      responseType: params.format === 'pdf' ? 'blob' : 'json'
+    });
+    return response.data;
+  } catch (error) {
+    console.error('Error exporting analytics report:', error);
+    throw error;
+  }
+};
+
+/**
+ * Get school dashboard statistics
+ * @param {Object} params - Query parameters (timeframe, filters, etc.)
+ * @returns {Promise<Object>} - School dashboard statistics
+ */
+export const getSchoolStats = async (params = {}) => {
+  try {
+    const response = await apiClient.get('/school/stats', { params });
+    return response;
+  } catch (error) {
+    console.error('Error fetching school stats:', error);
+    return {
+      data: {
+        totalTeachers: 0,
+        totalStudents: 0,
+        totalCourses: 0,
+        monthlyRevenue: 0,
+        activeEnrollments: 0,
+        completionRate: 0,
+        pendingApprovals: [],
+        upcomingEvents: []
+      }
+    };
+  }
+};
+
+/**
+ * Get recent activity for school dashboard
+ * @param {Object} params - Query parameters (limit, offset, etc.)
+ * @returns {Promise<Object>} - Recent activity data
+ */
+export const getRecentActivity = async (params = {}) => {
+  try {
+    const response = await apiClient.get('/school/activity/recent', { params });
+    return response;
+  } catch (error) {
+    console.error('Error fetching recent activity:', error);
+    return {
+      data: []
+    };
+  }
+};
+
+/**
+ * Get instructor by ID (alias for getTeacherById)
+ * @param {string|number} id - Instructor ID
+ * @returns {Promise<Object>} - Instructor object
+ */
+export const getInstructorById = async (id) => {
+  try {
+    const response = await apiClient.get(`/school/instructors/${id}`);
+    return response;
+  } catch (error) {
+    console.error(`Error fetching instructor ${id}:`, error);
+    return null;
+  }
+};
+
+/**
+ * Get courses taught by a specific instructor
+ * @param {string|number} instructorId - Instructor ID
+ * @param {Object} params - Query parameters (pagination, filters, etc.)
+ * @returns {Promise<Object>} - Courses data
+ */
+export const getInstructorCourses = async (instructorId, params = {}) => {
+  try {
+    const response = await apiClient.get(`/school/instructors/${instructorId}/courses`, { params });
+    return response;
+  } catch (error) {
+    console.error(`Error fetching courses for instructor ${instructorId}:`, error);
+    return {
+      data: []
+    };
+  }
+};
+
+/**
+ * Get instructor statistics
+ * @param {string|number} instructorId - Instructor ID
+ * @param {Object} params - Query parameters (timeframe, filters, etc.)
+ * @returns {Promise<Object>} - Instructor statistics
+ */
+export const getInstructorStats = async (instructorId, params = {}) => {
+  try {
+    const response = await apiClient.get(`/school/instructors/${instructorId}/stats`, { params });
+    return response;
+  } catch (error) {
+    console.error(`Error fetching stats for instructor ${instructorId}:`, error);
+    return {
+      data: {
+        totalCourses: 0,
+        totalStudents: 0,
+        averageRating: 0,
+        totalRevenue: 0,
+        completionRate: 0,
+        activeEnrollments: 0
+      }
+    };
+  }
+};
+
+/**
+ * Update instructor status
+ * @param {string|number} instructorId - Instructor ID
+ * @param {string} status - New status (active, inactive, suspended)
+ * @returns {Promise<Object>} - Updated instructor object
+ */
+export const updateInstructorStatus = async (instructorId, status) => {
+  try {
+    const response = await apiClient.patch(`/school/instructors/${instructorId}/status`, { status });
+    return response.data;
+  } catch (error) {
+    console.error(`Error updating instructor ${instructorId} status:`, error);
+    throw error;
+  }
+};
+
+/**
  * Verify a certificate by ID or QR code
  * @param {Object} params - Certificate verification parameters
  * @param {string} params.certificateId - Certificate ID to verify
@@ -1804,5 +1938,235 @@ export const duplicateCertificateTemplate = async (templateId, params = {}) => {
   } catch (error) {
     console.error('Error duplicating certificate template:', error);
     throw error;
+  }
+};
+
+/**
+ * Get all reports
+ * @param {Object} params - Query parameters (pagination, filters, etc.)
+ * @returns {Promise<Object>} - Reports data with pagination info
+ */
+export const getReports = async (params = {}) => {
+  try {
+    const response = await apiClient.get('/school/reports', { params });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching reports:', error);
+    return { data: [], total: 0, page: 1, limit: 10 };
+  }
+};
+
+/**
+ * Generate a new report
+ * @param {Object} reportData - Report configuration data
+ * @returns {Promise<Object>} - Generated report object
+ */
+export const generateReport = async (reportData) => {
+  try {
+    const response = await apiClient.post('/school/reports/generate', reportData);
+    return response.data;
+  } catch (error) {
+    console.error('Error generating report:', error);
+    throw error;
+  }
+};
+
+/**
+ * Delete a report
+ * @param {string|number} reportId - Report ID
+ * @returns {Promise<boolean>} - Success status
+ */
+export const deleteReport = async (reportId) => {
+  try {
+    await apiClient.delete(`/school/reports/${reportId}`);
+    return true;
+  } catch (error) {
+    console.error(`Error deleting report ${reportId}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Download a report file
+ * @param {string|number} reportId - Report ID
+ * @returns {Promise<Blob>} - Report file blob
+ */
+export const downloadReport = async (reportId) => {
+  try {
+    const response = await apiClient.get(`/school/reports/${reportId}/download`, {
+      responseType: 'blob'
+    });
+    
+    // Create download link
+    const url = window.URL.createObjectURL(new Blob([response.data]));
+    const link = document.createElement('a');
+    link.href = url;
+    
+    // Get filename from response headers or use default
+    const contentDisposition = response.headers['content-disposition'];
+    let filename = 'report.pdf';
+    if (contentDisposition) {
+      const filenameMatch = contentDisposition.match(/filename="(.+)"/);
+      if (filenameMatch) {
+        filename = filenameMatch[1];
+      }
+    }
+    
+    link.setAttribute('download', filename);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
+    
+    return response.data;
+  } catch (error) {
+    console.error(`Error downloading report ${reportId}:`, error);
+    throw error;
+  }
+};
+
+// ===== NOTIFICATION MANAGEMENT =====
+
+/**
+ * Get all notifications
+ * @param {Object} params - Query parameters (pagination, filters, etc.)
+ * @returns {Promise<Array>} - Array of notification objects
+ */
+export const getNotifications = async (params = {}) => {
+  try {
+    const response = await apiClient.get('/school/notifications', { params });
+    return response.data;
+  } catch (error) {
+    console.error('Error fetching notifications:', error);
+    return [];
+  }
+};
+
+/**
+ * Create a new notification
+ * @param {Object} notificationData - Notification data
+ * @returns {Promise<Object>} - Created notification object
+ */
+export const createNotification = async (notificationData) => {
+  try {
+    const response = await apiClient.post('/school/notifications', notificationData);
+    return response.data;
+  } catch (error) {
+    console.error('Error creating notification:', error);
+    throw error;
+  }
+};
+
+/**
+ * Update an existing notification
+ * @param {string|number} id - Notification ID
+ * @param {Object} notificationData - Updated notification data
+ * @returns {Promise<Object>} - Updated notification object
+ */
+export const updateNotification = async (id, notificationData) => {
+  try {
+    const response = await apiClient.put(`/school/notifications/${id}`, notificationData);
+    return response.data;
+  } catch (error) {
+    console.error(`Error updating notification ${id}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Delete a notification
+ * @param {string|number} id - Notification ID
+ * @returns {Promise<boolean>} - Success status
+ */
+export const deleteNotification = async (id) => {
+  try {
+    await apiClient.delete(`/school/notifications/${id}`);
+    return true;
+  } catch (error) {
+    console.error(`Error deleting notification ${id}:`, error);
+    return false;
+  }
+};
+
+/**
+ * Send a notification
+ * @param {string|number} id - Notification ID
+ * @param {Object} sendData - Send configuration data
+ * @returns {Promise<Object>} - Send result
+ */
+export const sendNotification = async (id, sendData = {}) => {
+  try {
+    const response = await apiClient.post(`/school/notifications/${id}/send`, sendData);
+    return response.data;
+  } catch (error) {
+    console.error(`Error sending notification ${id}:`, error);
+    throw error;
+  }
+};
+
+// ===== SCHOOL SETTINGS =====
+
+/**
+ * Update school settings
+ * @param {Object} settingsData - Updated settings data
+ * @returns {Promise<Object>} - Updated settings object
+ */
+export const updateSchoolSettings = async (settingsData) => {
+  try {
+    const response = await apiClient.put('/school/settings', settingsData);
+    return response.data;
+  } catch (error) {
+    console.error('Error updating school settings:', error);
+    throw error;
+  }
+};
+
+// ===== STUDENT COURSE MANAGEMENT =====
+
+/**
+ * Get courses for a specific student
+ * @param {string|number} studentId - Student ID
+ * @param {Object} params - Query parameters (pagination, filters, etc.)
+ * @returns {Promise<Array>} - Array of course objects
+ */
+export const getStudentCourses = async (studentId, params = {}) => {
+  try {
+    const response = await apiClient.get(`/school/students/${studentId}/courses`, { params });
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching courses for student ${studentId}:`, error);
+    return [];
+  }
+};
+
+/**
+ * Update student status
+ * @param {string|number} studentId - Student ID
+ * @param {Object} statusData - Status update data
+ * @returns {Promise<Object>} - Updated student object
+ */
+export const updateStudentStatus = async (studentId, statusData) => {
+  try {
+    const response = await apiClient.patch(`/school/students/${studentId}/status`, statusData);
+    return response.data;
+  } catch (error) {
+    console.error(`Error updating student status ${studentId}:`, error);
+    throw error;
+  }
+};
+
+/**
+ * Get student progress
+ * @param {string|number} studentId - Student ID
+ * @param {Object} params - Query parameters (course filters, etc.)
+ * @returns {Promise<Object>} - Student progress data
+ */
+export const getStudentProgress = async (studentId, params = {}) => {
+  try {
+    const response = await apiClient.get(`/school/students/${studentId}/progress`, { params });
+    return response.data;
+  } catch (error) {
+    console.error(`Error fetching student progress ${studentId}:`, error);
+    return {};
   }
 };

@@ -21,7 +21,7 @@ import { translateNavItem } from '../../../utils/navigationTranslation';
  * @param {string} props.logoUrl URL to the logo image
  * @param {string} props.title Title to display in the sidebar header
  */
-const SidebarBase = ({ items, role, logoUrl, title }) => {
+const SidebarBase = ({ items = [], role, logoUrl, title }) => {
   const [isOpen, setIsOpen] = useState(true);
   const [expandedMenus, setExpandedMenus] = useState({});
   const location = useLocation();
@@ -84,7 +84,7 @@ const SidebarBase = ({ items, role, logoUrl, title }) => {
       <div className="sidebar-content">
         <nav className="sidebar-nav">
           <ul className="sidebar-menu">
-            {items.map((item, index) => (
+            {items && items.map((item, index) => (
               <li 
                 key={`${role}-nav-${index}`} 
                 className={`sidebar-menu-item ${isActive(item.path) ? 'active' : ''}`}
@@ -168,10 +168,14 @@ const SidebarBase = ({ items, role, logoUrl, title }) => {
 };
 
 SidebarBase.propTypes = {
-  items: PropTypes.array.isRequired,
+  items: PropTypes.array,
   role: PropTypes.string.isRequired,
   logoUrl: PropTypes.string,
   title: PropTypes.string
+};
+
+SidebarBase.defaultProps = {
+  items: []
 };
 
 export default SidebarBase;

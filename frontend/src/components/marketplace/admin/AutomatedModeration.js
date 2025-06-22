@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Row, Col, Table, Badge, Button, Modal, Form, Alert, Tabs, Tab, ProgressBar } from 'react-bootstrap';
-import { FaShield, FaRobot, FaExclamationTriangle, FaCheck, FaTimes, FaEye, FaCog, FaChartBar, FaFlag, FaBan, FaPlay, FaPause } from 'react-icons/fa';
+import { FaShieldAlt, FaRobot, FaExclamationTriangle, FaCheck, FaTimes, FaEye, FaCog, FaChartBar, FaFlag, FaBan, FaPlay, FaPause } from 'react-icons/fa';
 import './AutomatedModeration.css';
 
 const AutomatedModeration = () => {
@@ -208,7 +208,7 @@ const AutomatedModeration = () => {
 
   const getTypeIcon = (type) => {
     switch (type) {
-      case 'listing': return <FaShield className="text-primary" />;
+      case 'listing': return <FaShieldAlt className="text-primary" />;
       case 'review': return <FaEye className="text-info" />;
       case 'image': return <FaFlag className="text-warning" />;
       default: return <FaExclamationTriangle className="text-secondary" />;
@@ -273,7 +273,7 @@ const AutomatedModeration = () => {
                         <small className="text-success">Today</small>
                       </div>
                       <div className="metric-icon scanned">
-                        <FaShield />
+                        <FaShieldAlt />
                       </div>
                     </div>
                   </Card.Body>

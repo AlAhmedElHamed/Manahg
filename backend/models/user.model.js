@@ -2,6 +2,7 @@ const mongoose = require('mongoose');
 
 // Define roles directly instead of using mockData
 const ROLES = {
+  SUPERADMIN: 'superadmin',
   ADMIN: 'admin',
   INSTRUCTOR: 'instructor',
   STUDENT: 'student',
@@ -18,12 +19,21 @@ const PERMISSIONS = {
   MANAGE_USERS: 'manage:users',
   CREATE_AFFILIATE_LINKS: 'create:affiliate_links',
   VIEW_FUNNEL: 'view:funnel',
-  MANAGE_SUBSCRIPTIONS: 'manage:subscriptions'
+  MANAGE_SUBSCRIPTIONS: 'manage:subscriptions',
+  MANAGE_SYSTEM: 'manage:system',
+  MANAGE_TENANTS: 'manage:tenants',
+  MANAGE_BILLING: 'manage:billing',
+  MANAGE_PLATFORM: 'manage:platform'
 };
 
 // Define default permissions for each role
 const DEFAULT_PERMISSIONS = {
-  [ROLES.ADMIN]: Object.values(PERMISSIONS),
+  [ROLES.SUPERADMIN]: Object.values(PERMISSIONS),
+  [ROLES.ADMIN]: Object.values(PERMISSIONS).filter(p => ![
+    PERMISSIONS.MANAGE_SYSTEM,
+    PERMISSIONS.MANAGE_TENANTS,
+    PERMISSIONS.MANAGE_PLATFORM
+  ].includes(p)),
   [ROLES.INSTRUCTOR]: [
     PERMISSIONS.CREATE_COURSE,
     PERMISSIONS.EDIT_COURSE,
@@ -33,6 +43,11 @@ const DEFAULT_PERMISSIONS = {
   [ROLES.AFFILIATE]: [
     PERMISSIONS.CREATE_AFFILIATE_LINKS,
     PERMISSIONS.VIEW_FUNNEL
+  ],
+  [ROLES.SCHOOL_ADMIN]: [
+    PERMISSIONS.MANAGE_USERS,
+    PERMISSIONS.VIEW_ANALYTICS,
+    PERMISSIONS.MANAGE_SUBSCRIPTIONS
   ]
 };
 
@@ -299,6 +314,10 @@ const userSchema = new mongoose.Schema({
   },
   lastLogin: {
     type: Date
+  },
+  isActive: {
+    type: Boolean,
+    default: true
   }
 });
 

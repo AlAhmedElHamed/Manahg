@@ -41,49 +41,82 @@ const AccessControlPanel = () => {
   
   
 
-const handlePermissionToggle = useCallback((resourceId, roleName, action) => { {
+const handlePermissionToggle = useCallback((resourceId, roleName, action) => {
     // Only super admins can modify permissions
     if (!hasRoleLevel(ROLES.SUPER_ADMIN.level)) {
       toast.error(t('admin.accessControl.noPermissionToModify'));
       return;
     }
     
-    // Update permission maconst updated = mockData.AccessControlPanel_updated;role.name].view = role.level >= 4;
-              mockPermissionMatrix[resource.id][role.name].edit = role.level >= 5;
-            }
-            
-            if (resource.id === 'users') {
-              mockPermissionMatrix[resource.id][role.name].view = role.level >= 3;
-              mockPermissionMatrix[resource.id][role.name].create = role.level >= 4;
-            }
-          });
-        }const mockTenants = mockData.AccessControlPanel_mockTenants;description: 'Initech Industries' }
-        ];
-        
-        // Set state with mock data
-        setResources(mockResources);
-        setRoles(mockRoles);
-        setPermissionMatrix(mockPermissionMatrix);
-        setTenants(mockTenants);
-        
-        // Set default selections
-        setSelectedRole(mockRoles[0]);
-        setSelectedResource(mockResources[0]);
-        setSelectedTenant(mockTenants[0]);
-        
-        setLoading(false);
-      } catch (error) {
-        console.error('Error fetching access control data:', error);
-        toast.error(t('admin.accessControl.fetchError'));
-        setLoading(false);
+    // Update permission matrix
+    setPermissionMatrix(prev => ({
+      ...prev,
+      [resourceId]: {
+        ...prev[resourceId],
+        [roleName]: {
+          ...prev[resourceId][roleName],
+          [action]: !prev[resourceId][roleName][action]
+        }
       }
-    };
-    
+    }));
+  }, [hasRoleLevel, t]);
+  
+  // Fetch access control data
+  const fetchAccessControlData = useCallback(async () => {
+    try {
+      setLoading(true);
+      
+      // Mock data setup
+      const mockResources = [
+        { id: 1, name: 'courses', description: 'Course Management' },
+        { id: 2, name: 'users', description: 'User Management' },
+        { id: 3, name: 'analytics', description: 'Analytics & Reports' }
+      ];
+      
+      const mockRoles = [
+        { id: 1, name: 'admin', level: 3, description: 'Administrator' },
+        { id: 2, name: 'teacher', level: 2, description: 'Teacher' },
+        { id: 3, name: 'student', level: 1, description: 'Student' }
+      ];
+      
+      const mockPermissionMatrix = {
+        1: { admin: { read: true, write: true, delete: true }, teacher: { read: true, write: true, delete: false }, student: { read: true, write: false, delete: false } },
+        2: { admin: { read: true, write: true, delete: true }, teacher: { read: true, write: false, delete: false }, student: { read: false, write: false, delete: false } },
+        3: { admin: { read: true, write: true, delete: true }, teacher: { read: true, write: false, delete: false }, student: { read: false, write: false, delete: false } }
+      };
+      
+      const mockTenants = [
+         { id: 1, name: 'Acme Corp', description: 'Acme Corporation' },
+         { id: 2, name: 'Initech', description: 'Initech Industries' }
+       ];
+      
+      // Set state with mock data
+      setResources(mockResources);
+      setRoles(mockRoles);
+      setPermissionMatrix(mockPermissionMatrix);
+      setTenants(mockTenants);
+      
+      // Set default selections
+      setSelectedRole(mockRoles[0]);
+      setSelectedResource(mockResources[0]);
+      setSelectedTenant(mockTenants[0]);
+      
+      setLoading(false);
+    } catch (error) {
+      console.error('Error fetching access control data:', error);
+      toast.error(t('admin.accessControl.fetchError'));
+      setLoading(false);
+    }
+  }, [t]);
+  
+  useEffect(() => {
     fetchAccessControlData();
-  }, [t, fetchAccessControlData]);
+  }, [fetchAccessControlData]);
   
-  // Handle permission toggle
-  
+  // Handle permission update
+  const handlePermissionUpdate = (resourceId, roleName, action) => {
+    setPermissionMatrix(prev => {
+      const updated = { ...prev };
       updated[resourceId][roleName][action] = !updated[resourceId][roleName][action];
       return updated;
     });

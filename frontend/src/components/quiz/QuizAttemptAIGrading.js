@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Card, Alert, Spinner } from 'react-bootstrap';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import StudentAIGradingView from './StudentAIGradingView';
 import AIEssayGrading from './AIEssayGrading';

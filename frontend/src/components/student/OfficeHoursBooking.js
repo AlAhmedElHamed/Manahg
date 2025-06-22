@@ -128,6 +128,31 @@ const OfficeHoursBooking = () => {
     setFilteredSessions(sessions);
   };
 
+  const applyFilters = () => {
+    let filtered = [...sessions];
+    
+    if (filters.courseId) {
+      filtered = filtered.filter(session => session.courseId === filters.courseId);
+    }
+    
+    if (filters.instructorId) {
+      filtered = filtered.filter(session => session.instructorId === filters.instructorId);
+    }
+    
+    if (filters.startDate) {
+      const startDate = new Date(filters.startDate);
+      filtered = filtered.filter(session => new Date(session.startTime) >= startDate);
+    }
+    
+    if (filters.endDate) {
+      const endDate = new Date(filters.endDate);
+      endDate.setHours(23, 59, 59);
+      filtered = filtered.filter(session => new Date(session.startTime) <= endDate);
+    }
+    
+    setFilteredSessions(filtered);
+  };
+
   const handleBookClick = (session) => {
     setCurrentSession(session);
     setBookingForm({

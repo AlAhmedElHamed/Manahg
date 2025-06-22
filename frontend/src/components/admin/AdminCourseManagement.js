@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import adminCourseService from '../../services/adminCourseService';
 import './AdminCourseManagement.css';
 import './AdminDashboard.css';
 
@@ -21,28 +22,68 @@ const AdminCourseManagement = () => {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Fetch courses data
-    const fetchCourses = async () => {
-      try {
-        setLoading(true);
-        // API call would go here
-        // const response = await adminService.getAllCourses();
-        // setCourses(response.data);
-        
-        // Mock data for now
-        setCourses([
-          { id: 1, title: 'React Fundamentals', school: 'Tech Academy', instructor: 'John Doe', status: 'published', students: 120 },
-          { id: 2, title: 'Advanced JavaScript', school: 'Code School', instructor: 'Jane Smith', status: 'pending', students: 0 },
-        ]);
-        setLoading(false);
-      } catch (err) {
-        setError('Failed to load courses');
-        setLoading(false);
-      }
-    };
-
     fetchCourses();
   }, []);
+
+  // Fetch courses data
+  const fetchCourses = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const response = await adminCourseService.getAllCourses();
+      
+      if (response.success) {
+        setCourses(response.data.courses || []);
+      } else {
+        // Use fallback data if API fails
+        setCourses(response.data.courses || []);
+        if (response.error) {
+          setError(`API unavailable: ${response.error}. Showing sample data.`);
+        }
+      }
+    } catch (err) {
+      setError('Failed to load courses');
+      setCourses([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Handle course approval/rejection
+  const handleCourseModeration = async (courseId, action, reason = '') => {
+    try {
+      const response = await adminCourseService.moderateCourse(courseId, action, reason);
+      
+      if (response.success) {
+        // Refresh courses list
+        await fetchCourses();
+        // Show success message
+        setError(null);
+      } else {
+        setError(`Failed to ${action} course: ${response.error}`);
+      }
+    } catch (err) {
+      setError(`Failed to ${action} course`);
+    }
+  };
+
+  // Handle course deletion
+  const handleDeleteCourse = async (courseId) => {
+    if (window.confirm('Are you sure you want to delete this course?')) {
+      try {
+        const response = await adminCourseService.moderateCourse(courseId, 'delete');
+        
+        if (response.success) {
+          await fetchCourses();
+          setError(null);
+        } else {
+          setError(`Failed to delete course: ${response.error}`);
+        }
+      } catch (err) {
+        setError('Failed to delete course');
+      }
+    }
+  };
 
   return (
     <div className="admin-component">
@@ -101,8 +142,29 @@ const AdminCourseManagement = () => {
                   <td>{course.students}</td>
                   <td className="action-buttons">
                     <button className="icon-button view-button">View</button>
+                    {course.status === 'pending' && (
+                      <>
+                        <button 
+                          className="icon-button approve-button"
+                          onClick={() => handleCourseModeration(course.id, 'approve')}
+                        >
+                          Approve
+                        </button>
+                        <button 
+                          className="icon-button reject-button"
+                          onClick={() => handleCourseModeration(course.id, 'reject')}
+                        >
+                          Reject
+                        </button>
+                      </>
+                    )}
                     <button className="icon-button edit-button">Edit</button>
-                    <button className="icon-button delete-button">Delete</button>
+                    <button 
+                      className="icon-button delete-button"
+                      onClick={() => handleDeleteCourse(course.id)}
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))}

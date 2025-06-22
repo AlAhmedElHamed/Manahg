@@ -14,6 +14,7 @@ import {
   faSort
 } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
+import assignmentService from '../../services/assignmentService';
 import './StudentAssignmentsList.css';
 
 /**
@@ -32,130 +33,44 @@ const StudentAssignmentsList = () => {
   const [courseFilter, setCourseFilter] = useState('all');
   const [assignments, setAssignments] = useState([]);
   const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for demonstration
+  // Load assignments and courses data
   useEffect(() => {
-    // In a real app, this would be an API call
-    const mockCourses = [
-      { id: 1, name: 'Introduction to React' },
-      { id: 2, name: 'Advanced JavaScript Patterns' },
-      { id: 3, name: 'Python for Data Science' },
-      { id: 4, name: 'UI/UX Design Fundamentals' }
-    ];
-    
-    const mockAssignments = [
-      {
-        id: 1,
-        title: 'Build a Todo App with React Hooks',
-        course: 'Introduction to React',
-        courseId: 1,
-        dueDate: '2025-06-25',
-        status: 'pending',
-        points: 100,
-        maxPoints: 100,
-        description: 'Create a simple todo application using React Hooks for state management.',
-        submissionType: 'file',
-        hasSubmitted: false,
-        feedback: null,
-        attachments: [
-          { name: 'Assignment_Instructions.pdf', url: '#' },
-          { name: 'Starter_Code.zip', url: '#' }
-        ]
-      },
-      {
-        id: 2,
-        title: 'Implement Factory Pattern',
-        course: 'Advanced JavaScript Patterns',
-        courseId: 2,
-        dueDate: '2025-06-30',
-        status: 'pending',
-        points: null,
-        maxPoints: 50,
-        description: 'Implement the Factory Pattern to create different types of UI components.',
-        submissionType: 'file',
-        hasSubmitted: false,
-        feedback: null,
-        attachments: [
-          { name: 'Factory_Pattern_Guide.pdf', url: '#' }
-        ]
-      },
-      {
-        id: 3,
-        title: 'Data Visualization with Matplotlib',
-        course: 'Python for Data Science',
-        courseId: 3,
-        dueDate: '2025-06-15',
-        status: 'submitted',
-        points: null,
-        maxPoints: 80,
-        description: 'Create visualizations of the provided dataset using Matplotlib.',
-        submissionType: 'file',
-        hasSubmitted: true,
-        submissionDate: '2025-06-14',
-        feedback: null,
-        attachments: [
-          { name: 'Dataset.csv', url: '#' },
-          { name: 'Visualization_Requirements.pdf', url: '#' }
-        ]
-      },
-      {
-        id: 4,
-        title: 'User Persona Development',
-        course: 'UI/UX Design Fundamentals',
-        courseId: 4,
-        dueDate: '2025-06-10',
-        status: 'graded',
-        points: 85,
-        maxPoints: 100,
-        description: 'Create detailed user personas for an e-commerce application.',
-        submissionType: 'file',
-        hasSubmitted: true,
-        submissionDate: '2025-06-08',
-        feedback: 'Great work on the personas! The demographic research is thorough, but consider adding more details about user pain points.',
-        attachments: [
-          { name: 'Persona_Template.pdf', url: '#' }
-        ]
-      },
-      {
-        id: 5,
-        title: 'React Component Testing',
-        course: 'Introduction to React',
-        courseId: 1,
-        dueDate: '2025-06-05',
-        status: 'graded',
-        points: 92,
-        maxPoints: 100,
-        description: 'Write unit tests for React components using Jest and React Testing Library.',
-        submissionType: 'file',
-        hasSubmitted: true,
-        submissionDate: '2025-06-04',
-        feedback: 'Excellent test coverage! Your tests are well-structured and cover all the required functionality.',
-        attachments: [
-          { name: 'Testing_Guide.pdf', url: '#' },
-          { name: 'Component_Code.js', url: '#' }
-        ]
-      },
-      {
-        id: 6,
-        title: 'Implement Observer Pattern',
-        course: 'Advanced JavaScript Patterns',
-        courseId: 2,
-        dueDate: '2025-06-18',
-        status: 'late',
-        points: null,
-        maxPoints: 50,
-        description: 'Implement the Observer Pattern for a notification system.',
-        submissionType: 'file',
-        hasSubmitted: false,
-        feedback: null,
-        attachments: [
-          { name: 'Observer_Pattern_Guide.pdf', url: '#' }
-        ]
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Fetch student assignments
+        const assignmentsResponse = await assignmentService.getStudentAssignments();
+        if (assignmentsResponse.success) {
+          setAssignments(assignmentsResponse.data.assignments || []);
+          
+          // Extract unique courses for the filter dropdown
+          const uniqueCourses = [...new Set(assignmentsResponse.data.assignments.map(assignment => assignment.courseId))].map(
+            courseId => {
+              const assignment = assignmentsResponse.data.assignments.find(a => a.courseId === courseId);
+              return {
+                id: courseId,
+                name: assignment.course
+              };
+            }
+          );
+          setCourses(uniqueCourses);
+        } else {
+          setError('Failed to load assignments');
+        }
+      } catch (err) {
+        console.error('Error loading assignments:', err);
+        setError('An error occurred while loading assignments');
+      } finally {
+        setLoading(false);
       }
-    ];
-    
-    setCourses(mockCourses);
-    setAssignments(mockAssignments);
+    };
+
+    loadData();
   }, []);
 
   const handleSearch = (e) => {
@@ -256,6 +171,43 @@ const StudentAssignmentsList = () => {
       return `${diffDays} ${t('student.assignments.daysRemaining', 'days remaining')}`;
     }
   };
+
+  if (loading) {
+    return (
+      <Container fluid className="student-assignments-list">
+        <Row className="mb-4">
+          <Col>
+            <h2>{t('student.assignments.title', 'My Assignments')}</h2>
+            <div className="text-center py-5">
+              <div className="spinner-border" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="mt-2">Loading assignments...</p>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
+
+  if (error) {
+    return (
+      <Container fluid className="student-assignments-list">
+        <Row className="mb-4">
+          <Col>
+            <h2>{t('student.assignments.title', 'My Assignments')}</h2>
+            <div className="alert alert-danger" role="alert">
+              <h4 className="alert-heading">Error Loading Assignments</h4>
+              <p>{error}</p>
+              <Button variant="outline-danger" onClick={() => window.location.reload()}>
+                Try Again
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
 
   return (
     <Container fluid className="student-assignments-list">

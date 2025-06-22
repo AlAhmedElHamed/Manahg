@@ -29,7 +29,12 @@ const fetchScheduleData = useCallback(async () => { {
       // In a real implementation, these would be API calls
       // For now, we'll use mock const mockEvents = mockData.ScheduleManagement_mockEvents;Self-scheduled study time'
         }
-     const mockCourses = mockData.ScheduleManagement_mockCourses;5, title: 'Data Science Essentials' }
+     const mockCourses = [
+        { id: 1, title: 'React Fundamentals' },
+        { id: 2, title: 'JavaScript Advanced' },
+        { id: 3, title: 'CSS Mastery' },
+        { id: 4, title: 'Node.js Backend' },
+        { id: 5, title: 'Data Science Essentials' }
       ];
       
       setEvents(mockEvents);

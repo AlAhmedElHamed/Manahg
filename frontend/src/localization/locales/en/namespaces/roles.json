@@ -3,5 +3,6 @@
     "roles.instructor": "Instructor",
     "roles.student": "Student",
     "roles.affiliate": "Affiliate",
-    "roles.schoolAdmin": "School Administrator"
+    "roles.schoolAdmin": "School Administrator",
+    "roles.undefined": "Unknown Role"
 }

@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import PropTypes from 'prop-types';
-import { FaPlus, FaEdit, FaTrash, FaFilter, FaChartBar, FaUserFriends, FaCalendarAlt, FaGlobe, FaShoppingCart, FaGraduationCap, FaDownload, FaShare, FaSave, FaPlay, FaStop, FaEnvelope } from 'react-icons/fa';
+import { FaPlus, FaEdit, FaTrash, FaFilter, FaChartBar, FaUserFriends, FaCalendarAlt, FaGlobe, FaShoppingCart, FaGraduationCap, FaDownload, FaShare, FaSave, FaPlay, FaStop, FaEnvelope, FaSpinner } from 'react-icons/fa';
+import advancedAnalyticsService from '../../services/advancedAnalyticsService';
 import './AdvancedAnalyticsSegmentation.css';
  
 
@@ -14,33 +15,94 @@ const AdvancedAnalyticsSegmentation = () => {
   const [filterGroups, setFilterGroups] = useState([]);
   const [activeTab, setActiveTab] = useState('segments');
   const [isRunningSegment, setIsRunningSegment] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+  const [segmentAnalysis, setSegmentAnalysis] = useState(null);
+  const [comparisonData, setComparisonData] = useState(null);
   
   
-const fetchSegmentsAndFilters = useCallback(async () => { {
-      try {
-        // Simulate API delay
-        await new Promise(resolve => setTimeout(resolve, 300));
-        
-        // Mock daconst mockSegments = mockData.AdvancedAnalyticsSegmentation_mockSegments;author: 'David Wilson'
+  // Phase 5.3: Enhanced analytics segmentation with backend integration
+  const fetchSegmentsAndFilters = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      // Fetch data from advanced analytics service
+      const [segmentsData, customMetrics] = await Promise.all([
+        advancedAnalyticsService.getDataSegments().catch(() => ({ segments: [] })),
+        advancedAnalyticsService.getCustomMetrics().catch(() => ({ metrics: [] }))
+      ]);
+      
+      if (segmentsData && segmentsData.segments) {
+        setSegments(segmentsData.segments);
+      } else {
+        // Fallback to mock data if service is not available
+        const mockSegments = [
+          {
+            id: 1,
+            name: 'High-Value Students',
+            description: 'Students with high engagement and completion rates',
+            criteria: {
+              engagement: { min: 80 },
+              completionRate: { min: 75 },
+              timeSpent: { min: 120 }
+            },
+            userCount: 1247,
+            active: true,
+            createdAt: '2024-01-15T10:30:00Z',
+            lastRun: '2024-01-20T14:22:00Z',
+            author: 'Analytics Team'
+          },
+          {
+            id: 2,
+            name: 'At-Risk Students',
+            description: 'Students showing signs of potential dropout',
+            criteria: {
+              engagement: { max: 30 },
+              lastActivity: { days: 7 },
+              completionRate: { max: 25 }
+            },
+            userCount: 342,
+            active: true,
+            createdAt: '2024-01-10T09:15:00Z',
+            lastRun: '2024-01-20T08:45:00Z',
+            author: 'Student Success Team'
           }
         ];
-  const mockFilterGroups = mockData.AdvancedAnalyticsSegmentation_mockFilterGroups;lect' }
-            ]
-          }
-        ];
-        
-        // Only update state if component is still mounted
-        if (isMounted) {
-          setSegments(mockSegments);
-          setFilterGroups(mockFilterGroups);
-        }
-      } catch (error) {
-        console.error('Error fetching segments and filters:', error);
-        if (isMounted) {
-          // Handle error state if needed
-        }
+        setSegments(mockSegments);
       }
-    }, []);// Fetch segments
+      
+      // Set up filter groups based on available metrics
+      const mockFilterGroups = [
+        {
+          id: 'demographics',
+          name: 'Demographics',
+          filters: [
+            { id: 'age', name: 'Age', type: 'range' },
+            { id: 'location', name: 'Location', type: 'select' },
+            { id: 'gender', name: 'Gender', type: 'select' }
+          ]
+        },
+        {
+          id: 'behavior',
+          name: 'Behavior',
+          filters: [
+            { id: 'engagement', name: 'Engagement Score', type: 'range' },
+            { id: 'completionRate', name: 'Completion Rate', type: 'range' },
+            { id: 'timeSpent', name: 'Time Spent (hours)', type: 'range' }
+          ]
+        }
+      ];
+      setFilterGroups(mockFilterGroups);
+      
+    } catch (error) {
+      console.error('Error fetching segments and filters:', error);
+      setError('Failed to load segmentation data. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);// Fetch segments
   useEffect(() => {
     // Flag to track if component is mounted
     let isMounted = true;
@@ -95,6 +157,92 @@ const fetchSegmentsAndFilters = useCallback(async () => { {
           : segment
       )
     );
+  };
+  
+  // Enhanced segment operations with backend integration
+  const createSegment = async (segmentConfig) => {
+    try {
+      setLoading(true);
+      const newSegment = await advancedAnalyticsService.createDataSegment(segmentConfig);
+      setSegments(prev => [...prev, newSegment]);
+      setSuccessMessage('Segment created successfully!');
+      setShowCreateModal(false);
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (error) {
+      console.error('Error creating segment:', error);
+      setError('Failed to create segment. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const analyzeSegment = async (segmentId) => {
+    try {
+      setLoading(true);
+      const analysisConfig = {
+        metrics: ['engagement', 'completion_rate', 'revenue'],
+        timeRange: '30d'
+      };
+      const analysis = await advancedAnalyticsService.analyzeSegmentPerformance(segmentId, analysisConfig);
+      setSegmentAnalysis(analysis);
+      setSuccessMessage('Segment analysis completed!');
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (error) {
+      console.error('Error analyzing segment:', error);
+      setError('Failed to analyze segment. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const compareSegments = async (segmentIds) => {
+    try {
+      setLoading(true);
+      const comparisonConfig = {
+        metrics: ['engagement', 'completion_rate', 'revenue', 'retention'],
+        timeRange: '30d'
+      };
+      const comparison = await advancedAnalyticsService.compareSegments(segmentIds, comparisonConfig);
+      setComparisonData(comparison);
+      setSuccessMessage('Segment comparison completed!');
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (error) {
+      console.error('Error comparing segments:', error);
+      setError('Failed to compare segments. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const exportSegmentData = async (segmentId, format = 'csv') => {
+    try {
+      setLoading(true);
+      const exportConfig = {
+        segmentId,
+        format,
+        includeMetrics: true,
+        timeRange: '30d'
+      };
+      const exportFile = await advancedAnalyticsService.exportAnalyticsData(exportConfig);
+      
+      // Create download link
+      const url = window.URL.createObjectURL(exportFile);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `segment-${segmentId}-data.${format}`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      
+      setSuccessMessage('Segment data exported successfully!');
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (error) {
+      console.error('Error exporting segment data:', error);
+      setError('Failed to export segment data. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
   
   // Handle segment run

@@ -9,6 +9,7 @@ import {
   faSearch
 } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
+import quizService from '../../services/quizService';
 import './InstructorQuizManagement.css';
 
 /**
@@ -26,75 +27,44 @@ const InstructorQuizManagement = () => {
   const [filterCourse, setFilterCourse] = useState('all');
   const [activeTab, setActiveTab] = useState('active');
   const [courses, setCourses] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  // Mock data for demonstration
+  // Load quizzes and courses data
   useEffect(() => {
-    // In a real app, this would be an API call
-    const mockQuizzes = [
-      {
-        id: 1,
-        title: 'React Fundamentals Quiz',
-        courseId: 1,
-        courseName: 'Introduction to React',
-        status: 'published',
-        questions: 15,
-        timeLimit: 30,
-        attempts: 124,
-        avgScore: 78,
-        lastUpdated: '2025-06-05'
-      },
-      {
-        id: 2,
-        title: 'JavaScript Closures',
-        courseId: 2,
-        courseName: 'Advanced JavaScript Patterns',
-        status: 'draft',
-        questions: 10,
-        timeLimit: 20,
-        attempts: 0,
-        avgScore: 0,
-        lastUpdated: '2025-06-18'
-      },
-      {
-        id: 3,
-        title: 'MongoDB Basics',
-        courseId: 3,
-        courseName: 'Full Stack Development with MERN',
-        status: 'published',
-        questions: 12,
-        timeLimit: 25,
-        attempts: 67,
-        avgScore: 82,
-        lastUpdated: '2025-05-25'
-      },
-      {
-        id: 4,
-        title: 'CSS Animation Principles',
-        courseId: 4,
-        courseName: 'CSS Animations and Transitions',
-        status: 'archived',
-        questions: 8,
-        timeLimit: 15,
-        attempts: 98,
-        avgScore: 91,
-        lastUpdated: '2025-03-15'
+    const loadData = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+        
+        // Fetch quizzes for instructor
+        const quizzesResponse = await quizService.getInstructorQuizzes();
+        if (quizzesResponse.success) {
+          setQuizzes(quizzesResponse.data.quizzes || []);
+          
+          // Extract unique courses for the filter dropdown
+          const uniqueCourses = [...new Set(quizzesResponse.data.quizzes.map(quiz => quiz.courseId))].map(
+            courseId => {
+              const quiz = quizzesResponse.data.quizzes.find(q => q.courseId === courseId);
+              return {
+                id: courseId,
+                name: quiz.courseName
+              };
+            }
+          );
+          setCourses(uniqueCourses);
+        } else {
+          setError('Failed to load quizzes');
+        }
+      } catch (err) {
+        console.error('Error loading quizzes:', err);
+        setError('An error occurred while loading quizzes');
+      } finally {
+        setLoading(false);
       }
-    ];
-    
-    setQuizzes(mockQuizzes);
-    
-    // Extract unique courses for the filter dropdown
-    const uniqueCourses = [...new Set(mockQuizzes.map(quiz => quiz.courseId))].map(
-      courseId => {
-        const quiz = mockQuizzes.find(q => q.courseId === courseId);
-        return {
-          id: courseId,
-          name: quiz.courseName
-        };
-      }
-    );
-    
-    setCourses(uniqueCourses);
+    };
+
+    loadData();
   }, []);
 
   const handleSearch = (e) => {
@@ -127,6 +97,43 @@ const InstructorQuizManagement = () => {
         return <Badge bg="info">{status}</Badge>;
     }
   };
+
+  if (loading) {
+    return (
+      <Container fluid className="instructor-quiz-management">
+        <Row className="mb-4">
+          <Col>
+            <h2>{t('instructor.quizManagement.title', 'Quiz Management')}</h2>
+            <div className="text-center py-5">
+              <div className="spinner-border" role="status">
+                <span className="visually-hidden">Loading...</span>
+              </div>
+              <p className="mt-2">Loading quizzes...</p>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
+
+  if (error) {
+    return (
+      <Container fluid className="instructor-quiz-management">
+        <Row className="mb-4">
+          <Col>
+            <h2>{t('instructor.quizManagement.title', 'Quiz Management')}</h2>
+            <div className="alert alert-danger" role="alert">
+              <h4 className="alert-heading">Error Loading Quizzes</h4>
+              <p>{error}</p>
+              <Button variant="outline-danger" onClick={() => window.location.reload()}>
+                Try Again
+              </Button>
+            </div>
+          </Col>
+        </Row>
+      </Container>
+    );
+  }
 
   return (
     <Container fluid className="instructor-quiz-management">

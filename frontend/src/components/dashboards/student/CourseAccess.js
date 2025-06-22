@@ -15,15 +15,30 @@ const CourseAccess = ({ studentId }) => {
   
 const fetchCourseData = useCallback(async () => {
       try {
-        setLoading(true);const mockCourses = mockData.CourseAccess_mockCourses;  enrolled: '2025-05-10'
+        setLoading(true);
+        
+        const mockCourses = [
+          {
+            id: 1,
+            title: 'Web Development Fundamentals',
+            progress: 75,
+            enrolled: '2025-05-10'
           }
         ];
         
- const mockRecentlyViewed = mockData.CourseAccess_mockRecentlyViewed;      duration: '10 min'
+        const mockRecentlyViewed = [
+          {
+            id: 1,
+            title: 'Introduction to React',
+            duration: '10 min'
           }
         ];
         
-const mockDownloadableMaterials = mockData.CourseAccess_mockDownloadableMaterials;         size: '15.2 MB'
+        const mockDownloadableMaterials = [
+          {
+            id: 1,
+            title: 'Course Handbook',
+            size: '15.2 MB'
           }
         ];
         

@@ -16,6 +16,7 @@
     "tryAgain":  "Try Again",
     "type":  "Type",
     "refresh":  "Refresh",
+    "actions.refresh": "Refresh",
     "pages":  "Pages",
     "active":  "Active",
     "inactive":  "Inactive",

@@ -91,6 +91,20 @@ const BrandingCustomization = () => {
     setShowCssEditor(false);
   };
 
+  const handleImageUpload = (e, imageType) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        setFormData({
+          ...formData,
+          [imageType]: event.target.result
+        });
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const fontOptions = ['Open Sans', 'Lato', 'Merriweather', 'Playfair Display'];
 
   return (

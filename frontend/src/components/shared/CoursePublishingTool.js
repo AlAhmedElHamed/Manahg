@@ -6,7 +6,8 @@ import {
   FaGlobe, FaLock, FaUsers, FaCalendarAlt, FaTag, FaImage,
   FaVideo, FaFileAlt, FaChartLine, FaSync, FaSave, FaUndo,
   FaShare, FaCopy, FaEnvelope, FaFacebook, FaTwitter, FaLinkedin,
-  FaWhatsapp, FaTelegram, FaDiscord, FaSlack, FaBell, FaHistory
+  FaWhatsapp, FaTelegram, FaDiscord, FaSlack, FaBell, FaHistory,
+  FaSearch, FaCog, FaPlus
 } from 'react-icons/fa';
 import './CoursePublishingTool.css';
 

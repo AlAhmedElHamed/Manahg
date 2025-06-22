@@ -88,8 +88,42 @@ const SecurityManagement = () => {
         toast.error(t('admin.security.fetchError', { error: error.message }));
         setLoading(false);
         
-        // Faconst mockPermissions = mockData.SecurityManagement_mockPermissions; system logs', categconst mockRoles = mockData.SecurityManagement_mockRoles;          userCount:const mockLogs = mockData.SecurityManagement_mockLogs;eset requested', sevconst mockTwoFactorSettings = mockData.SecurityManagement_mockTwoFactorSettings;,
-          remembeconst mockSessions = mockData.SecurityManagement_mockSessions; - Windows', status: 'suspicious' }
+        // Mock data for development
+        const mockPermissions = [
+          { id: 1, name: 'admin', description: 'Full system access' },
+          { id: 2, name: 'moderator', description: 'Content moderation access' }
+        ];
+        
+        const mockRoles = [
+          { id: 1, name: 'Administrator', permissions: ['admin'] },
+          { id: 2, name: 'Moderator', permissions: ['moderator'] }
+        ];
+        
+        const mockLogs = [
+          {
+            id: 1,
+            timestamp: '2024-01-15T10:30:00',
+            action: 'Login attempt',
+            user: 'admin@example.com',
+            ip: '192.168.1.1',
+            status: 'success'
+          }
+        ];
+        
+        const mockTwoFactorSettings = {
+          enabled: true,
+          method: 'app',
+          backupCodes: 5
+        };
+        
+        const mockSessions = [
+          {
+            id: 1,
+            user: 'admin@example.com',
+            device: 'Chrome - Windows',
+            lastActive: '2024-01-15T10:30:00',
+            status: 'active'
+          }
         ];
         
         setPermissions(mockPermissions);

@@ -43,8 +43,17 @@ const paginate = (pageNumber) => {
       setLoading(true);
       
       // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolveconst mockUsers = mockData.UserManagement_mockUsers;d: 'Credit Card'
-          }
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      const mockUsers = [
+        {
+          id: 1,
+          name: 'John Doe',
+          email: 'john@example.com',
+          role: 'student',
+          status: 'active',
+          lastLogin: '2024-01-15',
+          paymentMethod: 'Credit Card'
         }
       ];
       
@@ -181,6 +190,10 @@ const { t } = useTranslation('users');
     }));
   };
   
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+  };
+
   const handleCancelEdit = () => {
     setIsEditing(false);
     if (selectedUser) {
@@ -239,9 +252,20 @@ const { t } = useTranslation('users');
   
   const handleSaveNewUser = () => {
     if (!userForm.firstName || !userForm.lastName || !userForm.email) {
-      alert(t('admin.users.vaconst newUser = mockData.UserManagement_newUser; '',
-        paymentMethod: ''
-      }
+      alert(t('admin.users.validationError'));
+      return;
+    }
+    
+    const newUser = {
+      id: users.length + 1,
+      firstName: userForm.firstName,
+      lastName: userForm.lastName,
+      email: userForm.email,
+      role: userForm.role,
+      status: 'active',
+      createdAt: new Date().toISOString(),
+      lastLogin: null,
+      paymentMethod: ''
     };
     
     setUsers([newUser, ...users]);
@@ -279,7 +303,9 @@ const { t } = useTranslation('users');
   
   const handleBulkAction = (action) => {
     if (selectedUsers.length === 0) {
-      alert(t('admin.users.noUserconst updatedUsers = mockData.UserManagement_updatedUsers;    }
+      alert(t('admin.users.noUsersSelected'));
+      return;
+    }
     
     let updatedUsers = [...users];
     

@@ -1,7 +1,8 @@
-import React, {useState, useCallback} from 'react';
-import { Card, Form, Button, Row, Col, Tab, Nav, Alert } from 'react-bootstrap';
+import React, { useState, useEffect, useCallback } from 'react';
+import { Card, Form, Button, Row, Col, Tab, Nav, Alert, Spinner } from 'react-bootstrap';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { useTranslation } from 'react-i18next';
+import systemManagementService from '../../services/systemManagementService';
 import { 
   faSave, 
   faCog, 
@@ -11,12 +12,22 @@ import {
   faShieldAlt, 
   faFileAlt, 
   faCloudUploadAlt,
-  faInfoCircle
+  faInfoCircle,
+  faTools,
+  faDatabase,
+  faChartLine,
+  faHeartbeat
 } from '@fortawesome/free-solid-svg-icons';
 
 const SystemSettings = () => {
   const { t } = useTranslation('courses');
   const [activeTab, setActiveTab] = useState('general');
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
+  const [systemHealth, setSystemHealth] = useState(null);
+  const [performanceMetrics, setPerformanceMetrics] = useState(null);
   const [settings, setSettings] = useState({
     general: {
       siteName: 'CourseFunnels',
@@ -82,11 +93,102 @@ const SystemSettings = () => {
     });
   };
 
-  const handleSave = (e) => {
+  // Phase 5.2: Enhanced system management with backend integration
+  const fetchSystemData = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError('');
+      
+      const [configData, healthData, metricsData] = await Promise.all([
+        systemManagementService.getSystemConfiguration().catch(() => null),
+        systemManagementService.getSystemHealthCheck().catch(() => null),
+        systemManagementService.getPerformanceMetrics({ timeRange: '1h' }).catch(() => null)
+      ]);
+      
+      if (configData) {
+        setSettings(prevSettings => ({
+          ...prevSettings,
+          ...configData
+        }));
+      }
+      
+      if (healthData) {
+        setSystemHealth(healthData);
+      }
+      
+      if (metricsData) {
+        setPerformanceMetrics(metricsData);
+      }
+      
+    } catch (err) {
+      console.error('Error fetching system data:', err);
+      setError('Failed to load system configuration. Using default settings.');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  
+  useEffect(() => {
+    fetchSystemData();
+  }, [fetchSystemData]);
+
+  const handleSave = async (e) => {
     e.preventDefault();
-    // In a real app, this would save to the backend
-    alert(t('admin.systemSettings.settingsSaved'));
+    try {
+      setSaving(true);
+      setError('');
+      
+      await systemManagementService.updateSystemConfiguration(settings);
+      setSuccessMessage(t('admin.systemSettings.settingsSaved', 'Settings saved successfully!'));
+      
+      // Clear success message after 3 seconds
+      setTimeout(() => setSuccessMessage(''), 3000);
+      
+    } catch (err) {
+      console.error('Error saving settings:', err);
+      setError('Failed to save settings. Please try again.');
+    } finally {
+      setSaving(false);
+    }
   };
+  
+  const runSystemDiagnostics = async () => {
+    try {
+      setLoading(true);
+      const diagnostics = await systemManagementService.runSystemDiagnostics();
+      setSuccessMessage('System diagnostics completed successfully!');
+      console.log('Diagnostics results:', diagnostics);
+    } catch (err) {
+      console.error('Error running diagnostics:', err);
+      setError('Failed to run system diagnostics.');
+    } finally {
+      setLoading(false);
+    }
+  };
+  
+  const clearSystemCache = async () => {
+    try {
+      setSaving(true);
+      await systemManagementService.clearSystemCache();
+      setSuccessMessage('System cache cleared successfully!');
+      setTimeout(() => setSuccessMessage(''), 3000);
+    } catch (err) {
+      console.error('Error clearing cache:', err);
+      setError('Failed to clear system cache.');
+    } finally {
+      setSaving(false);
+    }
+  };
+  
+  if (loading && !settings.general) {
+    return (
+      <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '400px' }}>
+        <Spinner animation="border" role="status">
+          <span className="visually-hidden">Loading system settings...</span>
+        </Spinner>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -127,6 +229,30 @@ const SystemSettings = () => {
                   <Nav.Link eventKey="storage" className="rounded-0 border-bottom">
                     <FontAwesomeIcon icon={faCloudUploadAlt} className="me-2" />
                     {t('admin.systemSettings.storage')}
+                  </Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="maintenance" className="rounded-0 border-bottom">
+                    <FontAwesomeIcon icon={faTools} className="me-2" />
+                    System Maintenance
+                  </Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="backup" className="rounded-0 border-bottom">
+                    <FontAwesomeIcon icon={faDatabase} className="me-2" />
+                    Backup Management
+                  </Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="performance" className="rounded-0 border-bottom">
+                    <FontAwesomeIcon icon={faChartLine} className="me-2" />
+                    Performance Monitoring
+                  </Nav.Link>
+                </Nav.Item>
+                <Nav.Item>
+                  <Nav.Link eventKey="health" className="rounded-0 border-bottom">
+                    <FontAwesomeIcon icon={faHeartbeat} className="me-2" />
+                    Health Checks
                   </Nav.Link>
                 </Nav.Item>
               </Nav>

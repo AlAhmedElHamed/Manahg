@@ -4,9 +4,9 @@ import {
   Tab, Tabs, Badge, Table, 
   Modal, Form, Row, Col
 } from 'react-bootstrap';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
+import gradingService from '../../../services/gradingService';
 import './AIEssayGrading.css';
 
 /**
@@ -41,16 +41,17 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
       try {
         setLoading(true);
         
-        // Get quiz attempt
-        const attemptResponse = await axios.get(`/api/quiz-attempts/${attemptId}`);
-        setAttempt(attemptResponse.data);
+        // Get quiz attempt and quiz data
+        const [attemptData, quizData] = await Promise.all([
+          gradingService.getQuizAttempt(attemptId),
+          gradingService.getQuizForGrading(quizId)
+        ]);
         
-        // Get quiz
-        const quizResponse = await axios.get(`/api/quizzes/${quizId}`);
-        setQuiz(quizResponse.data);
+        setAttempt(attemptData);
+        setQuiz(quizData);
         
         // Check if there are essay questions that need grading
-        const essayQuestions = quizResponse.data.questions.filter(
+        const essayQuestions = quizData.questions.filter(
           q => q.questionType === 'essay' || q.questionType === 'short_answer'
         );
         
@@ -61,7 +62,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
         setLoading(false);
       } catch (err) {
         console.error('Error loading quiz data:', err);
-        setError(err.response?.data?.message || 'Failed to load quiz data');
+        setError(err.message || 'Failed to load quiz data');
         setLoading(false);
       }
     };
@@ -78,14 +79,14 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
       setError('');
       setSuccess('');
       
-      const response = await axios.post(`/api/quiz-attempts/${attemptId}/ai-grade`);
+      const gradedQuestions = await gradingService.gradeEssaysWithAI(attemptId);
       
-      setGradedQuestions(response.data.gradedQuestions);
+      setGradedQuestions(gradedQuestions);
       setSuccess('Essays graded successfully with AI');
       setGrading(false);
     } catch (err) {
       console.error('Error grading essays with AI:', err);
-      setError(err.response?.data?.message || 'Failed to grade essays with AI');
+      setError(err.message || 'Failed to grade essays with AI');
       setGrading(false);
     }
   };
@@ -103,7 +104,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
     try {
       setProcessingReview(true);
       
-      await axios.post(`/api/quiz-attempts/${attemptId}/questions/${selectedQuestion.questionId}/process-ai-grade`, {
+      await gradingService.processAIGrade(attemptId, selectedQuestion.questionId, {
         accept: true
       });
       
@@ -123,7 +124,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
       setSuccess('AI grading accepted');
     } catch (err) {
       console.error('Error accepting AI grading:', err);
-      setError(err.response?.data?.message || 'Failed to accept AI grading');
+      setError(err.message || 'Failed to accept AI grading');
       setProcessingReview(false);
     }
   };
@@ -133,7 +134,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
     try {
       setProcessingReview(true);
       
-      await axios.post(`/api/quiz-attempts/${attemptId}/questions/${selectedQuestion.questionId}/process-ai-grade`, {
+      await gradingService.processAIGrade(attemptId, selectedQuestion.questionId, {
         accept: true,
         score: reviewScore,
         feedback: reviewFeedback
@@ -157,7 +158,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
       setSuccess('AI grading modified and accepted');
     } catch (err) {
       console.error('Error modifying AI grading:', err);
-      setError(err.response?.data?.message || 'Failed to modify AI grading');
+      setError(err.message || 'Failed to modify AI grading');
       setProcessingReview(false);
     }
   };
@@ -167,7 +168,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
     try {
       setProcessingReview(true);
       
-      await axios.post(`/api/quiz-attempts/${attemptId}/questions/${selectedQuestion.questionId}/process-ai-grade`, {
+      await gradingService.processAIGrade(attemptId, selectedQuestion.questionId, {
         accept: false,
         score: reviewScore,
         feedback: reviewFeedback
@@ -191,7 +192,7 @@ const AIEssayGrading = ({ quizId, attemptId }) => {
       setSuccess('AI grading rejected and manually graded');
     } catch (err) {
       console.error('Error rejecting AI grading:', err);
-      setError(err.response?.data?.message || 'Failed to reject AI grading');
+      setError(err.message || 'Failed to reject AI grading');
       setProcessingReview(false);
     }
   };

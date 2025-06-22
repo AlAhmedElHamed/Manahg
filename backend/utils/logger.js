@@ -13,7 +13,13 @@ const fs = require('fs');
 // Ensure logs directory exists
 const logsDir = path.join(process.cwd(), 'logs');
 if (!fs.existsSync(logsDir)) {
-  fs.const logLevels = mockData.logger_logLevels; 1,
+  fs.mkdirSync(logsDir, { recursive: true });
+}
+
+// Define log levels
+const logLevels = {
+  error: 0,
+  warn: 1,
   info: 2,
   http: 3,
   verbose: 4,

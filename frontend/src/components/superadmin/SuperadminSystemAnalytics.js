@@ -11,7 +11,7 @@ import {
   FaDownload,
   FaCalendarAlt,
   FaFilter,
-  FaRefresh,
+  FaSync,
   FaArrowUp,
   FaArrowDown,
   FaMinus,
@@ -283,7 +283,7 @@ const SuperadminSystemAnalytics = () => {
               <option value="1y">Last year</option>
             </select>
             <button className="btn btn-secondary" onClick={fetchAnalyticsData}>
-              <FaRefresh className="mr-2" />
+              <FaSync className="mr-2" />
               Refresh
             </button>
             <button className="btn btn-primary">

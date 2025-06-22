@@ -1,6 +1,6 @@
-import AdminDashboard from './AdminDashboard';
-import InstructorDashboard from './InstructorDashboard';
-import StudentDashboard from './StudentDashboard';
+import { AdminDashboard } from '../../dashboards/admin';
+import { InstructorDashboard } from '../../dashboards/instructor';
+import { StudentDashboard } from '../../dashboards/student';
 import AffiliateDashboard from './AffiliateDashboard';
 import SuperAdminDashboard from './SuperAdminDashboard';
 import SchoolDashboard from './SchoolDashboard';

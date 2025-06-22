@@ -30,19 +30,108 @@ const SubscriptionManagement = () => {
 
   
 
-const fetchSubscriptionStats = useCallback(async () => { {
-    try {const mockStats = mockData.SubscriptionManagement_mockStats;an
+const fetchSubscriptionStats = useCallback(async () => {
+    try {
+      const mockStats = {
+        totalSubscriptions: 150,
+        activeSubscriptions: 142,
+        revenue: 45000,
+        churnRate: 5.3
+      };
+      setSubscriptionStats(mockStats);
+    } catch (error) {
+      console.error('Error fetching subscription stats:', error);
+    }
+  }, []);
+
+  // Handle form changes
+  const handleFormChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    setPlanForm(prev => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+  };
+
+  // Handle add feature
+  const handleAddFeature = () => {
+    if (newFeature.trim()) {
+      setPlanForm(prev => ({
+        ...prev,
+        features: [...prev.features, newFeature.trim()]
+      }));
+      setNewFeature('');
+    }
+  };
+
+  // Handle remove feature
+  const handleRemoveFeature = (index) => {
+    setPlanForm(prev => ({
+      ...prev,
+      features: prev.features.filter((_, i) => i !== index)
+    }));
+  };
+
+  // Handle save plan
+  const handleSavePlan = () => {
+    if (!planForm.name || !planForm.price) {
+      alert(t('admin.subscriptions.validationError'));
+      return;
+    }
+
+    if (selectedPlan) {
+      // Update existing plan
       const updatedPlans = plans.map(plan => 
-        plan.id === selectedPlan.id ? updatedPlan : plan
+        plan.id === selectedPlan.id 
+          ? { ...plan, ...planForm }
+          : plan
       );
       setPlans(updatedPlans);
+      setSelectedPlan({ ...selectedPlan, ...planForm });
     } else {
       // Create new plan
-      setPlans([...plans, updatedPlan]);
+      const newPlan = {
+        id: Date.now(),
+        ...planForm,
+        subscriberCount: 0,
+        createdAt: new Date()
+      };
+      setPlans(prev => [...prev, newPlan]);
     }
-    
-    setSelectedPlan(updatedPlan);
+
     setIsEditing(false);
+  };
+
+  // Handle edit plan
+  const handleEditPlan = () => {
+    setIsEditing(true);
+  };
+
+  // Handle select plan
+  const handleSelectPlan = (plan) => {
+    setSelectedPlan(plan);
+    setPlanForm({
+      name: plan.name,
+      price: plan.price,
+      billingCycle: plan.billingCycle,
+      features: plan.features || [],
+      trialDays: plan.trialDays || 14,
+      active: plan.active
+    });
+  };
+
+  // Handle create plan
+  const handleCreatePlan = () => {
+    setSelectedPlan(null);
+    setPlanForm({
+      name: '',
+      price: '',
+      billingCycle: 'monthly',
+      features: [],
+      trialDays: 14,
+      active: true
+    });
+    setIsEditing(true);
   };
 
   // Handle cancel edit

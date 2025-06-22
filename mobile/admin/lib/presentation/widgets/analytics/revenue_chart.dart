@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fl_chart/fl_chart.dart';
+import 'package:intl/intl.dart';
 import '../../../data/models/analytics_model.dart';
 
 class RevenueChart extends StatelessWidget {
@@ -98,7 +99,7 @@ class RevenueChart extends StatelessWidget {
               if (index >= 0 && index < revenueByPeriod.length) {
                 final data = revenueByPeriod[index];
                 return LineTooltipItem(
-                  '${data.label}\n\$${spot.y.toStringAsFixed(2)}',
+                  '${DateFormat('MM/dd').format(data.timestamp)}\n\$${spot.y.toStringAsFixed(2)}',
                   const TextStyle(color: Colors.white),
                 );
               }
@@ -164,7 +165,7 @@ class RevenueChart extends StatelessWidget {
 
     return SideTitleWidget(
       axisSide: meta.axisSide,
-      child: Text(revenueByPeriod[index].label, style: style),
+      child: Text(DateFormat('MM/dd').format(revenueByPeriod[index].timestamp), style: style),
     );
   }
 

@@ -1,0 +1,533 @@
+/* User Certificate Management Tool Styles */
+.certificate-management-tool {
+  padding: 2rem 0;
+  background-color: var(--bs-light);
+  min-height: 100vh;
+}
+
+/* Certificate Cards */
+.certificate-card {
+  border: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.certificate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.certificate-image-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.certificate-image-container img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.certificate-card:hover .certificate-image-container img {
+  transform: scale(1.05);
+}
+
+.certificate-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.certificate-card:hover .certificate-overlay {
+  opacity: 1;
+}
+
+.certificate-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.certificate-actions .btn {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.certificate-status {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+}
+
+.certificate-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--bs-dark);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.certificate-description {
+  font-size: 0.9rem;
+  color: var(--bs-secondary);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.certificate-meta {
+  font-size: 0.85rem;
+}
+
+.skills-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.certificate-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* List View */
+.certificate-thumbnail {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Filters and Search */
+.filter-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.search-input {
+  border-radius: 25px;
+  border: 2px solid var(--bs-border-color);
+  padding: 0.75rem 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Status Badges */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+}
+
+/* Progress Bars */
+.progress {
+  height: 6px;
+  border-radius: 3px;
+}
+
+/* Bulk Actions */
+.bulk-actions {
+  background: var(--bs-info-bg-subtle);
+  border: 1px solid var(--bs-info-border-subtle);
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Modals */
+.modal-content {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--bs-border-color);
+  padding: 1.5rem;
+}
+
+.modal-body {
+  padding: 1.5rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--bs-border-color);
+  padding: 1.5rem;
+}
+
+/* Certificate Detail Modal */
+.certificate-detail-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.detail-table {
+  margin-bottom: 0;
+}
+
+.detail-table td {
+  padding: 0.5rem 0;
+  border: none;
+}
+
+.detail-table td:first-child {
+  width: 30%;
+  font-weight: 600;
+  color: var(--bs-secondary);
+}
+
+/* Share Modal */
+.share-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.share-buttons .btn {
+  flex: 1;
+  min-width: 120px;
+}
+
+.qr-code-container {
+  text-align: center;
+  padding: 2rem;
+  background: var(--bs-light);
+  border-radius: 8px;
+  margin-top: 1rem;
+}
+
+/* View Mode Toggle */
+.view-toggle {
+  display: flex;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.view-toggle .btn {
+  border: none;
+  border-radius: 0;
+  padding: 0.5rem 1rem;
+}
+
+.view-toggle .btn:not(:last-child) {
+  border-right: 1px solid var(--bs-border-color);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--bs-secondary);
+}
+
+.empty-state svg {
+  opacity: 0.5;
+  margin-bottom: 1rem;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+}
+
+.loading-spinner {
+  width: 3rem;
+  height: 3rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .certificate-management-tool {
+    padding: 1rem 0;
+  }
+  
+  .filter-section {
+    padding: 1rem;
+  }
+  
+  .certificate-actions {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .certificate-actions .btn {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+@media (max-width: 768px) {
+  .certificate-title {
+    font-size: 1rem;
+  }
+  
+  .certificate-description {
+    font-size: 0.85rem;
+  }
+  
+  .skills-tags .badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+  }
+  
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 1rem;
+  }
+  
+  .share-buttons {
+    flex-direction: column;
+  }
+  
+  .share-buttons .btn {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .certificate-card {
+    margin-bottom: 1rem;
+  }
+  
+  .certificate-image-container img {
+    height: 150px;
+  }
+  
+  .certificate-overlay {
+    opacity: 1;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  .certificate-actions {
+    flex-direction: row;
+    justify-content: center;
+  }
+  
+  .filter-section {
+    padding: 0.75rem;
+  }
+  
+  .bulk-actions {
+    padding: 0.75rem;
+  }
+  
+  .table-responsive {
+    font-size: 0.85rem;
+  }
+  
+  .certificate-thumbnail {
+    width: 50px;
+    height: 35px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .certificate-management-tool {
+    background-color: var(--bs-dark);
+    color: var(--bs-light);
+  }
+  
+  .certificate-card,
+  .filter-section,
+  .modal-content {
+    background-color: var(--bs-gray-800);
+    border-color: var(--bs-gray-700);
+    color: var(--bs-light);
+  }
+  
+  .certificate-title {
+    color: var(--bs-light);
+  }
+  
+  .search-input {
+    background-color: var(--bs-gray-700);
+    border-color: var(--bs-gray-600);
+    color: var(--bs-light);
+  }
+  
+  .search-input:focus {
+    background-color: var(--bs-gray-700);
+    border-color: var(--bs-primary);
+    color: var(--bs-light);
+  }
+  
+  .table {
+    --bs-table-bg: var(--bs-gray-800);
+    --bs-table-color: var(--bs-light);
+  }
+  
+  .table-hover > tbody > tr:hover {
+    --bs-table-hover-bg: var(--bs-gray-700);
+  }
+  
+  .modal-header,
+  .modal-footer {
+    border-color: var(--bs-gray-700);
+  }
+  
+  .qr-code-container {
+    background-color: var(--bs-gray-700);
+  }
+}
+
+/* Accessibility Improvements */
+.certificate-management-tool *:focus {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.certificate-card:focus-within {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.certificate-actions .btn:focus {
+  outline: 2px solid var(--bs-warning);
+  outline-offset: 2px;
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .certificate-card {
+    border: 2px solid var(--bs-dark);
+  }
+  
+  .certificate-overlay {
+    background: rgba(0, 0, 0, 0.9);
+  }
+  
+  .badge {
+    border: 1px solid currentColor;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .certificate-card,
+  .certificate-image-container img,
+  .certificate-overlay,
+  .certificate-actions .btn {
+    transition: none;
+  }
+  
+  .certificate-card:hover {
+    transform: none;
+  }
+  
+  .certificate-card:hover .certificate-image-container img {
+    transform: none;
+  }
+}
+
+/* Animation Classes */
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading Skeleton */
+.loading-skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .certificate-management-tool {
+    background: white;
+    color: black;
+  }
+  
+  .certificate-card {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+  
+  .certificate-overlay,
+  .certificate-actions,
+  .btn,
+  .modal {
+    display: none;
+  }
+  
+  .certificate-image-container img {
+    height: auto;
+    max-height: 150px;
+  }
+}

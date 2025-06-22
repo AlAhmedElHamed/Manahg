@@ -26,7 +26,7 @@ import {
   FaBuilding,
   FaHistory,
   FaReceipt,
-  FaRefresh
+  FaSync
 } from 'react-icons/fa';
 import '../../styles/components/superadmin-dashboard.css';
 
@@ -470,7 +470,7 @@ const SuperadminSubscriptionManagement = () => {
             Analytics
           </button>
           <button className="btn btn-secondary" onClick={fetchSubscriptions}>
-            <FaRefresh className="mr-2" />
+            <FaSync className="mr-2" />
             Refresh
           </button>
         </div>

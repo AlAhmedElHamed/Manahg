@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+import gradingService from '../../../services/gradingService';
 import './AssessmentResults.css';
  
 
@@ -12,18 +13,33 @@ const AssessmentResults = ({ studentId }) => {
   const [activeTab, setActiveTab] = useState('recent');
   
   
-const fetchAssessmentData = useCallback(async () => { {
+  const [error, setError] = useState(null);
+  
+  const fetchAssessmentData = useCallback(async () => {
     try {
       setLoading(true);
+      setError(null);
       
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 800));const mockAssessments = mockData.AssessmentResults_mockAssessments;better mobile experience.'
-        }
-      ];
-const mockPerformanceData = mockData.AssessmentResults_mockPerformanceData; error);
+      const [assessmentData, performanceData] = await Promise.all([
+        gradingService.getStudentAssessmentResults(studentId),
+        gradingService.getStudentPerformanceData(studentId)
+      ]);
+      
+      setAssessments(assessmentData);
+      setPerformanceData(performanceData);
+      setLoading(false);
+    } catch (error) {
+      console.error('Error fetching assessment data:', error);
+      setError(error.message || 'Failed to load assessment data');
       setLoading(false);
     }
-  };
+  }, [studentId]);
+  
+  useEffect(() => {
+    if (studentId) {
+      fetchAssessmentData();
+    }
+  }, [fetchAssessmentData]);
   
   const handleTabChange = (tab) => {
     setActiveTab(tab);
@@ -272,6 +288,21 @@ const mockPerformanceData = mockData.AssessmentResults_mockPerformanceData; erro
       <div className="assessments-loading">
         <div className="loading-spinner"></div>
         <div className="loading-text">{t('student.assessments.loading')}</div>
+      </div>
+    );
+  }
+  
+  if (error) {
+    return (
+      <div className="assessments-error">
+        <div className="error-icon">⚠️</div>
+        <div className="error-message">{error}</div>
+        <button 
+          className="retry-button"
+          onClick={fetchAssessmentData}
+        >
+          {t('common.tryAgain', 'Try Again')}
+        </button>
       </div>
     );
   }

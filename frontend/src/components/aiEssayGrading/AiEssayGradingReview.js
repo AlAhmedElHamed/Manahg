@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Button, Alert, Spinner, Form } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import api from '../../utils/api';
+import gradingService from '../../services/gradingService';
 
 const AiEssayGradingReview = () => {
   const { submissionId } = useParams();
@@ -21,14 +21,14 @@ const AiEssayGradingReview = () => {
     const fetchSubmission = async () => {
       try {
         setLoading(true);
-        const response = await api.get(`/api/submissions/${submissionId}`);
-        setSubmission(response.data);
+        const submissionData = await gradingService.getSubmissionForReview(submissionId);
+        setSubmission(submissionData);
         
         // Check if AI grading was already done
-        if (response.data.aiGrading) {
-          setAiGrade(response.data.aiGrading);
-          setFinalScore(response.data.aiGrading.score || 0);
-          setInstructorFeedback(response.data.instructorFeedback || '');
+        if (submissionData.aiGrading) {
+          setAiGrade(submissionData.aiGrading);
+          setFinalScore(submissionData.aiGrading.score || 0);
+          setInstructorFeedback(submissionData.instructorFeedback || '');
         }
       } catch (err) {
         console.error('Error fetching submission:', err);
@@ -46,9 +46,9 @@ const AiEssayGradingReview = () => {
       setGrading(true);
       setError(null);
       
-      const response = await api.post(`/api/submissions/${submissionId}/ai-grade`);
-      setAiGrade(response.data);
-      setFinalScore(response.data.score || 0);
+      const aiGradingResult = await gradingService.requestAIGrading(submissionId);
+      setAiGrade(aiGradingResult);
+      setFinalScore(aiGradingResult.score || 0);
     } catch (err) {
       console.error('Error requesting AI grading:', err);
       setError('Failed to generate AI grading. Please try again or grade manually.');
@@ -63,7 +63,7 @@ const AiEssayGradingReview = () => {
       setError(null);
       setSuccess(null);
       
-      await api.post(`/api/submissions/${submissionId}/finalize-grade`, {
+      await gradingService.finalizeGrade(submissionId, {
         score: finalScore,
         instructorFeedback
       });

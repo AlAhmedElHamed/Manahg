@@ -211,8 +211,8 @@ The platform integrates with various external services:
 The platform is deployed using a containerized approach:
 
 ```
-┌───────────────────────────────────────────────────────────────────────┐
-│                      Deployment Architecture                          │
+┌─────────────────────────────────────────────────────────────────────┐
+│                    Deployment Architecture                          │
 ├───────────────┬───────────────┬───────────────────┬─────────────────┤
 │               │               │                   │                 │
 │ Development   │  Staging      │  Production       │  DevOps         │
@@ -250,11 +250,11 @@ The platform is deployed using a containerized approach:
 Security is implemented at multiple layers:
 
 ```
-┌───────────────────────────────────────────────────────────────────────┐
-│                        Security Architecture                          │
+┌─────────────────────────────────────────────────────────────────────┐
+│                        Security Architecture                        │
 ├───────────────┬───────────────┬───────────────────┬─────────────────┤
 │               │               │                   │                 │
-│ Authentication│  Authorization │  Data Security    │  Infrastructure │
+│ Authentication│ Authorization │  Data Security    │  Infrastructure │
 │               │               │                   │  Security       │
 │               │               │                   │                 │
 └───────────────┴───────────────┴───────────────────┴─────────────────┘

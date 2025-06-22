@@ -95,6 +95,49 @@
   padding: 0.25rem;
 }
 
+/* Theme Switcher */
+.header-theme {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.header-theme-switcher {
+  margin: 0;
+}
+
+.header-theme-switcher .theme-icon {
+  background: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  color: var(--color-text-secondary, #6b7280);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.header-theme-switcher .theme-icon:hover {
+  background-color: var(--color-background-hover, #f1f5f9);
+  border-color: var(--color-border-hover, #d1d5db);
+  color: var(--color-text, #374151);
+}
+
+[data-theme="dark"] .header-theme-switcher .theme-icon {
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-text-secondary, #9ca3af);
+}
+
+[data-theme="dark"] .header-theme-switcher .theme-icon:hover {
+  background-color: var(--color-background-hover, #374151);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: var(--color-text, #f9fafb);
+}
+
 /* Notifications */
 .header-notifications {
   position: relative;

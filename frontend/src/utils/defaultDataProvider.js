@@ -20,9 +20,23 @@ function getRandomEmail() {
   return `${name}@${domains[Math.floor(Math.random() * domains.length)]}`;
 }
 
-function getRandomDate(start, end) {
+function getRandomDate(isRecent = false) {
+  const now = new Date();
+  const start = isRecent ? new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000) : new Date(2020, 0, 1);
+  const end = now;
   const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function getRandomReview() {
+  const reviews = [
+    'Excellent course! Very informative.',
+    'Great content and well structured.',
+    'Good course but could use more examples.',
+    'Outstanding instructor and materials.',
+    'Helpful course for beginners.'
+  ];
+  return reviews[Math.floor(Math.random() * reviews.length)];
 }
 
 function getRandomCourseTitle() {
@@ -133,6 +147,9 @@ export const getMockFunnelById = (id) => {
   const funnels = generateMockFunnels(10);
   return funnels.find(funnel => funnel.id === parseInt(id)) || null;
 };
+
+// Export individual functions
+export { getRandomName, getRandomEmail, getRandomDate, getRandomReview };
 
 // Export default empty data for other entities
 export default {

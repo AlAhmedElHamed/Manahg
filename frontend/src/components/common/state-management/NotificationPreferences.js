@@ -41,7 +41,7 @@ const NotificationPreferences = ({ onClose }) => {
   });
   
   
-const loadPreferences = useCallback(() => { {
+const loadPreferences = useCallback(() => {
       try {
         const savedPreferences = localStorage.getItem('notificationPreferences');
         
@@ -70,7 +70,10 @@ const loadPreferences = useCallback(() => { {
   };
   
   // Handle frequency change (radio buttons)
-  cconst updatedFrequency = mockData.NotificationPreferences_updatedFrequency;     weekly: false,
+  const handleFrequencyChange = (value) => {
+    const updatedFrequency = {
+      daily: false,
+      weekly: false,
       never: false
     };
     

@@ -1,0 +1,338 @@
+.end-to-end-test-runner {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.end-to-end-test-runner h2 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.end-to-end-test-runner .text-muted {
+  font-size: 0.95rem;
+}
+
+/* Test Control Panel Styles */
+.end-to-end-test-runner .card {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.end-to-end-test-runner .card:hover {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.end-to-end-test-runner .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 15px 20px;
+}
+
+.end-to-end-test-runner .card-header h5 {
+  color: #495057;
+  font-weight: 600;
+}
+
+.end-to-end-test-runner .card-body {
+  padding: 20px;
+}
+
+/* Button Styles */
+.end-to-end-test-runner .btn {
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+}
+
+.end-to-end-test-runner .btn:hover {
+  transform: translateY(-1px);
+}
+
+.end-to-end-test-runner .btn-success {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.end-to-end-test-runner .btn-success:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.end-to-end-test-runner .btn-danger {
+  background-color: #dc3545;
+  border-color: #dc3545;
+}
+
+.end-to-end-test-runner .btn-danger:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+.end-to-end-test-runner .btn-warning {
+  background-color: #ffc107;
+  border-color: #ffc107;
+  color: #212529;
+}
+
+.end-to-end-test-runner .btn-warning:hover {
+  background-color: #e0a800;
+  border-color: #d39e00;
+  color: #212529;
+}
+
+/* Progress Bar Styles */
+.end-to-end-test-runner .progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e9ecef;
+}
+
+.end-to-end-test-runner .progress-bar {
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Metrics Cards */
+.end-to-end-test-runner .text-center .card {
+  border: none;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+}
+
+.end-to-end-test-runner .text-center h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.end-to-end-test-runner .text-center p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Test Suite Cards */
+.end-to-end-test-runner .border-primary {
+  border-color: #007bff !important;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.end-to-end-test-runner .card .card {
+  border: 1px solid #dee2e6;
+  margin-bottom: 0;
+}
+
+.end-to-end-test-runner .card .card:last-child {
+  margin-bottom: 0;
+}
+
+.end-to-end-test-runner .card .card-body {
+  padding: 15px;
+}
+
+.end-to-end-test-runner .card .card h6 {
+  color: #495057;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+/* Badge Styles */
+.end-to-end-test-runner .badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.end-to-end-test-runner .badge.bg-danger {
+  background-color: #dc3545 !important;
+}
+
+.end-to-end-test-runner .badge.bg-warning {
+  background-color: #ffc107 !important;
+  color: #212529 !important;
+}
+
+.end-to-end-test-runner .badge.bg-info {
+  background-color: #17a2b8 !important;
+}
+
+.end-to-end-test-runner .badge.bg-secondary {
+  background-color: #6c757d !important;
+}
+
+.end-to-end-test-runner .badge.bg-success {
+  background-color: #28a745 !important;
+}
+
+.end-to-end-test-runner .badge.bg-light {
+  background-color: #f8f9fa !important;
+  color: #495057 !important;
+  border: 1px solid #dee2e6;
+}
+
+/* Recent Results Panel */
+.end-to-end-test-runner .border.rounded {
+  border-color: #e9ecef !important;
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+.end-to-end-test-runner .border.rounded:hover {
+  border-color: #007bff !important;
+  background-color: #f8f9fa;
+}
+
+.end-to-end-test-runner .fw-bold {
+  font-weight: 600 !important;
+  color: #495057;
+}
+
+/* Modal Styles */
+.end-to-end-test-runner .modal-header {
+  border-bottom: 1px solid #e9ecef;
+  background-color: #f8f9fa;
+}
+
+.end-to-end-test-runner .modal-title {
+  color: #495057;
+  font-weight: 600;
+}
+
+.end-to-end-test-runner .modal-body {
+  padding: 25px;
+}
+
+.end-to-end-test-runner .form-label {
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 8px;
+}
+
+.end-to-end-test-runner .form-control,
+.end-to-end-test-runner .form-select {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 10px 12px;
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.end-to-end-test-runner .form-control:focus,
+.end-to-end-test-runner .form-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.end-to-end-test-runner .form-check-input {
+  margin-top: 0.25rem;
+}
+
+.end-to-end-test-runner .form-check-label {
+  font-weight: 500;
+  color: #495057;
+}
+
+/* Alert Styles */
+.end-to-end-test-runner .alert {
+  border: none;
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+}
+
+.end-to-end-test-runner .alert-success {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.end-to-end-test-runner .alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Loading Spinner */
+.end-to-end-test-runner .spinner-border {
+  width: 3rem;
+  height: 3rem;
+  color: #007bff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .end-to-end-test-runner {
+    padding: 15px;
+  }
+  
+  .end-to-end-test-runner .card-body {
+    padding: 15px;
+  }
+  
+  .end-to-end-test-runner .text-center h3 {
+    font-size: 2rem;
+  }
+  
+  .end-to-end-test-runner .d-flex.gap-2 {
+    flex-direction: column;
+    gap: 10px !important;
+  }
+  
+  .end-to-end-test-runner .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 576px) {
+  .end-to-end-test-runner h2 {
+    font-size: 1.5rem;
+  }
+  
+  .end-to-end-test-runner .text-center h3 {
+    font-size: 1.75rem;
+  }
+  
+  .end-to-end-test-runner .modal-body {
+    padding: 20px;
+  }
+}
+
+/* Animation for running tests */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+  }
+}
+
+.end-to-end-test-runner .border-primary {
+  animation: pulse 2s infinite;
+}
+
+/* Custom scrollbar for results panel */
+.end-to-end-test-runner .card-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.end-to-end-test-runner .card-body::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.end-to-end-test-runner .card-body::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.end-to-end-test-runner .card-body::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

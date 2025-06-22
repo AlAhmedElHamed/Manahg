@@ -24,10 +24,21 @@ const BarChart = ({
   width = '100%',
   horizontal = false,
   className = '',
-  ...rconst data = mockData.BarChart_data;erRadius || 4,
+  ...rest
+}) => {
+  // Prepare chart data
+  const data = {
+    labels,
+    datasets: datasets.map(dataset => ({
+      borderRadius: dataset.borderRadius || 4,
       ...dataset
     }))
-const defaultOptions = mockData.BarChart_defaultOptions;},
+  };
+
+  // Default options
+  const defaultOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
     indexAxis: horizontal ? 'y' : 'x'
   };
 

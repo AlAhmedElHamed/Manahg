@@ -1,0 +1,552 @@
+/* Security Test Dashboard Styles */
+.security-test-dashboard {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.security-test-dashboard h2 {
+  color: #2c3e50;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.security-test-dashboard .text-muted {
+  font-size: 0.95rem;
+}
+
+/* Metric Cards */
+.metric-card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.metric-card .metric-icon {
+  font-size: 2rem;
+  opacity: 0.8;
+}
+
+.metric-card h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 8px 0 4px 0;
+}
+
+.metric-card p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6c757d;
+  margin: 0;
+}
+
+.security-score {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.security-score .metric-icon {
+  color: white;
+}
+
+.security-score p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Test Control Panel */
+.security-test-dashboard .card {
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+}
+
+.security-test-dashboard .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 1rem 1.25rem;
+  font-weight: 600;
+}
+
+.security-test-dashboard .card-header h5,
+.security-test-dashboard .card-header h6 {
+  color: #2c3e50;
+  margin: 0;
+}
+
+/* Security Test Cards */
+.security-test-dashboard .card.border-primary {
+  border: 2px solid #007bff !important;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+}
+
+.security-test-dashboard .badge {
+  font-size: 0.75rem;
+  padding: 0.4em 0.6em;
+}
+
+/* Progress Bars */
+.security-test-dashboard .progress {
+  height: 8px;
+  border-radius: 4px;
+  background-color: #e9ecef;
+}
+
+.security-test-dashboard .progress-bar {
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+/* Buttons */
+.security-test-dashboard .btn {
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.security-test-dashboard .btn:hover {
+  transform: translateY(-1px);
+}
+
+.security-test-dashboard .btn-success {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  border: none;
+}
+
+.security-test-dashboard .btn-danger {
+  background: linear-gradient(135deg, #dc3545, #e74c3c);
+  border: none;
+}
+
+.security-test-dashboard .btn-warning {
+  background: linear-gradient(135deg, #ffc107, #fd7e14);
+  border: none;
+  color: #212529;
+}
+
+.security-test-dashboard .btn-outline-primary:hover {
+  background: linear-gradient(135deg, #007bff, #0056b3);
+  border-color: #007bff;
+}
+
+/* Tables */
+.security-test-dashboard .table {
+  margin-bottom: 0;
+}
+
+.security-test-dashboard .table th {
+  border-top: none;
+  font-weight: 600;
+  color: #495057;
+  background-color: #f8f9fa;
+  padding: 0.75rem;
+}
+
+.security-test-dashboard .table td {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.security-test-dashboard .table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+/* Severity Badges */
+.badge.bg-danger,
+.badge.badge-danger {
+  background: linear-gradient(135deg, #dc3545, #c82333) !important;
+}
+
+.badge.bg-warning,
+.badge.badge-warning {
+  background: linear-gradient(135deg, #ffc107, #e0a800) !important;
+  color: #212529 !important;
+}
+
+.badge.bg-info,
+.badge.badge-info {
+  background: linear-gradient(135deg, #17a2b8, #138496) !important;
+}
+
+.badge.bg-secondary,
+.badge.badge-secondary {
+  background: linear-gradient(135deg, #6c757d, #5a6268) !important;
+}
+
+.badge.bg-success,
+.badge.badge-success {
+  background: linear-gradient(135deg, #28a745, #1e7e34) !important;
+}
+
+/* Tabs */
+.security-test-dashboard .nav-tabs {
+  border-bottom: 2px solid #e9ecef;
+  margin-bottom: 1.5rem;
+}
+
+.security-test-dashboard .nav-tabs .nav-link {
+  border: none;
+  color: #6c757d;
+  font-weight: 500;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0;
+  transition: all 0.2s ease;
+}
+
+.security-test-dashboard .nav-tabs .nav-link:hover {
+  border-color: transparent;
+  color: #007bff;
+}
+
+.security-test-dashboard .nav-tabs .nav-link.active {
+  color: #007bff;
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom: 2px solid #007bff;
+  font-weight: 600;
+}
+
+/* Charts */
+.security-test-dashboard .chart-container {
+  position: relative;
+  height: 300px;
+  width: 100%;
+}
+
+/* List Groups */
+.security-test-dashboard .list-group-item {
+  border: none;
+  padding: 0.75rem 0;
+  background-color: transparent;
+}
+
+.security-test-dashboard .list-group-item:not(:last-child) {
+  border-bottom: 1px solid #e9ecef;
+}
+
+/* Modals */
+.security-test-dashboard .modal-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-bottom: none;
+}
+
+.security-test-dashboard .modal-header .btn-close {
+  filter: invert(1);
+}
+
+.security-test-dashboard .modal-title {
+  font-weight: 600;
+}
+
+.security-test-dashboard .modal-body {
+  padding: 1.5rem;
+}
+
+.security-test-dashboard .modal-footer {
+  border-top: 1px solid #e9ecef;
+  padding: 1rem 1.5rem;
+}
+
+/* Form Elements */
+.security-test-dashboard .form-label {
+  font-weight: 500;
+  color: #495057;
+  margin-bottom: 0.5rem;
+}
+
+.security-test-dashboard .form-control,
+.security-test-dashboard .form-select {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.security-test-dashboard .form-control:focus,
+.security-test-dashboard .form-select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.security-test-dashboard .form-check-input:checked {
+  background-color: #007bff;
+  border-color: #007bff;
+}
+
+/* Alerts */
+.security-test-dashboard .alert {
+  border: none;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.security-test-dashboard .alert-success {
+  background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(32, 201, 151, 0.1));
+  color: #155724;
+  border-left: 4px solid #28a745;
+}
+
+.security-test-dashboard .alert-danger {
+  background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(231, 76, 60, 0.1));
+  color: #721c24;
+  border-left: 4px solid #dc3545;
+}
+
+.security-test-dashboard .alert-warning {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1), rgba(253, 126, 20, 0.1));
+  color: #856404;
+  border-left: 4px solid #ffc107;
+}
+
+/* Loading Spinner */
+.security-test-dashboard .spinner-border {
+  width: 3rem;
+  height: 3rem;
+  color: #007bff;
+}
+
+/* Animations */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.security-test-dashboard .card.border-primary {
+  animation: pulse 2s infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.security-test-dashboard .card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .security-test-dashboard {
+    padding: 15px;
+  }
+  
+  .security-test-dashboard h2 {
+    font-size: 1.5rem;
+  }
+  
+  .metric-card {
+    height: 100px;
+    margin-bottom: 1rem;
+  }
+  
+  .metric-card h3 {
+    font-size: 2rem;
+  }
+  
+  .metric-card .metric-icon {
+    font-size: 1.5rem;
+  }
+  
+  .security-test-dashboard .nav-tabs .nav-link {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+  
+  .security-test-dashboard .table-responsive {
+    font-size: 0.9rem;
+  }
+  
+  .security-test-dashboard .btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .security-test-dashboard {
+    padding: 10px;
+  }
+  
+  .metric-card {
+    height: 90px;
+  }
+  
+  .metric-card h3 {
+    font-size: 1.8rem;
+  }
+  
+  .security-test-dashboard .d-flex.gap-2 {
+    flex-direction: column;
+    gap: 0.5rem !important;
+  }
+  
+  .security-test-dashboard .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Custom Scrollbar */
+.security-test-dashboard ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.security-test-dashboard ::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.security-test-dashboard ::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+.security-test-dashboard ::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Vulnerability Status Colors */
+.status-open {
+  color: #dc3545;
+}
+
+.status-in-progress {
+  color: #ffc107;
+}
+
+.status-fixed {
+  color: #28a745;
+}
+
+.status-false-positive {
+  color: #6c757d;
+}
+
+/* CVSS Score Colors */
+.cvss-critical {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.cvss-high {
+  color: #fd7e14;
+  font-weight: bold;
+}
+
+.cvss-medium {
+  color: #ffc107;
+  font-weight: bold;
+}
+
+.cvss-low {
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* Security Test Category Icons */
+.category-vulnerability .metric-icon {
+  color: #dc3545;
+}
+
+.category-authentication .metric-icon {
+  color: #007bff;
+}
+
+.category-api .metric-icon {
+  color: #28a745;
+}
+
+.category-network .metric-icon {
+  color: #6f42c1;
+}
+
+.category-compliance .metric-icon {
+  color: #fd7e14;
+}
+
+/* Test Running Animation */
+.test-running {
+  position: relative;
+  overflow: hidden;
+}
+
+.test-running::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Tooltip Styles */
+.security-test-dashboard .tooltip {
+  font-size: 0.875rem;
+}
+
+.security-test-dashboard .tooltip-inner {
+  background-color: #2c3e50;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+}
+
+/* Focus States */
+.security-test-dashboard .btn:focus,
+.security-test-dashboard .form-control:focus,
+.security-test-dashboard .form-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Print Styles */
+@media print {
+  .security-test-dashboard {
+    background-color: white;
+    color: black;
+  }
+  
+  .security-test-dashboard .btn,
+  .security-test-dashboard .modal {
+    display: none;
+  }
+  
+  .security-test-dashboard .card {
+    box-shadow: none;
+    border: 1px solid #dee2e6;
+  }
+}

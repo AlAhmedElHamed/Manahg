@@ -1,5 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
+import communicationService from '../../../services/communicationService';
 import './AutomatedMessaging.css';
  
 
@@ -21,24 +22,20 @@ const AutomatedMessaging = ({ instructorId }) => {
   const [triggers, setTriggers] = useState([]);
   
   
-const fetchData = useCallback(async () => { {
+const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resoconst mockTriggers = mockData.AutomatedMessaging_mockTriggers;tor.automated.trconst mockAutomations = mockData.AutomatedMessaging_mockAutomations;   clicked: 0
-          }
-        }
-      ];
+      // Fetch automated messages from backend
+      const automationsData = await communicationService.getAutomatedMessages(instructorId);
       
-      setTriggers(mockTriggers);
-      setAutomations(mockAutomations);
+      setAutomations(automationsData.automations || []);
       setLoading(false);
     } catch (error) {
       console.error('Error fetching automated messaging data:', error);
       setLoading(false);
     }
-  }, []);\n\nconst { t } = useTranslation('courses');
+  }, [instructorId]);\n\nconst { t } = useTranslation('courses');
   
   useEffect(() => {
     fetchData();
@@ -111,7 +108,7 @@ const fetchData = useCallback(async () => { {
     }
   };
   
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     // Validation
@@ -120,63 +117,78 @@ const fetchData = useCallback(async () => { {
       return;
     }
     
-    if (selectedAutomation) {
-      // Update existing automation
-      const updatedAutomations = automations.map(auto => 
-        auto.id === selectedAutomation.id 
-          ? { 
-              ...auto, 
-              ...formData,
-              updatedAt: new Date().toISOString()
-            } 
-          : auto
-      );
+    try {
+      if (selectedAutomation) {
+        // Update existing automation
+        const updatedAutomation = await communicationService.updateAutomatedMessage(
+          instructorId,
+          selectedAutomation.id,
+          formData
+        );
+        
+        const updatedAutomations = automations.map(auto => 
+          auto.id === selectedAutomation.id ? updatedAutomation : auto
+        );
+        
+        setAutomations(updatedAutomations);
+        setSelectedAutomation(updatedAutomation);
+      } else {
+        // Create new automation
+        const newAutomation = await communicationService.createAutomatedMessage(
+          instructorId,
+          formData
+        );
+        
+        setAutomations([...automations, newAutomation]);
+        setSelectedAutomation(newAutomation);
+      }
       
-      setAutomations(updatedAutomations);
-      setSelectedAutomation({
-        ...selectedAutomation,
-        ...formData,
-        updatedAt: new Date().toISOString()
-      });
-    }const newAutomation = mockData.AutomatedMessaging_newAutomation;: 0,
-          clicked: 0
-        }
-      };
-      
-      setAutomations([...automations, newAutomation]);
-      setSelectedAutomation(newAutomation);
+      setIsEditing(false);
+    } catch (error) {
+      console.error('Error saving automated message:', error);
+      alert(t('instructor.automated.saveError'));
     }
-    
-    setIsEditing(false);
   };
   
-  const handleDelete = (automationId) => {
+  const handleDelete = async (automationId) => {
     if (window.confirm(t('instructor.automated.confirmDelete'))) {
-      const updatedAutomations = automations.filter(auto => auto.id !== automationId);
-      setAutomations(updatedAutomations);
-      
-      if (selectedAutomation && selectedAutomation.id === automationId) {
-        setSelectedAutomation(null);
-        setIsEditing(false);
+      try {
+        await communicationService.deleteAutomatedMessage(instructorId, automationId);
+        
+        const updatedAutomations = automations.filter(auto => auto.id !== automationId);
+        setAutomations(updatedAutomations);
+        
+        if (selectedAutomation && selectedAutomation.id === automationId) {
+          setSelectedAutomation(null);
+          setIsEditing(false);
+        }
+      } catch (error) {
+        console.error('Error deleting automated message:', error);
+        alert(t('instructor.automated.deleteError'));
       }
     }
   };
   
-  const handleToggleStatus = (automation) => {
-    const updatedAutomations = automations.map(auto => 
-      auto.id === automation.id 
-        ? { ...auto, enabled: !auto.enabled, updatedAt: new Date().toISOString() } 
-        : auto
-    );
-    
-    setAutomations(updatedAutomations);
-    
-    if (selectedAutomation && selectedAutomation.id === automation.id) {
-      setSelectedAutomation({
-        ...selectedAutomation,
-        enabled: !selectedAutomation.enabled,
-        updatedAt: new Date().toISOString()
-      });
+  const handleToggleStatus = async (automation) => {
+    try {
+      const updatedAutomation = await communicationService.toggleAutomatedMessage(
+        instructorId,
+        automation.id,
+        !automation.enabled
+      );
+      
+      const updatedAutomations = automations.map(auto => 
+        auto.id === automation.id ? updatedAutomation : auto
+      );
+      
+      setAutomations(updatedAutomations);
+      
+      if (selectedAutomation && selectedAutomation.id === automation.id) {
+        setSelectedAutomation(updatedAutomation);
+      }
+    } catch (error) {
+      console.error('Error toggling automated message:', error);
+      alert(t('instructor.automated.toggleError'));
     }
   };
   

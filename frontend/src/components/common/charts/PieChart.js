@@ -31,8 +31,15 @@ const PieChart = ({
   width = '100%',
   className = '',
   ...rest
-}const defaultColors = mockData.PieChart_defaultColors;',
-    'rgba(var(--secondary-rgb), 0.7)'
+}) => {
+  // Default colors for pie chart segments
+  const defaultColors = [
+    'rgba(var(--primary-rgb), 0.7)',
+    'rgba(var(--secondary-rgb), 0.7)',
+    'rgba(var(--success-rgb), 0.7)',
+    'rgba(var(--warning-rgb), 0.7)',
+    'rgba(var(--danger-rgb), 0.7)',
+    'rgba(var(--info-rgb), 0.7)'
   ];
 
   // Format data for Chart.js
@@ -48,7 +55,13 @@ const PieChart = ({
     ]
   };
 
- const defaultOptions = mockData.PieChart_defaultOptions;
+  const defaultOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom'
+      }
     },
     cutout: doughnut ? '50%' : 0
   };

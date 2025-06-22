@@ -44,4 +44,7 @@ router.post('/course/:courseId/award-achievement', auth, progressController.awar
 // Generate progress report for a user
 router.get('/report', auth, progressController.generateProgressReport);
 
+// Get detailed progress for a student
+router.get('/detailed', auth, progressController.getDetailedProgress);
+
 module.exports = router;

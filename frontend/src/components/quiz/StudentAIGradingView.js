@@ -3,9 +3,9 @@ import {
   Card, Alert, Button, Modal, Form, 
   Badge, Spinner, Row, Col 
 } from 'react-bootstrap';
-import axios from 'axios';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
+import gradingService from '../../../services/gradingService';
 import './StudentAIGradingView.css';
 
 /**
@@ -66,7 +66,7 @@ const StudentAIGradingView = ({ quizAttempt, onAppealSubmitted }) => {
       setSubmittingAppeal(true);
       setError('');
       
-      await axios.post(`/api/quiz-attempts/${quizAttempt._id}/questions/${selectedQuestion.questionId}/appeal`, {
+      await gradingService.submitGradingAppeal(quizAttempt._id, selectedQuestion.questionId, {
         reason: appealReason
       });
       
@@ -79,7 +79,7 @@ const StudentAIGradingView = ({ quizAttempt, onAppealSubmitted }) => {
       }
     } catch (err) {
       console.error('Error submitting appeal:', err);
-      setError(err.response?.data?.message || 'Failed to submit appeal');
+      setError(err.message || 'Failed to submit appeal');
       setSubmittingAppeal(false);
     }
   };

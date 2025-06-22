@@ -134,6 +134,11 @@ import UserRoles from '../components/admin/UserRoles';
 import BillingAnalytics from '../components/admin/BillingAnalytics';
 import TenantManagement from '../components/admin/TenantManagement';
 import SystemSettings from '../components/admin/SystemSettings';
+// Import existing dashboard components for SaaS routes
+import PlatformAnalytics from '../components/dashboards/admin/PlatformAnalytics';
+import SystemConfiguration from '../components/dashboards/admin/SystemConfiguration';
+import IntegrationHub from '../components/dashboards/admin/IntegrationHub';
+import SecurityManagement from '../components/dashboards/admin/SecurityManagement';
 
 // Role-specific Dashboards
 import { AdminDashboard, InstructorDashboard, StudentDashboard, AffiliateDashboard, SuperAdminDashboard, SchoolDashboard } from '../components/dashboard/role-dashboards';
@@ -399,6 +404,56 @@ const routes = [
           path: 'system-settings',
           element: <SystemSettings />,
           exact: true
+        },
+        {
+          path: 'access-management',
+          element: <AccessManagement />,
+          exact: true
+        },
+        {
+          path: 'access',
+          element: <AccessManagement />,
+          exact: true
+        },
+        {
+          path: 'subscriptions',
+          element: <SubscriptionPlans />,
+          exact: true
+        },
+        {
+          path: 'settings',
+          element: <SystemSettings />,
+          exact: true
+        },
+        {
+          path: 'monitoring',
+          element: <SecurityManagement />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <PlatformAnalytics />,
+          exact: true
+        },
+        {
+          path: 'backups',
+          element: <SystemConfiguration />,
+          exact: true
+        },
+        {
+          path: 'deployments',
+          element: <SystemConfiguration />,
+          exact: true
+        },
+        {
+          path: 'integrations',
+          element: <IntegrationHub />,
+          exact: true
+        },
+        {
+          path: 'support',
+          element: <AdminSystemSettings />,
+          exact: true
         }
       ]
     },
@@ -567,32 +622,187 @@ const routes = [
       ]
     },
     {
-      path: '/saas/dashboard',
+      path: '/saas/*',
       element: <PrivateRoute element={<SaaSLayout />} requiredRole="superadmin" />,
       children: [
         {
-          path: '',
+          path: 'dashboard',
           element: <SuperAdminDashboard />,
           exact: true
         },
         {
           path: 'tenants',
+          element: <TenantManagement />,
+          exact: true
+        },
+        {
+          path: 'dashboard/tenants',
           element: <SuperadminTenantManagement />,
           exact: true
         },
         {
-          path: 'subscriptions',
+          path: 'dashboard/subscriptions',
           element: <SuperadminSubscriptionPlans />,
           exact: true
         },
         {
-          path: 'billing',
+          path: 'dashboard/billing',
           element: <SuperadminBillingAnalytics />,
           exact: true
         },
         {
-          path: 'system',
+          path: 'dashboard/system',
           element: <SuperadminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'analytics/sales',
+          element: <AdminAccessAnalytics />,
+          exact: true
+        },
+        {
+          path: 'analytics/students',
+          element: <AdminSubscriptionAnalytics />,
+          exact: true
+        },
+        {
+          path: 'analytics/courses',
+          element: <AdminAccessAnalytics />,
+          exact: true
+        },
+        {
+          path: 'courses/all',
+          element: <AdminCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'courses/create',
+          element: <AdminCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'courses/categories',
+          element: <AdminCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'funnels/builder',
+          element: <AdminCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'funnels/analytics',
+          element: <AdminAccessAnalytics />,
+          exact: true
+        },
+        {
+          path: 'funnels/landing-pages',
+          element: <AdminCourseManagement />,
+          exact: true
+        },
+        {
+          path: 'users/all',
+          element: <AdminStudentManagement />,
+          exact: true
+        },
+        {
+          path: 'users/roles',
+          element: <AdminStudentManagement />,
+          exact: true
+        },
+        {
+          path: 'users/permissions',
+          element: <AdminStudentManagement />,
+          exact: true
+        },
+        {
+          path: 'settings',
+          element: <AdminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'settings/general',
+          element: <AdminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'settings/profile',
+          element: <UserProfilePage />,
+          exact: true
+        },
+        {
+          path: 'settings/notifications',
+          element: <AdminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'settings/security',
+          element: <AdminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'settings/billing',
+          element: <SuperadminBillingAnalytics />,
+          exact: true
+        },
+        {
+          path: 'tools/import-export',
+          element: <ContentImportExportTool />,
+          exact: true
+        },
+        {
+          path: 'tools/system-status',
+          element: <AdminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'tools/logs',
+          element: <AdminSystemSettings />,
+          exact: true
+        },
+        {
+          path: 'subscriptions',
+          element: <SubscriptionPlans />,
+          exact: true
+        },
+        {
+          path: 'access',
+          element: <AccessManagement />,
+          exact: true
+        },
+        {
+          path: 'settings',
+          element: <SystemSettings />,
+          exact: true
+        },
+        {
+          path: 'monitoring',
+          element: <SecurityManagement />,
+          exact: true
+        },
+        {
+          path: 'analytics',
+          element: <PlatformAnalytics />,
+          exact: true
+        },
+        {
+          path: 'backups',
+          element: <SystemConfiguration />,
+          exact: true
+        },
+        {
+          path: 'deployments',
+          element: <SystemConfiguration />,
+          exact: true
+        },
+        {
+          path: 'integrations',
+          element: <IntegrationHub />,
+          exact: true
+        },
+        {
+          path: 'support',
+          element: <AdminSystemSettings />,
           exact: true
         }
       ]

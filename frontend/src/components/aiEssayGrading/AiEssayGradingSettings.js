@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Form, Button, Card, Alert } from 'react-bootstrap';
-import api from '../../utils/api';
+import gradingService from '../../services/gradingService';
 
 const AiEssayGradingSettings = () => {
   const [settings, setSettings] = useState({
@@ -22,9 +22,9 @@ const AiEssayGradingSettings = () => {
     const fetchSettings = async () => {
       try {
         setLoading(true);
-        const response = await api.get('/api/settings/ai-essay-grading');
-        if (response.data) {
-          setSettings(response.data);
+        const settingsData = await gradingService.getAIEssayGradingSettings();
+        if (settingsData) {
+          setSettings(settingsData);
         }
       } catch (err) {
         console.error('Error fetching AI essay grading settings:', err);
@@ -52,7 +52,7 @@ const AiEssayGradingSettings = () => {
     setSuccess(null);
 
     try {
-      await api.post('/api/settings/ai-essay-grading', settings);
+      await gradingService.updateAIEssayGradingSettings(settings);
       setSuccess('Settings saved successfully!');
     } catch (err) {
       console.error('Error saving AI essay grading settings:', err);

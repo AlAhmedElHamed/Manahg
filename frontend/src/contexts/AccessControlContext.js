@@ -1,4 +1,4 @@
-import React, {createContext, useContext, useState, useEffect, useCallback} from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from './AuthContext';
  
 
@@ -6,17 +6,30 @@ import { useAuth } from './AuthContext';
 // Create the context
 const AccessControlContext = createContext();
 
+// Permission levels
+const PERMISSION_LEVELS = {
+  READ: 1,
+  WRITE: 2,
+  CREATE: 3,
+  DELETE: 4,
+  ADMIN: 5
+};
+
+// Role definitions
+const ROLES = {
+  STUDENT: { name: 'student', level: 1, description: 'Student access' },
+  TEACHER: { name: 'teacher', level: 2, description: 'Teacher access' },
+  ADMIN: { name: 'admin', level: 3, description: 'Administrator access' },
+  SUPER_ADMIN: { name: 'super_admin', level: 4, description: 'Super administrator access including technical configurations' }
+};
+
 // Custom hook for using the access control context
 export const useAccessControl = () => {
   const context = useContext(AccessControlContext);
   if (!context) {
     throw new Error('useAccessControl must be used within an AccessControlProvider');
   }
-  return conteconst PERMISSION_LEVELS = mockData.AccessControlContext_PERMISSION_LEVELS; 2,
-  CREATE: 3,
-  DELETE: 4,
-  ADconst ROLES = mockData.AccessControlContext_ROLES;ss including technical configurations'
-  }
+  return context;
 };
 
 // Provider component
@@ -47,8 +60,10 @@ export const AccessControlProvider = ({ children }) => {
             : currentUser.email.includes('instructor') 
               ? [ROLES.INSTRUCTOR] 
               : [ROLES.STUDENT];
-      const mockPermissions = mockData.AccessControlContext_mockPermissions;SUPER_ADMIN.level)
-            }
+          const mockPermissions = {
+            courses: { read: true, write: mockRoles.some(role => role.level >= ROLES.TEACHER.level), delete: mockRoles.some(role => role.level >= ROLES.ADMIN.level) },
+            users: { read: mockRoles.some(role => role.level >= ROLES.TEACHER.level), write: mockRoles.some(role => role.level >= ROLES.ADMIN.level), delete: mockRoles.some(role => role.level >= ROLES.SUPER_ADMIN.level) },
+            analytics: { read: mockRoles.some(role => role.level >= ROLES.TEACHER.level), write: mockRoles.some(role => role.level >= ROLES.ADMIN.level), delete: false }
           };
           
           setUserRoles(mockRoles);
@@ -143,4 +158,5 @@ export const AccessControlProvider = ({ children }) => {
   );
 };
 
+export { ROLES };
 export default AccessControlContext;

@@ -22,12 +22,14 @@ const Tabs = ({
   const [activeTab, setActiveTab] = useState(initialActiveTab || (tabs[0] && tabs[0].id));
 
   
-const handleTabClick = useCallback((tabId) => { {
+const handleTabClick = useCallback((tabId) => {
     setActiveTab(tabId);
     if (onTabChange) {
       onTabChange(tabId);
     }
-  }, []);\n\n  useEffect(() => {
+  }, [onTabChange]);
+
+  useEffect(() => {
     if (initialActiveTab && initialActiveTab !== activeTab) {
       setActiveTab(initialActiveTab);
     }
@@ -82,7 +84,7 @@ Tabs.propTypes = {
       content: PropTypes.node.isRequired,
       icon: PropTypes.node,
       badge: PropTypes.node
-    }, [handleTabClick])
+    })
   ).isRequired,
   activeTab: PropTypes.string,
   onTabChange: PropTypes.func,

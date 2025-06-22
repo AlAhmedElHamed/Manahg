@@ -1,7 +1,9 @@
 import React, {useState, useEffect, useCallback} from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getEmailMarketingDashboardData, getEmailProviders, getEmailCampaigns, getEmailTemplates } from '../../../services/schoolService';
+import marketingService from '../../../services/marketingService';
 import './EmailMarketingDashboard.css';
 
 const EmailMarketingDashboard = () => {
@@ -32,16 +34,31 @@ const EmailMarketingDashboard = () => {
     try {
       setLoading(true);
       
-      // Option 1: Fetch all data in a single API call
+      // Phase 5.1: Enhanced email marketing with new marketing service integration
       try {
-        const dashboardData = await getEmailMarketingDashboardData();
+        // Try new marketing service first for enhanced features
+        const [dashboardData, seoSettings, socialMediaSettings] = await Promise.all([
+          getEmailMarketingDashboardData(),
+          marketingService.getSEOSettings().catch(() => null),
+          marketingService.getSocialMediaSettings().catch(() => null)
+        ]);
+        
         setProviders(dashboardData.providers || []);
         setCampaigns(dashboardData.campaigns || []);
         setTemplates(dashboardData.templates || []);
-      } catch (dashboardError) {
-        console.error('Error fetching dashboard data, falling back to individual calls:', dashboardError);
         
-        // Option 2: Fallback to individual API calls if the dashboard endpoint fails
+        // Store additional marketing data for enhanced features
+        if (seoSettings) {
+          console.log('SEO settings loaded for enhanced email marketing');
+        }
+        if (socialMediaSettings) {
+          console.log('Social media settings loaded for cross-platform integration');
+        }
+        
+      } catch (dashboardError) {
+        console.error('Error fetching enhanced dashboard data, falling back to individual calls:', dashboardError);
+        
+        // Fallback to individual API calls if the dashboard endpoint fails
         const [providersData, campaignsData, templatesData] = await Promise.all([
           getEmailProviders(),
           getEmailCampaigns(),

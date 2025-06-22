@@ -127,7 +127,7 @@ export const AuthProvider = ({ children }) => {
         setCurrentUser(null);
       };
 
-      return newUser;
+      return response.user;
     } catch (err) {
       console.error('Registration error:', err);
       setError(err.message || 'Failed to register');

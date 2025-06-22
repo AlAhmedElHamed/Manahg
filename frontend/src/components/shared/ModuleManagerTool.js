@@ -6,7 +6,7 @@ import {
   FaPause, FaStop, FaClock, FaUsers, FaBook, FaVideo, FaFileAlt,
   FaChartLine, FaDownload, FaUpload, FaSync, FaExpand, FaCompress,
   FaCheck, FaTimes, FaExclamationTriangle, FaSpinner, FaArrowUp,
-  FaArrowDown, FaBars, FaThLarge, FaTimeline, FaSave, FaUndo
+  FaArrowDown, FaBars, FaThLarge, FaProjectDiagram, FaSave, FaUndo
 } from 'react-icons/fa';
 import './ModuleManagerTool.css';
 
@@ -613,7 +613,7 @@ const ModuleManagerTool = () => {
               onClick={() => setViewMode('timeline')}
               title={t('timelineView', 'Timeline View')}
             >
-              <FaTimeline />
+              <FaProjectDiagram />
             </button>
           </div>
           

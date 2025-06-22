@@ -57,8 +57,14 @@ const Login = () => {
         // Determine the appropriate dashboard URL based on role
         let dashboardUrl = '/dashboard';
         switch (result.user.role) {
+          case 'superadmin':
+            dashboardUrl = '/saas/dashboard';
+            break;
           case 'admin':
             dashboardUrl = '/admin/dashboard';
+            break;
+          case 'school_admin':
+            dashboardUrl = '/school/dashboard/';
             break;
           case 'instructor':
             dashboardUrl = '/instructor/dashboard';

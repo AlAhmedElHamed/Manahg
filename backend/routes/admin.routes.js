@@ -7,6 +7,41 @@ const { sendEmail } = require('../config/email');
 const auth = require('../middleware/auth.middleware');
 const { checkRole, checkPermission } = require('../middleware/permissions.middleware');
 
+// Import controllers for delegating to existing functionality
+const roleController = require('../controllers/role.controller');
+const auditController = require('../controllers/audit.controller');
+const authenticate = require('../middleware/auth');
+const { authorize } = require('../middleware/authorize');
+
+// Admin routes for roles management
+router.get('/roles', auth, checkRole('admin'), roleController.getRoles);
+router.get('/roles/:id', auth, checkRole('admin'), roleController.getRole);
+router.post('/roles', auth, checkRole('admin'), roleController.createRole);
+router.put('/roles/:id', auth, checkRole('admin'), roleController.updateRole);
+router.delete('/roles/:id', auth, checkRole('admin'), roleController.deleteRole);
+
+// Admin routes for permissions management
+router.get('/permissions', auth, checkRole('admin'), async (req, res) => {
+  try {
+    // Return all available permissions from the PERMISSIONS constant
+    const allPermissions = Object.values(PERMISSIONS).map(permission => ({
+      id: permission,
+      name: permission,
+      description: `Permission to ${permission.toLowerCase().replace(/_/g, ' ')}`
+    }));
+    res.json(allPermissions);
+  } catch (error) {
+    console.error('Get permissions error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Admin routes for audit logs management
+router.get('/audit-logs', auth, checkRole('admin'), auditController.getAuditLogs);
+router.get('/audit-logs/:id', auth, checkRole('admin'), auditController.getAuditLog);
+router.get('/audit-logs/export', auth, checkRole('admin'), auditController.exportAuditLogs);
+router.get('/audit-logs/stats', auth, checkRole('admin'), auditController.getAuditStats);
+
 // Get all users (admin only)
 router.get('/users', auth, checkRole('admin'), async (req, res) => {
   try {

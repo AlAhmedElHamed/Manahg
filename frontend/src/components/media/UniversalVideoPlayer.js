@@ -658,7 +658,7 @@ const UniversalVideoPlayer = ({
       id: Date.now(),
       time: playerState.currentTime,
       text: currentNote,
-      timestamp: formattedTime
+      timestamp: formatTime(playerState.currentTime)
     };
     
     const updatedNotes = [...notes, newNote];

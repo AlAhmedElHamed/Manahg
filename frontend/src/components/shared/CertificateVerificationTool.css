@@ -1,0 +1,358 @@
+/* Certificate Verification Tool Styles */
+.certificate-verification-tool {
+  padding: 20px;
+  background-color: var(--bs-body-bg);
+  min-height: 100vh;
+}
+
+.certificate-verification-tool h2 {
+  color: var(--bs-primary);
+  font-weight: 600;
+}
+
+.certificate-verification-tool .card {
+  border: 1px solid var(--bs-border-color);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.certificate-verification-tool .card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.certificate-verification-tool .card-header {
+  background: linear-gradient(135deg, var(--bs-primary), var(--bs-info));
+  color: white;
+  border-bottom: none;
+  border-radius: 12px 12px 0 0 !important;
+  padding: 15px 20px;
+}
+
+.certificate-verification-tool .card-header h5,
+.certificate-verification-tool .card-header h6 {
+  margin: 0;
+  font-weight: 600;
+}
+
+.certificate-verification-tool .card-body {
+  padding: 20px;
+}
+
+/* Form Styles */
+.certificate-verification-tool .form-label {
+  font-weight: 600;
+  color: var(--bs-dark);
+  margin-bottom: 8px;
+}
+
+.certificate-verification-tool .form-control {
+  border: 2px solid var(--bs-border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+.certificate-verification-tool .form-control:focus {
+  border-color: var(--bs-primary);
+  box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* Button Styles */
+.certificate-verification-tool .btn {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.certificate-verification-tool .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.certificate-verification-tool .btn-primary {
+  background: linear-gradient(135deg, var(--bs-primary), var(--bs-info));
+  border: none;
+}
+
+.certificate-verification-tool .btn-outline-primary {
+  border: 2px solid var(--bs-primary);
+  color: var(--bs-primary);
+}
+
+.certificate-verification-tool .btn-outline-primary:hover {
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+/* Alert Styles */
+.certificate-verification-tool .alert {
+  border: none;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.certificate-verification-tool .alert-success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  color: #155724;
+}
+
+.certificate-verification-tool .alert-warning {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  color: #856404;
+}
+
+.certificate-verification-tool .alert-danger {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+  color: #721c24;
+}
+
+/* Badge Styles */
+.certificate-verification-tool .badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.certificate-verification-tool .badge.bg-success {
+  background: linear-gradient(135deg, #28a745, #20c997) !important;
+}
+
+.certificate-verification-tool .badge.bg-warning {
+  background: linear-gradient(135deg, #ffc107, #fd7e14) !important;
+  color: #212529 !important;
+}
+
+.certificate-verification-tool .badge.bg-danger {
+  background: linear-gradient(135deg, #dc3545, #e83e8c) !important;
+}
+
+.certificate-verification-tool .badge.bg-secondary {
+  background: linear-gradient(135deg, #6c757d, #adb5bd) !important;
+}
+
+/* Recent Verifications */
+.certificate-verification-tool .recent-verifications {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.certificate-verification-tool .verification-item {
+  background: var(--bs-light);
+  border: 1px solid var(--bs-border-color) !important;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.certificate-verification-tool .verification-item:hover {
+  background: var(--bs-primary-bg-subtle);
+  border-color: var(--bs-primary) !important;
+  transform: translateX(5px);
+}
+
+/* Table Styles */
+.certificate-verification-tool .table {
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.certificate-verification-tool .table th {
+  background: var(--bs-primary);
+  color: white;
+  font-weight: 600;
+  border: none;
+  padding: 12px 15px;
+}
+
+.certificate-verification-tool .table td {
+  padding: 12px 15px;
+  vertical-align: middle;
+  border-color: var(--bs-border-color);
+}
+
+.certificate-verification-tool .table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--bs-light);
+}
+
+.certificate-verification-tool .table-hover tbody tr:hover {
+  background-color: var(--bs-primary-bg-subtle);
+}
+
+/* Modal Styles */
+.certificate-verification-tool .modal-content {
+  border: none;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.certificate-verification-tool .modal-header {
+  background: linear-gradient(135deg, var(--bs-primary), var(--bs-info));
+  color: white;
+  border-bottom: none;
+  border-radius: 15px 15px 0 0;
+  padding: 20px 25px;
+}
+
+.certificate-verification-tool .modal-title {
+  font-weight: 600;
+  margin: 0;
+}
+
+.certificate-verification-tool .modal-body {
+  padding: 25px;
+}
+
+.certificate-verification-tool .modal-footer {
+  border-top: 1px solid var(--bs-border-color);
+  padding: 20px 25px;
+}
+
+/* Loading Spinner */
+.certificate-verification-tool .spinner-border {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .certificate-verification-tool {
+    padding: 15px;
+  }
+  
+  .certificate-verification-tool .card-body {
+    padding: 15px;
+  }
+  
+  .certificate-verification-tool .modal-body {
+    padding: 20px;
+  }
+  
+  .certificate-verification-tool .btn {
+    padding: 8px 16px;
+    font-size: 14px;
+  }
+  
+  .certificate-verification-tool .table {
+    font-size: 14px;
+  }
+  
+  .certificate-verification-tool .verification-item {
+    margin-bottom: 10px;
+  }
+}
+
+@media (max-width: 576px) {
+  .certificate-verification-tool h2 {
+    font-size: 1.5rem;
+  }
+  
+  .certificate-verification-tool .card-header {
+    padding: 12px 15px;
+  }
+  
+  .certificate-verification-tool .card-body {
+    padding: 12px;
+  }
+  
+  .certificate-verification-tool .btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  
+  .certificate-verification-tool .form-control {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .certificate-verification-tool {
+    background-color: var(--bs-dark);
+    color: var(--bs-light);
+  }
+  
+  .certificate-verification-tool .card {
+    background-color: var(--bs-dark);
+    border-color: var(--bs-secondary);
+  }
+  
+  .certificate-verification-tool .form-control {
+    background-color: var(--bs-dark);
+    border-color: var(--bs-secondary);
+    color: var(--bs-light);
+  }
+  
+  .certificate-verification-tool .verification-item {
+    background-color: var(--bs-secondary);
+    border-color: var(--bs-secondary) !important;
+  }
+  
+  .certificate-verification-tool .verification-item:hover {
+    background-color: var(--bs-primary-bg-subtle);
+  }
+  
+  .certificate-verification-tool .table {
+    color: var(--bs-light);
+  }
+  
+  .certificate-verification-tool .table-striped tbody tr:nth-of-type(odd) {
+    background-color: var(--bs-secondary);
+  }
+}
+
+/* Accessibility Improvements */
+.certificate-verification-tool .btn:focus,
+.certificate-verification-tool .form-control:focus {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+.certificate-verification-tool .verification-item:focus-within {
+  outline: 2px solid var(--bs-primary);
+  outline-offset: 2px;
+}
+
+/* Animation for verification result */
+.certificate-verification-tool .alert {
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skills badges */
+.certificate-verification-tool .badge.bg-secondary {
+  background: linear-gradient(135deg, #495057, #6c757d) !important;
+  margin: 2px;
+}
+
+/* Blockchain hash styling */
+.certificate-verification-tool .text-break {
+  word-break: break-all;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  background: var(--bs-light);
+  padding: 4px 8px;
+  border-radius: 4px;
+}

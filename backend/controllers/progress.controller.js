@@ -882,6 +882,263 @@ const response = mockData.progress_controller_response;ess,
       console.error('Error generating progress report:', error);
       return res.status(500).json({ message: 'Error generating progress report', error: error.message });
     }
+  },
+
+  /**
+   * Get detailed progress for a student
+   * @route GET /api/student/progress/detailed
+   * @desc Get comprehensive progress data for student
+   * @access Private (Student)
+   */
+  getDetailedProgress: async (req, res) => {
+    try {
+      const userId = req.user.id;
+      const { courseId, includeAnalytics = true } = req.query;
+
+      // Build filter
+      const filter = { userId };
+      if (courseId) filter.courseId = courseId;
+
+      // Get progress records with populated data
+      const progressRecords = await Progress.find(filter)
+        .populate({
+          path: 'courseId',
+          select: 'title description thumbnail instructor modules duration estimatedHours',
+          populate: {
+            path: 'instructor',
+            select: 'firstName lastName'
+          }
+        })
+        .populate('completedLessons.lessonId', 'title duration type')
+        .populate('quizAttempts.quizId', 'title maxScore passingScore')
+        .sort({ lastAccessed: -1 })
+        .lean();
+
+      // Calculate detailed analytics for each course
+      const detailedProgress = await Promise.all(
+        progressRecords.map(async (progress) => {
+          const courseAnalytics = includeAnalytics ? 
+            await this._calculateDetailedCourseAnalytics(progress) : null;
+
+          return {
+            courseId: progress.courseId._id,
+            courseTitle: progress.courseId.title,
+            courseDescription: progress.courseId.description,
+            courseThumbnail: progress.courseId.thumbnail,
+            instructor: progress.courseId.instructor,
+            progress: {
+              overall: {
+                percentage: progress.overallProgress || 0,
+                status: progress.completionStatus,
+                timeSpent: progress.timeSpent || 0,
+                lastAccessed: progress.lastAccessed,
+                startedAt: progress.startedAt,
+                completedAt: progress.completedAt
+              },
+              lessons: {
+                completed: progress.completedLessons?.length || 0,
+                total: progress.totalLessons || 0,
+                details: progress.completedLessons?.map(lesson => ({
+                  lessonId: lesson.lessonId._id,
+                  title: lesson.lessonId.title,
+                  duration: lesson.lessonId.duration,
+                  type: lesson.lessonId.type,
+                  completedAt: lesson.completedAt,
+                  timeSpent: lesson.timeSpent || 0
+                })) || []
+              },
+              modules: {
+                completed: progress.completedModules?.length || 0,
+                total: progress.totalModules || 0,
+                details: progress.completedModules?.map(module => ({
+                  moduleId: module.moduleId,
+                  completedAt: module.completedAt,
+                  progress: module.progress || 0
+                })) || []
+              },
+              quizzes: {
+                attempted: progress.quizAttempts?.length || 0,
+                passed: progress.quizAttempts?.filter(q => q.passed)?.length || 0,
+                details: progress.quizAttempts?.map(attempt => ({
+                  quizId: attempt.quizId._id,
+                  title: attempt.quizId.title,
+                  score: attempt.score,
+                  maxScore: attempt.quizId.maxScore,
+                  passingScore: attempt.quizId.passingScore,
+                  passed: attempt.passed,
+                  attemptedAt: attempt.attemptedAt,
+                  timeSpent: attempt.timeSpent || 0
+                })) || []
+              },
+              certificates: progress.certificates || [],
+              achievements: progress.achievements || []
+            },
+            analytics: courseAnalytics,
+            nextSteps: {
+              nextLesson: progress.nextLessonId,
+              recommendedActions: await this._getRecommendedActions(progress),
+              estimatedTimeToComplete: this._estimateTimeToComplete(progress)
+            }
+          };
+        })
+      );
+
+      // Calculate overall student analytics
+      const overallAnalytics = includeAnalytics ? {
+        totalCourses: progressRecords.length,
+        completedCourses: progressRecords.filter(p => p.completionStatus === 'completed').length,
+        inProgressCourses: progressRecords.filter(p => p.completionStatus === 'in_progress').length,
+        totalTimeSpent: progressRecords.reduce((sum, p) => sum + (p.timeSpent || 0), 0),
+        averageProgress: progressRecords.length > 0 ? 
+          progressRecords.reduce((sum, p) => sum + (p.overallProgress || 0), 0) / progressRecords.length : 0,
+        totalCertificates: progressRecords.reduce((sum, p) => sum + (p.certificates?.length || 0), 0),
+        totalAchievements: progressRecords.reduce((sum, p) => sum + (p.achievements?.length || 0), 0),
+        learningStreak: await this._calculateLearningStreak(userId),
+        weeklyGoalProgress: await this._calculateWeeklyGoalProgress(userId)
+      } : null;
+
+      res.json({
+        success: true,
+        data: {
+          courses: detailedProgress,
+          analytics: overallAnalytics,
+          generatedAt: new Date()
+        }
+      });
+
+    } catch (error) {
+      console.error('Error getting detailed progress:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve detailed progress',
+        error: error.message
+      });
+    }
+  },
+
+  // Helper methods for detailed progress
+  _calculateDetailedCourseAnalytics: async function(progress) {
+    return {
+      completionRate: progress.overallProgress || 0,
+      timeEfficiency: this._calculateTimeEfficiency(progress),
+      learningVelocity: this._calculateLearningVelocity(progress),
+      strongAreas: await this._identifyStrongAreas(progress),
+      improvementAreas: await this._identifyImprovementAreas(progress),
+      predictedCompletionDate: this._predictCompletionDate(progress)
+    };
+  },
+
+  _calculateTimeEfficiency: function(progress) {
+    const expectedTime = progress.courseId.estimatedHours * 60; // Convert to minutes
+    const actualTime = progress.timeSpent || 0;
+    return expectedTime > 0 ? (expectedTime / actualTime) * 100 : 0;
+  },
+
+  _calculateLearningVelocity: function(progress) {
+    const daysSinceStart = progress.startedAt ? 
+      Math.ceil((new Date() - new Date(progress.startedAt)) / (1000 * 60 * 60 * 24)) : 1;
+    return (progress.overallProgress || 0) / daysSinceStart;
+  },
+
+  _identifyStrongAreas: async function(progress) {
+    // Analyze quiz performance and lesson completion times
+    const strongQuizzes = progress.quizAttempts?.filter(q => 
+      q.passed && (q.score / q.quizId.maxScore) > 0.8
+    ) || [];
+    return strongQuizzes.map(q => q.quizId.title);
+  },
+
+  _identifyImprovementAreas: async function(progress) {
+    // Analyze areas where student struggled
+    const weakQuizzes = progress.quizAttempts?.filter(q => 
+      !q.passed || (q.score / q.quizId.maxScore) < 0.6
+    ) || [];
+    return weakQuizzes.map(q => q.quizId.title);
+  },
+
+  _predictCompletionDate: function(progress) {
+    const remainingProgress = 100 - (progress.overallProgress || 0);
+    const velocity = this._calculateLearningVelocity(progress);
+    if (velocity > 0) {
+      const daysToComplete = remainingProgress / velocity;
+      const completionDate = new Date();
+      completionDate.setDate(completionDate.getDate() + Math.ceil(daysToComplete));
+      return completionDate;
+    }
+    return null;
+  },
+
+  _getRecommendedActions: async function(progress) {
+    const actions = [];
+    
+    if (progress.overallProgress < 25) {
+      actions.push('Focus on completing the foundational modules');
+    } else if (progress.overallProgress < 75) {
+      actions.push('Continue with the current learning pace');
+    } else {
+      actions.push('Prepare for final assessments and certification');
+    }
+    
+    return actions;
+  },
+
+  _calculateLearningStreak: async function(userId) {
+    // Calculate consecutive days of learning activity
+    const recentProgress = await Progress.find({ userId })
+      .sort({ lastAccessed: -1 })
+      .limit(30)
+      .lean();
+    
+    let streak = 0;
+    const today = new Date();
+    
+    for (let i = 0; i < 30; i++) {
+      const checkDate = new Date(today);
+      checkDate.setDate(checkDate.getDate() - i);
+      
+      const hasActivity = recentProgress.some(p => {
+        const accessDate = new Date(p.lastAccessed);
+        return accessDate.toDateString() === checkDate.toDateString();
+      });
+      
+      if (hasActivity) {
+        streak++;
+      } else {
+        break;
+      }
+    }
+    
+    return streak;
+  },
+
+  _calculateWeeklyGoalProgress: async function(userId) {
+    // Calculate progress towards weekly learning goals
+    const weekStart = new Date();
+    weekStart.setDate(weekStart.getDate() - weekStart.getDay());
+    
+    const weeklyProgress = await Progress.find({
+      userId,
+      lastAccessed: { $gte: weekStart }
+    }).lean();
+    
+    const weeklyTimeSpent = weeklyProgress.reduce((sum, p) => {
+      const sessionTime = p.lastAccessed >= weekStart ? (p.timeSpent || 0) : 0;
+      return sum + sessionTime;
+    }, 0);
+    
+    const weeklyGoal = 300; // 5 hours in minutes
+    return {
+      current: weeklyTimeSpent,
+      goal: weeklyGoal,
+      percentage: Math.min(100, (weeklyTimeSpent / weeklyGoal) * 100)
+    };
+  },
+
+  _estimateTimeToComplete: function(progress) {
+    const remainingProgress = 100 - (progress.overallProgress || 0);
+    const courseHours = progress.courseId.estimatedHours || 10;
+    const remainingHours = (remainingProgress / 100) * courseHours;
+    return Math.ceil(remainingHours * 60); // Return in minutes
   }
 };
 

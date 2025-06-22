@@ -57,10 +57,18 @@ const ContentModeration = () => {
       toast.error(t('admin.moderation.fetchError', { error: error.message }));
       setLoading(false);
       
-      // const mockContentQueue = mockData.ContentModeration_mockContentQueue;5-18T13:10:00', status: 'in_review' }
+      // Mock data for development
+      const mockContentQueue = [
+        {
+          id: 1,
+          type: 'course',
+          title: 'Sample Course Content',
+          author: 'John Doe',
+          submittedAt: '2024-01-15T13:10:00',
+          status: 'in_review'
+        }
       ];
       
-      // Add rest of mock data...
       setContentQueue(mockContentQueue);
     }
   }, [t]); // t is the only external dependency

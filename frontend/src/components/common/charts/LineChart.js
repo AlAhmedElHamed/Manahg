@@ -24,10 +24,26 @@ const LineChart = ({
   width = '100%',
   fill = false,
   className = '',
-  ...rconst data = mockData.LineChart_data;t.fill : fill,
-      ...dataset
+  ...rest
+}) => {
+  // Prepare chart data
+  const data = {
+    labels,
+    datasets: datasets.map(dataset => ({
+      fill: dataset.fill !== undefined ? dataset.fill : fill,
+      ...dataset,
+      pointStyle: {
+        tension: 0.4
+      }
     }))
- const defaultOptions = mockData.LineChart_defaultOptions;: {
+  };
+
+  // Default options
+  const defaultOptions = {
+    responsive: true,
+    maintainAspectRatio: false,
+    elements: {
+      line: {
         tension: 0.4
       }
     }

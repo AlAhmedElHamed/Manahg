@@ -29,7 +29,7 @@ const navigationConfig = [
     title: 'Dashboard',
     icon: <FaHome />,
     path: '/dashboard',
-    roles: ['admin', 'instructor', 'student', 'affiliate'],
+    roles: ['admin', 'instructor', 'student', 'affiliate', 'saas'],
     badge: null
   },
   {
@@ -37,26 +37,26 @@ const navigationConfig = [
     title: 'Analytics',
     icon: <FaChartBar />,
     path: '/analytics',
-    roles: ['admin', 'instructor'],
+    roles: ['admin', 'instructor', 'saas'],
     badge: null,
     children: [
       {
         id: 'sales-analytics',
         title: 'Sales Analytics',
         path: '/analytics/sales',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       },
       {
         id: 'student-analytics',
         title: 'Student Analytics',
         path: '/analytics/students',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       },
       {
         id: 'course-analytics',
         title: 'Course Analytics',
         path: '/analytics/courses',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       }
     ]
   },
@@ -65,14 +65,14 @@ const navigationConfig = [
     title: 'Courses',
     icon: <FaBook />,
     path: '/courses',
-    roles: ['admin', 'instructor', 'student'],
+    roles: ['admin', 'instructor', 'student', 'saas'],
     badge: null,
     children: [
       {
         id: 'all-courses',
         title: 'All Courses',
         path: '/courses/all',
-        roles: ['admin', 'instructor', 'student']
+        roles: ['admin', 'instructor', 'student', 'saas']
       },
       {
         id: 'my-courses',
@@ -84,13 +84,13 @@ const navigationConfig = [
         id: 'create-course',
         title: 'Create Course',
         path: '/courses/create',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       },
       {
         id: 'course-categories',
         title: 'Categories',
         path: '/courses/categories',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       }
     ]
   },
@@ -99,26 +99,26 @@ const navigationConfig = [
     title: 'Funnels',
     icon: <FaChartLine />,
     path: '/funnels',
-    roles: ['admin', 'instructor'],
+    roles: ['admin', 'instructor', 'saas'],
     badge: { text: 'New', color: 'success' },
     children: [
       {
         id: 'all-funnels',
         title: 'All Funnels',
         path: '/funnels/all',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       },
       {
         id: 'create-funnel',
         title: 'Create Funnel',
         path: '/funnels/create',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       },
       {
         id: 'funnel-templates',
         title: 'Templates',
         path: '/funnels/templates',
-        roles: ['admin', 'instructor']
+        roles: ['admin', 'instructor', 'saas']
       }
     ]
   },
@@ -535,26 +535,26 @@ const navigationConfig = [
     title: 'User Management',
     icon: <FaUsersCog />,
     path: '/users',
-    roles: ['admin'],
+    roles: ['admin', 'saas'],
     badge: null,
     children: [
       {
         id: 'all-users',
         title: 'All Users',
         path: '/users/all',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       },
       {
         id: 'roles',
         title: 'Roles & Permissions',
         path: '/users/roles',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       },
       {
         id: 'add-user',
         title: 'Add User',
         path: '/users/add',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       }
     ]
   },
@@ -563,38 +563,38 @@ const navigationConfig = [
     title: 'Settings',
     icon: <FaCog />,
     path: '/settings',
-    roles: ['admin', 'instructor', 'student', 'affiliate'],
+    roles: ['admin', 'instructor', 'student', 'affiliate', 'saas'],
     badge: null,
     children: [
       {
         id: 'general-settings',
         title: 'General',
         path: '/settings/general',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       },
       {
         id: 'profile-settings',
-        title: 'My Profile',
+        title: 'Profile',
         path: '/settings/profile',
-        roles: ['admin', 'instructor', 'student', 'affiliate']
+        roles: ['admin', 'instructor', 'student', 'affiliate', 'saas']
       },
       {
         id: 'notification-settings',
         title: 'Notifications',
         path: '/settings/notifications',
-        roles: ['admin', 'instructor', 'student', 'affiliate']
+        roles: ['admin', 'instructor', 'student', 'affiliate', 'saas']
       },
       {
-        id: 'payment-settings',
-        title: 'Payment',
-        path: '/settings/payment',
-        roles: ['admin', 'instructor', 'affiliate']
+        id: 'security-settings',
+        title: 'Security',
+        path: '/settings/security',
+        roles: ['admin', 'instructor', 'affiliate', 'saas']
       },
       {
-        id: 'api-settings',
-        title: 'API & Integrations',
-        path: '/settings/integrations',
-        roles: ['admin']
+        id: 'billing-settings',
+        title: 'Billing',
+        path: '/settings/billing',
+        roles: ['admin', 'saas']
       }
     ]
   },
@@ -603,29 +603,73 @@ const navigationConfig = [
     title: 'Tools',
     icon: <FaTools />,
     path: '/tools',
-    roles: ['admin'],
+    roles: ['admin', 'saas'],
     badge: null,
     children: [
       {
         id: 'import-export',
         title: 'Import/Export',
         path: '/tools/import-export',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       },
       {
         id: 'system-status',
         title: 'System Status',
         path: '/tools/system-status',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       },
       {
         id: 'logs',
         title: 'Logs',
         path: '/tools/logs',
-        roles: ['admin']
+        roles: ['admin', 'saas']
       }
     ]
   }
 ];
 
-export default navigationConfig;
+// Filter navigation items by role and add role-based path prefixes
+const filterByRole = (role) => {
+  const items = navigationConfig.filter(item => item.roles.includes(role));
+  
+  // Add role-based path prefixes based on dashboard flow
+  const pathPrefix = {
+    'admin': '/admin',
+    'instructor': '/instructor', 
+    'student': '/student',
+    'affiliate': '/affiliate',
+    'saas': '/saas',
+    'school_admin': '/school'
+  };
+  
+  const prefix = pathPrefix[role] || '';
+  
+  return items.map(item => ({
+    ...item,
+    path: item.path === '/dashboard' ? `${prefix}/dashboard` : `${prefix}${item.path}`,
+    children: item.children ? item.children.map(child => ({
+      ...child,
+      path: `${prefix}${child.path}`
+    })) : undefined
+  }));
+};
+
+// Export role-specific navigation configurations
+const roleBasedNavigation = {
+  admin: filterByRole('admin'),
+  instructor: filterByRole('instructor'),
+  student: filterByRole('student'),
+  affiliate: filterByRole('affiliate'),
+  saas: filterByRole('saas'), // SaaS admins get saas-prefixed paths
+  school_admin: filterByRole('admin').map(item => ({ // School admins use admin items but with school prefix
+    ...item,
+    path: item.path === '/dashboard' ? '/school/dashboard' : `/school${item.path}`,
+    children: item.children ? item.children.map(child => ({
+      ...child,
+      path: `/school${child.path}`
+    })) : undefined
+  }))
+};
+
+export default roleBasedNavigation;
+export { navigationConfig as allNavigationItems };
