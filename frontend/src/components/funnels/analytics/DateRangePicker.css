@@ -1,0 +1,58 @@
+.date-range-picker .dropdown-toggle {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.date-range-dropdown {
+  width: 400px;
+  padding: 1rem;
+}
+
+.date-range-dropdown h6 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.preset-ranges {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.preset-ranges .btn {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.custom-range {
+  border-top: 1px solid #e9ecef;
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Override react-datepicker styles */
+.react-datepicker-wrapper {
+  width: 100%;
+}
+
+.react-datepicker__input-container input {
+  font-size: 0.875rem;
+  padding: 0.375rem 0.75rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .date-range-dropdown {
+    width: 300px;
+  }
+  
+  .custom-range .d-flex {
+    flex-direction: column;
+  }
+  
+  .custom-range .d-flex > div {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+}

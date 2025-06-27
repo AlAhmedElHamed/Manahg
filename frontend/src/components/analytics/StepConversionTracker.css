@@ -1,0 +1,391 @@
+/**
+ * StepConversionTracker.css
+ * Styles for the step-by-step conversion tracking component
+ */
+
+.step-conversion-tracker {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.tracker-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.tracker-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.tracker-legend {
+  display: flex;
+  gap: 15px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #666;
+}
+
+.legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  margin-right: 5px;
+}
+
+.legend-color.good {
+  background-color: #28a745;
+}
+
+.legend-color.average {
+  background-color: #ffc107;
+}
+
+.legend-color.poor {
+  background-color: #dc3545;
+}
+
+.steps-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.step-item {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.step-item.problem-step {
+  border-left: 4px solid #dc3545;
+}
+
+.step-item.expanded {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.step-header {
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.step-header:hover {
+  background-color: #f0f0f0;
+}
+
+.step-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #4a6cf7;
+  color: #fff;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.step-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
+
+.problem-indicator {
+  color: #dc3545;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.step-metrics {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.metric-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.conversion-rate .metric-value {
+  font-weight: 700;
+}
+
+.conversion-rate.good .metric-value {
+  color: #28a745;
+}
+
+.conversion-rate.average .metric-value {
+  color: #ffc107;
+}
+
+.conversion-rate.poor .metric-value {
+  color: #dc3545;
+}
+
+.expand-indicator {
+  color: #666;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.step-details {
+  padding: 0 15px 15px;
+  border-top: 1px solid #e0e0e0;
+  animation: fadeIn 0.3s ease;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.detail-card {
+  background-color: #fff;
+  border-radius: 6px;
+  padding: 12px;
+  border: 1px solid #e0e0e0;
+}
+
+.detail-card.full-width {
+  grid-column: span 2;
+}
+
+.detail-card h5 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.detail-label {
+  font-size: 13px;
+  color: #666;
+}
+
+.detail-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+.detail-value.good {
+  color: #28a745;
+}
+
+.detail-value.average {
+  color: #ffc107;
+}
+
+.detail-value.poor {
+  color: #dc3545;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.event-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+.event-name {
+  color: #333;
+}
+
+.event-count {
+  font-weight: 600;
+  color: #4a6cf7;
+}
+
+.recommendations {
+  background-color: #fff8e1;
+  border: 1px solid #ffe082;
+}
+
+.recommendations-list {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #333;
+}
+
+.recommendation-item svg {
+  color: #ffc107;
+  margin-top: 2px;
+}
+
+.step-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  position: relative;
+}
+
+.connector-line {
+  width: 2px;
+  height: 30px;
+  background-color: #4a6cf7;
+}
+
+.connector-label {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #e8f0fe;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  color: #4a6cf7;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.step-conversion-tracker.loading,
+.step-conversion-tracker.error,
+.step-conversion-tracker.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  color: #666;
+}
+
+.step-conversion-tracker.error {
+  color: #dc3545;
+}
+
+.loading-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #4a6cf7;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .step-metrics {
+    gap: 10px;
+  }
+  
+  .metric {
+    min-width: 60px;
+  }
+  
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .detail-card.full-width {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 576px) {
+  .tracker-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .step-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  
+  .step-metrics {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .metric {
+    min-width: auto;
+  }
+}

@@ -1,0 +1,39 @@
+.ab-testing-manager {
+  padding: 1rem 0;
+}
+
+.ab-testing-manager h4 {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.ab-testing-manager .card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ab-testing-manager .card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ab-testing-manager .text-muted {
+  color: #6c757d;
+}
+
+/* Empty state styling */
+.ab-testing-manager .text-center {
+  padding: 3rem 0;
+}
+
+.ab-testing-manager .text-center h5 {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.ab-testing-manager .text-center p {
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+}

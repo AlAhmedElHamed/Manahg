@@ -1,8 +1,69 @@
 .funnels-list-page .page-title {
-  font-weight: 600;
+  font-weight: 700;
   margin-bottom: 0.5rem;
+  color: #2c3e50;
 }
 
+/* Card-based layout styling */
+.funnel-card {
+  transition: all 0.2s ease-in-out;
+  border: 1px solid #e9ecef;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.funnel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.funnel-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 0.25rem;
+}
+
+.funnel-description {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 38px;
+}
+
+.funnel-type-icon {
+  font-size: 1.2rem;
+  margin-right: 0.5rem;
+}
+
+.stat-card {
+  transition: all 0.2s ease;
+}
+
+.stat-card:hover {
+  background-color: #e9ecef !important;
+}
+
+.stat-value {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+
+/* Filter and search bar styling */
+.filter-bar {
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Table styling (for list view) */
 .funnels-list-page .funnels-table th {
   font-weight: 600;
   background-color: #f8f9fa;
@@ -15,28 +76,16 @@
   justify-content: center;
 }
 
-.funnels-list-page .hotspot-area {
-  position: relative;
+/* View toggle buttons */
+.view-toggle .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.funnels-list-page .hotspot-area.selected {
-  border-color: #0d6efd !important;
-  z-index: 10;
-}
-
-.funnels-list-page .hotspot-label {
-  position: absolute;
-  top: -20px;
-  left: 0;
-  background-color: rgba(255, 255, 255, 0.8);
-  padding: 2px 5px;
-  border-radius: 3px;
-  font-size: 12px;
-  white-space: nowrap;
-}
-
-.funnels-list-page .table-responsive {
-  overflow-x: auto;
+.view-toggle .btn.active {
+  background-color: #0d6efd;
+  color: white;
 }
 
 /* Hover effect for table rows */
@@ -45,8 +94,22 @@
 }
 
 /* Style for the dropdown toggle button */
-.funnels-list-page .dropdown-toggle.btn-icon::after {
+.dropdown-toggle.btn-icon::after {
   display: none;
+}
+
+/* Empty state styling */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  background-color: #f8f9fa;
+  border-radius: 0.5rem;
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  color: #adb5bd;
+  margin-bottom: 1rem;
 }
 
 /* Pagination styling */
@@ -54,8 +117,22 @@
   margin-bottom: 0;
 }
 
+/* Create funnel button */
+.create-funnel-btn {
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
+  .funnel-card {
+    margin-bottom: 1rem;
+  }
+  
+  .filter-bar {
+    padding: 0.75rem;
+  }
+  
   .funnels-list-page .table-responsive {
     font-size: 0.875rem;
   }

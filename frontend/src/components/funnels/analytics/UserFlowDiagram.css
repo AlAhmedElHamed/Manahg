@@ -1,0 +1,87 @@
+.user-flow-diagram {
+  position: relative;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.user-flow-diagram svg {
+  overflow: visible;
+}
+
+.flow-legend {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin: 0 15px;
+}
+
+.legend-color {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  margin-right: 8px;
+}
+
+.legend-color.flow {
+  background-color: #007bff;
+  opacity: 0.8;
+}
+
+.legend-color.exit {
+  background-color: #dc3545;
+  opacity: 0.8;
+}
+
+.legend-color.conversion {
+  background-color: #28a745;
+  opacity: 0.8;
+}
+
+/* Tooltip styling */
+.d3-tooltip {
+  position: absolute;
+  padding: 10px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  pointer-events: none;
+  font-size: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Node styling */
+.node rect {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.node rect:hover {
+  opacity: 1;
+}
+
+/* Link styling */
+.link {
+  transition: stroke-opacity 0.2s;
+}
+
+.link:hover {
+  stroke-opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .flow-legend {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .legend-item {
+    margin: 5px 0;
+  }
+}

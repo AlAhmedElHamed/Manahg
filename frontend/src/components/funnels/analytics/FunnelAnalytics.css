@@ -1,0 +1,142 @@
+.funnel-analytics {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+}
+
+.analytics-header {
+  background-color: #fff;
+  padding: 1.5rem 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 2rem;
+}
+
+.analytics-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.analytics-content {
+  padding-bottom: 3rem;
+}
+
+.analytics-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.analytics-error {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.analytics-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1.5rem;
+  border: none;
+}
+
+.analytics-card .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 1rem 1.25rem;
+}
+
+.analytics-card .card-header h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.analytics-card .card-body {
+  padding: 1.5rem;
+}
+
+/* Tabs styling */
+.nav-tabs {
+  border-bottom: 1px solid #dee2e6;
+}
+
+.nav-tabs .nav-link {
+  border: none;
+  color: #6c757d;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+}
+
+.nav-tabs .nav-link:hover {
+  border: none;
+  color: #495057;
+}
+
+.nav-tabs .nav-link.active {
+  color: #007bff;
+  background-color: transparent;
+  border-bottom: 2px solid #007bff;
+}
+
+/* A/B Testing tab */
+.variant-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.variant-metrics .metric {
+  flex: 1;
+  min-width: 100px;
+  padding: 0.75rem;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.metric-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.metric-value {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.test-results {
+  margin-top: 1rem;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.empty-state h4 {
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  margin-bottom: 1.5rem;
+  color: #6c757d;
+}
+
+/* Date range picker */
+.date-range-picker {
+  display: flex;
+  align-items: center;
+}
+
+.date-range-picker .btn {
+  display: flex;
+  align-items: center;
+}
+
+.date-range-picker .btn svg {
+  margin-right: 0.5rem;
+}

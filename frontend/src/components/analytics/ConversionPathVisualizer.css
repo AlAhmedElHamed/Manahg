@@ -1,0 +1,60 @@
+/**
+ * ConversionPathVisualizer.css
+ * Styles for the conversion path visualization component
+ */
+
+.conversion-path-visualizer {
+  width: 100%;
+  height: 180px;
+  position: relative;
+  background-color: #fff;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.conversion-path-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.conversion-path-empty {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+
+.conversion-path-empty p {
+  color: #666;
+  font-style: italic;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Tooltip styles for interactive elements */
+.path-tooltip {
+  position: absolute;
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  pointer-events: none;
+  z-index: 10;
+  max-width: 200px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.2s ease;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .conversion-path-visualizer {
+    height: 150px;
+  }
+}

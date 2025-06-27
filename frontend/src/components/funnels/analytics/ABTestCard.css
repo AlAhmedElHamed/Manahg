@@ -1,0 +1,129 @@
+.ab-test-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border: none;
+  height: 100%;
+}
+
+.ab-test-card .card-header {
+  background-color: #fff;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 1rem 1.25rem;
+}
+
+.ab-test-card .card-header h5 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.ab-test-card .card-body {
+  padding: 1.25rem;
+}
+
+.ab-test-card .card-footer {
+  background-color: #fff;
+  border-top: 1px solid #f0f0f0;
+  padding: 1rem 1.25rem;
+}
+
+.test-description {
+  color: #495057;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.test-dates {
+  font-size: 0.8rem;
+}
+
+.variants-comparison {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.variant-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+}
+
+.variant-row:last-child {
+  margin-bottom: 0;
+}
+
+.variant-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.variant-label .badge {
+  margin-right: 0.5rem;
+}
+
+.variant-metrics {
+  display: flex;
+  justify-content: space-between;
+}
+
+.variant-metrics .metric {
+  flex: 1;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: #fff;
+  border-radius: 4px;
+  margin-right: 0.5rem;
+}
+
+.variant-metrics .metric:last-child {
+  margin-right: 0;
+}
+
+.metric .value {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.metric .label {
+  display: block;
+  font-size: 0.7rem;
+  color: #6c757d;
+}
+
+.test-winner {
+  background-color: #d4edda;
+  border-radius: 6px;
+  padding: 0.75rem;
+  color: #155724;
+}
+
+.winner-badge {
+  font-size: 0.7rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.confidence-level {
+  font-size: 0.8rem;
+  margin-top: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .variant-row {
+    flex-direction: row;
+    align-items: center;
+  }
+  
+  .variant-label {
+    width: 30%;
+    margin-bottom: 0;
+  }
+  
+  .variant-metrics {
+    width: 70%;
+  }
+}

@@ -1,0 +1,48 @@
+[32minfo[39m: Running in DEVELOPMENT mode {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:50.757Z"}
+[32minfo[39m: Passport configuration loaded (OAuth strategies disabled for development) {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:50.802Z"}
+[32minfo[39m: Passport configuration loaded successfully {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:50.802Z"}
+[32minfo[39m: Auth routes manually mounted at /api/auth (debug version) {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:51.025Z"}
+[32minfo[39m: Found 131 route files to load... {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:51.027Z"}
+[32minfo[39m: Route loading complete: 0 loaded, 131 skipped {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:51.049Z"}
+[32minfo[39m: Server running on port 5000 in development mode {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:51.055Z"}
+[32minfo[39m: MongoDB connected successfully {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:19:51.098Z"}
+[32minfo[39m: Login attempt with: {"email":"admin@coursefunnels.com","password":"admin123","service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.430Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.472Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.576Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.576Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.577Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.577Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.583Z"}
+[0mPOST /api/auth/login [32m200[0m 158.502 ms - 356[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTAwODg2MywiZXhwIjoxNzUxNjEzNjYzfQ.J3W1WWh43SJfOedVwicArDI0pn5UcOK-t-h1M5k1Q2A","service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.627Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.628Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.632Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.644Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.645Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-06-27T07:21:03.654Z"}
+[0mGET /api/auth/me [32m200[0m 31.249 ms - 877[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 1.362 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 1.098 ms - 34[0m
+[0mGET /api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.761 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 2.008 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 1.201 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.843 ms - 34[0m
+[0mGET /api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.880 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 1.181 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.510 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.716 ms - 34[0m
+[0mGET /api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.724 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.631 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 1.093 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 1.290 ms - 34[0m
+[0mGET /api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.987 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 2.185 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.659 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.725 ms - 34[0m
+[0mGET /api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.900 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.693 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.513 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.992 ms - 34[0m
+[0mGET /api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.849 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.818 ms - 34[0m
+^C

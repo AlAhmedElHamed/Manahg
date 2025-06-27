@@ -367,6 +367,209 @@
   padding: 8px;
 }
 
+/* Property Editor Container */
+.property-editor-container {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  background-color: #fff;
+  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  transition: right 0.3s ease;
+  overflow-y: auto;
+  padding: 20px;
+  border-left: 1px solid #e0e0e0;
+}
+
+.property-editor-container.open {
+  right: 0;
+}
+
+/* Save Status Indicator */
+.flow-editor-status-panel {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  padding: 5px 10px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.save-status {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.save-status.saved {
+  color: #28a745;
+}
+
+.save-status.saving {
+  color: #007bff;
+}
+
+.save-status.unsaved {
+  color: #ffc107;
+}
+
+.save-status.error {
+  color: #dc3545;
+}
+
+/* Undo/Redo Panel */
+.flow-editor-history-panel {
+  display: flex;
+  gap: 5px;
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 4px;
+  padding: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.flow-editor-history-panel .panel-button {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 5px;
+}
+
+.flow-editor-panel .panel-button {
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 5px;
+}
+
+.flow-editor-panel .panel-button.preview-button {
+  background-color: #e9f5ff;
+  border-color: #90caf9;
+  color: #0277bd;
+}
+
+.flow-editor-panel .panel-button.preview-button:hover {
+  background-color: #bbdefb;
+  border-color: #64b5f6;
+}
+
+.flow-editor-panel .panel-button.publish-button {
+  background-color: #f0f4c3;
+  border-color: #cddc39;
+  color: #827717;
+}
+
+.flow-editor-panel .panel-button.publish-button:hover {
+  background-color: #dce775;
+  border-color: #afb42b;
+}
+
+.flow-editor-history-panel .panel-button:hover {
+  background-color: #e9ecef;
+}
+
+.flow-editor-history-panel .panel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Connection Path Styles */
+.connection-path {
+  stroke-width: 2;
+  transition: stroke-width 0.2s, filter 0.2s;
+}
+
+.connection-path:hover {
+  stroke-width: 3;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.3));
+}
+
+/* Edge Text Path Styles */
+.edge-text-path {
+  fill: #495057;
+  font-weight: 500;
+  font-size: 12px;
+  pointer-events: none;
+  text-shadow: 0 0 2px white, 0 0 2px white, 0 0 2px white, 0 0 2px white;
+}
+
+/* Connection Handle Styles */
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #6366F1;
+  border: 2px solid white;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.3);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.4);
+}
+
+.react-flow__handle-top {
+  top: -6px;
+}
+
+.react-flow__handle-bottom {
+  bottom: -6px;
+}
+
+.react-flow__handle-left {
+  left: -6px;
+}
+
+.react-flow__handle-right {
+  right: -6px;
+}
+
+/* Handle colors based on node type */
+.landing-page-node .react-flow__handle {
+  background-color: #6366F1; /* Indigo */
+}
+
+.condition-node .react-flow__handle-source.handle-true {
+  background-color: #10B981; /* Green */
+}
+
+.condition-node .react-flow__handle-source.handle-false {
+  background-color: #EF4444; /* Red */
+}
+
+.action-node .react-flow__handle {
+  background-color: #3B82F6; /* Blue */
+}
+
+/* Animation for edges */
+@keyframes flowAnimation {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.react-flow__edge-path.animated {
+  stroke-dasharray: 6 3;
+  animation: flowAnimation 1s linear infinite;
+}
+
 .panel-button {
   width: 32px;
   height: 32px;

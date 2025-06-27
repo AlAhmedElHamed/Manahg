@@ -1,29 +1,53 @@
 import React, { useState, useEffect } from 'react';
-import { Container, Row, Col, Card, Button, Table, Badge, Form, InputGroup, Dropdown, Pagination } from 'react-bootstrap';
+import { Container, Row, Col, Card, Button, Table, Badge, Form, Dropdown, Pagination } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
-import { FaSearch, FaPlus, FaEllipsisV, FaFilter, FaSortAmountDown, FaSortAmountUp, FaTrash, FaEdit, FaCopy, FaEye } from 'react-icons/fa';
+import { FaPlus, FaEllipsisV, FaTrash, FaEdit, FaCopy, FaEye, FaFunnelDollar } from 'react-icons/fa';
 import axios from 'axios';
 import './FunnelsListPage.css';
 
+// Import custom components
+import FunnelCard from '../../components/funnels/FunnelCard';
+import FunnelFilters from '../../components/funnels/FunnelFilters';
+import CreateFunnelModal from '../../components/funnels/CreateFunnelModal';
+import EmptyFunnelState from '../../components/funnels/EmptyFunnelState';
+import ViewToggle from '../../components/funnels/ViewToggle';
+
 const FunnelsListPage = () => {
+  // State management
   const [funnels, setFunnels] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [sortField, setSortField] = useState('updatedAt');
-  const [sortDirection, setSortDirection] = useState('desc');
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const [itemsPerPage, setItemsPerPage] = useState(12);
   const [totalItems, setTotalItems] = useState(0);
   const [selectedFunnels, setSelectedFunnels] = useState([]);
   const [selectAll, setSelectAll] = useState(false);
-  const [filterStatus, setFilterStatus] = useState('all');
+  
+  // UI state
+  const [viewMode, setViewMode] = useState('grid'); // 'grid' or 'list'
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  
+  // Filter state
+  const [filters, setFilters] = useState({
+    search: '',
+    type: '',
+    status: '',
+    sort: 'updatedAt_desc'
+  });
+  
+  // Parse sort field and direction from filters.sort
+  const getSortParams = () => {
+    const [field, direction] = filters.sort.split('_');
+    return { field, direction };
+  };
   
   // Fetch funnels data
   useEffect(() => {
     const fetchFunnels = async () => {
       try {
         setLoading(true);
+        const { field: sortField, direction: sortDirection } = getSortParams();
+        
         // In a real application, you would include pagination, sorting, and filtering parameters
         const response = await axios.get('/api/funnels', {
           params: {
@@ -31,16 +55,82 @@ const FunnelsListPage = () => {
             limit: itemsPerPage,
             sort: sortField,
             direction: sortDirection,
-            search: searchTerm,
-            status: filterStatus !== 'all' ? filterStatus : undefined
+            search: filters.search,
+            type: filters.type,
+            status: filters.status
           }
         });
         
         // For now, we'll use mock data
         const mockData = generateMockFunnels();
         
-        setFunnels(mockData.funnels);
-        setTotalItems(mockData.total);
+        // Apply filters to mock data
+        let filteredFunnels = [...mockData.funnels];
+        
+        // Apply search filter
+        if (filters.search) {
+          const searchLower = filters.search.toLowerCase();
+          filteredFunnels = filteredFunnels.filter(funnel => 
+            funnel.name.toLowerCase().includes(searchLower) || 
+            funnel.description.toLowerCase().includes(searchLower)
+          );
+        }
+        
+        // Apply type filter
+        if (filters.type) {
+          filteredFunnels = filteredFunnels.filter(funnel => 
+            funnel.type.toLowerCase() === filters.type.toLowerCase()
+          );
+        }
+        
+        // Apply status filter
+        if (filters.status) {
+          filteredFunnels = filteredFunnels.filter(funnel => 
+            funnel.status === filters.status
+          );
+        }
+        
+        // Apply sorting
+        filteredFunnels.sort((a, b) => {
+          let comparison = 0;
+          
+          switch (sortField) {
+            case 'name':
+              comparison = a.name.localeCompare(b.name);
+              break;
+            case 'type':
+              comparison = a.type.localeCompare(b.type);
+              break;
+            case 'status':
+              comparison = a.status.localeCompare(b.status);
+              break;
+            case 'visits':
+              comparison = a.visits - b.visits;
+              break;
+            case 'conversionRate':
+              comparison = parseFloat(a.conversionRate) - parseFloat(b.conversionRate);
+              break;
+            case 'revenue':
+              comparison = a.revenue.replace('$', '').replace(',', '') - b.revenue.replace('$', '').replace(',', '');
+              break;
+            case 'createdAt':
+              comparison = new Date(a.createdAt) - new Date(b.createdAt);
+              break;
+            case 'updatedAt':
+            default:
+              comparison = new Date(a.updatedAt) - new Date(b.updatedAt);
+              break;
+          }
+          
+          return sortDirection === 'asc' ? comparison : -comparison;
+        });
+        
+        // Apply pagination
+        const startIndex = (currentPage - 1) * itemsPerPage;
+        const paginatedFunnels = filteredFunnels.slice(startIndex, startIndex + itemsPerPage);
+        
+        setFunnels(paginatedFunnels);
+        setTotalItems(filteredFunnels.length);
         setLoading(false);
       } catch (err) {
         setError('Failed to load funnels. Please try again later.');
@@ -49,7 +139,7 @@ const FunnelsListPage = () => {
     };
     
     fetchFunnels();
-  }, [currentPage, itemsPerPage, sortField, sortDirection, searchTerm, filterStatus]);
+  }, [currentPage, itemsPerPage, filters]);
   
   // Generate mock data for development
   const generateMockFunnels = () => {
@@ -86,27 +176,65 @@ const FunnelsListPage = () => {
     };
   };
   
-  // Handle search input change
-  const handleSearchChange = (e) => {
-    setSearchTerm(e.target.value);
-    setCurrentPage(1); // Reset to first page on new search
+  // Handle filter changes
+  const handleFilterChange = (newFilters) => {
+    setFilters(newFilters);
+    setCurrentPage(1); // Reset to first page on new filter
   };
   
-  // Handle sort change
-  const handleSortChange = (field) => {
-    if (field === sortField) {
-      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
-    } else {
-      setSortField(field);
-      setSortDirection('desc');
+  // Reset all filters
+  const handleResetFilters = () => {
+    setFilters({
+      search: '',
+      type: '',
+      status: '',
+      sort: 'updatedAt_desc'
+    });
+    setCurrentPage(1);
+  };
+  
+  // Handle view mode toggle
+  const handleViewModeChange = (mode) => {
+    setViewMode(mode);
+  };
+  
+  // Handle create funnel modal
+  const handleShowCreateModal = () => {
+    setShowCreateModal(true);
+  };
+  
+  const handleCloseCreateModal = () => {
+    setShowCreateModal(false);
+  };
+  
+  // Handle create funnel submission
+  const handleCreateFunnel = async (values) => {
+    try {
+      // In a real application, you would make an API call here
+      // const response = await axios.post('/api/funnels', values);
+      
+      // For now, we'll just add a new funnel to the list
+      const newFunnel = {
+        id: Date.now(),
+        name: values.name,
+        description: values.description || '',
+        status: 'draft',
+        type: values.type,
+        pages: 1,
+        visits: 0,
+        conversions: 0,
+        conversionRate: '0.00',
+        revenue: '$0',
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      
+      setFunnels([newFunnel, ...funnels]);
+      setTotalItems(totalItems + 1);
+      setShowCreateModal(false);
+    } catch (err) {
+      setError('Failed to create funnel. Please try again later.');
     }
-    setCurrentPage(1);
-  };
-  
-  // Handle filter status change
-  const handleFilterStatusChange = (status) => {
-    setFilterStatus(status);
-    setCurrentPage(1);
   };
   
   // Handle checkbox selection
@@ -116,6 +244,8 @@ const FunnelsListPage = () => {
     } else {
       setSelectedFunnels([...selectedFunnels, id]);
     }
+    // Update select all checkbox state
+    setSelectAll(selectedFunnels.length + (selectedFunnels.includes(id) ? -1 : 1) === funnels.length);
   };
   
   // Handle select all checkbox
@@ -137,11 +267,58 @@ const FunnelsListPage = () => {
         
         // For now, we'll just filter the funnels
         setFunnels(funnels.filter(funnel => !selectedFunnels.includes(funnel.id)));
+        setTotalItems(totalItems - selectedFunnels.length);
         setSelectedFunnels([]);
         setSelectAll(false);
       } catch (err) {
         setError('Failed to delete funnels. Please try again later.');
       }
+    }
+  };
+  
+  // Handle single funnel delete
+  const handleDeleteFunnel = async (id) => {
+    if (window.confirm('Are you sure you want to delete this funnel?')) {
+      try {
+        // In a real application, you would make an API call here
+        // await axios.delete(`/api/funnels/${id}`);
+        
+        // For now, we'll just filter the funnels
+        setFunnels(funnels.filter(funnel => funnel.id !== id));
+        setTotalItems(totalItems - 1);
+        
+        // Remove from selected if it was selected
+        if (selectedFunnels.includes(id)) {
+          setSelectedFunnels(selectedFunnels.filter(funnelId => funnelId !== id));
+        }
+      } catch (err) {
+        setError('Failed to delete funnel. Please try again later.');
+      }
+    }
+  };
+  
+  // Handle funnel duplication
+  const handleDuplicateFunnel = async (id) => {
+    try {
+      // In a real application, you would make an API call here
+      // const response = await axios.post(`/api/funnels/${id}/duplicate`);
+      
+      // For now, we'll just duplicate the funnel in the frontend
+      const originalFunnel = funnels.find(funnel => funnel.id === id);
+      if (originalFunnel) {
+        const duplicatedFunnel = {
+          ...originalFunnel,
+          id: Date.now(),
+          name: `${originalFunnel.name} (Copy)`,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+        
+        setFunnels([duplicatedFunnel, ...funnels]);
+        setTotalItems(totalItems + 1);
+      }
+    } catch (err) {
+      setError('Failed to duplicate funnel. Please try again later.');
     }
   };
   
@@ -161,318 +338,306 @@ const FunnelsListPage = () => {
   
   // Generate pagination items
   const paginationItems = [];
-  for (let number = 1; number <= totalPages; number++) {
+  
+  // Add first page and prev if not on first page
+  if (currentPage > 1) {
     paginationItems.push(
-      <Pagination.Item 
-        key={number} 
-        active={number === currentPage}
-        onClick={() => handlePageChange(number)}
-      >
-        {number}
-      </Pagination.Item>
+      <Pagination.First key="first" onClick={() => handlePageChange(1)} />,
+      <Pagination.Prev key="prev" onClick={() => handlePageChange(currentPage - 1)} />
     );
   }
   
-  // Format date for display
-  const formatDate = (dateString) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-  };
-  
-  // Get status badge variant
-  const getStatusBadgeVariant = (status) => {
-    switch (status) {
-      case 'active':
-        return 'success';
-      case 'draft':
-        return 'warning';
-      case 'archived':
-        return 'secondary';
-      default:
-        return 'primary';
+  // Add page numbers with ellipsis for large page counts
+  if (totalPages <= 7) {
+    // Show all pages if 7 or fewer
+    for (let number = 1; number <= totalPages; number++) {
+      paginationItems.push(
+        <Pagination.Item 
+          key={number} 
+          active={number === currentPage}
+          onClick={() => handlePageChange(number)}
+        >
+          {number}
+        </Pagination.Item>
+      );
     }
-  };
+  } else {
+    // Show with ellipsis for many pages
+    let startPage = Math.max(1, currentPage - 2);
+    let endPage = Math.min(totalPages, startPage + 4);
+    
+    // Adjust if near the end
+    if (endPage === totalPages) {
+      startPage = Math.max(1, endPage - 4);
+    }
+    
+    // First page if not included in range
+    if (startPage > 1) {
+      paginationItems.push(
+        <Pagination.Item key={1} onClick={() => handlePageChange(1)}>
+          1
+        </Pagination.Item>
+      );
+      if (startPage > 2) {
+        paginationItems.push(<Pagination.Ellipsis key="ellipsis1" />);
+      }
+    }
+    
+    // Pages in range
+    for (let number = startPage; number <= endPage; number++) {
+      paginationItems.push(
+        <Pagination.Item 
+          key={number} 
+          active={number === currentPage}
+          onClick={() => handlePageChange(number)}
+        >
+          {number}
+        </Pagination.Item>
+      );
+    }
+    
+    // Last page if not included in range
+    if (endPage < totalPages) {
+      if (endPage < totalPages - 1) {
+        paginationItems.push(<Pagination.Ellipsis key="ellipsis2" />);
+      }
+      paginationItems.push(
+        <Pagination.Item key={totalPages} onClick={() => handlePageChange(totalPages)}>
+          {totalPages}
+        </Pagination.Item>
+      );
+    }
+  }
+  
+  // Add next and last page if not on last page
+  if (currentPage < totalPages) {
+    paginationItems.push(
+      <Pagination.Next key="next" onClick={() => handlePageChange(currentPage + 1)} />,
+      <Pagination.Last key="last" onClick={() => handlePageChange(totalPages)} />
+    );
+  }
   
   return (
     <Container fluid className="funnels-list-page py-4">
+      {/* Header */}
       <Row className="mb-4">
         <Col>
           <h1 className="page-title">Funnels</h1>
           <p className="text-muted">Manage your sales and marketing funnels</p>
         </Col>
         <Col xs="auto" className="d-flex align-items-center">
-          <Link to="/funnels/create">
-            <Button variant="primary" className="d-flex align-items-center">
-              <FaPlus className="me-2" /> Create Funnel
-            </Button>
-          </Link>
+          <Button 
+            variant="primary" 
+            className="create-funnel-btn d-flex align-items-center"
+            onClick={handleShowCreateModal}
+          >
+            <FaPlus className="me-2" /> Create Funnel
+          </Button>
         </Col>
       </Row>
       
-      <Card className="mb-4">
-        <Card.Body>
-          <Row className="mb-3">
-            <Col md={6} lg={4}>
-              <InputGroup>
-                <InputGroup.Text>
-                  <FaSearch />
-                </InputGroup.Text>
-                <Form.Control
-                  placeholder="Search funnels..."
-                  value={searchTerm}
-                  onChange={handleSearchChange}
-                />
-              </InputGroup>
-            </Col>
-            <Col md={6} lg={8} className="d-flex justify-content-end mt-3 mt-md-0">
-              <Dropdown className="me-2">
-                <Dropdown.Toggle variant="outline-secondary" id="filter-dropdown">
-                  <FaFilter className="me-2" /> Filter
-                </Dropdown.Toggle>
-                <Dropdown.Menu>
-                  <Dropdown.Item 
-                    active={filterStatus === 'all'} 
-                    onClick={() => handleFilterStatusChange('all')}
-                  >
-                    All Statuses
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={filterStatus === 'active'} 
-                    onClick={() => handleFilterStatusChange('active')}
-                  >
-                    Active
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={filterStatus === 'draft'} 
-                    onClick={() => handleFilterStatusChange('draft')}
-                  >
-                    Draft
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={filterStatus === 'archived'} 
-                    onClick={() => handleFilterStatusChange('archived')}
-                  >
-                    Archived
-                  </Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
-              
-              <Dropdown>
-                <Dropdown.Toggle variant="outline-secondary" id="sort-dropdown">
-                  {sortDirection === 'asc' ? <FaSortAmountUp className="me-2" /> : <FaSortAmountDown className="me-2" />} Sort
-                </Dropdown.Toggle>
-                <Dropdown.Menu>
-                  <Dropdown.Item 
-                    active={sortField === 'name'} 
-                    onClick={() => handleSortChange('name')}
-                  >
-                    Name
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'type'} 
-                    onClick={() => handleSortChange('type')}
-                  >
-                    Type
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'status'} 
-                    onClick={() => handleSortChange('status')}
-                  >
-                    Status
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'visits'} 
-                    onClick={() => handleSortChange('visits')}
-                  >
-                    Visits
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'conversionRate'} 
-                    onClick={() => handleSortChange('conversionRate')}
-                  >
-                    Conversion Rate
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'revenue'} 
-                    onClick={() => handleSortChange('revenue')}
-                  >
-                    Revenue
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'createdAt'} 
-                    onClick={() => handleSortChange('createdAt')}
-                  >
-                    Created Date
-                  </Dropdown.Item>
-                  <Dropdown.Item 
-                    active={sortField === 'updatedAt'} 
-                    onClick={() => handleSortChange('updatedAt')}
-                  >
-                    Updated Date
-                  </Dropdown.Item>
-                </Dropdown.Menu>
-              </Dropdown>
-              
-              {selectedFunnels.length > 0 && (
-                <Button 
-                  variant="danger" 
-                  className="ms-2"
-                  onClick={handleBulkDelete}
-                >
-                  <FaTrash className="me-2" /> Delete Selected
-                </Button>
-              )}
-            </Col>
-          </Row>
-          
-          {loading ? (
-            <div className="text-center py-5">
-              <div className="spinner-border text-primary" role="status">
-                <span className="visually-hidden">Loading...</span>
-              </div>
-              <p className="mt-2">Loading funnels...</p>
-            </div>
-          ) : error ? (
-            <Alert variant="danger">{error}</Alert>
-          ) : funnels.length === 0 ? (
-            <div className="text-center py-5">
-              <p className="mb-3">No funnels found.</p>
-              <Link to="/funnels/create">
-                <Button variant="primary">Create Your First Funnel</Button>
-              </Link>
-            </div>
-          ) : (
-            <>
-              <div className="table-responsive">
-                <Table hover className="funnels-table">
-                  <thead>
-                    <tr>
-                      <th width="40">
-                        <Form.Check
-                          type="checkbox"
-                          checked={selectAll}
-                          onChange={handleSelectAll}
-                        />
-                      </th>
-                      <th>Name</th>
-                      <th>Type</th>
-                      <th>Status</th>
-                      <th>Pages</th>
-                      <th>Visits</th>
-                      <th>Conv. Rate</th>
-                      <th>Revenue</th>
-                      <th>Last Updated</th>
-                      <th width="100">Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {funnels.map(funnel => (
-                      <tr key={funnel.id}>
-                        <td>
-                          <Form.Check
-                            type="checkbox"
-                            checked={selectedFunnels.includes(funnel.id)}
-                            onChange={() => handleSelectFunnel(funnel.id)}
-                          />
-                        </td>
-                        <td>
-                          <Link to={`/funnels/${funnel.id}`} className="fw-bold text-decoration-none">
-                            {funnel.name}
-                          </Link>
-                          <div className="text-muted small">{funnel.description}</div>
-                        </td>
-                        <td>{funnel.type}</td>
-                        <td>
-                          <Badge bg={getStatusBadgeVariant(funnel.status)}>
-                            {funnel.status}
-                          </Badge>
-                        </td>
-                        <td>{funnel.pages}</td>
-                        <td>{funnel.visits.toLocaleString()}</td>
-                        <td>{funnel.conversionRate}%</td>
-                        <td>{funnel.revenue}</td>
-                        <td>{formatDate(funnel.updatedAt)}</td>
-                        <td>
-                          <Dropdown align="end">
-                            <Dropdown.Toggle variant="light" size="sm" className="btn-icon">
-                              <FaEllipsisV />
-                            </Dropdown.Toggle>
-                            <Dropdown.Menu>
-                              <Dropdown.Item as={Link} to={`/funnels/${funnel.id}`}>
-                                <FaEye className="me-2" /> View
-                              </Dropdown.Item>
-                              <Dropdown.Item as={Link} to={`/funnels/${funnel.id}/edit`}>
-                                <FaEdit className="me-2" /> Edit
-                              </Dropdown.Item>
-                              <Dropdown.Item as={Link} to={`/funnels/duplicate/${funnel.id}`}>
-                                <FaCopy className="me-2" /> Duplicate
-                              </Dropdown.Item>
-                              <Dropdown.Divider />
-                              <Dropdown.Item 
-                                className="text-danger"
-                                onClick={() => {
-                                  if (window.confirm(`Are you sure you want to delete "${funnel.name}"?`)) {
-                                    // Delete logic would go here
-                                  }
-                                }}
-                              >
-                                <FaTrash className="me-2" /> Delete
-                              </Dropdown.Item>
-                            </Dropdown.Menu>
-                          </Dropdown>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </Table>
-              </div>
-              
-              <Row className="align-items-center mt-4">
-                <Col xs={12} md={6} className="mb-3 mb-md-0">
-                  <div className="d-flex align-items-center">
-                    <span className="me-2">Show</span>
-                    <Form.Select 
-                      style={{ width: '80px' }}
-                      value={itemsPerPage}
-                      onChange={handleItemsPerPageChange}
-                    >
-                      <option value="5">5</option>
-                      <option value="10">10</option>
-                      <option value="25">25</option>
-                      <option value="50">50</option>
-                    </Form.Select>
-                    <span className="ms-2">entries</span>
-                    <span className="ms-4">
-                      Showing {Math.min((currentPage - 1) * itemsPerPage + 1, totalItems)} to {Math.min(currentPage * itemsPerPage, totalItems)} of {totalItems} funnels
-                    </span>
+      {/* Filters and View Toggle */}
+      <Row className="mb-4">
+        <Col lg={9} md={8} sm={12}>
+          <FunnelFilters 
+            filters={filters} 
+            onFilterChange={handleFilterChange} 
+            onResetFilters={handleResetFilters} 
+          />
+        </Col>
+        <Col lg={3} md={4} sm={12} className="d-flex justify-content-end align-items-center mt-3 mt-md-0">
+          <ViewToggle 
+            currentView={viewMode} 
+            onViewChange={handleViewModeChange} 
+          />
+        </Col>
+      </Row>
+      
+      {/* Bulk Actions */}
+      {selectedFunnels.length > 0 && (
+        <div className="mb-4 p-3 bg-light rounded d-flex align-items-center">
+          <span className="me-2">
+            <strong>{selectedFunnels.length}</strong> {selectedFunnels.length === 1 ? 'funnel' : 'funnels'} selected
+          </span>
+          <Button 
+            variant="danger" 
+            size="sm" 
+            onClick={handleBulkDelete}
+            className="ms-auto d-flex align-items-center"
+          >
+            <FaTrash className="me-1" /> Delete Selected
+          </Button>
+        </div>
+      )}
+      
+      {/* Loading, Error, or Empty States */}
+      {loading ? (
+        <div className="text-center py-5">
+          <div className="spinner-border text-primary" role="status">
+            <span className="visually-hidden">Loading...</span>
+          </div>
+          <p className="mt-3">Loading funnels...</p>
+        </div>
+      ) : error ? (
+        <div className="alert alert-danger" role="alert">
+          {error}
+        </div>
+      ) : funnels.length === 0 ? (
+        <EmptyFunnelState onCreateClick={handleShowCreateModal} />
+      ) : (
+        <>
+          {/* Grid View */}
+          {viewMode === 'grid' && (
+            <Row className="g-4">
+              {funnels.map(funnel => (
+                <Col key={funnel.id} xl={3} lg={4} md={6} sm={12}>
+                  <div className="d-flex align-items-start mb-2">
+                    <Form.Check 
+                      type="checkbox" 
+                      className="me-2 mt-1"
+                      checked={selectedFunnels.includes(funnel.id)}
+                      onChange={() => handleSelectFunnel(funnel.id)}
+                      aria-label={`Select funnel ${funnel.name}`}
+                    />
+                    <FunnelCard 
+                      funnel={funnel} 
+                      onDelete={handleDeleteFunnel}
+                      onDuplicate={handleDuplicateFunnel}
+                    />
                   </div>
                 </Col>
-                <Col xs={12} md={6}>
-                  <Pagination className="justify-content-md-end">
-                    <Pagination.First 
-                      onClick={() => handlePageChange(1)} 
-                      disabled={currentPage === 1}
-                    />
-                    <Pagination.Prev 
-                      onClick={() => handlePageChange(currentPage - 1)} 
-                      disabled={currentPage === 1}
-                    />
-                    {paginationItems}
-                    <Pagination.Next 
-                      onClick={() => handlePageChange(currentPage + 1)} 
-                      disabled={currentPage === totalPages}
-                    />
-                    <Pagination.Last 
-                      onClick={() => handlePageChange(totalPages)} 
-                      disabled={currentPage === totalPages}
-                    />
-                  </Pagination>
-                </Col>
-              </Row>
-            </>
+              ))}
+            </Row>
           )}
-        </Card.Body>
-      </Card>
+          
+          {/* List View */}
+          {viewMode === 'list' && (
+            <Card className="mb-4">
+              <Card.Body>
+                <div className="table-responsive">
+                  <Table className="funnels-table align-middle">
+                    <thead>
+                      <tr>
+                        <th style={{ width: '40px' }}>
+                          <Form.Check 
+                            type="checkbox" 
+                            checked={selectAll}
+                            onChange={handleSelectAll}
+                            aria-label="Select all funnels"
+                          />
+                        </th>
+                        <th>Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th style={{ width: '100px' }}>Visits</th>
+                        <th style={{ width: '140px' }}>Conv. Rate</th>
+                        <th style={{ width: '100px' }}>Revenue</th>
+                        <th style={{ width: '150px' }}>Last Updated</th>
+                        <th style={{ width: '100px' }}>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {funnels.map(funnel => (
+                        <tr key={funnel.id}>
+                          <td>
+                            <Form.Check 
+                              type="checkbox" 
+                              checked={selectedFunnels.includes(funnel.id)}
+                              onChange={() => handleSelectFunnel(funnel.id)}
+                              aria-label={`Select funnel ${funnel.name}`}
+                            />
+                          </td>
+                          <td>
+                            <Link to={`/funnels/${funnel.id}`} className="text-decoration-none fw-bold">
+                              {funnel.name}
+                            </Link>
+                          </td>
+                          <td>{funnel.type}</td>
+                          <td>
+                            <Badge bg={funnel.status === 'active' ? 'success' : 
+                                     funnel.status === 'draft' ? 'warning' : 'secondary'}
+                            >
+                              {funnel.status}
+                            </Badge>
+                          </td>
+                          <td>{funnel.visits.toLocaleString()}</td>
+                          <td>{funnel.conversionRate}%</td>
+                          <td>{funnel.revenue}</td>
+                          <td>
+                            {new Date(funnel.updatedAt).toLocaleDateString('en-US', { 
+                              year: 'numeric', month: 'short', day: 'numeric' 
+                            })}
+                          </td>
+                          <td>
+                            <Dropdown align="end">
+                              <Dropdown.Toggle variant="light" size="sm" className="btn-icon">
+                                <FaEllipsisV />
+                              </Dropdown.Toggle>
+                              <Dropdown.Menu>
+                                <Dropdown.Item as={Link} to={`/funnels/${funnel.id}`}>
+                                  <FaEdit className="me-2" /> Edit
+                                </Dropdown.Item>
+                                <Dropdown.Item as={Link} to={`/funnels/${funnel.id}/preview`}>
+                                  <FaEye className="me-2" /> Preview
+                                </Dropdown.Item>
+                                <Dropdown.Item onClick={() => handleDuplicateFunnel(funnel.id)}>
+                                  <FaCopy className="me-2" /> Duplicate
+                                </Dropdown.Item>
+                                <Dropdown.Divider />
+                                <Dropdown.Item 
+                                  className="text-danger" 
+                                  onClick={() => handleDeleteFunnel(funnel.id)}
+                                >
+                                  <FaTrash className="me-2" /> Delete
+                                </Dropdown.Item>
+                              </Dropdown.Menu>
+                            </Dropdown>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </Table>
+                </div>
+              </Card.Body>
+            </Card>
+          )}
+          
+          {/* Pagination */}
+          <Row className="mt-4 align-items-center">
+            <Col xs={12} md={6} className="mb-3 mb-md-0">
+              <div className="d-flex align-items-center">
+                <span className="me-2">Show</span>
+                <Form.Select 
+                  style={{ width: '80px' }} 
+                  value={itemsPerPage}
+                  onChange={handleItemsPerPageChange}
+                  aria-label="Items per page"
+                >
+                  <option value="12">12</option>
+                  <option value="24">24</option>
+                  <option value="48">48</option>
+                  <option value="96">96</option>
+                </Form.Select>
+                <span className="ms-2">items per page</span>
+              </div>
+            </Col>
+            <Col xs={12} md={6}>
+              <div className="d-flex justify-content-md-end">
+                <Pagination className="mb-0">
+                  {paginationItems}
+                </Pagination>
+              </div>
+            </Col>
+          </Row>
+        </>
+      )}
+      
+      {/* Create Funnel Modal */}
+      <CreateFunnelModal 
+        show={showCreateModal} 
+        onHide={handleCloseCreateModal} 
+        onSubmit={handleCreateFunnel} 
+      />
     </Container>
   );
 };

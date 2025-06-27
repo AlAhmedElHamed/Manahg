@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useReducer } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import ReactFlow, { 
@@ -8,20 +8,25 @@ import ReactFlow, {
   addEdge, 
   useNodesState, 
   useEdgesState,
-  Panel
+  Panel,
+  getBezierPath,
+  MarkerType
 } from 'reactflow';
 import 'reactflow/dist/style.css';
-// Font Awesome icons removed - unused imports
+import { FaArrowLeft, FaSave, FaMinus, FaPlus, FaEye, FaRocket, FaChartLine } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../contexts/LanguageContext';
 import './FunnelFlowEditor.css';
+import FunnelPreview from './preview/FunnelPreview';
+import PublishModal from './publish/PublishModal';
+import AnalyticsOverlay from '../analytics/AnalyticsOverlay';
 
 // Custom node components
 import LandingPageNode from './nodes/LandingPageNode';
 import ConditionNode from './nodes/ConditionNode';
 import ActionNode from './nodes/ActionNode';
- 
-
+import FunnelEditorSidebar from './sidebar/FunnelEditorSidebar';
+import PropertyEditorPanel from './panels/PropertyEditorPanel';
 
 // Node types for ReactFlow
 const nodeTypes = {
@@ -30,11 +35,62 @@ const nodeTypes = {
   action: ActionNode
 };
 
+// Custom edge with animated path and labels
+const CustomEdge = ({ id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, style = {}, markerEnd, data }) => {
+  const [edgePath, labelX, labelY] = getBezierPath({
+    sourceX,
+    sourceY,
+    sourcePosition,
+    targetX,
+    targetY,
+    targetPosition,
+  });
+
+  return (
+    <>
+      <path
+        id={id}
+        style={style}
+        className="react-flow__edge-path connection-path"
+        d={edgePath}
+        markerEnd={markerEnd}
+      />
+      {data?.label && (
+        <text>
+          <textPath 
+            href={`#${id}`} 
+            style={{ fontSize: '12px' }} 
+            startOffset="50%" 
+            textAnchor="middle"
+            className="edge-text-path"
+          >
+            {data.label}
+          </textPath>
+        </text>
+      )}
+    </>
+  );
+};
+
+const edgeTypes = {
+  custom: CustomEdge,
+};
+
 const FunnelFlowEditor = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState('saved'); // 'saved', 'saving', 'error'
+  const [lastSaved, setLastSaved] = useState(null);
+  
+  // History for undo/redo
+  const [history, setHistory] = useState([]);
+  const [historyIndex, setHistoryIndex] = useState(-1);
+  const [isUndoRedo, setIsUndoRedo] = useState(false);
+  
+  // Auto-save timer reference
+  const autoSaveTimerRef = useRef(null);
   const [funnel, setFunnel] = useState(null);
   const [availablePages, setAvailablePages] = useState([]);
   const [error, setError] = useState(null);
@@ -42,39 +98,118 @@ const FunnelFlowEditor = () => {
   const { t } = useTranslation('courses');
   const { direction } = useLanguage();
   
-  // ReactFlow state
-  const [nodes, setNodes, onNodesChange] = useNodesState([]);
-  const [edges, setEdges, onEdgesChange] = useEdgesState([]);
-  const [reactFlowInstance, setReactFlowInstance] = useState(null);
-  const [selectedNode, setSelectedNode] = useState(null);
-  const [showNodePanel, setShowNodePanel] = useState(false);
-  const [showSidebar, setShowSidebar] = useState(true);
-
+  // State for analytics overlay
+  const [showAnalytics, setShowAnalytics] = useState(false);
+  const [analyticsData, setAnalyticsData] = useState(null);
   
-const fetchData = useCallback(async () => {
-      try {
-        setLoading(true);
-        
-        // Fetch all landing pages
-        const pagesResponse = await axios.get('/api/landing-pages');
-        // Ensure availablePages is always an array
-        const allPages = Array.isArray(pagesResponse.data) ? pagesResponse.data : [];
-        
-        // Set available pages
-        setAvailablePages(allPages);
-        
-        // Convert funnel pages to ReactFlow nodes and edges
-        if (funnel && funnel.pages && funnel.pages.length > 0) {
-          const flowData = convertFunnelToFlow(funnel.pages, allPages);
-          setNodes(flowData.nodes);
-          setEdges(flowData.edges);
-        }
-        setLoading(false);
-      } catch (err) {
-        setError(err.response?.data?.message || 'Failed to load funnel data');
-        setLoading(false);
+  // State for preview functionality
+  const [showPreview, setShowPreview] = useState(false);
+  const [previewData, setPreviewData] = useState(null);
+  
+  // State for publish functionality
+  const [showPublishModal, setShowPublishModal] = useState(false);
+
+  // ReactFlow state with custom handlers for history tracking
+  const [nodes, setNodes, onNodesChangeOriginal] = useNodesState([]);
+  const [edges, setEdges, onEdgesChangeOriginal] = useEdgesState([]);
+  
+  // Forward reference for handleSave to avoid circular dependencies
+  const handleSaveRef = useRef(null);
+  
+  // Schedule auto-save with debounce
+  const scheduleAutoSave = useCallback(() => {
+    if (autoSaveTimerRef.current) {
+      clearTimeout(autoSaveTimerRef.current);
+    }
+    
+    autoSaveTimerRef.current = setTimeout(() => {
+      if (handleSaveRef.current) {
+        handleSaveRef.current(true); // true indicates auto-save
       }
-    }, [funnel]);
+    }, 3000);
+  }, []);
+  
+  // Custom node change handler with history tracking
+  const onNodesChange = useCallback((changes) => {
+    // Only track history for meaningful changes (not just selections)
+    const hasMeaningfulChanges = changes.some(change => 
+      change.type === 'remove' || change.type === 'position' || change.type === 'dimensions'
+    );
+    
+    if (!isUndoRedo && hasMeaningfulChanges) {
+      const currentState = { nodes: [...nodes], edges: [...edges] };
+      const newHistory = history.slice(0, historyIndex + 1);
+      newHistory.push(currentState);
+      setHistory(newHistory);
+      setHistoryIndex(newHistory.length - 1);
+      setSaveStatus('unsaved');
+      scheduleAutoSave();
+    }
+    
+    // Apply changes using the original handler
+    onNodesChangeOriginal(changes);
+  }, [nodes, edges, history, historyIndex, isUndoRedo, scheduleAutoSave, onNodesChangeOriginal]);
+  
+  // Custom edge change handler with history tracking
+  const onEdgesChange = useCallback((changes) => {
+    if (!isUndoRedo && changes.length > 0) {
+      const currentState = { nodes: [...nodes], edges: [...edges] };
+      const newHistory = history.slice(0, historyIndex + 1);
+      newHistory.push(currentState);
+      setHistory(newHistory);
+      setHistoryIndex(newHistory.length - 1);
+      setSaveStatus('unsaved');
+      scheduleAutoSave();
+    }
+    
+    // Apply changes using the original handler
+    onEdgesChangeOriginal(changes);
+  }, [nodes, edges, history, historyIndex, isUndoRedo, scheduleAutoSave, onEdgesChangeOriginal]);
+  
+  const fetchData = useCallback(async () => {
+    try {
+      setLoading(true);
+      
+      // Fetch all landing pages
+      const pagesResponse = await axios.get('/api/landing-pages');
+      // Ensure availablePages is always an array
+      const allPages = Array.isArray(pagesResponse.data) ? pagesResponse.data : [];
+      
+      // Set available pages
+      setAvailablePages(allPages);
+      
+      // Convert funnel pages to ReactFlow nodes and edges
+      if (funnel && funnel.pages && funnel.pages.length > 0) {
+        const flowData = convertFunnelToFlow(funnel.pages, allPages);
+        setNodes(flowData.nodes);
+        setEdges(flowData.edges);
+      }
+      setLoading(false);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to load funnel data');
+      setLoading(false);
+    }
+  }, [funnel]);
+
+  // Fetch analytics data when needed
+  const fetchAnalyticsData = useCallback(async () => {
+    if (!showAnalytics || !id) return;
+    
+    try {
+      const response = await axios.get(`/api/analytics/funnels/${id}`);
+      setAnalyticsData(response.data);
+    } catch (err) {
+      console.error('Failed to fetch analytics data:', err);
+      // Don't set error state here to avoid disrupting the main UI
+    }
+  }, [id, showAnalytics]);
+  
+  // Fetch analytics data when analytics panel is opened
+  useEffect(() => {
+    if (showAnalytics) {
+      fetchAnalyticsData();
+    }
+  }, [showAnalytics, fetchAnalyticsData]);
 
   useEffect(() => {
     const fetchFunnelData = async () => {
@@ -318,176 +453,13 @@ const fetchData = useCallback(async () => {
     }));
   };
 
-  const onConnect = useCallback((params) => {
-    setEdges(eds => addEdge(params, eds));
-  }, [setEdges]);
-
-  const onDragOver = useCallback((event) => {
-    event.preventDefault();
-    event.dataTransfer.dropEffect = 'move';
-  }, []);
-
-  const onDrop = useCallback(
-    (event) => {
-      event.preventDefault();
-
-      const reactFlowBounds = reactFlowWrapper.current.getBoundingClientRect();
-      const pageId = event.dataTransfer.getData('application/reactflow');
-
-      // Check if the dropped element is valid
-      if (typeof pageId === 'undefined' || !pageId) {
-        return;
-      }
-
-      const position = reactFlowInstance.project({
-        x: event.clientX - reactFlowBounds.left,
-        y: event.clientY - reactFlowBounds.top,
-      });
-
-      // Find the page data
-      const pageData = availablePages.find(page => page._id === pageId);
-      
-      const newNode = {
-        id: pageId,
-        type: 'landingPage',
-        position,
-        data: {
-          label: pageData?.title || 'Untitled Page',
-          slug: pageData?.slug,
-          thumbnail: pageData?.thumbnail,
-          stats: {
-            views: pageData?.analytics?.views || 0,
-            conversionRate: pageData?.analytics?.conversionRate || '0%'
-          },
-          onEdit: () => navigate(`/landing-pages/${pageId}/visual-editor`),
-          onPreview: () => window.open(`/p/${pageData?.slug}`, '_blank'),
-          onDelete: () => handleRemoveNode(pageId)
-        },
-      };
-
-      setNodes(nds => nds.concat(newNode));
-    },
-    [reactFlowInstance, availablePages, navigate]
-  );
-
-  const handleAddCondition = (sourceNodeId) => {
-    // Create a new condition node
-    const sourceNode = nodes.find(node => node.id === sourceNodeId);
-    if (!sourceNode) return;
-    
-    const conditionId = `${sourceNodeId}-condition-${Date.now()}`;
-    const position = {
-      x: sourceNode.position.x,
-      y: sourceNode.position.y + 150
-    };
-    
-    const newNode = {
-      id: conditionId,
-      type: 'condition',
-      position,
-      data: {
-        conditionType: 'default',
-        value: '',
-        onEdit: () => handleEditCondition(conditionId),
-        onDelete: () => handleRemoveNode(conditionId)
-      }
-    };
-    
-    setNodes(nds => nds.concat(newNode));
-    
-    // Add edge from source to condition
-    const newEdge = {
-      id: `${sourceNodeId}-to-${conditionId}`,
-      source: sourceNodeId,
-      target: conditionId
-    };
-    
-    setEdges(eds => eds.concat(newEdge));
-  };
-
-  const handleAddAction = (sourceNodeId) => {
-    // Create a new action node
-    const sourceNode = nodes.find(node => node.id === sourceNodeId);
-    if (!sourceNode) return;
-    
-    const actionId = `${sourceNodeId}-action-${Date.now()}`;
-    const position = {
-      x: sourceNode.position.x,
-      y: sourceNode.position.y + 150
-    };
-    
-    const newNode = {
-      id: actionId,
-      type: 'action',
-      position,
-      data: {
-        actionType: 'redirect',
-        target: '',
-        onEdit: () => handleEditAction(actionId),
-        onDelete: () => handleRemoveNode(actionId)
-      }
-    };
-    
-    setNodes(nds => nds.concat(newNode));
-    
-    // Add edge from source to action
-    const newEdge = {
-      id: `${sourceNodeId}-to-${actionId}`,
-      source: sourceNodeId,
-      target: actionId
-    };
-    
-    setEdges(eds => eds.concat(newEdge));
-  };
-
-  const handleRemoveNode = (nodeId) => {
-    // Remove the node
-    setNodes(nds => nds.filter(node => node.id !== nodeId));
-    
-    // Remove all connected edges
-    setEdges(eds => eds.filter(edge => 
-      edge.source !== nodeId && edge.target !== nodeId
-    ));
-  };
-
-  const handleEditCondition = (conditionId) => {
-    // Set the selected node for editing
-    const node = nodes.find(node => node.id === conditionId);
-    if (node) {
-      setSelectedNode(node);
-      setShowNodePanel(true);
-    }
-  };
-
-  const handleEditAction = (actionId) => {
-    // Set the selected node for editing
-    const node = nodes.find(node => node.id === actionId);
-    if (node) {
-      setSelectedNode(node);
-      setShowNodePanel(true);
-    }
-  };
-
-  const handleUpdateNodeData = (nodeId, updates) => {
-    setNodes(nds => 
-      nds.map(node => {
-        if (node.id === nodeId) {
-          return {
-            ...node,
-            data: {
-              ...node.data,
-              ...updates
-            }
-          };
-        }
-        return node;
-      })
-    );
-  };
-
-  const handleSave = async () => {
+  // Save function (manual or auto)
+  const handleSave = async (isAutoSave = false) => {
     try {
+      if (saveStatus === 'saving') return; // Prevent multiple simultaneous saves
+      
       setSaving(true);
+      setSaveStatus('saving');
       
       // Convert flow to funnel pages
       const pages = convertFlowToFunnel();
@@ -498,15 +470,99 @@ const fetchData = useCallback(async () => {
       });
       
       setSaving(false);
-      alert('Funnel flow saved successfully!');
+      setSaveStatus('saved');
+      setLastSaved(new Date());
+      
+      // Only show alert for manual saves
+      if (!isAutoSave) {
+        // Could use a toast notification instead of alert
+        alert('Funnel flow saved successfully!');
+      }
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to save funnel flow');
       setSaving(false);
+      setSaveStatus('error');
     }
   };
+  
+  // Set the handleSave reference for use in scheduleAutoSave
+  handleSaveRef.current = handleSave;
+  
+  // Undo function
+  const handleUndo = useCallback(() => {
+    if (historyIndex > 0) {
+      setIsUndoRedo(true);
+      const prevState = history[historyIndex - 1];
+      setNodes(prevState.nodes);
+      setEdges(prevState.edges);
+      setHistoryIndex(historyIndex - 1);
+      setSaveStatus('unsaved');
+      scheduleAutoSave();
+      
+      // Reset undo/redo flag after state update
+      setTimeout(() => setIsUndoRedo(false), 0);
+    }
+  }, [history, historyIndex, scheduleAutoSave]);
+  
+  // Redo function
+  const handleRedo = useCallback(() => {
+    if (historyIndex < history.length - 1) {
+      setIsUndoRedo(true);
+      const nextState = history[historyIndex + 1];
+      setNodes(nextState.nodes);
+      setEdges(nextState.edges);
+      setHistoryIndex(historyIndex + 1);
+      setSaveStatus('unsaved');
+      scheduleAutoSave();
+      
+      // Reset undo/redo flag after state update
+      setTimeout(() => setIsUndoRedo(false), 0);
+    }
+  }, [history, historyIndex, scheduleAutoSave]);
 
   const onNodeClick = (event, node) => {
     setSelectedNode(node);
+    setPropertyPanelOpen(true);
+  };
+
+  // Prepare data for preview mode
+  const handlePreview = () => {
+    // Save current state if there are unsaved changes
+    if (saveStatus === 'unsaved') {
+      handleSave(true);
+    }
+    
+    // Prepare the funnel data for preview
+    const previewFunnel = {
+      ...funnel,
+      pages: nodes.map(node => {
+        // Find all edges that have this node as source
+        const nodeConnections = edges
+          .filter(edge => edge.source === node.id)
+          .map(edge => ({
+            source: edge.source,
+            target: edge.target,
+            label: edge.data?.label || '',
+            condition: edge.data?.condition || ''
+          }));
+          
+        return {
+          ...node.data,
+          id: node.id,
+          type: node.type,
+          connections: nodeConnections
+        };
+      })
+    };
+    
+    setPreviewData(previewFunnel);
+    setShowPreview(true);
+  };
+  
+  // Close preview mode
+  const handleClosePreview = () => {
+    setShowPreview(false);
+    setPreviewData(null);
   };
 
   if (loading) {
@@ -534,6 +590,21 @@ const fetchData = useCallback(async () => {
 
   return (
     <div className="funnel-flow-editor">
+      {showPreview && (
+        <FunnelPreview 
+          funnel={previewData} 
+          onClose={handleClosePreview} 
+        />
+      )}
+      
+      {showPublishModal && (
+        <PublishModal 
+          funnel={funnel} 
+          onClose={() => setShowPublishModal(false)} 
+          onPublish={handlePublish}
+        />
+      )}
+      
       <div className="editor-header">
         <div className="editor-title">
           <h1>{funnel.name} - {t('funnels.flowConfiguration')}</h1>
@@ -556,87 +627,20 @@ const fetchData = useCallback(async () => {
       </div>
       
       <div className="editor-container">
-        <div className={`flow-editor-sidebar ${showSidebar ? 'open' : 'closed'}`}>
-          <div className="sidebar-toggle" onClick={() => setShowSidebar(!showSidebar)}>
-            {showSidebar ? <FaArrowLeft /> : <FaArrowLeft className="flipped" />}
-          </div>
-          
-          <div className="sidebar-header">
-            <h3>{t('funnels.availablePages')}</h3>
-          </div>
-          
-          <div className="available-pages-list">
-            {availablePages.length === 0 ? (
-              <div className="empty-list-message">
-                <p>{t('funnels.noAvailablePages')}</p>
-                <button 
-                  className="btn btn-sm btn-outline-primary"
-                  onClick={() => navigate('/landing-pages/create')}
-                >
-                  {t('funnels.createNewPage')}
-                </button>
-              </div>
-            ) : (
-              availablePages.map(page => (
-                <div 
-                  key={page._id}
-                  className="page-item available-page"
-                  draggable
-                  onDragStart={(event) => {
-                    event.dataTransfer.setData('application/reactflow', page._id);
-                    event.dataTransfer.effectAllowed = 'move';
-                  }}
-                >
-                  <div className="page-item-content">
-                    <div className="page-icon">
-                      <i className="fas fa-file"></i>
-                    </div>
-                    <div className="page-details">
-                      <h4>{page.title}</h4>
-                      <p className="page-url">/p/{page.slug}</p>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-          
-          <div className="sidebar-section">
-            <div className="sidebar-header">
-              <h3>{t('funnels.nodeTypes')}</h3>
-            </div>
-            
-            <div className="node-types-list">
-              <div 
-                className="node-type-item"
-                draggable
-                onDragStart={(event) => {
-                  event.dataTransfer.setData('application/reactflow/nodetype', 'condition');
-                  event.dataTransfer.effectAllowed = 'move';
-                }}
-              >
-                <div className="node-type-icon condition">
-                  <i className="fas fa-code-branch"></i>
-                </div>
-                <div className="node-type-label">{t('funnels.conditionNode')}</div>
-              </div>
-              
-              <div 
-                className="node-type-item"
-                draggable
-                onDragStart={(event) => {
-                  event.dataTransfer.setData('application/reactflow/nodetype', 'action');
-                  event.dataTransfer.effectAllowed = 'move';
-                }}
-              >
-                <div className="node-type-icon action">
-                  <i className="fas fa-bolt"></i>
-                </div>
-                <div className="node-type-label">{t('funnels.actionNode')}</div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <FunnelEditorSidebar
+          show={showSidebar}
+          onToggle={() => setShowSidebar(!showSidebar)}
+          availablePages={availablePages}
+          onCreatePage={() => navigate('/landing-pages/create')}
+          onDragStart={(event, type, id) => {
+            if (type === 'page') {
+              event.dataTransfer.setData('application/reactflow', id);
+            } else if (type === 'nodetype') {
+              event.dataTransfer.setData('application/reactflow/nodetype', id);
+            }
+            event.dataTransfer.effectAllowed = 'move';
+          }}
+        />
         
         <div className="flow-editor-main" ref={reactFlowWrapper}>
           <ReactFlow
@@ -650,14 +654,50 @@ const fetchData = useCallback(async () => {
             onDragOver={onDragOver}
             onNodeClick={onNodeClick}
             nodeTypes={nodeTypes}
+            edgeTypes={edgeTypes}
             fitView
             attributionPosition="bottom-right"
             minZoom={0.2}
             maxZoom={1.5}
+            deleteKeyCode={['Backspace', 'Delete']}
+            multiSelectionKeyCode={['Control', 'Meta']}
+            selectionKeyCode={['Shift']}
           >
             <Controls />
             <MiniMap />
             <Background color="#aaa" gap={16} />
+            
+            {/* Save status panel */}
+            <Panel position="top-left" className="flow-editor-status-panel">
+              <div className={`save-status ${saveStatus}`}>
+                {saveStatus === 'saved' && lastSaved && (
+                  <span>{t('Last saved')}: {new Date(lastSaved).toLocaleTimeString()}</span>
+                )}
+                {saveStatus === 'unsaved' && <span>{t('Unsaved changes')}</span>}
+                {saveStatus === 'saving' && <span>{t('Saving...')}</span>}
+                {saveStatus === 'error' && <span>{t('Error saving')}</span>}
+              </div>
+            </Panel>
+            
+            {/* Undo/Redo panel */}
+            <Panel position="top-center" className="flow-editor-history-panel">
+              <button 
+                className="panel-button" 
+                onClick={handleUndo} 
+                disabled={historyIndex <= 0}
+                title={t('Undo')}
+              >
+                <span className="fa fa-undo"></span>
+              </button>
+              <button 
+                className="panel-button" 
+                onClick={handleRedo} 
+                disabled={historyIndex >= history.length - 1}
+                title={t('Redo')}
+              >
+                <span className="fa fa-redo"></span>
+              </button>
+            </Panel>
             
             <Panel position="top-right" className="flow-editor-panel">
               <button 
@@ -666,14 +706,6 @@ const fetchData = useCallback(async () => {
                 title={showSidebar ? t('funnels.hideSidebar') : t('funnels.showSidebar')}
               >
                 {showSidebar ? <FaArrowLeft /> : <FaArrowLeft className="flipped" />}
-              </button>
-              <button 
-                className="panel-button" 
-                onClick={handleSave}
-                disabled={saving}
-                title={t('funnels.saveFlow')}
-              >
-                <FaSave />
               </button>
               <button 
                 className="panel-button" 
@@ -688,6 +720,27 @@ const fetchData = useCallback(async () => {
                 title={t('funnels.zoomIn')}
               >
                 <FaPlus />
+              </button>
+              <button 
+                className="panel-button preview-button" 
+                onClick={() => handlePreview()}
+                title={t('funnels.previewFlow')}
+              >
+                <FaEye />
+              </button>
+              <button 
+                className="panel-button publish-button" 
+                onClick={() => setShowPublishModal(true)}
+                title={t('funnels.publishFlow')}
+              >
+                <FaRocket />
+              </button>
+              <button 
+                className={`panel-button analytics-button ${showAnalytics ? 'active' : ''}`}
+                onClick={() => setShowAnalytics(!showAnalytics)}
+                title={t('funnels.toggleAnalytics')}
+              >
+                <FaChartLine />
               </button>
             </Panel>
           </ReactFlow>
@@ -890,9 +943,19 @@ const fetchData = useCallback(async () => {
           </div>
         )}
       </div>
+      
+      {showAnalytics && (
+        <AnalyticsOverlay
+          funnelId={id}
+          nodes={nodes}
+          edges={edges}
+          selectedNode={selectedNode}
+          onClose={() => setShowAnalytics(false)}
+          analyticsData={analyticsData}
+        />
+      )}
     </div>
   );
 };
 
 export default FunnelFlowEditor;
-

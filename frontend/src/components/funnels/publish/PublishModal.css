@@ -1,0 +1,96 @@
+.publish-modal .modal-content {
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.publish-modal .modal-header {
+  border-bottom: 1px solid #e9ecef;
+  padding: 1.25rem 1.5rem;
+}
+
+.publish-modal .modal-title {
+  font-weight: 600;
+  color: #212529;
+}
+
+.publish-modal .modal-body {
+  padding: 1.5rem;
+}
+
+.publish-modal .modal-footer {
+  border-top: 1px solid #e9ecef;
+  padding: 1.25rem 1.5rem;
+}
+
+.publish-description {
+  font-size: 1rem;
+  color: #495057;
+  margin-bottom: 1.5rem;
+}
+
+.funnel-info {
+  background-color: #f8f9fa;
+  border-radius: 6px;
+  padding: 1rem;
+  border-left: 4px solid #6c757d;
+}
+
+.funnel-info h5 {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-left: 0.5rem;
+}
+
+.status-draft {
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.status-published {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.status-archived {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.publish-button {
+  background-color: #28a745;
+  border-color: #28a745;
+}
+
+.publish-button:hover:not(:disabled) {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.publish-button:disabled {
+  background-color: #6c757d;
+  border-color: #6c757d;
+}
+
+/* Version comment field styling */
+.publish-modal textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Animation for success state */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.publish-modal .alert-success {
+  animation: fadeIn 0.3s ease-in-out;
+}
