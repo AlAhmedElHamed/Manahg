@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Early Access Application Has Been Approved!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      background-color: #f9f9f9;
+    }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+    .header {
+      text-align: center;
+      padding: 20px 0;
+      background-color: #4a6bff;
+      color: white;
+    }
+    .content {
+      padding: 20px;
+    }
+    .footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 12px;
+      color: #666;
+      background-color: #f5f5f5;
+    }
+    .button {
+      display: inline-block;
+      padding: 10px 20px;
+      margin: 20px 0;
+      background-color: #4a6bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .code-box {
+      background-color: #f5f7ff;
+      border: 2px dashed #4a6bff;
+      padding: 15px;
+      margin: 20px 0;
+      text-align: center;
+      border-radius: 6px;
+    }
+    .invitation-code {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #2541b2;
+    }
+    .expiry-notice {
+      background-color: #fff8e1;
+      border-left: 4px solid #ffc107;
+      padding: 10px 15px;
+      margin: 15px 0;
+    }
+    .steps {
+      margin: 25px 0;
+    }
+    .step {
+      margin-bottom: 15px;
+      padding-left: 30px;
+      position: relative;
+    }
+    .step-number {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 22px;
+      height: 22px;
+      background-color: #4a6bff;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 22px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Application Approved!</h1>
+    </div>
+    <div class="content">
+      <h2>Congratulations, {{name}}!</h2>
+      
+      <p>Great news! Your application for early access to CourseFunnels has been approved. We're excited to welcome you as one of our early users!</p>
+      
+      <p>Here's your exclusive invitation code to register:</p>
+      
+      <div class="code-box">
+        <p>Your Invitation Code:</p>
+        <div class="invitation-code">{{code}}</div>
+      </div>
+      
+      <div class="expiry-notice">
+        <strong>Note:</strong> This invitation code will expire on {{expiryDate}}. Please register before this date.
+      </div>
+      
+      <h3>How to Register:</h3>
+      
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <p>Visit our registration page at <a href="{{registrationUrl}}">{{registrationUrl}}</a></p>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">2</div>
+          <p>Enter your invitation code when prompted</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">3</div>
+          <p>Complete the registration process</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-number">4</div>
+          <p>Start exploring CourseFunnels!</p>
+        </div>
+      </div>
+      
+      <a href="{{registrationUrl}}" class="button">Register Now</a>
+      
+      <p>As an early access user, you'll have the opportunity to:</p>
+      <ul>
+        <li>Explore all features before they're available to the general public</li>
+        <li>Provide feedback that will help shape the platform</li>
+        <li>Receive priority support from our team</li>
+        <li>Lock in special early adopter benefits</li>
+      </ul>
+      
+      <p>If you have any questions or need assistance, please contact our support team at <a href="mailto:support@coursefunnels.com">support@coursefunnels.com</a>.</p>
+      
+      <p>We look forward to having you on board!</p>
+      
+      <p>Best regards,<br>The CourseFunnels Team</p>
+    </div>
+    <div class="footer">
+      <p>&copy; {{currentYear}} CourseFunnels. All rights reserved.</p>
+      <p>
+        <a href="{{unsubscribeUrl}}">Unsubscribe</a> | 
+        <a href="{{privacyUrl}}">Privacy Policy</a> | 
+        <a href="{{termsUrl}}">Terms of Service</a>
+      </p>
+    </div>
+  </div>
+</body>
+</html>

@@ -6,7 +6,11 @@ import api from '../../utils/api';
 import { EnvelopeIcon, LockIcon, EyeIcon, EyeSlashIcon } from '../common/icons';
 import ThemeSwitcher from '../common/ThemeSwitcher';
 import { changeLanguage } from '../../localization/i18n';
+import StyledInput from '../common/StyledInput';
+import StyledButton from '../common/StyledButton';
 import './Login.css';
+import './Login-dark.css';
+import './LoginCard.css';
 
 const Login = () => {
   const navigate = useNavigate();
@@ -161,62 +165,60 @@ const Login = () => {
             </div>
           ) : (
             <form onSubmit={onSubmit}>
-              <div className="form-group">
-                <label htmlFor="email">{t('email')}</label>
-                <div className="input-with-icon">
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={email}
-                    onChange={onChange}
-                    placeholder={t('enterEmail')}
-                    required
-                  />
-                </div>
-              </div>
+              <StyledInput
+                type="email"
+                id="email"
+                name="email"
+                value={email}
+                onChange={onChange}
+                placeholder={t('enterEmail')}
+                required
+                label={t('email')}
+                icon={<EnvelopeIcon />}
+              />
               
-              <div className="form-group">
-                <label htmlFor="password">{t('password')}</label>
-                <div className="input-with-icon">
-                  <input
-                    type={showPassword ? "text" : "password"}
-                    id="password"
-                    name="password"
-                    value={password}
-                    onChange={onChange}
-                    placeholder={t('enterPassword')}
-                    required
-                  />
-                  <button 
-                    type="button" 
-                    className="password-toggle" 
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? t('hidePassword') : t('showPassword')}
-                  >
-                    {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-                  </button>
-                </div>
-              </div>
+              <StyledInput
+                type={showPassword ? "text" : "password"}
+                id="password"
+                name="password"
+                value={password}
+                onChange={onChange}
+                placeholder={t('enterPassword')}
+                required
+                label={t('password')}
+                icon={<LockIcon />}
+                togglePassword={() => setShowPassword(!showPassword)}
+                showPassword={showPassword}
+              />
               
               <Link to="/forgot-password" className="forgot-password">{t('forgotPassword')}?</Link>
               
-              <button type="submit" className="login-button" disabled={loading}>
+              <StyledButton 
+                type="submit" 
+                variant="primary" 
+                size="medium" 
+                fullWidth 
+                disabled={loading}
+                className="login-button"
+              >
                 {loading ? t('loggingIn') : t('login')}
-              </button>
+              </StyledButton>
               
               <div className="login-divider">
                 <span>{t('orLoginWith')}</span>
               </div>
               
-              <button
+              <StyledButton
                 type="button"
+                variant="social"
+                size="medium"
+                fullWidth
                 className="google-login-button"
                 onClick={() => handleSocialLogin('google')}
+                icon={<img src="https://img.icons8.com/?size=100&id=V5cGWnc9R4xj&format=png&color=000000" alt="Google" />}
               >
-                <img src="https://img.icons8.com/?size=100&id=V5cGWnc9R4xj&format=png&color=000000" alt="Google" />
                 {t('loginWithGoogle')}
-              </button>
+              </StyledButton>
               
               <div className="register-link">
                 {t('dontHaveAccount')} <Link to="/register">{t('signUpNow')}</Link>

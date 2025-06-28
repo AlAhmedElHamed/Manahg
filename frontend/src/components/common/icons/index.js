@@ -48,6 +48,8 @@ export const EyeSlashIcon = (props) => <Icon name="eye-slash" {...props} />;
 export const CopyIcon = (props) => <Icon name="copy" {...props} />;
 export const LinkIcon = (props) => <Icon name="link" {...props} />;
 export const ExternalLinkIcon = (props) => <Icon name="external-link" {...props} />;
+export const KeyIcon = (props) => <Icon name="key" {...props} />;
+
 export const MoonIcon = (props) => <Icon name="moon" {...props} />;
 export const SunIcon = (props) => <Icon name="sun" {...props} />;
 

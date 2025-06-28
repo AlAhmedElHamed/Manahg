@@ -2,8 +2,13 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import { EnvelopeIcon, UserIcon, LockIcon, KeyIcon } from '../common/icons';
 import AuthFooter from './AuthFooter';
+import StyledInput from '../common/StyledInput';
+import StyledButton from '../common/StyledButton';
 import './AccountRecovery.css';
+import './AccountRecovery.dark.css';
+import './AuthShared.css';
 
 
 const AccountRecovery = () => {
@@ -202,38 +207,56 @@ const AccountRecovery = () => {
   };
   
   return (
-    <div className="account-recovery-container">
-      <h2>{t('accountRecoveryOptions')}</h2>
-      <p className="recovery-intro">
-        {t('recoveryOptionsDescription')}
-      </p>
+    <div className="auth-page account-recovery-container">
+      {/* Decorative elements */}
+      <div className="auth-decoration decoration-top-left">
+        <img src="https://picsum.photos/seed/shield/80/80" alt="Shield icon" style={{ width: '80px' }} />
+      </div>
       
-      {error && <div className="alert alert-danger">{error}</div>}
-      {success && <div className="alert alert-success">{success}</div>}
+      <div className="auth-decoration decoration-bottom-right">
+        <img src="https://picsum.photos/seed/key/100/100" alt="Key icon" style={{ width: '100px' }} />
+      </div>
+      
+      <div className="auth-card account-recovery-card">
+        <div className="auth-logo">
+          <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="courseFunnels" />
+        </div>
+        
+        <h1 className="auth-title">{t('accountRecoveryOptions')}</h1>
+        <p className="auth-subtitle recovery-intro">
+          {t('recoveryOptionsDescription')}
+        </p>
+        
+        {error && <div className="auth-alert auth-alert-danger">{error}</div>}
+        {success && <div className="auth-alert auth-alert-success">{success}</div>}
       
       <div className="recovery-tabs">
         <button 
           className={`tab-btn ${activeTab === 'email' ? 'active' : ''}`}
           onClick={() => handleTabChange('email')}
         >
+          <EnvelopeIcon className="tab-icon" />
           {t('recoveryEmail')}
         </button>
         <button 
           className={`tab-btn ${activeTab === 'phone' ? 'active' : ''}`}
           onClick={() => handleTabChange('phone')}
         >
+          <UserIcon className="tab-icon" />
           {t('recoveryPhone')}
         </button>
         <button 
           className={`tab-btn ${activeTab === 'questions' ? 'active' : ''}`}
           onClick={() => handleTabChange('questions')}
         >
+          <LockIcon className="tab-icon" />
           {t('securityQuestions')}
         </button>
         <button 
           className={`tab-btn ${activeTab === '2fa' ? 'active' : ''}`}
           onClick={() => handleTabChange('2fa')}
         >
+          <KeyIcon className="tab-icon" />
           {t('twoFactorAuth')}
         </button>
       </div>
@@ -244,25 +267,29 @@ const AccountRecovery = () => {
             <h3>{t('setupRecoveryEmail')}</h3>
             <p>{t('recoveryEmailDescription')}</p>
             
-            <form onSubmit={handleRecoveryEmailSubmit}>
-              <div className="form-group">
-                <label htmlFor="recoveryEmail">{t('recoveryEmail')}</label>
-                <input
-                  type="email"
-                  id="recoveryEmail"
-                  value={recoveryEmail}
-                  onChange={(e) => setRecoveryEmail(e.target.value)}
-                  placeholder={t('enterRecoveryEmailPlaceholder')}
-                  required
-                />
-                <small className="form-text text-muted">
-                  {t('recoveryEmailHint')}
-                </small>
-              </div>
+            <form onSubmit={handleRecoveryEmailSubmit} className="auth-form">
+              <StyledInput
+                type="email"
+                id="recoveryEmail"
+                name="recoveryEmail"
+                value={recoveryEmail}
+                onChange={(e) => setRecoveryEmail(e.target.value)}
+                placeholder={t('enterRecoveryEmailPlaceholder')}
+                required
+                label={t('recoveryEmail')}
+                icon={<EnvelopeIcon />}
+                hint={t('recoveryEmailHint')}
+              />
               
-              <button type="submit" className="btn btn-primary" disabled={loading}>
+              <StyledButton 
+                type="submit" 
+                variant="primary" 
+                size="medium" 
+                fullWidth 
+                disabled={loading}
+              >
                 {loading ? t('saving') : t('saveRecoveryEmail')}
-              </button>
+              </StyledButton>
             </form>
           </div>
         )}
@@ -272,25 +299,29 @@ const AccountRecovery = () => {
             <h3>{t('setupRecoveryPhone')}</h3>
             <p>{t('recoveryPhoneDescription')}</p>
             
-            <form onSubmit={handleRecoveryPhoneSubmit}>
-              <div className="form-group">
-                <label htmlFor="recoveryPhone">{t('recoveryPhone')}</label>
-                <input
-                  type="tel"
-                  id="recoveryPhone"
-                  value={recoveryPhone}
-                  onChange={(e) => setRecoveryPhone(e.target.value)}
-                  placeholder={t('enterRecoveryPhonePlaceholder')}
-                  required
-                />
-                <small className="form-text text-muted">
-                  {t('recoveryPhoneHint')}
-                </small>
-              </div>
+            <form onSubmit={handleRecoveryPhoneSubmit} className="auth-form">
+              <StyledInput
+                type="tel"
+                id="recoveryPhone"
+                name="recoveryPhone"
+                value={recoveryPhone}
+                onChange={(e) => setRecoveryPhone(e.target.value)}
+                placeholder={t('enterRecoveryPhonePlaceholder')}
+                required
+                label={t('recoveryPhone')}
+                icon={<UserIcon />}
+                hint={t('recoveryPhoneHint')}
+              />
               
-              <button type="submit" className="btn btn-primary" disabled={loading}>
+              <StyledButton 
+                type="submit" 
+                variant="primary" 
+                size="medium" 
+                fullWidth 
+                disabled={loading}
+              >
                 {loading ? t('saving') : t('saveRecoveryPhone')}
-              </button>
+              </StyledButton>
             </form>
           </div>
         )}
@@ -330,9 +361,15 @@ const AccountRecovery = () => {
                 </div>
               ))}
               
-              <button type="submit" className="btn btn-primary" disabled={loading}>
+              <StyledButton 
+                type="submit" 
+                variant="primary" 
+                size="medium" 
+                fullWidth 
+                disabled={loading}
+              >
                 {loading ? t('saving') : t('saveSecurityQuestions')}
-              </button>
+              </StyledButton>
             </form>
           </div>
         )}
@@ -369,9 +406,15 @@ const AccountRecovery = () => {
                     />
                   </div>
                   
-                  <button type="submit" className="btn btn-primary" disabled={loading}>
+                  <StyledButton 
+                    type="submit" 
+                    variant="primary" 
+                    size="medium" 
+                    fullWidth 
+                    disabled={loading}
+                  >
                     {loading ? t('verifying') : t('verifySetup')}
-                  </button>
+                  </StyledButton>
                 </form>
               </div>
             ) : (
@@ -390,18 +433,27 @@ const AccountRecovery = () => {
                   </select>
                 </div>
                 
-                <button type="submit" className="btn btn-primary" disabled={loading}>
+                <StyledButton 
+                  type="submit" 
+                  variant="primary" 
+                  size="medium" 
+                  fullWidth 
+                  disabled={loading}
+                  className="mb-3"
+                >
                   {loading ? t('settingUp') : t('setup2FA')}
-                </button>
+                </StyledButton>
                 
-                <button 
+                <StyledButton 
                   type="button" 
-                  className="btn btn-danger" 
+                  variant="outline" 
+                  size="medium" 
+                  fullWidth 
                   onClick={handleDisableTwoFactor}
                   disabled={loading}
                 >
                   {t('disable2FA')}
-                </button>
+                </StyledButton>
               </form>
             )}
           </div>
@@ -409,10 +461,13 @@ const AccountRecovery = () => {
       </div>
       
       <div className="recovery-links">
-        <Link to="/dashboard" className="btn btn-outline">{t('common.backToDashboard')}</Link>
+        <Link to="/dashboard" className="auth-link">{t('common.backToDashboard')}</Link>
+      </div>
       </div>
       
-      <AuthFooter />
+      <div className="auth-footer">
+        <AuthFooter />
+      </div>
     </div>
   );
 };

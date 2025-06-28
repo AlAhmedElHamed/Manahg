@@ -1,0 +1,204 @@
+.early-access-thank-you-page {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 60px 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.thank-you-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.thank-you-card {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+  padding: 40px;
+  text-align: center;
+}
+
+.thank-you-icon {
+  margin-bottom: 25px;
+}
+
+.thank-you-card h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #2541b2;
+  margin-bottom: 20px;
+}
+
+.thank-you-message {
+  font-size: 1.1rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto 40px;
+  line-height: 1.6;
+}
+
+.next-steps {
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.next-steps h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #2541b2;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.steps-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.steps-list li {
+  display: flex;
+  margin-bottom: 25px;
+}
+
+.step-number {
+  width: 36px;
+  height: 36px;
+  background: #4a6bff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.step-content {
+  flex: 1;
+}
+
+.step-content h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #333;
+}
+
+.step-content p {
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.social-share {
+  background-color: #f5f7ff;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.social-share h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #2541b2;
+}
+
+.social-share p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.social-button {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.social-button i {
+  margin-right: 8px;
+  font-size: 1.1rem;
+}
+
+.social-button.twitter {
+  background-color: #1da1f2;
+}
+
+.social-button.facebook {
+  background-color: #1877f2;
+}
+
+.social-button.linkedin {
+  background-color: #0a66c2;
+}
+
+.social-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.thank-you-actions {
+  margin-top: 30px;
+}
+
+.thank-you-actions .btn {
+  padding: 12px 30px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary {
+  background-color: #4a6bff;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #3a5bef;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(74, 107, 255, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .thank-you-card {
+    padding: 30px 20px;
+  }
+  
+  .thank-you-card h1 {
+    font-size: 1.8rem;
+  }
+  
+  .next-steps h2 {
+    font-size: 1.3rem;
+  }
+  
+  .social-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .social-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

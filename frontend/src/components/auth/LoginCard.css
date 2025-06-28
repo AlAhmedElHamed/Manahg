@@ -1,0 +1,118 @@
+/* Enhanced Login Card Styling */
+.login-card {
+  position: relative;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+/* Glass effect for dark mode */
+[data-theme="dark"] .login-card {
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    0 1px 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+/* Subtle gradient border */
+[data-theme="dark"] .login-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 8px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(74, 144, 226, 0.3) 50%, 
+    rgba(30, 30, 30, 0) 100%
+  );
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Logo glow effect */
+[data-theme="dark"] .login-logo img {
+  filter: drop-shadow(0 0 8px rgba(74, 144, 226, 0.5));
+}
+
+/* Title and subtitle enhancements */
+[data-theme="dark"] .login-title {
+  background: linear-gradient(90deg, #fff, #5c9ce6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .login-subtitle {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Divider enhancement */
+[data-theme="dark"] .login-divider::before {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(74, 144, 226, 0.2),
+    rgba(255, 255, 255, 0.05)
+  );
+}
+
+/* Footer enhancements */
+[data-theme="dark"] .login-footer {
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 15px;
+  margin-top: 10px;
+}
+
+/* Decorative elements enhancement */
+[data-theme="dark"] .decoration img {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.5s ease;
+}
+
+[data-theme="dark"] .decoration img:hover {
+  transform: scale(1.05) rotate(0deg);
+  filter: brightness(1.1) contrast(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+/* Register link enhancement */
+[data-theme="dark"] .register-link a {
+  position: relative;
+  display: inline-block;
+  padding: 0 2px;
+}
+
+[data-theme="dark"] .register-link a::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 1px;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, transparent, #5c9ce6, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+[data-theme="dark"] .register-link a:hover::after {
+  transform: scaleX(1);
+}

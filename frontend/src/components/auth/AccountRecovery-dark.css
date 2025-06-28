@@ -1,0 +1,118 @@
+/* Dark mode styling for Account Recovery page */
+[data-theme="dark"] .account-recovery-container {
+  background-color: #121212;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+[data-theme="dark"] .account-recovery-card {
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    0 4px 30px rgba(0, 0, 0, 0.3),
+    0 1px 1px rgba(255, 255, 255, 0.05) inset;
+}
+
+/* Title styling */
+[data-theme="dark"] .account-recovery-container h2,
+[data-theme="dark"] .account-recovery-container h3 {
+  background: linear-gradient(90deg, #fff, #5c9ce6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  font-weight: 700;
+}
+
+/* Description text */
+[data-theme="dark"] .recovery-intro,
+[data-theme="dark"] .recovery-tab-content p {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Tabs */
+[data-theme="dark"] .recovery-tabs {
+  background-color: rgba(20, 20, 20, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .tab-btn {
+  color: rgba(255, 255, 255, 0.6);
+  background-color: transparent;
+  border-bottom: 2px solid transparent;
+}
+
+[data-theme="dark"] .tab-btn:hover {
+  color: rgba(255, 255, 255, 0.8);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .tab-btn.active {
+  color: #5c9ce6;
+  border-bottom-color: #5c9ce6;
+  background-color: rgba(92, 156, 230, 0.1);
+}
+
+/* Form elements */
+[data-theme="dark"] .form-group label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+[data-theme="dark"] .form-text.text-muted {
+  color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* Select dropdown */
+[data-theme="dark"] select {
+  background-color: rgba(30, 30, 30, 0.8);
+  color: rgba(255, 255, 255, 0.87);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] select:focus {
+  border-color: #5c9ce6;
+  box-shadow: 0 0 0 2px rgba(92, 156, 230, 0.25);
+}
+
+[data-theme="dark"] select option {
+  background-color: #1e1e1e;
+  color: rgba(255, 255, 255, 0.87);
+}
+
+/* Security questions */
+[data-theme="dark"] .security-question {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Two-factor authentication */
+[data-theme="dark"] .two-factor-setup {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .qr-code {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .secret-key {
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #5c9ce6;
+  border: 1px dashed rgba(92, 156, 230, 0.5);
+}
+
+/* Alerts */
+[data-theme="dark"] .alert-danger {
+  background-color: rgba(229, 62, 62, 0.1);
+  color: #ff6b6b;
+  border: 1px solid rgba(229, 62, 62, 0.2);
+}
+
+[data-theme="dark"] .alert-success {
+  background-color: rgba(56, 161, 105, 0.1);
+  color: #68d391;
+  border: 1px solid rgba(56, 161, 105, 0.2);
+}

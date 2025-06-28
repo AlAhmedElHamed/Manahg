@@ -13,15 +13,16 @@ docs/
 ├── user-guides/                   # End-user focused documentation
 │   ├── platform-overview.md       # High-level platform description
 │   ├── account-management.md      # Account management guide
-│   ├── getting-started.md         # User onboarding guide
-│   └── [feature-specific guides]  # Individual feature documentation
+│   ├── course-management.md       # Course creation and management
+│   └── mobile-app-guide.md        # Mobile application usage guide
 ├── admin-guides/                  # Admin/operator focused documentation
 │   ├── operations-guide.md        # Day-to-day operations
-│   └── [admin-specific guides]    # Administration documentation
+│   └── system-management-guide.md # System administration documentation
 ├── developer-docs/                # Developer-focused documentation
 │   ├── architecture/              # System architecture documentation
 │   │   ├── frontend.md            # Frontend architecture
-│   │   └── [architecture docs]    # Other architecture documentation
+│   │   ├── backend.md             # Backend architecture
+│   │   └── mobile.md              # Mobile architecture
 │   ├── api/                       # API documentation
 │   │   ├── endpoints/             # Individual endpoint documentation
 │   │   └── openapi.yaml           # OpenAPI specification
@@ -33,15 +34,44 @@ docs/
 │   ├── ui-components/             # UI component documentation
 │   └── design-tokens.md           # Design tokens and variables
 ├── deployment/                    # Deployment documentation
-│   └── deployment-guide.md        # Deployment instructions
+│   ├── backend-deployment.md      # Backend deployment instructions
+│   ├── frontend-deployment.md     # Frontend deployment instructions
+│   └── mobile-deployment.md       # Mobile app deployment instructions
+├── marketplace/                   # Marketplace documentation
+│   ├── seller-guide.md            # Guide for marketplace sellers
+│   ├── buyer-guide.md             # Guide for marketplace buyers
+│   └── integration-guide.md       # Marketplace integration guide
+├── mobile/                        # Mobile app documentation
+│   ├── admin-app.md               # Admin mobile app documentation
+│   ├── school-app.md              # School mobile app documentation
+│   └── student-app.md             # Student mobile app documentation
 └── project/                       # Project management documentation
     ├── requirements.md            # Product requirements
     ├── tasks.md                   # Project tasks
     └── release-notes/             # Version release notes
-│   ├── searchable-knowledge-base.md # Knowledge base implementation
-│   └── video-tutorials.md  # Video tutorial system documentation
-└── README.md               # This file
 ```
+
+## Key Features Documentation
+
+### Core Platform Features
+
+- [User Management](./user-guides/account-management.md) - User roles, permissions, and account management
+- [Course Management](./user-guides/course-management.md) - Course creation, content management, and delivery
+- [Payment Processing](./developer-docs/integrations/payment-processing.md) - Payment gateway integrations and subscription management
+- [Analytics Dashboard](./user-guides/analytics-dashboard.md) - Data visualization and reporting tools
+
+### Advanced Features
+
+- [AI Content Generation](./developer-docs/integrations/ai-integration.md) - AI-powered content creation and grading
+- [LTI Integration](./developer-docs/integrations/lti-integration.md) - Learning Tools Interoperability implementation
+- [Marketplace](./marketplace/overview.md) - Digital marketplace for courses, certificates, and integrations
+- [Mobile Applications](./mobile/overview.md) - Admin, school, and student mobile applications
+
+### Recently Updated Features
+
+- [Early Access Implementation](./early-access-implementation.md) - Beta testing and early access program
+- [Dashboard AI Integration](./dashboard-ai-integration-plan.md) - AI-powered analytics and recommendations
+- [Marketplace Enhancement](./marketplace/enhancement-plan.md) - Expanded marketplace capabilities
 
 ## Quick Links
 
@@ -50,24 +80,18 @@ docs/
 - [API Documentation](./api/openapi.yaml) - Complete API reference using OpenAPI/Swagger
 - [Component Library](./components/component-library.md) - React component documentation
 - [System Architecture](./architecture/system-architecture.md) - Technical architecture overview
-- [Database Schema](./database/database-schema.md) - MongoDB collection schemas and relationships
+- [Database Schema](./database/database-schema.md) - Database schemas and relationships
 
 ### For End Users
 
 - [User Guide](./guides/user-guide.md) - Comprehensive guide for platform users
-- [Video Tutorials](./guides/video-tutorials.md) - Visual step-by-step guides for key workflows
-- [Knowledge Base](./guides/searchable-knowledge-base.md) - Searchable repository of help articles
+- [Mobile App Guides](./mobile/student-app.md) - Mobile application user guides
+- [Marketplace Guide](./marketplace/buyer-guide.md) - Guide for marketplace users
 
 ### For Operations
 
 - [Operations Guide](./guides/operations-guide.md) - Deployment, monitoring, and maintenance
-- [Deployment Guide](./guides/deployment-guide.md) - Detailed deployment instructions for Digital Ocean and Hostinger
-
-### For Implementation Teams
-
-- [Contextual Help System](./guides/contextual-help-system.md) - In-app contextual help implementation
-- [Interactive Onboarding](./guides/interactive-onboarding.md) - User onboarding system implementation
-- [Mock Data System](./implementation/mock-data-system.md) - Platform-wide mock data implementation
+- [Deployment Guide](./deployment/backend-deployment.md) - Detailed deployment instructions
 
 ## Using This Documentation
 
@@ -91,31 +115,6 @@ When contributing to this documentation, please follow these guidelines:
 3. Include code examples where appropriate
 4. For API changes, update the OpenAPI specification
 5. For component changes, update the component library documentation
-
-## Generated Documentation
-
-You can generate additional documentation formats using the following commands:
-
-```bash
-# Generate PDF version of user guide
-npm run docs:pdf -- ./guides/user-guide.md
-
-# Generate HTML version of all documentation
-npm run docs:html
-
-# Generate combined documentation site
-npm run docs:site
-```
-
-## Documentation Roadmap
-
-The following documentation improvements are planned:
-
-1. Add code style and contribution guidelines
-2. Create video tutorials for key workflows
-3. Add interactive onboarding guides
-4. Create contextual help system
-5. Add searchable knowledge base
 
 ## Contact
 

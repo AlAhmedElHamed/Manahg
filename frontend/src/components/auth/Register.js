@@ -2,9 +2,13 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import api from '../../utils/api';
-import { UserIcon, EnvelopeIcon, LockIcon, GoogleIcon, EyeIcon, EyeSlashIcon, CheckIcon } from '../common/icons';
+import { UserIcon, EnvelopeIcon, LockIcon, GoogleIcon, EyeIcon, EyeSlashIcon, CheckIcon, KeyIcon } from '../common/icons';
 import AuthFooter from './AuthFooter';
+import StyledInput from '../common/StyledInput';
+import StyledButton from '../common/StyledButton';
 import './Register.css';
+import './Register-dark.css';
+import './AuthShared.css';
 
 const Register = () => {
   const { t, i18n } = useTranslation('auth');
@@ -13,7 +17,8 @@ const Register = () => {
     name: '',
     email: '',
     password: '',
-    confirmPassword: ''
+    confirmPassword: '',
+    invitationCode: ''
   });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -22,13 +27,31 @@ const Register = () => {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
   const [registeredEmail, setRegisteredEmail] = useState('');
+  const [earlyAccessEnabled, setEarlyAccessEnabled] = useState(false);
+  const [invitationCodeError, setInvitationCodeError] = useState('');
   const [passwordStrength, setPasswordStrength] = useState({
     score: 0,
     level: t('passwordStrength.veryWeak'),
     color: '#dc3545'
   });
 
-  const { name, email, password, confirmPassword } = formData;
+  const { name, email, password, confirmPassword, invitationCode } = formData;
+
+  // Check if early access mode is enabled
+  useEffect(() => {
+    const checkEarlyAccessStatus = async () => {
+      try {
+        const res = await api.get('/api/early-access/status');
+        setEarlyAccessEnabled(res.data.data.enabled);
+      } catch (err) {
+        console.error('Error checking early access status:', err);
+        // Default to disabled if there's an error
+        setEarlyAccessEnabled(false);
+      }
+    };
+    
+    checkEarlyAccessStatus();
+  }, []);
 
   // Calculate password strength whenever password changes
   useEffect(() => {
@@ -80,6 +103,11 @@ const Register = () => {
     // Clear errors when user types
     setError('');
     setErrors([]);
+    
+    // Clear invitation code error when user types in that field
+    if (e.target.name === 'invitationCode') {
+      setInvitationCodeError('');
+    }
   };
 
   const onSubmit = async e => {
@@ -88,6 +116,7 @@ const Register = () => {
     // Reset states
     setError('');
     setErrors([]);
+    setInvitationCodeError('');
     setSuccess(false);
     setRegisteredEmail('');
     
@@ -100,11 +129,36 @@ const Register = () => {
       return setError(t('passwordsDoNotMatch'));
     }
     
+    // Validate invitation code if early access is enabled
+    if (earlyAccessEnabled && !invitationCode) {
+      return setInvitationCodeError(t('invitationCodeRequired'));
+    }
+    
     try {
       setLoading(true);
       
+      // If early access is enabled, verify the invitation code first
+      if (earlyAccessEnabled) {
+        try {
+          const verifyRes = await api.get(`/api/early-access/verify-code/${invitationCode}`);
+          
+          if (!verifyRes.data.success) {
+            setLoading(false);
+            return setInvitationCodeError(verifyRes.data.message || t('invalidInvitationCode'));
+          }
+        } catch (err) {
+          setLoading(false);
+          return setInvitationCodeError(err.response?.data?.message || t('invalidInvitationCode'));
+        }
+      }
+      
       // Use our enhanced API service
-      const res = await api.post('/api/auth/register', { name, email, password });
+      const res = await api.post('/api/auth/register', { 
+        name, 
+        email, 
+        password,
+        ...(earlyAccessEnabled && { invitationCode })
+      });
       
       setSuccess(true);
       setRegisteredEmail(email);
@@ -112,7 +166,8 @@ const Register = () => {
         name: '',
         email: '',
         password: '',
-        confirmPassword: ''
+        confirmPassword: '',
+        invitationCode: ''
       });
       
     } catch (err) {
@@ -176,60 +231,44 @@ const Register = () => {
           </div>
         ) : (
           <form onSubmit={onSubmit}>
-            <div className="form-group">
-              <label htmlFor="name">{t('fullName')}</label>
-              <div className="input-with-icon">
-                <UserIcon className="input-icon" />
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  value={name}
-                  onChange={onChange}
-                  placeholder={t('enterFullName')}
-                  required
-                />
-              </div>
-            </div>
+            <StyledInput
+              type="text"
+              id="name"
+              name="name"
+              value={name}
+              onChange={onChange}
+              placeholder={t('enterFullName')}
+              required
+              label={t('fullName')}
+              icon={<UserIcon />}
+            />
+            
+            <StyledInput
+              type="email"
+              id="email"
+              name="email"
+              value={email}
+              onChange={onChange}
+              placeholder={t('enterEmail')}
+              required
+              label={t('email')}
+              icon={<EnvelopeIcon />}
+            />
             
             <div className="form-group">
-              <label htmlFor="email">{t('email')}</label>
-              <div className="input-with-icon">
-                <EnvelopeIcon className="input-icon" />
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={email}
-                  onChange={onChange}
-                  placeholder={t('enterEmail')}
-                  required
-                />
-              </div>
-            </div>
-            
-            <div className="form-group">
-              <label htmlFor="password">{t('password')}</label>
-              <div className="input-with-icon">
-                <LockIcon className="input-icon" />
-                <input
-                  type={showPassword ? "text" : "password"}
-                  id="password"
-                  name="password"
-                  value={password}
-                  onChange={onChange}
-                  placeholder={t('enterPassword')}
-                  required
-                />
-                <button 
-                  type="button" 
-                  className="password-toggle" 
-                  onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? t('hidePassword') : t('showPassword')}
-                >
-                  {showPassword ? <EyeSlashIcon /> : <EyeIcon />}
-                </button>
-              </div>
+              <StyledInput
+                type={showPassword ? "text" : "password"}
+                id="password"
+                name="password"
+                value={password}
+                onChange={onChange}
+                placeholder={t('enterPassword')}
+                required
+                label={t('password')}
+                icon={<LockIcon />}
+                togglePassword={() => setShowPassword(!showPassword)}
+                showPassword={showPassword}
+              />
               <small className="form-text text-muted">
                 {t('passwordStrength.label')}: <span style={{ color: passwordStrength.color }}>{passwordStrength.level}</span>
               </small>
@@ -244,45 +283,76 @@ const Register = () => {
               </div>
             </div>
             
-            <div className="form-group">
-              <label htmlFor="confirmPassword">{t('confirmPassword')}</label>
-              <div className="input-with-icon">
-                <LockIcon className="input-icon" />
-                <input
-                  type={showConfirmPassword ? "text" : "password"}
-                  id="confirmPassword"
-                  name="confirmPassword"
-                  value={confirmPassword}
-                  onChange={onChange}
-                  placeholder={t('confirmYourPassword')}
-                  required
-                />
-                <button 
-                  type="button" 
-                  className="password-toggle" 
-                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                  aria-label={showConfirmPassword ? t('hidePassword') : t('showPassword')}
-                >
-                  {showConfirmPassword ? <EyeSlashIcon /> : <EyeIcon />}
-                </button>
-              </div>
-            </div>
+            <StyledInput
+              type={showConfirmPassword ? "text" : "password"}
+              id="confirmPassword"
+              name="confirmPassword"
+              value={confirmPassword}
+              onChange={onChange}
+              placeholder={t('confirmYourPassword')}
+              required
+              label={t('confirmPassword')}
+              icon={<LockIcon />}
+              togglePassword={() => setShowConfirmPassword(!showConfirmPassword)}
+              showPassword={showConfirmPassword}
+            />
             
-            <button type="submit" className="register-button" disabled={loading}>
+            {earlyAccessEnabled && (
+              <div className="form-group">
+                <StyledInput
+                  type="text"
+                  id="invitationCode"
+                  name="invitationCode"
+                  value={invitationCode}
+                  onChange={onChange}
+                  placeholder={t('enterInvitationCode')}
+                  required
+                  label={
+                    <>
+                      {t('invitationCode')}
+                      <span className="tooltip-container">
+                        <span className="tooltip-icon">?</span>
+                        <span className="tooltip-text">
+                          {t('invitationCodeTooltip', 'Early access users are required to provide feedback to guarantee continued access to the platform, As you Agree you agree to our terms and conditions.')}
+                        </span>
+                      </span>
+                    </>
+                  }
+                  icon={<KeyIcon />}
+                />
+                {invitationCodeError && (
+                  <div className="error-message">{invitationCodeError}</div>
+                )}
+                <small className="form-text text-muted">
+                  {t('invitationCodeHelp')} <Link to="/early-access">{t('applyForEarlyAccess')}</Link>
+                </small>
+              </div>
+            )}
+            
+            <StyledButton 
+              type="submit" 
+              variant="primary" 
+              size="medium" 
+              fullWidth 
+              disabled={loading}
+              className="register-button"
+            >
               {loading ? t('creatingAccount') : t('createAccount')}
-            </button>
+            </StyledButton>
             
             <div className="social-login">
               <p>{t('orRegisterWith')}</p>
               <div className="social-buttons">
-                <button
+                <StyledButton
                   type="button"
-                  className="social-button google"
+                  variant="social"
+                  size="medium"
                   onClick={() => handleSocialLogin('google')}
+                  icon={<GoogleIcon className="social-icon" />}
+                  className="social-button google"
                 >
-                  <GoogleIcon className="social-icon" />
                   Google
-                </button>
+                </StyledButton>
               </div>
             </div>
             

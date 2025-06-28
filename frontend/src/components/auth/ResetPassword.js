@@ -2,8 +2,13 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import axios from 'axios';
+import { LockIcon } from '../common/icons';
 import AuthFooter from './AuthFooter';
+import StyledInput from '../common/StyledInput';
+import StyledButton from '../common/StyledButton';
 import './ResetPassword.css';
+import './ResetPassword-dark.css';
+import './AuthShared.css';
 
 const ResetPassword = () => {
   const { t, i18n } = useTranslation('auth');
@@ -163,8 +168,8 @@ const validateToken = useCallback(async () => {
   // Show loading state while validating token
   if (validatingToken) {
     return (
-      <div className="reset-password-container">
-        <div className="loading-spinner">
+      <div className="auth-page reset-password-container">
+        <div className="auth-card loading-spinner">
           <div className="spinner"></div>
           <p>{t('validatingResetLink')}</p>
         </div>
@@ -175,15 +180,22 @@ const validateToken = useCallback(async () => {
   // Show error if token is invalid
   if (!tokenValid) {
     return (
-      <div className="reset-password-container">
-        <div className="reset-error">
+      <div className="auth-page reset-password-container">
+        <div className="auth-card reset-error">
           <div className="error-icon">❌</div>
-          <h2>{t('invalidOrExpiredLink')}</h2>
+          <h2 className="auth-title">{t('invalidOrExpiredLink')}</h2>
           <p>{error}</p>
           <p>{t('requestNewResetLink')}</p>
-          <Link to="/forgot-password" className="btn btn-primary">
+          <StyledButton 
+            type="button" 
+            variant="primary" 
+            size="medium" 
+            fullWidth 
+            as={Link}
+            to="/forgot-password"
+          >
             {t('backToForgotPassword')}
-          </Link>
+          </StyledButton>
         </div>
       </div>
     );
@@ -192,29 +204,49 @@ const validateToken = useCallback(async () => {
   // Show success message
   if (success) {
     return (
-      <div className="reset-password-container">
-        <div className="reset-success">
+      <div className="auth-page reset-password-container">
+        <div className="auth-card reset-success">
           <div className="success-icon">✅</div>
-          <h2>{t('passwordResetSuccessful')}</h2>
+          <h2 className="auth-title">{t('passwordResetSuccessful')}</h2>
           <p>{t('passwordResetSuccess')}</p>
           <p>{t('redirectToLogin')}</p>
-          <Link to="/login" className="btn btn-primary">
+          <StyledButton 
+            type="button" 
+            variant="primary" 
+            size="medium" 
+            fullWidth 
+            as={Link}
+            to="/login"
+          >
             {t('goToLogin')}
-          </Link>
+          </StyledButton>
         </div>
       </div>
     );
   }
-  
+
   return (
-    <div className="reset-password-container">
-      <div className="reset-password-card">
-        <h2>{t('resetPassword')}</h2>
+    <div className="auth-page reset-password-container">
+      {/* Decorative elements */}
+      <div className="auth-decoration decoration-top-left">
+        <img src="https://picsum.photos/seed/lock/80/80" alt="Lock icon" style={{ width: '80px' }} />
+      </div>
+      <div className="auth-decoration decoration-bottom-right">
+        <img src="https://picsum.photos/seed/security/100/100" alt="Security icon" style={{ width: '100px' }} />
+      </div>
+      
+      <div className="auth-card reset-password-card">
+        <div className="auth-logo">
+          <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="courseFunnels" />
+        </div>
         
-        {error && <div className="alert alert-danger">{error}</div>}
+        <h1 className="auth-title">{t('resetPassword')}</h1>
+        <p className="auth-subtitle">{t('createNewPassword')}</p>
+        
+        {error && <div className="auth-alert auth-alert-danger">{error}</div>}
         
         {errors.length > 0 && (
-          <div className="alert alert-danger">
+          <div className="auth-alert auth-alert-danger">
             <p>{t('passwordRequirements')}</p>
             <ul>
               {errors.map((err, index) => (
@@ -228,10 +260,9 @@ const validateToken = useCallback(async () => {
           <p>{t('settingNewPasswordFor')} <strong>{userEmail}</strong></p>
         </div>
         
-        <form onSubmit={onSubmit}>
+        <form onSubmit={onSubmit} className="auth-form">
           <div className="form-group">
-            <label htmlFor="password">{t('newPassword')}</label>
-            <input
+            <StyledInput
               type="password"
               id="password"
               name="password"
@@ -239,6 +270,8 @@ const validateToken = useCallback(async () => {
               onChange={onChange}
               placeholder={t('enterNewPassword')}
               required
+              label={t('newPassword')}
+              icon={<LockIcon />}
             />
             
             {/* Password strength meter */}
@@ -264,28 +297,35 @@ const validateToken = useCallback(async () => {
             </small>
           </div>
           
-          <div className="form-group">
-            <label htmlFor="confirmPassword">{t('confirmPassword')}</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              value={confirmPassword}
-              onChange={onChange}
-              placeholder={t('confirmNewPassword')}
-              required
-            />
-          </div>
+          <StyledInput
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            value={confirmPassword}
+            onChange={onChange}
+            placeholder={t('confirmNewPassword')}
+            required
+            label={t('confirmPassword')}
+            icon={<LockIcon />}
+          />
           
-          <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
+          <StyledButton 
+            type="submit" 
+            variant="primary" 
+            size="medium" 
+            fullWidth 
+            disabled={loading}
+          >
             {loading ? t('resetting') : t('resetPassword')}
-          </button>
+          </StyledButton>
         </form>
         
         <div className="reset-links">
-          <Link to="/login">{t('backToLogin')}</Link>
+          <Link to="/login" className="auth-link">{t('backToLogin')}</Link>
         </div>
-        
+      </div>
+      
+      <div className="auth-footer">
         <AuthFooter />
       </div>
     </div>

@@ -1,0 +1,158 @@
+/* StyledButton Component CSS */
+.styled-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+  gap: 8px;
+}
+
+/* Button sizes */
+.styled-button.small {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+.styled-button.medium {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.styled-button.large {
+  padding: 14px 24px;
+  font-size: 16px;
+}
+
+/* Full width */
+.styled-button.full-width {
+  width: 100%;
+}
+
+/* Button variants - Light mode */
+.styled-button.primary {
+  background-color: #4a90e2;
+  color: white;
+  box-shadow: 0 2px 4px rgba(74, 144, 226, 0.25);
+}
+
+.styled-button.primary:hover {
+  background-color: #3a80d2;
+  box-shadow: 0 4px 8px rgba(74, 144, 226, 0.3);
+  transform: translateY(-1px);
+}
+
+.styled-button.secondary {
+  background-color: #6c757d;
+  color: white;
+  box-shadow: 0 2px 4px rgba(108, 117, 125, 0.25);
+}
+
+.styled-button.secondary:hover {
+  background-color: #5a6268;
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+  transform: translateY(-1px);
+}
+
+.styled-button.outline {
+  background-color: transparent;
+  border: 1px solid #4a90e2;
+  color: #4a90e2;
+}
+
+.styled-button.outline:hover {
+  background-color: rgba(74, 144, 226, 0.05);
+  box-shadow: 0 2px 4px rgba(74, 144, 226, 0.1);
+}
+
+.styled-button.text {
+  background-color: transparent;
+  color: #4a90e2;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.styled-button.text:hover {
+  background-color: rgba(74, 144, 226, 0.05);
+}
+
+.styled-button.social {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  color: #555;
+}
+
+.styled-button.social:hover {
+  background-color: #f8f8f8;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* Disabled state */
+.styled-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Button icon */
+.button-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Dark mode styles */
+[data-theme="dark"] .styled-button.primary {
+  background-color: #2d6bc9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .styled-button.primary:hover {
+  background-color: #3579e0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .styled-button.secondary {
+  background-color: #495057;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .styled-button.secondary:hover {
+  background-color: #5a6268;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="dark"] .styled-button.outline {
+  border-color: #5c9ce6;
+  color: #5c9ce6;
+}
+
+[data-theme="dark"] .styled-button.outline:hover {
+  background-color: rgba(92, 156, 230, 0.1);
+}
+
+[data-theme="dark"] .styled-button.text {
+  color: #5c9ce6;
+}
+
+[data-theme="dark"] .styled-button.text:hover {
+  background-color: rgba(92, 156, 230, 0.1);
+}
+
+[data-theme="dark"] .styled-button.social {
+  background-color: #2c2c2c;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.87);
+}
+
+[data-theme="dark"] .styled-button.social:hover {
+  background-color: #383838;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}

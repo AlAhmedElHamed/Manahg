@@ -1,0 +1,28 @@
+compression not installed, skipping response compression
+[32minfo[39m: Running in DEVELOPMENT mode {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:58.987Z"}
+[32minfo[39m: Passport configuration loaded (OAuth strategies disabled for development) {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.011Z"}
+[32minfo[39m: Passport configuration loaded successfully {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.011Z"}
+[32minfo[39m: Auth routes manually mounted at /api/auth (debug version) {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.197Z"}
+[32minfo[39m: Found 132 route files to load... {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.199Z"}
+[32minfo[39m: Route loading complete: 0 loaded, 132 skipped {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.203Z"}
+[32minfo[39m: Server running on port 5000 in development mode {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.208Z"}
+[32minfo[39m: MongoDB connected successfully {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:08:59.232Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTAwODg2MywiZXhwIjoxNzUxNjEzNjYzfQ.J3W1WWh43SJfOedVwicArDI0pn5UcOK-t-h1M5k1Q2A","service":"coursefunnels-backend","timestamp":"2025-06-28T11:09:37.795Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-06-28T11:09:37.796Z"}
+[31merror[39m: Auth middleware error: invalid signature {"name":"JsonWebTokenError","service":"coursefunnels-backend","stack":"JsonWebTokenError: invalid signature\n    at C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\jsonwebtoken\\verify.js:171:19\n    at getSecret (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\jsonwebtoken\\verify.js:97:14)\n    at module.exports [as verify] (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\jsonwebtoken\\verify.js:101:10)\n    at auth (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\middleware\\auth.middleware.js:31:25)\n    at Layer.handle [as handle_request] (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at next (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\express\\lib\\router\\route.js:144:13)\n    at Route.dispatch (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\express\\lib\\router\\route.js:114:3)\n    at Layer.handle [as handle_request] (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\express\\lib\\router\\layer.js:95:5)\n    at C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\express\\lib\\router\\index.js:284:15\n    at Function.process_params (C:\\Users\\alahm\\Desktop\\coursefunnels\\backend\\node_modules\\express\\lib\\router\\index.js:346:12)","timestamp":"2025-06-28T11:09:37.804Z"}
+[0mGET /api/auth/me [33m401[0m 18.775 ms - 60[0m
+[0mGET /api/api/early-access/status [33m404[0m 1.093 ms - 34[0m
+[0mGET /api/api/early-access/status [33m404[0m 1.583 ms - 34[0m
+[0mGET /api/api/early-access/status [33m404[0m 0.759 ms - 34[0m
+[0mGET /api/api/early-access/status [33m404[0m 1.098 ms - 34[0m
+[0mGET /api/api/early-access/status [33m404[0m 0.765 ms - 34[0m
+[0mGET /api/api/early-access/status [33m404[0m 0.845 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 0.884 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 0.763 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 1.290 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 0.888 ms - 34[0m
+[0mGET /api/api/early-access/status [33m404[0m 0.841 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 1.548 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 1.226 ms - 34[0m
+[0mGET /api/recovery/security-questions [33m404[0m 0.830 ms - 34[0m
+^C

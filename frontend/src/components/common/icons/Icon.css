@@ -274,6 +274,10 @@
   content: "\f35d"; /* Font Awesome external-link icon */
 }
 
+.icon-key::before {
+  content: "\f084"; /* Font Awesome key icon */
+}
+
 .icon-moon::before {
   content: "\f186"; /* Font Awesome moon icon */
 }

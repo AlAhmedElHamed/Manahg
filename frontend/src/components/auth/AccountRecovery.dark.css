@@ -1,0 +1,97 @@
+/* Dark mode styles for Account Recovery */
+.account-recovery-container {
+  background-color: #1e2130;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.account-recovery-container h2 {
+  color: #e0e0e0;
+}
+
+.recovery-intro {
+  color: #a0a0a0;
+}
+
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.alert-success {
+  background-color: rgba(40, 167, 69, 0.2);
+  color: #28a745;
+  border: 1px solid rgba(40, 167, 69, 0.3);
+}
+
+/* Enhanced tab buttons for dark mode */
+.tab-btn {
+  background: rgba(30, 33, 48, 0.9);
+  border: 1px solid #2c3044;
+  color: #a0a0a0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tab-btn::before {
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+}
+
+.tab-btn:hover {
+  color: #5a9aea;
+  border-color: #3a4055;
+  background: #252839;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.tab-btn.active {
+  color: #5a9aea;
+  background: linear-gradient(to bottom, #252839, #1e2130);
+  border: 1px solid #5a9aea;
+  box-shadow: 0 4px 12px rgba(90, 154, 234, 0.2);
+}
+
+.tab-btn:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(90, 154, 234, 0.3);
+}
+
+.tab-btn.active .tab-icon {
+  color: #5a9aea;
+}
+
+.recovery-tab-content h3 {
+  color: #e0e0e0;
+}
+
+.recovery-tab-content p {
+  color: #a0a0a0;
+}
+
+.form-group label {
+  color: #c0c0c0;
+}
+
+input, select {
+  background-color: #252839;
+  border: 1px solid #3a4055;
+  color: #e0e0e0;
+}
+
+input:focus, select:focus {
+  border-color: #5a9aea;
+  box-shadow: 0 0 0 2px rgba(90, 154, 234, 0.2);
+}
+
+.secret-key {
+  background-color: #252839;
+  border: 1px solid #3a4055;
+  color: #5a9aea;
+}
+
+/* Ensure proper contrast for QR code in dark mode */
+.qr-code {
+  background-color: #fff;
+  padding: 10px;
+  border-radius: 8px;
+  display: inline-block;
+}

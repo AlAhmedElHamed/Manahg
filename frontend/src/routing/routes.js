@@ -98,6 +98,7 @@ import Register from '../components/auth/Register';
 import ForgotPassword from '../components/auth/ForgotPassword';
 import ResetPassword from '../components/auth/ResetPassword';
 import InvitationRegister from '../components/auth/InvitationRegister';
+import AccountRecovery from '../components/auth/AccountRecovery';
 import RecoverAccount from '../components/auth/RecoverAccount';
 import VerificationSuccess from '../components/auth/VerificationSuccess';
 
@@ -278,6 +279,11 @@ const routes = [
     {
       path: '/invitation/:token',
       element: <InvitationRegister />,
+      exact: true
+    },
+    {
+      path: '/recover-account',
+      element: <AccountRecovery />,
       exact: true
     },
     {
