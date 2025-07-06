@@ -168,5 +168,46 @@
     "quizCompletions":  "Quiz Completions",
     "enrollmentSettings":  "إعدادات التسجيل",
     "courseManagement":  "إدارة الدورات",
-    "courseUpdates":  "Course Updates"
+    "courseUpdates":  "Course Updates",
+    "instructor": {
+        "scheduling": {
+            "past": "سابق",
+            "drafts": "مسودات",
+            "calendar": "التقويم",
+            "selectContent": "اختر المحتوى",
+            "selectContentDesc": "اختر المحتوى للجدولة"
+        },
+        "contentScheduling": {
+            "scheduledContent": "المحتوى المجدول",
+            "searchContent": "بحث المحتوى",
+            "scheduled": "مجدول",
+            "video": "فيديو"
+        },
+        "progress": {
+            "avgProgress": "متوسط التقدم",
+            "progressDistribution": "توزيع التقدم",
+            "courseCompletionRates": "معدلات إكمال الدورة",
+            "title": "تقدم الطلاب",
+            "overview": "نظرة عامة على التقدم",
+            "students": "الطلاب",
+            "courses": "الدورات",
+            "totalStudents": "إجمالي الطلاب",
+            "activeStudents": "الطلاب النشطين",
+            "atRiskStudents": "الطلاب المعرضين للخطر",
+            "engagementDistribution": "توزيع المشاركة",
+            "engagement": {
+                "high": "مشاركة عالية",
+                "medium": "مشاركة متوسطة",
+                "low": "مشاركة منخفضة"
+            },
+            "weeklyActivity": "النشاط الأسبوعي",
+            "recommendations": "توصيات",
+            "atRiskRecommendation": "الطلاب المعرضون للخطر",
+            "atRiskRecommendationDesc": "بعض الطلاب متأخرون. فكر في التواصل معهم.",
+            "contactStudents": "التواصل مع الطلاب",
+            "contentRecommendation": "تحسين المحتوى",
+            "contentRecommendationDesc": "قد تحتاج بعض مناطق المحتوى إلى تحسين بناءً على أداء الطالب.",
+            "reviewContent": "مراجعة المحتوى"
+        }
+    }
 }

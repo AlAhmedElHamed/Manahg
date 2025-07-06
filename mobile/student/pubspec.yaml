@@ -1,0 +1,113 @@
+name: coursefunnels_student
+description: "CourseFunnels Student Mobile App - Comprehensive mobile learning experience for students"
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.1.0 <4.0.0'
+  flutter: ">=3.13.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI Components
+  cupertino_icons: ^1.0.6
+  google_fonts: ^6.1.0
+  cached_network_image: ^3.3.0
+  
+  # State Management
+  provider: ^6.1.1
+  flutter_riverpod: ^2.4.9
+  dartz: ^0.10.1
+  
+  # HTTP & API
+  http: ^1.1.2
+  dio: ^5.4.0
+  
+  # Authentication & Security
+  flutter_secure_storage: ^9.0.0
+  jwt_decoder: ^2.0.1
+  local_auth: ^2.1.6
+  
+  # Firebase & Push Notifications
+  firebase_core: ^2.24.2
+  # firebase_messaging: ^14.7.10  # Temporarily disabled due to compilation issues
+  firebase_analytics: ^10.7.4
+  firebase_crashlytics: ^3.4.9
+  flutter_local_notifications: ^16.3.2
+  
+  # Local Storage & Caching
+  shared_preferences: ^2.2.2
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+  
+  # Navigation & Routing
+  go_router: ^12.1.3
+  
+  # Utilities
+  intl: ^0.19.0
+  logger: ^2.0.2+1
+  connectivity_plus: ^5.0.2
+  device_info_plus: ^9.1.1
+  package_info_plus: ^4.2.0
+  equatable: ^2.0.5
+  
+  # Charts & Analytics
+  fl_chart: ^0.66.0
+  
+  # Form Validation
+  formz: ^0.6.1
+  
+  # JSON Serialization
+  json_annotation: ^4.8.1
+  
+  # Dependency Injection
+  get_it: ^7.6.4
+  
+  # File & Media Handling
+  file_picker: ^6.1.1
+  image_picker: ^1.0.4
+  video_player: ^2.8.1
+  
+  # Learning Content
+  flutter_markdown: ^0.6.18
+  webview_flutter: ^4.4.2
+  
+  # Student-specific features
+  chewie: ^1.7.4  # Enhanced video player
+  pdf_viewer_plugin: ^2.0.1  # PDF viewing
+  flutter_rating_bar: ^4.0.1  # Course ratings
+  timeline_tile: ^2.0.0  # Progress timeline
+  badges: ^3.1.2  # Achievement badges
+  
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  
+  # Testing
+  mockito: ^5.4.4
+  
+  # Linting
+  flutter_lints: ^3.0.1
+  
+  # Code Generation
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.7
+  json_serializable: ^6.7.1
+
+flutter:
+  uses-material-design: true
+  
+  # Assets
+  assets:
+    - assets/images/
+    - assets/icons/
+    - assets/lang/
+    - assets/videos/
+    - assets/documents/
+    - assets/animations/
+  
+  # Fonts are handled by Google Fonts package
+  # fonts:

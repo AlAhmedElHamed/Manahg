@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+        }
+        .panel {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        textarea {
+            min-height: 100px;
+            font-family: monospace;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        pre {
+            background-color: #f5f5f5;
+            padding: 10px;
+            border-radius: 4px;
+            overflow: auto;
+            max-height: 400px;
+        }
+        .endpoints {
+            margin-bottom: 20px;
+        }
+        .endpoint {
+            cursor: pointer;
+            padding: 8px;
+            margin-bottom: 5px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+        }
+        .endpoint:hover {
+            background-color: #e0e0e0;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #dff0d8;
+            color: #3c763d;
+        }
+        .error {
+            background-color: #f2dede;
+            color: #a94442;
+        }
+    </style>
+</head>
+<body>
+    <h1>CourseFunnels API Tester</h1>
+    
+    <div class="container">
+        <div class="panel">
+            <h2>API Endpoints</h2>
+            
+            <div class="form-group">
+                <label for="baseUrl">Base URL:</label>
+                <input type="text" id="baseUrl" value="http://localhost:3000/api" />
+            </div>
+            
+            <div class="form-group">
+                <label for="authToken">Auth Token:</label>
+                <input type="text" id="authToken" placeholder="Bearer token..." />
+            </div>
+            
+            <div class="endpoints">
+                <h3>Common Endpoints</h3>
+                <div class="endpoint" data-method="GET" data-url="/health">GET /health</div>
+                
+                <h3>Course Reports</h3>
+                <div class="endpoint" data-method="GET" data-url="/course-reports">GET /course-reports</div>
+                <div class="endpoint" data-method="GET" data-url="/course-reports/summary/:courseId">GET /course-reports/summary/:courseId</div>
+                <div class="endpoint" data-method="POST" data-url="/course-reports" data-body='{"courseId":"60a1b2c3d4e5f6g7h8i9j0k1","reportType":"comprehensive","period":"monthly","dateRange":{"startDate":"2025-06-01T00:00:00.000Z","endDate":"2025-07-01T00:00:00.000Z"}}'>POST /course-reports</div>
+                
+                <h3>Help Documentation</h3>
+                <div class="endpoint" data-method="GET" data-url="/help">GET /help</div>
+                <div class="endpoint" data-method="GET" data-url="/help/categories">GET /help/categories</div>
+                <div class="endpoint" data-method="GET" data-url="/help/featured">GET /help/featured</div>
+                <div class="endpoint" data-method="GET" data-url="/help/popular">GET /help/popular</div>
+                
+                <h3>Financial Insights</h3>
+                <div class="endpoint" data-method="GET" data-url="/insights/financial/overview">GET /insights/financial/overview</div>
+                <div class="endpoint" data-method="GET" data-url="/insights/financial/revenue-breakdown">GET /insights/financial/revenue-breakdown</div>
+                
+                <h3>Student Engagement</h3>
+                <div class="endpoint" data-method="GET" data-url="/insights/student-engagement/overview">GET /insights/student-engagement/overview</div>
+                <div class="endpoint" data-method="GET" data-url="/insights/student-engagement/content">GET /insights/student-engagement/content</div>
+                
+                <h3>Tenant Management</h3>
+                <div class="endpoint" data-method="GET" data-url="/tenants">GET /tenants</div>
+                <div class="endpoint" data-method="GET" data-url="/tenants/form-data">GET /tenants/form-data</div>
+            </div>
+        </div>
+        
+        <div class="panel">
+            <h2>Request</h2>
+            
+            <div class="form-group">
+                <label for="method">Method:</label>
+                <select id="method">
+                    <option value="GET">GET</option>
+                    <option value="POST">POST</option>
+                    <option value="PUT">PUT</option>
+                    <option value="DELETE">DELETE</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="url">URL:</label>
+                <input type="text" id="url" placeholder="/endpoint" />
+            </div>
+            
+            <div class="form-group">
+                <label for="requestBody">Request Body (JSON):</label>
+                <textarea id="requestBody" placeholder='{"key": "value"}'></textarea>
+            </div>
+            
+            <button id="sendRequest">Send Request</button>
+            
+            <div id="statusContainer"></div>
+        </div>
+        
+        <div class="panel">
+            <h2>Response</h2>
+            <pre id="response">No response yet</pre>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const baseUrlInput = document.getElementById('baseUrl');
+            const authTokenInput = document.getElementById('authToken');
+            const methodSelect = document.getElementById('method');
+            const urlInput = document.getElementById('url');
+            const requestBodyTextarea = document.getElementById('requestBody');
+            const sendRequestButton = document.getElementById('sendRequest');
+            const responseOutput = document.getElementById('response');
+            const statusContainer = document.getElementById('statusContainer');
+            
+            // Add click event listeners to all endpoint elements
+            document.querySelectorAll('.endpoint').forEach(endpoint => {
+                endpoint.addEventListener('click', function() {
+                    const method = this.getAttribute('data-method');
+                    const url = this.getAttribute('data-url');
+                    const body = this.getAttribute('data-body');
+                    
+                    methodSelect.value = method;
+                    urlInput.value = url;
+                    if (body) {
+                        requestBodyTextarea.value = body;
+                    } else {
+                        requestBodyTextarea.value = '';
+                    }
+                });
+            });
+            
+            // Send request button click handler
+            sendRequestButton.addEventListener('click', async function() {
+                const baseUrl = baseUrlInput.value.trim();
+                const authToken = authTokenInput.value.trim();
+                const method = methodSelect.value;
+                let url = urlInput.value.trim();
+                
+                // Check if URL contains a parameter placeholder
+                if (url.includes('/:')) {
+                    const param = prompt('Enter value for ' + url.split('/:')[1]);
+                    if (param) {
+                        url = url.replace(/\/:[^\/]+/, '/' + param);
+                    } else {
+                        return;
+                    }
+                }
+                
+                const fullUrl = baseUrl + url;
+                
+                // Prepare headers
+                const headers = {
+                    'Content-Type': 'application/json'
+                };
+                
+                if (authToken) {
+                    headers['Authorization'] = authToken.startsWith('Bearer ') ? authToken : `Bearer ${authToken}`;
+                }
+                
+                // Prepare request options
+                const options = {
+                    method,
+                    headers
+                };
+                
+                // Add request body for POST, PUT methods
+                if (['POST', 'PUT'].includes(method) && requestBodyTextarea.value.trim()) {
+                    try {
+                        options.body = requestBodyTextarea.value.trim();
+                    } catch (e) {
+                        showStatus('Error parsing JSON body: ' + e.message, 'error');
+                        return;
+                    }
+                }
+                
+                try {
+                    showStatus('Sending request...', '');
+                    
+                    // Send the request
+                    const response = await fetch(fullUrl, options);
+                    const contentType = response.headers.get('content-type');
+                    
+                    // Parse response based on content type
+                    let data;
+                    if (contentType && contentType.includes('application/json')) {
+                        data = await response.json();
+                        responseOutput.textContent = JSON.stringify(data, null, 2);
+                    } else {
+                        data = await response.text();
+                        responseOutput.textContent = data;
+                    }
+                    
+                    // Show status
+                    if (response.ok) {
+                        showStatus(`Success! Status: ${response.status} ${response.statusText}`, 'success');
+                    } else {
+                        showStatus(`Error! Status: ${response.status} ${response.statusText}`, 'error');
+                    }
+                } catch (error) {
+                    responseOutput.textContent = `Error: ${error.message}`;
+                    showStatus(`Request failed: ${error.message}`, 'error');
+                }
+            });
+            
+            // Helper function to show status messages
+            function showStatus(message, type) {
+                statusContainer.innerHTML = `<div class="status ${type}">${message}</div>`;
+            }
+        });
+    </script>
+</body>
+</html>

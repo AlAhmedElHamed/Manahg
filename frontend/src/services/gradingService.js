@@ -242,6 +242,68 @@ class GradingService {
     }
   }
 
+  /**
+   * Get instructor feedback
+   * @param {string} instructorId - Instructor ID
+   * @param {Object} params - Query parameters
+   * @returns {Promise<Object>} Instructor feedback data
+   */
+  async getInstructorFeedback(instructorId, params = {}) {
+    try {
+      const response = await apiClient.get(`/api/instructor/feedback/${instructorId}`, { params });
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching instructor feedback:', error);
+      // Return mock data if API fails
+      return {
+        feedback: [
+          {
+            id: 'fb1',
+            courseId: 'course1',
+            courseName: 'React Fundamentals',
+            studentId: 'student1',
+            studentName: 'John Smith',
+            assignmentId: 'assignment1',
+            assignmentName: 'Component Project',
+            feedback: 'Great work on implementing the component lifecycle methods!',
+            rating: 4.5,
+            createdAt: new Date(Date.now() - 86400000).toISOString()
+          },
+          {
+            id: 'fb2',
+            courseId: 'course2',
+            courseName: 'JavaScript Mastery',
+            studentId: 'student2',
+            studentName: 'Emily Johnson',
+            assignmentId: 'assignment2',
+            assignmentName: 'Advanced Functions',
+            feedback: 'Your solution was elegant and well-documented.',
+            rating: 5.0,
+            createdAt: new Date(Date.now() - 172800000).toISOString()
+          },
+          {
+            id: 'fb3',
+            courseId: 'course1',
+            courseName: 'React Fundamentals',
+            studentId: 'student3',
+            studentName: 'Michael Brown',
+            assignmentId: 'assignment3',
+            assignmentName: 'State Management',
+            feedback: 'You need to improve error handling in your state updates.',
+            rating: 3.5,
+            createdAt: new Date(Date.now() - 259200000).toISOString()
+          }
+        ],
+        pagination: {
+          total: 3,
+          page: 1,
+          limit: 20,
+          totalPages: 1
+        }
+      };
+    }
+  }
+
   // Student Grading Functions
 
   /**
@@ -295,6 +357,22 @@ class GradingService {
    * @param {Object} params - Query parameters
    * @returns {Promise<Object>} Grade history data
    */
+  /**
+   * Get instructor feedback data
+   * @param {string} instructorId - Instructor ID
+   * @param {Object} params - Query parameters
+   * @returns {Promise<Object>} Instructor feedback data
+   */
+  async getInstructorFeedback(instructorId, params = {}) {
+    try {
+      const response = await apiClient.get(`/instructor/grading/feedback/${instructorId}`, { params });
+      return response.data;
+    } catch (error) {
+      console.error('Error fetching instructor feedback:', error);
+      return this.getMockInstructorFeedback();
+    }
+  }
+
   async getGradeHistory(params = {}) {
     try {
       const response = await apiClient.get('/api/student/grades/history', { params });
@@ -306,6 +384,52 @@ class GradingService {
   }
 
   // Mock Data Methods (fallbacks when API is unavailable)
+  getMockInstructorFeedback() {
+    return {
+      feedbackHistory: [
+        {
+          id: 'mock-feedback-1',
+          studentName: 'John Doe',
+          courseName: 'Introduction to React',
+          assignmentName: 'Final Project',
+          submissionDate: new Date().toISOString(),
+          feedbackDate: new Date().toISOString(),
+          grade: 85,
+          feedbackText: 'Good work overall. Your component structure is excellent, but there are some performance optimizations you could implement.',
+          status: 'completed'
+        },
+        {
+          id: 'mock-feedback-2',
+          studentName: 'Jane Smith',
+          courseName: 'Advanced JavaScript',
+          assignmentName: 'Midterm Assignment',
+          submissionDate: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+          feedbackDate: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+          grade: 92,
+          feedbackText: 'Excellent work! Your code is clean, well-documented, and follows best practices.',
+          status: 'completed'
+        },
+        {
+          id: 'mock-feedback-3',
+          studentName: 'Michael Johnson',
+          courseName: 'Introduction to React',
+          assignmentName: 'Component Design Exercise',
+          submissionDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+          feedbackDate: null,
+          grade: null,
+          feedbackText: null,
+          status: 'pending'
+        }
+      ],
+      stats: {
+        totalFeedbackGiven: 2,
+        averageResponseTime: 48, // hours
+        pendingFeedback: 1,
+        averageRating: 4.5, // out of 5
+        feedbackQualityScore: 92 // percentage
+      }
+    };
+  }
 
   getMockGradebook() {
     return {

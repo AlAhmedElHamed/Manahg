@@ -1,6 +1,6 @@
 import React from 'react';
 import SidebarBase from '../base/SidebarBase';
-import navigationConfig from '../../../navigation/navigationConfig';
+import roleBasedNavigation from '../../../navigation/navigationConfig';
 
 /**
  * AffiliateSidebar - Sidebar component for the Affiliate role
@@ -12,7 +12,7 @@ import navigationConfig from '../../../navigation/navigationConfig';
 const AffiliateSidebar = () => {
   return (
     <SidebarBase
-      items={navigationConfig.affiliate}
+      items={roleBasedNavigation.affiliate}
       role="affiliate"
       title="Affiliate Portal"
     />

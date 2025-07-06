@@ -2,45 +2,84 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { useTranslation } from 'react-i18next';
 import communicationService from '../../../services/communicationService';
 import './AnnouncementManager.css';
- 
 
+// Default empty form structure to ensure consistent initialization
+const DEFAULT_FORM_DATA = {
+  title: '',
+  content: '',
+  targetCourses: [],
+  publishDate: new Date().toISOString().split('T')[0],
+  expiryDate: '',
+  priority: 'normal',
+  status: 'draft'
+};
+
+// Ensure all array properties are arrays to prevent iteration errors
+const ensureSafeArrays = (announcement) => {
+  if (!announcement) return null;
+  return {
+    ...announcement,
+    targetCourses: Array.isArray(announcement.targetCourses) ? announcement.targetCourses : [],
+    // Add any other array properties that need to be safeguarded
+  };
+};
 
 const AnnouncementManager = ({ instructorId }) => {
+  // Initialize all state with safe defaults
   const [announcements, setAnnouncements] = useState([]);
   const [selectedAnnouncement, setSelectedAnnouncement] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [formData, setFormData] = useState({
-    title: '',
-    content: '',
-    targetCourses: [],
-    publishDate: new Date().toISOString().split('T')[0],
-    expiryDate: '',
-    priority: 'normal',
-    status: 'draft'
-  });
+  const [formData, setFormData] = useState({...DEFAULT_FORM_DATA});
   const [isEditing, setIsEditing] = useState(false);
   const [courses, setCourses] = useState([]);
-  
+  const { t } = useTranslation('courses');
+
   
 const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      // Fetch announcements and courses from backend
-      const [announcementsData, coursesData] = await Promise.all([
-        communicationService.getAnnouncements(instructorId),
-        communicationService.getInstructorCourses(instructorId)
-      ]);
+      // Initialize with empty arrays to prevent iteration errors
+      let fetchedAnnouncements = [];
+      let fetchedCourses = [];
       
-      setAnnouncements(announcementsData.announcements || []);
-      setCourses(coursesData.courses || []);
+      try {
+        // Fetch announcements and courses from backend
+        const announcementsData = await communicationService.getAnnouncements(instructorId);
+        if (announcementsData?.data?.announcements) {
+          // Ensure each announcement has safe arrays
+          fetchedAnnouncements = (announcementsData.data.announcements || []).map(announcement => 
+            ensureSafeArrays(announcement)
+          );
+        }
+      } catch (announcementError) {
+        console.error('Error fetching announcements:', announcementError);
+      }
+      
+      try {
+        const coursesData = await communicationService.getInstructorCourses(instructorId);
+        if (Array.isArray(coursesData)) {
+          fetchedCourses = coursesData;
+        } else if (Array.isArray(coursesData?.data)) {
+          fetchedCourses = coursesData.data;
+        }
+      } catch (coursesError) {
+        console.error('Error fetching courses:', coursesError);
+      }
+      
+      // Set state with the fetched data
+      setAnnouncements(Array.isArray(fetchedAnnouncements) ? fetchedAnnouncements : []);
+      setCourses(Array.isArray(fetchedCourses) ? fetchedCourses : []);
       setLoading(false);
     } catch (error) {
-      console.error('Error fetching announcement data:', error);
+      console.error('Error in fetchData:', error);
+      // Ensure we always set empty arrays to prevent iteration errors
+      setAnnouncements([]);
+      setCourses([]);
       setLoading(false);
     }
-  }, [instructorId]);\n\nconst { t } = useTranslation('courses');
-  
+  }, [instructorId]);
+
   useEffect(() => {
     fetchData();
   }, [instructorId, fetchData]);
@@ -62,21 +101,22 @@ const fetchData = useCallback(async () => {
   };
   
   const handleEdit = (announcement) => {
-    setSelectedAnnouncement(announcement);
+    const safeAnnouncement = ensureSafeArrays(announcement);
+    setSelectedAnnouncement(safeAnnouncement);
     setFormData({
-      title: announcement.title,
-      content: announcement.content,
-      targetCourses: announcement.targetCourses,
-      publishDate: announcement.publishDate,
-      expiryDate: announcement.expiryDate || '',
-      priority: announcement.priority,
-      status: announcement.status
+      title: safeAnnouncement.title || '',
+      content: safeAnnouncement.content || '',
+      targetCourses: safeAnnouncement.targetCourses || [], // Already ensured to be an array by ensureSafeArrays
+      publishDate: safeAnnouncement.publishDate || new Date().toISOString().split('T')[0],
+      expiryDate: safeAnnouncement.expiryDate || '',
+      priority: safeAnnouncement.priority || 'normal',
+      status: safeAnnouncement.status || 'draft'
     });
     setIsEditing(true);
   };
   
   const handleSelect = (announcement) => {
-    setSelectedAnnouncement(announcement);
+    setSelectedAnnouncement(ensureSafeArrays(announcement));
     setIsEditing(false);
   };
   
@@ -87,18 +127,26 @@ const fetchData = useCallback(async () => {
   
   const handleCourseSelection = (courseId) => {
     setFormData(prev => {
-      const updatedCourses = prev.targetCourses.includes(courseId)
-        ? prev.targetCourses.filter(id => id !== courseId)
-        : [...prev.targetCourses, courseId];
+      // Ensure targetCourses is an array
+      const currentTargetCourses = Array.isArray(prev.targetCourses) ? prev.targetCourses : [];
+      
+      const updatedCourses = currentTargetCourses.includes(courseId)
+        ? currentTargetCourses.filter(id => id !== courseId)
+        : [...currentTargetCourses, courseId];
       
       return { ...prev, targetCourses: updatedCourses };
     });
   };
   
   const handleSelectAllCourses = () => {
+    // Ensure courses is an array and extract IDs safely
+    const courseIds = Array.isArray(courses) 
+      ? courses.map(course => course._id || course.id || '') 
+      : [];
+    
     setFormData(prev => ({
       ...prev,
-      targetCourses: courses.map(course => course.id)
+      targetCourses: courseIds
     }));
   };
   
@@ -112,14 +160,17 @@ const fetchData = useCallback(async () => {
   const handleCancel = () => {
     setIsEditing(false);
     if (selectedAnnouncement) {
+      // Ensure selectedAnnouncement has safe arrays
+      const safeAnnouncement = ensureSafeArrays(selectedAnnouncement);
+      
       setFormData({
-        title: selectedAnnouncement.title,
-        content: selectedAnnouncement.content,
-        targetCourses: selectedAnnouncement.targetCourses,
-        publishDate: selectedAnnouncement.publishDate,
-        expiryDate: selectedAnnouncement.expiryDate || '',
-        priority: selectedAnnouncement.priority,
-        status: selectedAnnouncement.status
+        title: safeAnnouncement.title || '',
+        content: safeAnnouncement.content || '',
+        targetCourses: safeAnnouncement.targetCourses || [], // Already ensured to be an array
+        publishDate: safeAnnouncement.publishDate || new Date().toISOString().split('T')[0],
+        expiryDate: safeAnnouncement.expiryDate || '',
+        priority: safeAnnouncement.priority || 'normal',
+        status: safeAnnouncement.status || 'draft'
       });
     }
   };
@@ -127,8 +178,12 @@ const fetchData = useCallback(async () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     
-    // Validation
-    if (!formData.title.trim() || !formData.content.trim() || formData.targetCourses.length === 0) {
+    // Validation with safe checks
+    const title = formData.title || '';
+    const content = formData.content || '';
+    const targetCourses = Array.isArray(formData.targetCourses) ? formData.targetCourses : [];
+    
+    if (!title.trim() || !content.trim() || targetCourses.length === 0) {
       alert(t('instructor.announcements.validationError'));
       return;
     }
@@ -138,12 +193,12 @@ const fetchData = useCallback(async () => {
         // Update existing announcement
         const updatedAnnouncement = await communicationService.updateAnnouncement(
           instructorId,
-          selectedAnnouncement.id,
+          selectedAnnouncement._id || selectedAnnouncement.id,
           formData
         );
         
         const updatedAnnouncements = announcements.map(ann => 
-          ann.id === selectedAnnouncement.id ? updatedAnnouncement : ann
+          (ann._id || ann.id) === (selectedAnnouncement._id || selectedAnnouncement.id) ? updatedAnnouncement : ann
         );
         
         setAnnouncements(updatedAnnouncements);
@@ -171,10 +226,10 @@ const fetchData = useCallback(async () => {
       try {
         await communicationService.deleteAnnouncement(instructorId, announcementId);
         
-        const updatedAnnouncements = announcements.filter(ann => ann.id !== announcementId);
+        const updatedAnnouncements = announcements.filter(ann => (ann._id || ann.id) !== announcementId);
         setAnnouncements(updatedAnnouncements);
         
-        if (selectedAnnouncement && selectedAnnouncement.id === announcementId) {
+        if (selectedAnnouncement && (selectedAnnouncement._id || selectedAnnouncement.id) === announcementId) {
           setSelectedAnnouncement(null);
           setIsEditing(false);
         }
@@ -189,16 +244,16 @@ const fetchData = useCallback(async () => {
     try {
       const publishedAnnouncement = await communicationService.publishAnnouncement(
         instructorId,
-        announcement.id
+        announcement._id || announcement.id
       );
       
       const updatedAnnouncements = announcements.map(ann => 
-        ann.id === announcement.id ? publishedAnnouncement : ann
+        (ann._id || ann.id) === (announcement._id || announcement.id) ? publishedAnnouncement : ann
       );
       
       setAnnouncements(updatedAnnouncements);
       
-      if (selectedAnnouncement && selectedAnnouncement.id === announcement.id) {
+      if (selectedAnnouncement && (selectedAnnouncement._id || selectedAnnouncement.id) === (announcement._id || announcement.id)) {
         setSelectedAnnouncement(publishedAnnouncement);
       }
     } catch (error) {
@@ -245,58 +300,80 @@ const fetchData = useCallback(async () => {
   };
   
   const renderAnnouncementsList = () => {
+    // Ensure announcements is an array
+    const safeAnnouncements = Array.isArray(announcements) ? announcements : [];
+    
     return (
       <div className="announcements-list">
-        {announcements.length === 0 ? (
+        {safeAnnouncements.length === 0 ? (
           <div className="empty-list-message">
             {t('instructor.announcements.noAnnouncements')}
           </div>
         ) : (
-          announcements.map(announcement => (
-            <div 
-              key={announcement.id} 
-              className={`announcement-item ${selectedAnnouncement?.id === announcement.id ? 'selected' : ''}`}
-              onClick={() => handleSelect(announcement)}
-            >
-              <div className="announcement-header">
-                <div className="announcement-title">{announcement.title}</div>
-                <div className={`status-badge ${getStatusBadgeClass(announcement.status)}`}>
-                  {t(`instructor.announcements.status.${announcement.status}`)}
-                </div>
-              </div>
-              
-              <div className="announcement-meta">
-                <div className="announcement-date">
-                  {formatDate(announcement.publishDate)}
-                </div>
-                <div className={`priority-badge ${getPriorityBadgeClass(announcement.priority)}`}>
-                  {t(`instructor.announcements.priority.${announcement.priority}`)}
-                </div>
-              </div>
-              
-              <div className="announcement-preview">
-                {announcement.content.substring(0, 100)}
-                {announcement.content.length > 100 ? '...' : ''}
-              </div>
-              
-              <div className="announcement-footer">
-                <div className="target-courses">
-                  {announcement.targetCourses.length === courses.length 
-                    ? t('instructor.announcements.allCourses')
-                    : `${announcement.targetCourses.length} ${t('instructor.announcements.courses')}`}
+          safeAnnouncements.map(announcement => {
+            // Apply safe checks for announcement properties
+            const id = announcement?._id || announcement?.id || `temp-${Math.random()}`;
+            const title = announcement?.title || '';
+            const status = announcement?.status || 'draft';
+            const publishDate = announcement?.publishDate || new Date().toISOString();
+            const priority = announcement?.priority || 'normal';
+            const content = announcement?.content || '';
+            const targetCourses = Array.isArray(announcement?.targetCourses) 
+              ? announcement.targetCourses 
+              : [];
+            const views = announcement?.views || 0;
+            const responses = announcement?.responses || 0;
+            
+            // Check if this announcement is selected
+            const isSelected = selectedAnnouncement && 
+              ((selectedAnnouncement._id || selectedAnnouncement.id) === id);
+            
+            return (
+              <div 
+                key={id} 
+                className={`announcement-item ${isSelected ? 'selected' : ''}`}
+                onClick={() => handleSelect(announcement)}
+              >
+                <div className="announcement-header">
+                  <div className="announcement-title">{title}</div>
+                  <div className={`status-badge ${getStatusBadgeClass(status)}`}>
+                    {t(`instructor.announcements.status.${status}`)}
+                  </div>
                 </div>
                 
-                <div className="announcement-stats">
-                  <div className="stat-item">
-                    <i className="fas fa-eye"></i> {announcement.views}
+                <div className="announcement-meta">
+                  <div className="announcement-date">
+                    {formatDate(publishDate)}
                   </div>
-                  <div className="stat-item">
-                    <i className="fas fa-reply"></i> {announcement.responses}
+                  <div className={`priority-badge ${getPriorityBadgeClass(priority)}`}>
+                    {t(`instructor.announcements.priority.${priority}`)}
+                  </div>
+                </div>
+                
+                <div className="announcement-preview">
+                  {content.substring(0, 100)}
+                  {content.length > 100 ? '...' : ''}
+                </div>
+                
+                <div className="announcement-footer">
+                  <div className="target-courses">
+                    {targetCourses.length === (Array.isArray(courses) ? courses.length : 0)
+                      ? t('instructor.announcements.allCourses')
+                      : `${targetCourses.length} ${t('instructor.announcements.courses')}`}
+                  </div>
+                  
+                  <div className="announcement-stats">
+                    <div className="stat-item">
+                      <i className="fas fa-eye"></i> {views}
+                    </div>
+                    <div className="stat-item">
+                      <i className="fas fa-reply"></i> {responses}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))
+            );
+          })
         )}
       </div>
     );
@@ -313,16 +390,25 @@ const fetchData = useCallback(async () => {
       );
     }
     
+    // Apply safe checks for all announcement properties
+    const title = selectedAnnouncement?.title || '';
+    const status = selectedAnnouncement?.status || 'draft';
+    const priority = selectedAnnouncement?.priority || 'normal';
+    const publishDate = selectedAnnouncement?.publishDate || new Date().toISOString();
+    const expiryDate = selectedAnnouncement?.expiryDate || null;
+    const updatedAt = selectedAnnouncement?.updatedAt || publishDate;
+    const content = selectedAnnouncement?.content || '';
+    
     return (
       <div className="announcement-detail">
         <div className="detail-header">
-          <h3>{selectedAnnouncement.title}</h3>
+          <h3>{title}</h3>
           <div className="header-badges">
-            <div className={`status-badge ${getStatusBadgeClass(selectedAnnouncement.status)}`}>
-              {t(`instructor.announcements.status.${selectedAnnouncement.status}`)}
+            <div className={`status-badge ${getStatusBadgeClass(status)}`}>
+              {t(`instructor.announcements.status.${status}`)}
             </div>
-            <div className={`priority-badge ${getPriorityBadgeClass(selectedAnnouncement.priority)}`}>
-              {t(`instructor.announcements.priority.${selectedAnnouncement.priority}`)}
+            <div className={`priority-badge ${getPriorityBadgeClass(priority)}`}>
+              {t(`instructor.announcements.priority.${priority}`)}
             </div>
           </div>
         </div>
@@ -330,37 +416,37 @@ const fetchData = useCallback(async () => {
         <div className="detail-meta">
           <div className="meta-item">
             <i className="fas fa-calendar"></i>
-            <span>{t('instructor.announcements.published')}: {formatDate(selectedAnnouncement.publishDate)}</span>
+            <span>{t('instructor.announcements.published')}: {formatDate(publishDate)}</span>
           </div>
-          {selectedAnnouncement.expiryDate && (
+          {expiryDate && (
             <div className="meta-item">
               <i className="fas fa-calendar-times"></i>
-              <span>{t('instructor.announcements.expires')}: {formatDate(selectedAnnouncement.expiryDate)}</span>
+              <span>{t('instructor.announcements.expires')}: {formatDate(expiryDate)}</span>
             </div>
           )}
           <div className="meta-item">
             <i className="fas fa-clock"></i>
-            <span>{t('instructor.announcements.lastUpdated')}: {formatDate(selectedAnnouncement.updatedAt)}</span>
+            <span>{t('instructor.announcements.lastUpdated')}: {formatDate(updatedAt)}</span>
           </div>
         </div>
         
         <div className="detail-content">
-          {selectedAnnouncement.content}
+          {content}
         </div>
         
         <div className="detail-section">
           <div className="section-label">{t('instructor.announcements.targetCourses')}</div>
           <div className="target-courses-list">
-            {selectedAnnouncement.targetCourses.length === courses.length ? (
+            {(selectedAnnouncement.targetCourses || []).length === courses.length ? (
               <div className="all-courses-badge">
                 {t('instructor.announcements.allCourses')}
               </div>
             ) : (
-              selectedAnnouncement.targetCourses.map(courseId => {
-                const course = courses.find(c => c.id === courseId);
+              (selectedAnnouncement.targetCourses || []).map(courseId => {
+                const course = courses.find(c => (c._id || c.id) === courseId);
                 return course ? (
                   <div key={courseId} className="course-badge">
-                    {course.name}
+                    {course.name || course.title}
                   </div>
                 ) : null;
               })
@@ -519,17 +605,24 @@ const fetchData = useCallback(async () => {
               </button>
             </div>
             <div className="course-selection">
-              {courses.map(course => (
-                <div key={course.id} className="course-checkbox">
-                  <input 
-                    type="checkbox" 
-                    id={`course-${course.id}`} 
-                    checked={formData.targetCourses.includes(course.id)} 
-                    onChange={() => handleCourseSelection(course.id)}
-                  />
-                  <label htmlFor={`course-${course.id}`}>{course.name}</label>
-                </div>
-              ))}
+              {Array.isArray(courses) && courses.map(course => {
+                if (!course) return null;
+                const courseId = course._id || course.id || '';
+                const courseName = course.name || course.title || 'Unnamed Course';
+                const targetCourses = Array.isArray(formData.targetCourses) ? formData.targetCourses : [];
+                
+                return (
+                  <div key={courseId} className="course-checkbox">
+                    <input 
+                      type="checkbox" 
+                      id={`course-${courseId}`} 
+                      checked={targetCourses.includes(courseId)} 
+                      onChange={() => handleCourseSelection(courseId)}
+                    />
+                    <label htmlFor={`course-${courseId}`}>{courseName}</label>
+                  </div>
+                );
+              })}
             </div>
           </div>
           

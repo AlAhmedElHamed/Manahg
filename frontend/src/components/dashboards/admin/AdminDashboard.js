@@ -56,34 +56,34 @@ const AdminDashboard = () => {
     try {
       setLoading(true);
       
-      // Fetch admin analytics data
-      const adminData = await analyticsService.getAdminAnalytics({
-        timeRange: '30d'
-      });
-      
-      // Fetch platform analytics
+      // Fetch platform analytics (use this for admin dashboard as well)
       const platformData = await analyticsService.getPlatformAnalytics({
         timeRange: '30d'
       });
       
+      // Fetch user engagement analytics
+      const engagementData = await analyticsService.getUserEngagementAnalytics({
+        timeRange: '30d'
+      });
+      
       // Fetch system health data
-      const systemData = await analyticsService.getSystemPerformanceAnalytics({
+      const systemData = await analyticsService.getSystemPerformance({
         timeRange: '24h'
       });
       
-      // Update user stats from fetched data
+      // Update user stats from engagement data
       setUserStats({
-        totalUsers: adminData?.totalUsers || 0,
-        newUsersThisMonth: adminData?.newUsersThisMonth || 0,
-        activeUsers: adminData?.activeUsers || 0,
-        userGrowthRate: adminData?.userGrowthRate || 0
+        totalUsers: platformData?.totalUsers || 0,
+        newUsersThisMonth: platformData?.newUsersThisMonth || 0,
+        activeUsers: engagementData?.activeUsers || 0,
+        userGrowthRate: platformData?.userGrowthRate || 0
       });
       
       // Update subscription stats
       setSubscriptionStats({
-        planDistribution: adminData?.subscriptionStats || [],
-        totalSubscriptions: adminData?.totalSubscriptions || 0,
-        subscriptionRevenue: adminData?.subscriptionRevenue || 0
+        planDistribution: platformData?.subscriptionStats || [],
+        totalSubscriptions: platformData?.totalSubscriptions || 0,
+        subscriptionRevenue: platformData?.subscriptionRevenue || 0
       });
       
       // Update revenue stats
@@ -91,7 +91,7 @@ const AdminDashboard = () => {
         totalRevenue: platformData?.totalRevenue || 0,
         monthlyRevenue: platformData?.monthlyRevenue || [],
         revenueGrowth: platformData?.revenueGrowth || 0,
-        revenueByTier: adminData?.revenueByTier || []
+        revenueByTier: platformData?.revenueByTier || []
       });
       
       // Update system health

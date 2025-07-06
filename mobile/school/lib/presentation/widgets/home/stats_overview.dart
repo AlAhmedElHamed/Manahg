@@ -64,9 +64,9 @@ class StatsOverview extends ConsumerWidget {
               children: [
                 _StatCard(
                   title: 'Active Students',
-                  value: analyticsState.dashboardData?.totalActiveStudents?.toString() ?? '0',
-                  change: _formatChange(analyticsState.dashboardData?.studentGrowthRate),
-                  isPositive: (analyticsState.dashboardData?.studentGrowthRate ?? 0) >= 0,
+                  value: analyticsState.analyticsOverview?.totalActiveStudents?.toString() ?? '0',
+                  change: _formatChange(analyticsState.analyticsOverview?.studentGrowthRate),
+                  isPositive: (analyticsState.analyticsOverview?.studentGrowthRate ?? 0) >= 0,
                   icon: Icons.people,
                   color: Colors.blue,
                   onTap: () => context.pushStudents(),
@@ -74,36 +74,36 @@ class StatsOverview extends ConsumerWidget {
                 const SizedBox(width: 12),
                 _StatCard(
                   title: 'Course Completion',
-                  value: '${(analyticsState.dashboardData?.averageCompletionRate ?? 0).toStringAsFixed(1)}%',
-                  change: _formatChange(analyticsState.dashboardData?.completionRateChange),
-                  isPositive: (analyticsState.dashboardData?.completionRateChange ?? 0) >= 0,
+                  value: '${(analyticsState.analyticsOverview?.averageCompletionRate ?? 0).toStringAsFixed(1)}%',
+                  change: _formatChange(analyticsState.analyticsOverview?.completionRateChange),
+                  isPositive: (analyticsState.analyticsOverview?.completionRateChange ?? 0) >= 0,
                   icon: Icons.trending_up,
                   color: Colors.green,
                   onTap: () => context.pushAnalytics(),
                 ),
                 const SizedBox(width: 12),
                 _StatCard(
-                   title: 'Avg. Rating',
-                   value: (analyticsState.dashboardData?.averageRating ?? 0).toStringAsFixed(1),
-                   change: _formatChange(analyticsState.dashboardData?.ratingChange),
-                   isPositive: (analyticsState.dashboardData?.ratingChange ?? 0) >= 0,
-                   icon: Icons.star,
-                   color: Colors.orange,
-                   onTap: () => context.pushAnalytics(),
-                 ),
-                 const SizedBox(width: 12),
-                 _StatCard(
-                   title: 'Total Revenue',
-                   value: '\$${(analyticsState.dashboardData?.totalRevenue ?? 0).toStringAsFixed(0)}',
-                   change: _formatChange(analyticsState.dashboardData?.revenueGrowthRate),
-                   isPositive: (analyticsState.dashboardData?.revenueGrowthRate ?? 0) >= 0,
-                   icon: Icons.attach_money,
-                   color: Colors.purple,
-                   onTap: () => context.pushAnalytics(),
-                 ),
-               ],
-             ),
-           ),
+                  title: 'Avg. Rating',
+                  value: (analyticsState.analyticsOverview?.averageRating ?? 0).toStringAsFixed(1),
+                  change: _formatChange(analyticsState.analyticsOverview?.ratingChange),
+                  isPositive: (analyticsState.analyticsOverview?.ratingChange ?? 0) >= 0,
+                  icon: Icons.star,
+                  color: Colors.orange,
+                  onTap: () => context.pushAnalytics(),
+                ),
+                const SizedBox(width: 12),
+                _StatCard(
+                  title: 'Total Revenue',
+                  value: '\$${(analyticsState.analyticsOverview?.totalRevenue ?? 0).toStringAsFixed(0)}',
+                  change: _formatChange(analyticsState.analyticsOverview?.revenueGrowthRate),
+                  isPositive: (analyticsState.analyticsOverview?.revenueGrowthRate ?? 0) >= 0,
+                  icon: Icons.attach_money,
+                  color: Colors.purple,
+                  onTap: () => context.pushAnalytics(),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -112,25 +112,6 @@ class StatsOverview extends ConsumerWidget {
     if (change == null) return '0%';
     final sign = change >= 0 ? '+' : '';
     return '$sign${change.toStringAsFixed(1)}%';
-  }
-                color: Colors.amber,
-                onTap: () => context.pushCourses(),
-              ),
-              const SizedBox(width: 12),
-              _StatCard(
-                title: 'Revenue',
-                value: '\$12.5K',
-                change: '+18%',
-                isPositive: true,
-                icon: Icons.attach_money,
-                color: Colors.purple,
-                onTap: () => context.pushAnalytics(),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
   }
 }
 

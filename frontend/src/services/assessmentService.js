@@ -14,7 +14,7 @@ import apiClient from './apiClient';
  */
 export const getAssessments = async (params = {}) => {
   try {
-    const response = await apiClient.get('/assessments', { params });
+    const response = await apiClient.get('/api/instructor/assessments', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching assessments:', error);
@@ -29,7 +29,7 @@ export const getAssessments = async (params = {}) => {
  */
 export const getAssessmentById = async (id) => {
   try {
-    const response = await apiClient.get(`/assessments/${id}`);
+    const response = await apiClient.get(`/api/instructor/assessments/${id}`);
     return response.data;
   } catch (error) {
     console.error(`Error fetching assessment ${id}:`, error);
@@ -44,7 +44,7 @@ export const getAssessmentById = async (id) => {
  */
 export const createAssessment = async (assessmentData) => {
   try {
-    const response = await apiClient.post('/assessments', assessmentData);
+    const response = await apiClient.post('/instructor/assessments', assessmentData);
     return response.data;
   } catch (error) {
     console.error('Error creating assessment:', error);
@@ -60,7 +60,7 @@ export const createAssessment = async (assessmentData) => {
  */
 export const updateAssessment = async (id, assessmentData) => {
   try {
-    const response = await apiClient.put(`/assessments/${id}`, assessmentData);
+    const response = await apiClient.put(`/api/instructor/assessments/${id}`, assessmentData);
     return response.data;
   } catch (error) {
     console.error(`Error updating assessment ${id}:`, error);
@@ -75,7 +75,7 @@ export const updateAssessment = async (id, assessmentData) => {
  */
 export const deleteAssessment = async (id) => {
   try {
-    await apiClient.delete(`/assessments/${id}`);
+    await apiClient.delete(`/api/instructor/assessments/${id}`);
     return true;
   } catch (error) {
     console.error(`Error deleting assessment ${id}:`, error);
@@ -90,7 +90,7 @@ export const deleteAssessment = async (id) => {
  */
 export const getQuestionBank = async (params = {}) => {
   try {
-    const response = await apiClient.get('/question-bank', { params });
+    const response = await apiClient.get('/api/instructor/question-bank', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching question bank:', error);

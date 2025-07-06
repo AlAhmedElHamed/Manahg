@@ -69,11 +69,12 @@ const ChartComponent = ({
   
   const chartClasses = ['chart-container', className].filter(Boolean).join(' ');
   
+  // Filter out any non-standard HTML attributes to prevent React warnings
+  // We don't need to pass chart-specific props to the div element
   return (
     <div 
       className={chartClasses} 
       style={{ height, width }}
-      {...rest}
     >
       <canvas ref={canvasRef}></canvas>
     </div>

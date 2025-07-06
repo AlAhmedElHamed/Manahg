@@ -2,7 +2,7 @@ import axios from 'axios';
 
 // Configure axios with default settings
 const api = axios.create({
-  // Set the base URL for the real backend API
+  // Set the base URL for the real backend API - the backend routes are prefixed with /api
   baseURL: '/api',
   headers: {
     'Content-Type': 'application/json'
@@ -14,9 +14,11 @@ const api = axios.create({
 // Add request interceptor to add auth token
 api.interceptors.request.use(
   config => {
-    const token = localStorage.getItem('token');
+    // Check both localStorage and sessionStorage for the token
+    const token = localStorage.getItem('token') || sessionStorage.getItem('token');
     if (token) {
       config.headers['Authorization'] = `Bearer ${token}`;
+      console.log('Token found in storage, setting auth headers');
     }
     return config;
   },

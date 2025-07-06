@@ -94,6 +94,62 @@ router.post('/reports/custom',
 );
 
 /**
+ * @route GET /api/admin/analytics/platform
+ * @desc Get platform-wide analytics overview
+ * @access Private (Admin)
+ */
+router.get('/analytics/platform',
+  [
+    query('startDate')
+      .optional()
+      .isISO8601()
+      .withMessage('Start date must be a valid ISO 8601 date'),
+    query('endDate')
+      .optional()
+      .isISO8601()
+      .withMessage('End date must be a valid ISO 8601 date')
+  ],
+  (req, res, next) => {
+    const errors = require('express-validator').validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        errors: errors.array()
+      });
+    }
+    next();
+  },
+  adminAnalyticsController.getPlatformAnalytics
+);
+
+/**
+ * @route GET /api/admin/system/performance
+ * @desc Get system performance metrics
+ * @access Private (Admin)
+ */
+router.get('/system/performance',
+  [
+    query('detailed')
+      .optional()
+      .isBoolean()
+      .withMessage('Detailed must be a boolean value')
+  ],
+  (req, res, next) => {
+    const errors = require('express-validator').validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        errors: errors.array()
+      });
+    }
+    next();
+  },
+  adminAnalyticsController.getSystemPerformance
+);
+
+/**
  * @route GET /api/admin/analytics/reports/scheduled
  * @desc Get scheduled reports
  * @access Private (Admin)
@@ -286,6 +342,76 @@ router.get('/comparative',
     next();
   },
   adminAnalyticsController.getComparativeAnalytics
+);
+
+// User Engagement Analytics
+
+/**
+ * @route GET /api/admin/analytics/engagement
+ * @desc Get user engagement analytics data
+ * @access Private (Admin)
+ */
+router.get('/analytics/engagement',
+  [
+    query('startDate')
+      .optional()
+      .isISO8601()
+      .withMessage('Start date must be a valid ISO 8601 date'),
+    query('endDate')
+      .optional()
+      .isISO8601()
+      .withMessage('End date must be a valid ISO 8601 date'),
+    query('groupBy')
+      .optional()
+      .isIn(['day', 'week', 'month'])
+      .withMessage('Group by must be one of: day, week, month')
+  ],
+  (req, res, next) => {
+    const errors = require('express-validator').validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        errors: errors.array()
+      });
+    }
+    next();
+  },
+  adminAnalyticsController.getUserEngagementAnalytics
+);
+
+/**
+ * @route GET /api/admin/analytics/revenue
+ * @desc Get revenue analytics data
+ * @access Private (Admin)
+ */
+router.get('/analytics/revenue',
+  [
+    query('startDate')
+      .optional()
+      .isISO8601()
+      .withMessage('Start date must be a valid ISO 8601 date'),
+    query('endDate')
+      .optional()
+      .isISO8601()
+      .withMessage('End date must be a valid ISO 8601 date'),
+    query('period')
+      .optional()
+      .isIn(['daily', 'weekly', 'monthly', 'quarterly', 'yearly'])
+      .withMessage('Period must be one of: daily, weekly, monthly, quarterly, yearly')
+  ],
+  (req, res, next) => {
+    const errors = require('express-validator').validationResult(req);
+    if (!errors.isEmpty()) {
+      return res.status(400).json({
+        success: false,
+        message: 'Validation failed',
+        errors: errors.array()
+      });
+    }
+    next();
+  },
+  adminAnalyticsController.getRevenueAnalytics
 );
 
 // Advanced Analytics Routes

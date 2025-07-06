@@ -1,6 +1,6 @@
 import React from 'react';
 import SidebarBase from '../base/SidebarBase';
-import navigationConfig from '../../../navigation/navigationConfig';
+import roleBasedNavigation from '../../../navigation/navigationConfig';
 
 /**
  * SaaSSidebar - Sidebar component for the SaaS Admin role
@@ -12,7 +12,7 @@ import navigationConfig from '../../../navigation/navigationConfig';
 const SaaSSidebar = () => {
   return (
     <SidebarBase
-      items={navigationConfig.saas}
+      items={roleBasedNavigation.saas}
       role="saas"
       title="SaaS Admin"
       logoUrl="https://cdn.salla.network/images/logo/logo-wide.svg"

@@ -18,8 +18,8 @@ export const AuthProvider = ({ children }) => {
 
   const checkLoggedIn = useCallback(async () => {
     try {
-      // Get user data from token
-      const token = localStorage.getItem('token');
+      // Check both localStorage and sessionStorage for the token
+      const token = localStorage.getItem('token') || sessionStorage.getItem('token');
 
       if (token) {
         // Set auth header for all requests
@@ -31,20 +31,24 @@ export const AuthProvider = ({ children }) => {
           console.log('User authenticated:', user.name, 'with role:', user.role);
           setCurrentUser(user);
           
-          // Save user in localStorage for persistence
-          localStorage.setItem('currentUser', JSON.stringify(user));
+          // Save user data in the same storage as the token
+          const storageType = localStorage.getItem('token') ? localStorage : sessionStorage;
+          storageType.setItem('currentUser', JSON.stringify(user));
+          console.log(`User data saved to ${localStorage.getItem('token') ? 'localStorage' : 'sessionStorage'}`);
         } else {
-          // If no user returned, clear token
+          // If no user returned, clear tokens from both storage types
           localStorage.removeItem('token');
           localStorage.removeItem('currentUser');
+          sessionStorage.removeItem('token');
+          sessionStorage.removeItem('currentUser');
           setCurrentUser(null);
         }
       } else {
-        // Try to get user from localStorage as fallback
-        const storedUser = localStorage.getItem('currentUser');
+        // Try to get user from either storage as fallback
+        const storedUser = localStorage.getItem('currentUser') || sessionStorage.getItem('currentUser');
         if (storedUser) {
           const parsedUser = JSON.parse(storedUser);
-          console.log('Retrieved user from localStorage:', parsedUser.name);
+          console.log('Retrieved user from storage:', parsedUser.name);
           setCurrentUser(parsedUser);
         } else {
           setCurrentUser(null);
@@ -68,13 +72,13 @@ export const AuthProvider = ({ children }) => {
   }, [checkLoggedIn]);
 
   // Login function - uses AuthService to make API calls
-  const login = async (email, password) => {
+  const login = async (email, password, rememberMe = false) => {
     try {
       setError('');
       setLoading(true);
 
       // Call AuthService login method
-      const response = await AuthService.login(email, password);
+      const response = await AuthService.login(email, password, rememberMe);
       
       if (!response || !response.user) {
         throw new Error('Login failed');
@@ -82,14 +86,15 @@ export const AuthProvider = ({ children }) => {
       
       const user = response.user;
       
-      // Token is already set in localStorage by AuthService
+      // Token is already set in localStorage or sessionStorage by AuthService based on rememberMe
       
-      // Set user and store complete user object in localStorage
+      // Set user in state
       setCurrentUser(user);
       
-      // Store complete user object in localStorage for persistence across page refreshes
-      localStorage.setItem('currentUser', JSON.stringify(user));
-      console.log('User data saved to localStorage:', user.name, 'with role:', user.role);
+      // Store user object in the same storage as the token for persistence
+      const storageType = rememberMe ? localStorage : sessionStorage;
+      storageType.setItem('currentUser', JSON.stringify(user));
+      console.log(`User data saved to ${rememberMe ? 'localStorage' : 'sessionStorage'}:`, user.name, 'with role:', user.role);
 
       return user;
     } catch (err) {
@@ -142,6 +147,9 @@ export const AuthProvider = ({ children }) => {
     try {
       await AuthService.logout();
       setCurrentUser(null);
+      
+      // Clear any auth data from both storage options to ensure complete logout
+      console.log('Clearing auth data from both localStorage and sessionStorage');
     } catch (err) {
       console.error('Logout error:', err);
     }

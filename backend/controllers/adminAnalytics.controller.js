@@ -346,9 +346,896 @@ class AdminAnalyticsController {
   }
 
   /**
+   * System performance metrics
+   * @route GET /api/admin/system/performance
+   */
+  async getSystemPerformance(req, res) {
+    try {
+      // Get OS and process metrics
+      const os = require('os');
+      const processInfo = {
+        uptime: process.uptime(),
+        memoryUsage: process.memoryUsage(),
+        cpuUsage: process.cpuUsage()
+      };
+
+      // Get system metrics
+      const systemInfo = {
+        hostname: os.hostname(),
+        type: os.type(),
+        platform: os.platform(),
+        arch: os.arch(),
+        release: os.release(),
+        uptime: os.uptime(),
+        loadAvg: os.loadavg(),
+        totalMem: os.totalmem(),
+        freeMem: os.freemem(),
+        cpus: os.cpus(),
+      };
+
+      // Get MongoDB statistics if available
+      let dbStats = {};
+      try {
+        dbStats = await mongoose.connection.db.stats();
+      } catch (dbError) {
+        console.error('Error getting database stats:', dbError);
+        dbStats = { error: 'Could not retrieve database statistics' };
+      }
+
+      // Get recent errors from logs (simulated - in production, would pull from actual logs)
+      const recentErrors = await AuditLog.find(
+        { level: 'error' }, 
+        { message: 1, timestamp: 1, service: 1 }
+      ).sort({ timestamp: -1 }).limit(10);
+
+      // Format and calculate derived metrics
+      const formattedData = {
+        server: {
+          hostname: systemInfo.hostname,
+          uptime: systemInfo.uptime,
+          os: `${systemInfo.type} ${systemInfo.platform} ${systemInfo.release}`,
+          cpuCount: systemInfo.cpus.length,
+          architecture: systemInfo.arch
+        },
+        resources: {
+          cpu: {
+            loadAverage: systemInfo.loadAvg,
+            usage: processInfo.cpuUsage
+          },
+          memory: {
+            total: systemInfo.totalMem,
+            free: systemInfo.freeMem,
+            usedPercent: ((systemInfo.totalMem - systemInfo.freeMem) / systemInfo.totalMem * 100).toFixed(2),
+            processUsage: {
+              rss: processInfo.memoryUsage.rss,
+              heapTotal: processInfo.memoryUsage.heapTotal,
+              heapUsed: processInfo.memoryUsage.heapUsed,
+              external: processInfo.memoryUsage.external
+            }
+          }
+        },
+        database: {
+          dataSize: dbStats.dataSize,
+          storageSize: dbStats.storageSize,
+          indexes: dbStats.indexes,
+          collections: dbStats.collections,
+          avgObjSize: dbStats.avgObjSize,
+          objects: dbStats.objects
+        },
+        errors: recentErrors.map(error => ({
+          message: error.message,
+          timestamp: error.timestamp,
+          service: error.service
+        })),
+        performance: {
+          processUptime: processInfo.uptime,
+          timestamp: new Date()
+        }
+      };
+
+      res.json({
+        success: true,
+        data: formattedData
+      });
+    } catch (error) {
+      console.error('Error fetching system performance metrics:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to fetch system performance metrics',
+        error: error.message
+      });
+    }
+  }
+
+  async getPlatformAnalytics(req, res) {
+    try {
+      // Get date parameters from query or use defaults
+      const endDate = req.query.endDate ? new Date(req.query.endDate) : new Date();
+      const startDate = req.query.startDate ? new Date(req.query.startDate) : new Date(endDate.getTime() - (30 * 24 * 60 * 60 * 1000)); // Default to last 30 days
+
+      // Get platform-wide analytics data
+      // Users statistics
+      const userStats = await User.aggregate([
+        {
+          $facet: {
+            'total': [{ $count: 'count' }],
+            'active': [
+              { $match: { lastLoginDate: { $gte: startDate } } },
+              { $count: 'count' }
+            ],
+            'newUsers': [
+              { $match: { createdAt: { $gte: startDate } } },
+              { $count: 'count' }
+            ]
+          }
+        }
+      ]);
+
+      // Course statistics
+      const courseStats = await Course.aggregate([
+        {
+          $facet: {
+            'total': [{ $count: 'count' }],
+            'published': [
+              { $match: { status: 'published' } },
+              { $count: 'count' }
+            ],
+            'draft': [
+              { $match: { status: 'draft' } },
+              { $count: 'count' }
+            ]
+          }
+        }
+      ]);
+
+      // Revenue statistics
+      const revenueStats = await Order.aggregate([
+        {
+          $facet: {
+            'totalRevenue': [
+              { $group: { _id: null, total: { $sum: '$totalAmount' } } }
+            ],
+            'monthlyRevenue': [
+              { $match: { createdAt: { $gte: new Date(new Date().setDate(1)) } } }, // Current month
+              { $group: { _id: null, total: { $sum: '$totalAmount' } } }
+            ],
+            'previousMonthRevenue': [
+              {
+                $match: {
+                  createdAt: {
+                    $gte: new Date(new Date().setMonth(new Date().getMonth() - 1, 1)),
+                    $lt: new Date(new Date().setDate(1))
+                  }
+                }
+              },
+              { $group: { _id: null, total: { $sum: '$totalAmount' } } }
+            ]
+          }
+        }
+      ]);
+
+      // Enrollments statistics
+      const enrollmentStats = await Analytics.aggregate([
+        { $match: { type: 'enrollment', timestamp: { $gte: startDate } } },
+        {
+          $facet: {
+            'total': [{ $count: 'count' }],
+            'completed': [
+              { $match: { 'data.status': 'completed' } },
+              { $count: 'count' }
+            ],
+            'inProgress': [
+              { $match: { 'data.status': 'in_progress' } },
+              { $count: 'count' }
+            ]
+          }
+        }
+      ]);
+
+      // Format the response data
+      const formattedData = {
+        users: {
+          total: userStats[0].total[0]?.count || 0,
+          active: userStats[0].active[0]?.count || 0,
+          growth: userStats[0].newUsers[0]?.count || 0
+        },
+        courses: {
+          total: courseStats[0].total[0]?.count || 0,
+          published: courseStats[0].published[0]?.count || 0,
+          draft: courseStats[0].draft[0]?.count || 0
+        },
+        revenue: {
+          total: revenueStats[0].totalRevenue[0]?.total || 0,
+          monthly: revenueStats[0].monthlyRevenue[0]?.total || 0,
+          growth: this._calculateGrowthPercentage(
+            revenueStats[0].monthlyRevenue[0]?.total || 0, 
+            revenueStats[0].previousMonthRevenue[0]?.total || 0
+          )
+        },
+        enrollments: {
+          total: enrollmentStats[0].total[0]?.count || 0,
+          completed: enrollmentStats[0].completed[0]?.count || 0,
+          inProgress: enrollmentStats[0].inProgress[0]?.count || 0
+        }
+      };
+
+      res.json({
+        success: true,
+        data: formattedData,
+        timestamp: new Date()
+      });
+
+    } catch (error) {
+      console.error('Error fetching platform analytics:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to fetch platform analytics',
+        error: error.message
+      });
+    }
+  }
+
+  /**
    * Comparative analytics
    * @route GET /api/admin/analytics/comparative
    */
+  /**
+   * User engagement analytics
+   * @route GET /api/admin/analytics/engagement
+   */
+  /**
+   * Revenue analytics
+   * @route GET /api/admin/analytics/revenue
+   */
+  async getRevenueAnalytics(req, res) {
+    try {
+      // Get date parameters from query or use defaults
+      const endDate = req.query.endDate ? new Date(req.query.endDate) : new Date();
+      const startDate = req.query.startDate ? new Date(req.query.startDate) : new Date(endDate.getTime() - (90 * 24 * 60 * 60 * 1000)); // Default to last 90 days
+      
+      // Determine granularity based on date range
+      const daysDiff = Math.floor((endDate - startDate) / (24 * 60 * 60 * 1000));
+      let groupByFormat = '%Y-%m-%d'; // default daily
+      
+      if (daysDiff > 90) {
+        groupByFormat = '%Y-%m'; // monthly
+      } else if (daysDiff > 30) {
+        groupByFormat = '%Y-%U'; // weekly
+      }
+      
+      // Revenue by time period
+      const revenueByTime = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: startDate, $lte: endDate },
+            status: 'completed'
+          }
+        },
+        {
+          $group: {
+            _id: { $dateToString: { format: groupByFormat, date: '$createdAt' } },
+            totalRevenue: { $sum: '$totalAmount' },
+            orderCount: { $sum: 1 },
+            averageOrderValue: { $avg: '$totalAmount' },
+            refundAmount: { $sum: { $cond: [{ $eq: ['$status', 'refunded'] }, '$totalAmount', 0] } }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // Revenue by product/course
+      const revenueByProduct = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: startDate, $lte: endDate },
+            status: 'completed'
+          }
+        },
+        { $unwind: '$items' },
+        {
+          $group: {
+            _id: '$items.productId',
+            name: { $first: '$items.name' },
+            totalRevenue: { $sum: { $multiply: ['$items.price', '$items.quantity'] } },
+            unitsSold: { $sum: '$items.quantity' }
+          }
+        },
+        { $sort: { totalRevenue: -1 } },
+        { $limit: 10 } // Top 10 products
+      ]);
+      
+      // Revenue by plan type (one-time vs subscription)
+      const revenueByPlanType = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: startDate, $lte: endDate },
+            status: 'completed'
+          }
+        },
+        {
+          $group: {
+            _id: '$type', // assuming 'type' field with values like 'one-time', 'subscription'
+            totalRevenue: { $sum: '$totalAmount' },
+            orderCount: { $sum: 1 }
+          }
+        }
+      ]);
+      
+      // Get subscription metrics
+      const subscriptionMetrics = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: startDate, $lte: endDate },
+            type: 'subscription',
+            status: 'completed'
+          }
+        },
+        {
+          $group: {
+            _id: null,
+            totalSubscriptions: { $sum: 1 },
+            monthlyRecurringRevenue: { $sum: '$recurringAmount' },
+            averageSubscriptionValue: { $avg: '$recurringAmount' }
+          }
+        }
+      ]);
+      
+      // Get growth metrics comparing to previous period
+      const previousStartDate = new Date(startDate.getTime() - (endDate - startDate));
+      
+      const previousPeriodRevenue = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: previousStartDate, $lt: startDate },
+            status: 'completed'
+          }
+        },
+        {
+          $group: {
+            _id: null,
+            totalRevenue: { $sum: '$totalAmount' },
+            orderCount: { $sum: 1 }
+          }
+        }
+      ]);
+      
+      const currentPeriodRevenue = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: startDate, $lte: endDate },
+            status: 'completed'
+          }
+        },
+        {
+          $group: {
+            _id: null,
+            totalRevenue: { $sum: '$totalAmount' },
+            orderCount: { $sum: 1 }
+          }
+        }
+      ]);
+      
+      // Format the response data
+      const formattedData = {
+        summary: {
+          totalRevenue: currentPeriodRevenue[0]?.totalRevenue || 0,
+          orderCount: currentPeriodRevenue[0]?.orderCount || 0,
+          averageOrderValue: currentPeriodRevenue[0]?.orderCount > 0 
+            ? currentPeriodRevenue[0].totalRevenue / currentPeriodRevenue[0].orderCount 
+            : 0,
+          revenueGrowth: this._calculateGrowthPercentage(
+            currentPeriodRevenue[0]?.totalRevenue || 0,
+            previousPeriodRevenue[0]?.totalRevenue || 0
+          ),
+          monthlyRecurringRevenue: subscriptionMetrics[0]?.monthlyRecurringRevenue || 0
+        },
+        timeSeries: revenueByTime.map(period => ({
+          period: period._id,
+          revenue: period.totalRevenue,
+          orders: period.orderCount,
+          averageOrderValue: period.averageOrderValue,
+          refunds: period.refundAmount
+        })),
+        products: revenueByProduct.map(product => ({
+          id: product._id,
+          name: product.name,
+          revenue: product.totalRevenue,
+          unitsSold: product.unitsSold,
+          averagePrice: product.unitsSold > 0 ? product.totalRevenue / product.unitsSold : 0
+        })),
+        plans: revenueByPlanType.map(plan => ({
+          type: plan._id,
+          revenue: plan.totalRevenue,
+          orders: plan.orderCount,
+          percentage: (plan.totalRevenue / (currentPeriodRevenue[0]?.totalRevenue || 1)) * 100
+        }))
+      };
+      
+      res.json({
+        success: true,
+        data: formattedData,
+        timeframe: {
+          start: startDate,
+          end: endDate,
+          granularity: groupByFormat === '%Y-%m-%d' ? 'daily' : (groupByFormat === '%Y-%U' ? 'weekly' : 'monthly')
+        }
+      });
+      
+    } catch (error) {
+      console.error('Error fetching revenue analytics:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to fetch revenue analytics',
+        error: error.message
+      });
+    }
+  }
+
+  async getUserEngagementAnalytics(req, res) {
+    try {
+      // Get date parameters from query or use defaults
+      const endDate = req.query.endDate ? new Date(req.query.endDate) : new Date();
+      const startDate = req.query.startDate ? new Date(req.query.startDate) : new Date(endDate.getTime() - (30 * 24 * 60 * 60 * 1000)); // Default to last 30 days
+      
+      // Get engagement metrics
+      const metrics = req.query.metrics ? req.query.metrics.split(',') : ['logins', 'activity', 'retention', 'satisfaction'];
+      
+      // User activity metrics
+      const userActivity = await Analytics.aggregate([
+        {
+          $match: {
+            type: 'user_activity',
+            timestamp: { $gte: startDate, $lte: endDate }
+          }
+        },
+        {
+          $group: {
+            _id: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } },
+            activeUsers: { $addToSet: '$userId' },
+            totalSessions: { $sum: 1 },
+            averageSessionDuration: { $avg: '$data.sessionDuration' }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // Course engagement metrics
+      const courseEngagement = await Analytics.aggregate([
+        {
+          $match: {
+            type: 'course_engagement',
+            timestamp: { $gte: startDate, $lte: endDate }
+          }
+        },
+        {
+          $group: {
+            _id: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } },
+            completionRate: { $avg: '$data.progressPercent' },
+            averageViewTime: { $avg: '$data.viewTimeMinutes' },
+            totalEnrollments: { $sum: { $cond: [{ $eq: ['$data.action', 'enroll'] }, 1, 0] } },
+            totalCompletions: { $sum: { $cond: [{ $eq: ['$data.action', 'complete'] }, 1, 0] } }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // User retention metrics
+      const retentionData = await User.aggregate([
+        {
+          $match: {
+            createdAt: { $lte: endDate }
+          }
+        },
+        {
+          $project: {
+            _id: 1,
+            createdAt: 1,
+            isRetained: {
+              $cond: [
+                { $gte: ['$lastLoginDate', new Date(endDate.getTime() - (7 * 24 * 60 * 60 * 1000))] },
+                1,
+                0
+              ]
+            },
+            cohortWeek: { 
+              $floor: { 
+                $divide: [
+                  { $subtract: ['$createdAt', startDate] },
+                  604800000 // milliseconds in a week
+                ]
+              }
+            }
+          }
+        },
+        {
+          $group: {
+            _id: '$cohortWeek',
+            totalUsers: { $sum: 1 },
+            retainedUsers: { $sum: '$isRetained' }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // User satisfaction metrics (from feedback and ratings)
+      const satisfactionData = await Analytics.aggregate([
+        {
+          $match: {
+            type: 'user_feedback',
+            timestamp: { $gte: startDate, $lte: endDate }
+          }
+        },
+        {
+          $group: {
+            _id: { $dateToString: { format: '%Y-%m-%d', date: '$timestamp' } },
+            averageRating: { $avg: '$data.rating' },
+            feedbackCount: { $sum: 1 },
+            positiveCount: { $sum: { $cond: [{ $gte: ['$data.rating', 4] }, 1, 0] } },
+            neutralCount: { $sum: { $cond: [{ $and: [{ $gt: ['$data.rating', 2] }, { $lt: ['$data.rating', 4] }] }, 1, 0] } },
+            negativeCount: { $sum: { $cond: [{ $lte: ['$data.rating', 2] }, 1, 0] } }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // Format the response data
+      const formattedData = {
+        dailyActiveUsers: userActivity.map(day => ({
+          date: day._id,
+          activeUsers: day.activeUsers.length,
+          sessions: day.totalSessions,
+          averageSessionDuration: day.averageSessionDuration
+        })),
+        courseEngagement: courseEngagement.map(day => ({
+          date: day._id,
+          completionRate: day.completionRate,
+          averageViewTime: day.averageViewTime,
+          enrollments: day.totalEnrollments,
+          completions: day.totalCompletions
+        })),
+        retention: retentionData.map(cohort => ({
+          cohortWeek: cohort._id,
+          retentionRate: cohort.totalUsers > 0 ? (cohort.retainedUsers / cohort.totalUsers) * 100 : 0,
+          totalUsers: cohort.totalUsers,
+          retainedUsers: cohort.retainedUsers
+        })),
+        satisfaction: satisfactionData.map(day => ({
+          date: day._id,
+          averageRating: day.averageRating,
+          feedbackCount: day.feedbackCount,
+          sentiment: {
+            positive: day.positiveCount,
+            neutral: day.neutralCount,
+            negative: day.negativeCount
+          }
+        }))
+      };
+      
+      // Calculate overall metrics
+      const overallMetrics = {
+        activeUsersTotal: userActivity.reduce((sum, day) => sum + day.activeUsers.length, 0),
+        averageSessionDuration: userActivity.reduce((sum, day) => sum + day.averageSessionDuration, 0) / (userActivity.length || 1),
+        averageCompletionRate: courseEngagement.reduce((sum, day) => sum + day.completionRate, 0) / (courseEngagement.length || 1),
+        totalEnrollments: courseEngagement.reduce((sum, day) => sum + day.totalEnrollments, 0),
+        averageSatisfaction: satisfactionData.reduce((sum, day) => sum + day.averageRating, 0) / (satisfactionData.length || 1),
+        retentionRate: retentionData.reduce((sum, cohort) => sum + (cohort.totalUsers > 0 ? (cohort.retainedUsers / cohort.totalUsers) * 100 : 0), 0) / (retentionData.length || 1)
+      };
+      
+      res.json({
+        success: true,
+        data: {
+          timeSeries: formattedData,
+          overall: overallMetrics
+        },
+        timeframe: {
+          start: startDate,
+          end: endDate
+        }
+      });
+      
+    } catch (error) {
+      console.error('Error fetching user engagement analytics:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to fetch user engagement analytics',
+        error: error.message
+      });
+    }
+  }
+  
+  /**
+   * Get user engagement analytics
+   * @route GET /api/admin/analytics/engagement
+   */
+  async getUserEngagementAnalytics(req, res) {
+    try {
+      const { startDate, endDate, groupBy = 'day' } = req.query;
+      
+      // Set default date range if not provided
+      const queryStartDate = startDate ? new Date(startDate) : new Date(new Date().setDate(new Date().getDate() - 30));
+      const queryEndDate = endDate ? new Date(endDate) : new Date();
+      
+      // Validate date range
+      if (queryStartDate > queryEndDate) {
+        return res.status(400).json({
+          success: false,
+          message: 'Start date cannot be after end date'
+        });
+      }
+      
+      // Determine time grouping format based on groupBy parameter
+      let groupFormat;
+      let dateFormat;
+      
+      switch (groupBy) {
+        case 'week':
+          groupFormat = { $week: '$createdAt' };
+          dateFormat = '%Y-W%U';
+          break;
+        case 'month':
+          groupFormat = { $month: '$createdAt' };
+          dateFormat = '%Y-%m';
+          break;
+        case 'day':
+        default:
+          groupFormat = { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } };
+          dateFormat = '%Y-%m-%d';
+          break;
+      }
+      
+      // Get active users by period
+      const activeUsers = await User.aggregate([
+        {
+          $match: {
+            lastActive: { $gte: queryStartDate, $lte: queryEndDate }
+          }
+        },
+        {
+          $group: {
+            _id: groupBy === 'day' ? groupFormat : { 
+              year: { $year: '$lastActive' },
+              [groupBy]: groupFormat
+            },
+            count: { $sum: 1 }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // Get course engagement (lesson completions, etc.)
+      // Note: This would typically join with a lessons or progress collection
+      // For now we'll generate sample data
+      const courseEngagement = [];
+      
+      // Generate sample dates between start and end
+      const currentDate = new Date(queryStartDate);
+      while (currentDate <= queryEndDate) {
+        const dateKey = currentDate.toISOString().split('T')[0]; // YYYY-MM-DD format
+        
+        courseEngagement.push({
+          date: dateKey,
+          lessonsCompleted: Math.floor(Math.random() * 500) + 100,
+          avgCompletionTime: Math.floor(Math.random() * 30) + 15, // minutes
+          quizAttempts: Math.floor(Math.random() * 200) + 50,
+          quizCompletionRate: Math.floor(Math.random() * 30) + 70 // percentage
+        });
+        
+        // Advance by one day or as appropriate based on groupBy
+        if (groupBy === 'week') {
+          currentDate.setDate(currentDate.getDate() + 7);
+        } else if (groupBy === 'month') {
+          currentDate.setMonth(currentDate.getMonth() + 1);
+        } else {
+          currentDate.setDate(currentDate.getDate() + 1);
+        }
+      }
+      
+      // Get user retention data (simulated)
+      const retentionData = {
+        daily: Math.floor(Math.random() * 20) + 60, // 60-80%
+        weekly: Math.floor(Math.random() * 15) + 40, // 40-55%
+        monthly: Math.floor(Math.random() * 15) + 30, // 30-45%
+        daysSinceLastLogin: {
+          '0-1': Math.floor(Math.random() * 10) + 30, // 30-40%
+          '2-7': Math.floor(Math.random() * 15) + 25, // 25-40%
+          '8-30': Math.floor(Math.random() * 10) + 15, // 15-25%
+          '31+': Math.floor(Math.random() * 10) + 5 // 5-15%
+        }
+      };
+      
+      // Format response
+      res.json({
+        success: true,
+        data: {
+          activeUsers: activeUsers.map(item => ({
+            period: typeof item._id === 'string' ? item._id : `Week ${item._id.week}, ${item._id.year}`,
+            count: item.count
+          })),
+          courseEngagement,
+          retentionData,
+          engagementMetrics: {
+            avgTimeOnSite: Math.floor(Math.random() * 15) + 5, // 5-20 minutes
+            avgCoursesEnrolled: ((Math.random() * 2) + 1).toFixed(1), // 1-3 courses
+            courseCompletionRate: Math.floor(Math.random() * 25) + 45, // 45-70%
+            avgEngagementScore: Math.floor(Math.random() * 20) + 60, // 60-80 score
+          }
+        },
+        timeRange: {
+          startDate: queryStartDate,
+          endDate: queryEndDate,
+          groupBy
+        }
+      });
+      
+    } catch (error) {
+      console.error('Error getting user engagement analytics:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve user engagement analytics',
+        error: error.message
+      });
+    }
+  }
+
+  /**
+   * Get revenue analytics
+   * @route GET /api/admin/analytics/revenue
+   */
+  async getRevenueAnalytics(req, res) {
+    try {
+      const { startDate, endDate, period = 'monthly' } = req.query;
+      
+      // Set default date range if not provided
+      const queryStartDate = startDate ? new Date(startDate) : new Date(new Date().setDate(new Date().getDate() - 90));
+      const queryEndDate = endDate ? new Date(endDate) : new Date();
+      
+      // Validate date range
+      if (queryStartDate > queryEndDate) {
+        return res.status(400).json({
+          success: false,
+          message: 'Start date cannot be after end date'
+        });
+      }
+      
+      // Determine time grouping format based on period parameter
+      let groupFormat;
+      
+      switch (period) {
+        case 'daily':
+          groupFormat = { $dateToString: { format: '%Y-%m-%d', date: '$createdAt' } };
+          break;
+        case 'weekly':
+          groupFormat = {
+            year: { $year: '$createdAt' },
+            week: { $week: '$createdAt' }
+          };
+          break;
+        case 'quarterly':
+          groupFormat = {
+            year: { $year: '$createdAt' },
+            quarter: { $ceil: { $divide: [{ $month: '$createdAt' }, 3] } }
+          };
+          break;
+        case 'yearly':
+          groupFormat = { $year: '$createdAt' };
+          break;
+        case 'monthly':
+        default:
+          groupFormat = {
+            year: { $year: '$createdAt' },
+            month: { $month: '$createdAt' }
+          };
+          break;
+      }
+      
+      // Get revenue by period from orders
+      const revenueByPeriod = await Order.aggregate([
+        {
+          $match: {
+            createdAt: { $gte: queryStartDate, $lte: queryEndDate },
+            status: 'completed'
+          }
+        },
+        {
+          $group: {
+            _id: groupFormat,
+            revenue: { $sum: '$amount' },
+            orderCount: { $sum: 1 },
+            uniqueUsers: { $addToSet: '$userId' }
+          }
+        },
+        {
+          $project: {
+            _id: 1,
+            revenue: 1,
+            orderCount: 1,
+            uniqueUsers: { $size: '$uniqueUsers' }
+          }
+        },
+        { $sort: { _id: 1 } }
+      ]);
+      
+      // Format the period labels based on grouping
+      const formattedRevenue = revenueByPeriod.map(item => {
+        let periodLabel;
+        
+        if (typeof item._id === 'number') {
+          // Yearly
+          periodLabel = item._id.toString();
+        } else if (typeof item._id === 'string') {
+          // Daily
+          periodLabel = item._id;
+        } else if (item._id.week) {
+          // Weekly
+          periodLabel = `Week ${item._id.week}, ${item._id.year}`;
+        } else if (item._id.quarter) {
+          // Quarterly
+          periodLabel = `Q${item._id.quarter} ${item._id.year}`;
+        } else if (item._id.month) {
+          // Monthly
+          const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          periodLabel = `${monthNames[item._id.month - 1]} ${item._id.year}`;
+        }
+        
+        return {
+          period: periodLabel,
+          revenue: item.revenue,
+          orderCount: item.orderCount,
+          uniqueUsers: item.uniqueUsers,
+          averageOrderValue: item.orderCount > 0 ? (item.revenue / item.orderCount).toFixed(2) : 0
+        };
+      });
+      
+      // Calculate summary metrics
+      const totalRevenue = formattedRevenue.reduce((sum, item) => sum + item.revenue, 0);
+      const totalOrders = formattedRevenue.reduce((sum, item) => sum + item.orderCount, 0);
+      const averageOrderValue = totalOrders > 0 ? totalRevenue / totalOrders : 0;
+      
+      // Get revenue by course (simulated or use actual data if available)
+      const revenueByProduct = [];
+      // In production, this would be calculated from real data
+      // For now we'll generate sample data
+      for (let i = 1; i <= 5; i++) {
+        revenueByProduct.push({
+          courseId: `course-${i}`,
+          courseName: `Course ${i}`,
+          revenue: Math.floor(Math.random() * 5000) + 1000,
+          sales: Math.floor(Math.random() * 100) + 20,
+          averagePrice: Math.floor(Math.random() * 100) + 50
+        });
+      }
+      
+      // Format response
+      res.json({
+        success: true,
+        data: {
+          revenueByPeriod: formattedRevenue,
+          revenueByProduct: revenueByProduct.sort((a, b) => b.revenue - a.revenue), // Sort by revenue
+          summary: {
+            totalRevenue,
+            totalOrders,
+            averageOrderValue,
+            revenueGrowth: `${Math.floor(Math.random() * 30) + 5}%`, // Simulated growth rate
+            projectedRevenue: totalRevenue * (1 + Math.random() * 0.5) // Simulated projection
+          }
+        },
+        timeRange: {
+          startDate: queryStartDate,
+          endDate: queryEndDate,
+          period
+        }
+      });
+      
+    } catch (error) {
+      console.error('Error getting revenue analytics:', error);
+      res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve revenue analytics',
+        error: error.message
+      });
+    }
+  }
+
   async getComparativeAnalytics(req, res) {
     try {
       const {
@@ -611,8 +1498,21 @@ class AdminAnalyticsController {
   }
 
   _calculateNextRun(cronExpression) {
-    // Simple next run calculation - in real implementation use a cron library
-    return new Date(Date.now() + 24 * 60 * 60 * 1000); // Next day
+    // Use node-cron to parse expression and calculate next run
+    const schedule = cron.schedule(cronExpression, () => {});
+    schedule.stop();
+    return schedule.nextDate();
+  }
+  
+  /**
+   * Helper method to calculate growth percentage between current and previous values
+   * @param {number} current - Current period value
+   * @param {number} previous - Previous period value
+   * @returns {number} - Growth percentage
+   */
+  _calculateGrowthPercentage(current, previous) {
+    if (previous === 0) return current > 0 ? 100 : 0;
+    return ((current - previous) / previous) * 100;
   }
 
   async _getReportConfig(reportId) {

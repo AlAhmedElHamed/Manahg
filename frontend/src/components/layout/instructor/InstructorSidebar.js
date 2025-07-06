@@ -1,6 +1,6 @@
 import React from 'react';
 import SidebarBase from '../base/SidebarBase';
-import navigationConfig from '../../../navigation/navigationConfig';
+import roleBasedNavigation from '../../../navigation/navigationConfig';
 
 /**
  * InstructorSidebar - Sidebar component for the Instructor role
@@ -12,7 +12,7 @@ import navigationConfig from '../../../navigation/navigationConfig';
 const InstructorSidebar = () => {
   return (
     <SidebarBase
-      items={navigationConfig.instructor}
+      items={roleBasedNavigation.instructor}
       role="instructor"
       title="Instructor Portal"
     />

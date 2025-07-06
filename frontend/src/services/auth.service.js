@@ -10,20 +10,29 @@ const AuthService = {
    * Login user
    * @param {string} email - User email
    * @param {string} password - User password
+   * @param {boolean} rememberMe - Whether to remember the user session
    * @returns {Promise} - Promise with user data and token
    */
-  async login(email, password) {
+  async login(email, password, rememberMe = false) {
     try {
-      console.log('Login attempt with:', { email, password: '***' });
-      const response = await api.post('/auth/login', { email, password });
+      console.log('Login attempt with:', { email, password: '***', rememberMe });
+      const response = await api.post('/auth/login', { email, password, rememberMe });
       
       console.log('Login response:', response.data);
       
       // Set token in local storage and axios headers
       if (response.data.token) {
-        localStorage.setItem('token', response.data.token);
+        // Store token in localStorage or sessionStorage based on rememberMe
+        if (rememberMe) {
+          localStorage.setItem('token', response.data.token);
+          console.log('Token saved to localStorage (remember me enabled)');
+        } else {
+          sessionStorage.setItem('token', response.data.token);
+          console.log('Token saved to sessionStorage (remember me disabled)');
+        }
+        
         setAuthToken(response.data.token);
-        console.log('Token saved to localStorage and set in axios defaults');
+        console.log('Token set in axios defaults');
       } else {
         console.warn('No token received in login response');
       }
@@ -53,8 +62,10 @@ const AuthService = {
    * Logout user
    */
   logout() {
-    // Remove token from local storage and axios headers
+    // Remove token from both localStorage and sessionStorage
     localStorage.removeItem('token');
+    sessionStorage.removeItem('token');
+    // Remove auth header from axios
     setAuthToken(null);
   },
 
@@ -119,8 +130,8 @@ const AuthService = {
    * @returns {boolean} - True if user is authenticated
    */
   isAuthenticated() {
-    // Check if token exists in local storage
-    return localStorage.getItem('token') !== null;
+    // Check if token exists in either localStorage or sessionStorage
+    return localStorage.getItem('token') !== null || sessionStorage.getItem('token') !== null;
   }
 };
 

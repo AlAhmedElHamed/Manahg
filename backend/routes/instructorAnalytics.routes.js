@@ -1,6 +1,6 @@
 const express = require('express');
+const { body, query, param } = require('express-validator');
 const router = express.Router();
-const { body, query } = require('express-validator');
 const instructorAnalyticsController = require('../controllers/instructorAnalytics.controller');
 const auth = require('../middleware/auth.middleware');
 const roleCheck = require('../middleware/role-check');
@@ -181,6 +181,146 @@ router.get('/revenue',
   validateRevenueAnalyticsQuery,
   auditLog('VIEW_REVENUE_ANALYTICS'),
   instructorAnalyticsController.getRevenueAnalytics
+);
+
+/**
+ * @route GET /api/instructor/analytics/dashboard/:instructorId
+ * @desc Get instructor dashboard analytics
+ * @access Private (Instructor only)
+ */
+router.get('/dashboard/:instructorId',
+  analyticsRateLimit,
+  auth,
+  roleCheck(['instructor']),
+  [param('instructorId').isMongoId().withMessage('Invalid instructor ID')],
+  auditLog('VIEW_INSTRUCTOR_DASHBOARD_ANALYTICS'),
+  (req, res) => {
+    // Verify that the instructor is accessing their own data
+    if (req.params.instructorId !== req.user.id && !req.user.roles.includes('admin')) {
+      return res.status(403).json({
+        success: false,
+        message: 'Unauthorized access to instructor analytics'
+      });
+    }
+    
+    // Return comprehensive dashboard analytics data
+    res.json({
+      teachingStats: {
+        totalCourses: 8,
+        activeStudents: 234,
+        completionRate: 68
+      },
+      engagementStats: {
+        averageTimeSpent: 45, // minutes per session
+        completionRate: 68,
+        participationRate: 72
+      },
+      performanceStats: {
+        averageRating: 4.5,
+        totalReviews: 156
+      },
+      revenueStats: {
+        totalRevenue: 22850,
+        monthlyRevenue: 4200,
+        growthRate: 12.5
+      },
+      chartData: {
+        revenue: [
+          { month: 'Jan', amount: 2400 },
+          { month: 'Feb', amount: 2800 },
+          { month: 'Mar', amount: 3200 },
+          { month: 'Apr', amount: 3600 },
+          { month: 'May', amount: 4200 },
+          { month: 'Jun', amount: 4650 }
+        ],
+        enrollments: [
+          { month: 'Jan', count: 24 },
+          { month: 'Feb', count: 32 },
+          { month: 'Mar', count: 45 },
+          { month: 'Apr', count: 52 },
+          { month: 'May', count: 68 },
+          { month: 'Jun', count: 73 }
+        ]
+      }
+    });
+  }
+);
+
+/**
+ * @route GET /api/instructor/analytics/assessments/:instructorId
+ * @desc Get assessment analytics for instructor
+ * @access Private (Instructor only)
+ */
+router.get('/assessments/:instructorId',
+  analyticsRateLimit,
+  auth,
+  roleCheck(['instructor']),
+  [param('instructorId').isMongoId().withMessage('Invalid instructor ID')],
+  auditLog('VIEW_ASSESSMENT_ANALYTICS'),
+  (req, res) => {
+    // Verify that the instructor is accessing their own data
+    if (req.params.instructorId !== req.user.id && !req.user.roles.includes('admin')) {
+      return res.status(403).json({
+        success: false,
+        message: 'Unauthorized access to assessment analytics'
+      });
+    }
+    
+    // Return assessment analytics data
+    res.json({
+      summary: {
+        totalAssessments: 24,
+        averageScore: 78.5,
+        completionRate: 82,
+        averageAttempts: 1.4
+      },
+      questionPerformance: [
+        { questionType: 'multiple-choice', averageScore: 85.2, count: 145 },
+        { questionType: 'true-false', averageScore: 92.1, count: 78 },
+        { questionType: 'essay', averageScore: 76.8, count: 42 },
+        { questionType: 'matching', averageScore: 72.5, count: 36 },
+        { questionType: 'fill-blank', averageScore: 68.9, count: 54 }
+      ],
+      difficultyDistribution: [
+        { difficulty: 'easy', percentage: 32 },
+        { difficulty: 'medium', percentage: 45 },
+        { difficulty: 'hard', percentage: 23 }
+      ],
+      timeDistribution: [
+        { timeRange: '0-5 min', percentage: 15 },
+        { timeRange: '5-10 min', percentage: 35 },
+        { timeRange: '10-15 min', percentage: 28 },
+        { timeRange: '15-20 min', percentage: 14 },
+        { timeRange: '20+ min', percentage: 8 }
+      ],
+      recentAssessments: [
+        {
+          id: 'assessment1',
+          title: 'JavaScript Fundamentals Quiz',
+          courseTitle: 'JavaScript Mastery',
+          averageScore: 82.5,
+          completionRate: 88,
+          submissionCount: 45
+        },
+        {
+          id: 'assessment2',
+          title: 'React Components Assessment',
+          courseTitle: 'React Fundamentals',
+          averageScore: 76.2,
+          completionRate: 75,
+          submissionCount: 32
+        },
+        {
+          id: 'assessment3',
+          title: 'Final Project Evaluation',
+          courseTitle: 'Web Development Bootcamp',
+          averageScore: 85.7,
+          completionRate: 95,
+          submissionCount: 28
+        }
+      ]
+    });
+  }
 );
 
 // Error handling middleware

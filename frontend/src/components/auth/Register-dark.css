@@ -94,6 +94,10 @@
   background-color: rgba(255, 255, 255, 0.1);
 }
 
+[data-theme="dark"] .password-strength-indicator {
+  color: rgba(255, 255, 255, 0.87);
+}
+
 [data-theme="dark"] .text-muted {
   color: rgba(255, 255, 255, 0.5);
 }

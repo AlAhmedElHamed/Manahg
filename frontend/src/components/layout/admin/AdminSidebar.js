@@ -1,6 +1,6 @@
 import React from 'react';
 import SidebarBase from '../base/SidebarBase';
-import navigationConfig from '../../../navigation/navigationConfig';
+import roleBasedNavigation from '../../../navigation/navigationConfig';
 
 /**
  * AdminSidebar - Sidebar component for the Admin role
@@ -12,7 +12,7 @@ import navigationConfig from '../../../navigation/navigationConfig';
 const AdminSidebar = () => {
   return (
     <SidebarBase
-      items={navigationConfig.admin}
+      items={roleBasedNavigation.admin}
       role="admin"
       title="Admin Dashboard"
     />

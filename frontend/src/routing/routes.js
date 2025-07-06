@@ -1,5 +1,7 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
+import DebugRouteComponent from '../components/debug/DebugRouteComponent';
+import { getRouteDebugConfig } from '../components/debug/routeDebugConfig';
 
 // Import placeholder components
 import {
@@ -11,6 +13,9 @@ import {
   AdminAccessAnalytics,
   AdminSubscriptionAnalytics,
   AdminSystemSettings,
+  SecurityManagement,
+  SystemConfiguration,
+  IntegrationHub,
   
   // Instructor Dashboard Components
   InstructorCourseManagement,
@@ -58,13 +63,10 @@ import {
   SchoolStudentDetail,
   SchoolStudentEnrollment,
   SchoolSettingsPanel,
-  SchoolSubscriptionManagement,
   
   // Superadmin Dashboard Components
-  SuperadminTenantManagement,
-  SuperadminSubscriptionPlans,
-  SuperadminBillingAnalytics,
   SuperadminSystemSettings,
+  SuperadminBillingAnalytics,
   
   // Shared Components
   UserProfilePage,
@@ -132,14 +134,21 @@ import SubscriptionAnalytics from '../components/admin/SubscriptionAnalytics';
 import SaaSAdminDashboard from '../components/admin/SaaSAdminDashboard';
 import SubscriptionPlans from '../components/admin/SubscriptionPlans';
 import UserRoles from '../components/admin/UserRoles';
-import BillingAnalytics from '../components/admin/BillingAnalytics';
+import AdminBillingAnalytics from '../components/admin/BillingAnalytics';
 import TenantManagement from '../components/admin/TenantManagement';
 import SystemSettings from '../components/admin/SystemSettings';
 // Import existing dashboard components for SaaS routes
 import PlatformAnalytics from '../components/dashboards/admin/PlatformAnalytics';
-import SystemConfiguration from '../components/dashboards/admin/SystemConfiguration';
-import IntegrationHub from '../components/dashboards/admin/IntegrationHub';
-import SecurityManagement from '../components/dashboards/admin/SecurityManagement';
+import SalesInsights from '../components/dashboards/saas/insights/SalesInsights';
+import RevenueInsights from '../components/dashboards/saas/insights/RevenueInsights';
+import CourseInsights from '../components/dashboards/saas/insights/CourseInsights';
+import StudentReportsInsights from '../components/dashboards/saas/insights/StudentReportsInsights';
+import CourseReportsInsights from '../components/dashboards/saas/insights/CourseReportsInsights';
+import FinancialInsights from '../components/dashboards/saas/insights/FinancialInsights';
+import StudentEngagementInsights from '../components/dashboards/saas/insights/StudentEngagementInsights';
+import SuperadminTenantManagement from '../components/dashboards/saas/tenants/SuperadminTenantManagement';
+import SubscriptionManagement from '../components/dashboards/saas/subscriptions/SubscriptionManagement';
+import BillingAnalytics from '../components/dashboards/saas/billing/BillingAnalytics';
 
 // Role-specific Dashboards
 import { AdminDashboard, InstructorDashboard, StudentDashboard, AffiliateDashboard, SuperAdminDashboard, SchoolDashboard } from '../components/dashboard/role-dashboards';
@@ -166,7 +175,7 @@ import StudentEnrollment from '../components/school/students/StudentEnrollment';
 import StudentManagement from '../components/school/students/StudentManagement';
 import SchoolSettings from '../components/school/settings/SchoolSettings';
 import SchoolAnalytics from '../components/school/analytics/SchoolAnalytics';
-import SubscriptionManagement from '../components/school/subscription/SubscriptionManagement';
+import SchoolSubscriptionManagement from '../components/school/subscription/SubscriptionManagement';
 
 // Course Components
 import CoursePreviewGenerator from '../components/courses/CoursePreviewGenerator';
@@ -638,7 +647,7 @@ const routes = [
         },
         {
           path: 'tenants',
-          element: <TenantManagement />,
+          element: <SuperadminTenantManagement />,
           exact: true
         },
         {
@@ -648,12 +657,12 @@ const routes = [
         },
         {
           path: 'dashboard/subscriptions',
-          element: <SuperadminSubscriptionPlans />,
+          element: <SubscriptionManagement />,
           exact: true
         },
         {
           path: 'dashboard/billing',
-          element: <SuperadminBillingAnalytics />,
+          element: <BillingAnalytics />,
           exact: true
         },
         {
@@ -677,58 +686,128 @@ const routes = [
           exact: true
         },
         {
+          path: 'insights/dashboard',
+          element: <PlatformAnalytics />,
+          exact: true
+        },
+        {
+          path: 'insights/sales',
+          element: <SalesInsights />,
+          exact: true
+        },
+        {
+          path: 'insights/student-engagement',
+          element: <StudentEngagementInsights />,
+          exact: true
+        },
+        {
+          path: 'insights/revenue',
+          element: <RevenueInsights />,
+          exact: true
+        },
+        {
+          path: 'insights/courses',
+          element: <CourseInsights />,
+          exact: true
+        },
+        {
+          path: 'insights/student-reports',
+          element: <StudentReportsInsights />,
+          exact: true
+        },
+        {
+          path: 'insights/course-reports',
+          element: <CourseReportsInsights />,
+          exact: true
+        },
+        {
+          path: 'insights/financial',
+          element: <FinancialInsights />,
+          exact: true
+        },
+        {
           path: 'courses/all',
-          element: <AdminCourseManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/courses/all')} />,
           exact: true
         },
         {
           path: 'courses/create',
-          element: <AdminCourseManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/courses/create')} />,
+          exact: true
+        },
+        {
+          path: 'courses/management',
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/courses/management')} />,
           exact: true
         },
         {
           path: 'courses/categories',
-          element: <AdminCourseManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/courses/categories')} />,
           exact: true
         },
         {
           path: 'funnels/builder',
-          element: <AdminCourseManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/funnels/builder')} />,
           exact: true
         },
         {
           path: 'funnels/analytics',
-          element: <AdminAccessAnalytics />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/funnels/analytics')} />,
           exact: true
         },
         {
           path: 'funnels/landing-pages',
-          element: <AdminCourseManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/funnels/landing-pages')} />,
           exact: true
         },
         {
           path: 'users/all',
-          element: <AdminStudentManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/users/all')} />,
           exact: true
         },
         {
           path: 'users/roles',
-          element: <AdminStudentManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/users/roles')} />,
           exact: true
         },
         {
           path: 'users/permissions',
-          element: <AdminStudentManagement />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/users/permissions')} />,
+          exact: true
+        },
+        {
+          path: 'page-builder/all',
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/page-builder/all')} />,
+          exact: true
+        },
+        {
+          path: 'page-builder/funnels',
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/page-builder/funnels')} />,
+          exact: true
+        },
+        {
+          path: 'page-builder/create',
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/page-builder/create')} />,
+          exact: true
+        },
+        {
+          path: 'page-builder/templates',
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/page-builder/templates')} />,
+          exact: true
+        },
+        {
+          path: 'page-builder/landing-pages',
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/page-builder/landing-pages')} />,
           exact: true
         },
         {
           path: 'settings',
-          element: <AdminSystemSettings />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/settings')} />,
           exact: true
         },
         {
           path: 'settings/general',
-          element: <AdminSystemSettings />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/settings/general')} />,
           exact: true
         },
         {
@@ -738,12 +817,12 @@ const routes = [
         },
         {
           path: 'settings/notifications',
-          element: <AdminSystemSettings />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/settings/notifications')} />,
           exact: true
         },
         {
           path: 'settings/security',
-          element: <AdminSystemSettings />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/settings/security')} />,
           exact: true
         },
         {
@@ -758,12 +837,12 @@ const routes = [
         },
         {
           path: 'tools/system-status',
-          element: <AdminSystemSettings />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/tools/system-status')} />,
           exact: true
         },
         {
           path: 'tools/logs',
-          element: <AdminSystemSettings />,
+          element: <DebugRouteComponent {...getRouteDebugConfig('/saas/tools/logs')} />,
           exact: true
         },
         {
@@ -1038,7 +1117,7 @@ const routes = [
         },
         {
           path: 'subscription',
-          element: <SubscriptionManagement />,
+          element: <SchoolSubscriptionManagement />,
           exact: true
         }
       ]

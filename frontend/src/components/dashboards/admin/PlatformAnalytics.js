@@ -300,8 +300,8 @@ const PlatformAnalytics = () => {
                 <h3>{t('admin.analytics.usersByRole')}</h3>
                 <PieChart 
                   data={data.byRole}
-                  nameKey="name"
-                  valueKey="value"
+                  namekey="name"
+                  valuekey="value"
                   height={300}
                 />
               </div>
@@ -323,8 +323,8 @@ const PlatformAnalytics = () => {
                 <h3>{t('admin.analytics.revenueByPlan')}</h3>
                 <PieChart 
                   data={data.byPlan}
-                  nameKey="name"
-                  valueKey="value"
+                  namekey="name"
+                  valuekey="value"
                   height={300}
                   valueFormatter={formatCurrency}
                 />
@@ -348,8 +348,8 @@ const PlatformAnalytics = () => {
                 <h3>{t('admin.analytics.coursesByCategory')}</h3>
                 <PieChart 
                   data={data.byCategory}
-                  nameKey="name"
-                  valueKey="value"
+                  namekey="name"
+                  valuekey="value"
                   height={300}
                 />
               </div>
@@ -381,8 +381,8 @@ const PlatformAnalytics = () => {
                 <h3>{t('admin.analytics.requestsByStatus')}</h3>
                 <PieChart 
                   data={data.byStatus}
-                  nameKey="name"
-                  valueKey="value"
+                  namekey="name"
+                  valuekey="value"
                   height={300}
                   valueFormatter={(value) => `${value}%`}
                 />

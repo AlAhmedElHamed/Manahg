@@ -349,13 +349,53 @@ const InstructorDashboard = () => {
     );
   };
   
+  // Convert dashboard widget objects to React elements
+  const renderWidgetElement = (widget) => {
+    // Safety check to ensure we're not rendering objects directly
+    if (!widget || typeof widget !== 'object') {
+      return null;
+    }
+    
+    // Get the appropriate icon component
+    let IconComponent = null;
+    switch (widget.icon) {
+      case 'FaUsers':
+        IconComponent = FaUsers;
+        break;
+      case 'FaBook':
+        IconComponent = FaBook;
+        break;
+      case 'FaDollarSign':
+        IconComponent = FaDollarSign;
+        break;
+      case 'FaChartLine':
+        IconComponent = FaChartLine;
+        break;
+      default:
+        IconComponent = null;
+    }
+    
+    // Return a proper React element instead of a plain object
+    return (
+      <div key={widget.id} className={`stats-card stats-card-${widget.variant || 'primary'}`}>
+        <div className="stats-card-content">
+          <div className="stats-card-value">{widget.value}</div>
+          <div className="stats-card-title">{widget.title}</div>
+        </div>
+        <div className="stats-card-icon">
+          {IconComponent && <IconComponent />}
+        </div>
+      </div>
+    );
+  };
+  
   // Render active tab content
   const renderTabContent = () => {
     switch (activeTab) {
       case 'overview':
         return (
           <Dashboard 
-            widgets={dashboardWidgets} 
+            widgets={dashboardWidgets.map(widget => renderWidgetElement(widget))} 
             layout="grid"
           />
         );
@@ -378,15 +418,84 @@ const InstructorDashboard = () => {
     }
   };
   
+  // Create tab content mapping function to satisfy Tabs component PropTypes
+  const getTabContent = (tabId) => {
+    switch (tabId) {
+      case 'overview':
+        return (
+          <Dashboard 
+            widgets={dashboardWidgets.map(widget => renderWidgetElement(widget))} 
+            layout="grid"
+          />
+        );
+      case 'courses':
+        return renderCourses();
+      case 'funnels':
+        return renderFunnels();
+      case 'communication':
+        return <CommunicationCenter instructorId={currentUser?.uid} />;
+      case 'content-scheduling':
+        return <ContentScheduling instructorId={currentUser?.uid} />;
+      case 'assessments':
+        return <AssessmentManagement instructorId={currentUser?.uid} />;
+      case 'feedback':
+        return <FeedbackManagement instructorId={currentUser?.uid} />;
+      case 'progress-tracking':
+        return <StudentProgressTracking instructorId={currentUser?.uid} />;
+      default:
+        return <div>Content for {tabId} tab</div>;
+    }
+  };
+
   const tabs = [
-    { id: 'overview', label: t('instructor.tabs.overview') || 'Overview', icon: <FaChartLine /> },
-    { id: 'courses', label: t('instructor.tabs.courses') || 'Courses', icon: <FaBook /> },
-    { id: 'funnels', label: t('instructor.tabs.funnels') || 'Funnels', icon: <FaFunnelDollar /> },
-    { id: 'communication', label: t('instructor.tabs.communication') || 'Communication', icon: <FaComments /> },
-    { id: 'content-scheduling', label: t('instructor.tabs.contentScheduling') || 'Content Scheduling', icon: <FaCalendarAlt /> },
-    { id: 'assessments', label: t('instructor.tabs.assessments') || 'Assessments', icon: <FaClipboardCheck /> },
-    { id: 'feedback', label: t('instructor.tabs.feedback') || 'Feedback', icon: <FaEnvelope /> },
-    { id: 'progress-tracking', label: t('instructor.tabs.progressTracking') || 'Progress Tracking', icon: <FaGraduationCap /> }
+    { 
+      id: 'overview', 
+      label: t('instructor.tabs.overview') || 'Overview', 
+      icon: <FaChartLine />,
+      content: getTabContent('overview')
+    },
+    { 
+      id: 'courses', 
+      label: t('instructor.tabs.courses') || 'Courses', 
+      icon: <FaBook />,
+      content: getTabContent('courses')
+    },
+    { 
+      id: 'funnels', 
+      label: t('instructor.tabs.funnels') || 'Funnels', 
+      icon: <FaFunnelDollar />,
+      content: getTabContent('funnels')
+    },
+    { 
+      id: 'communication', 
+      label: t('instructor.tabs.communication') || 'Communication', 
+      icon: <FaComments />,
+      content: getTabContent('communication')
+    },
+    { 
+      id: 'content-scheduling', 
+      label: t('instructor.tabs.contentScheduling') || 'Content Scheduling', 
+      icon: <FaCalendarAlt />,
+      content: getTabContent('content-scheduling')
+    },
+    { 
+      id: 'assessments', 
+      label: t('instructor.tabs.assessments') || 'Assessments', 
+      icon: <FaClipboardCheck />,
+      content: getTabContent('assessments')
+    },
+    { 
+      id: 'feedback', 
+      label: t('instructor.tabs.feedback') || 'Feedback', 
+      icon: <FaEnvelope />,
+      content: getTabContent('feedback')
+    },
+    { 
+      id: 'progress-tracking', 
+      label: t('instructor.tabs.progressTracking') || 'Progress Tracking', 
+      icon: <FaGraduationCap />,
+      content: getTabContent('progress-tracking')
+    }
   ];
 
   if (loading) {

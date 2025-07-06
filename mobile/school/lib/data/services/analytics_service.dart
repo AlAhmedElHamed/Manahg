@@ -9,6 +9,36 @@ class AnalyticsService {
   
   AnalyticsService(this._apiClient);
   
+  /// Get dashboard analytics overview (mock data for development)
+  Future<AnalyticsOverview> getDashboardAnalytics({
+    AnalyticsTimeRange timeRange = AnalyticsTimeRange.last30Days,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
+    // Simulate API delay
+    await Future.delayed(const Duration(milliseconds: 500));
+    
+    // Return mock data for development
+    return AnalyticsOverview(
+      totalStudents: 248,
+      totalCourses: 12,
+      totalRevenue: 15420,
+      totalEnrollments: 1856,
+      averageRating: 4.6,
+      completionRate: 78.5,
+      revenueChart: [],
+      enrollmentChart: [],
+      topCourses: [],
+      recentActivities: [],
+      totalActiveStudents: 186,
+      studentGrowthRate: 12.5,
+      averageCompletionRate: 78.5,
+      completionRateChange: 5.2,
+      ratingChange: 0.3,
+      revenueGrowthRate: 18.7,
+    );
+  }
+  
   /// Get overview analytics data
   Future<AnalyticsData> getOverviewAnalytics({
     AnalyticsTimeRange timeRange = AnalyticsTimeRange.last30Days,

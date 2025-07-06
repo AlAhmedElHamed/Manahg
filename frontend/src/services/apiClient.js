@@ -12,7 +12,7 @@
 import axios from 'axios';
 
 // Get the API URL from environment or use default
-const API_URL = process.env.REACT_APP_API_URL || '/api';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 // Create a configured axios instance
 const apiClient = axios.create({

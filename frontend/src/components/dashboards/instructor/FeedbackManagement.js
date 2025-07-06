@@ -23,10 +23,16 @@ const fetchFeedbackData = useCallback(async () => {
       
       // Fetch feedback data from grading service
       const feedbackData = await gradingService.getInstructorFeedback(instructorId);
-      const analyticsData = await gradingService.getFeedbackAnalytics(instructorId);
       
-      setFeedback(feedbackData);
-      setStats(analyticsData);
+      // Extract feedback data and analytics from the response
+      setFeedback(feedbackData.feedback || []);
+      setStats(feedbackData.analytics || {
+        totalFeedback: 0,
+        averageRating: 0,
+        responseRate: 0,
+        feedbackByMonth: [],
+        sentimentAnalysis: { positive: 0, neutral: 0, negative: 0 }
+      });
     } catch (error) {
       console.error('Error fetching feedback:', error);
       setError('Failed to load feedback data. Please try again.');

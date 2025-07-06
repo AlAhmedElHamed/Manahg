@@ -1609,7 +1609,7 @@ export const getUsersForResourceSharing = async (params = {}) => {
  */
 export const getSchoolAnalytics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/analytics', { params });
+    const response = await apiClient.get('/api/school/analytics', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching school analytics:', error);
@@ -1624,7 +1624,7 @@ export const getSchoolAnalytics = async (params = {}) => {
  */
 export const getRevenueAnalytics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/analytics/revenue', { params });
+    const response = await apiClient.get('/api/school/analytics/revenue', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching revenue analytics:', error);
@@ -1639,7 +1639,7 @@ export const getRevenueAnalytics = async (params = {}) => {
  */
 export const getEngagementAnalytics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/analytics/engagement', { params });
+    const response = await apiClient.get('/api/school/analytics/engagement', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching engagement analytics:', error);
@@ -1654,7 +1654,7 @@ export const getEngagementAnalytics = async (params = {}) => {
  */
 export const getTeacherPerformanceAnalytics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/analytics/teachers', { params });
+    const response = await apiClient.get('/api/school/analytics/teachers', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching teacher performance analytics:', error);
@@ -1669,7 +1669,7 @@ export const getTeacherPerformanceAnalytics = async (params = {}) => {
  */
 export const getCoursePopularityAnalytics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/analytics/courses', { params });
+    const response = await apiClient.get('/api/school/analytics/courses', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching course popularity analytics:', error);
@@ -1684,7 +1684,7 @@ export const getCoursePopularityAnalytics = async (params = {}) => {
  */
 export const exportAnalyticsReport = async (params = {}) => {
   try {
-    const response = await apiClient.post('/school/analytics/export', params, {
+    const response = await apiClient.post('/api/school/analytics/export', params, {
       responseType: params.format === 'pdf' ? 'blob' : 'json'
     });
     return response.data;

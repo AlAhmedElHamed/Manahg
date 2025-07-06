@@ -54,7 +54,7 @@ export const getTeachingOverview = async (params = {}) => {
  */
 export const getStudentInsights = async (params = {}) => {
   try {
-    const response = await apiClient.get('/instructor/dashboard/student-insights', { params });
+    const response = await apiClient.get('/instructor/analytics/student-insights', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching student insights:', error);
@@ -74,7 +74,7 @@ export const getStudentInsights = async (params = {}) => {
  */
 export const getPerformanceMetrics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/instructor/dashboard/performance-metrics', { params });
+    const response = await apiClient.get('/instructor/analytics/performance-metrics', { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching performance metrics:', error);
@@ -110,7 +110,7 @@ export const getCourses = async (params = {}) => {
  */
 export const getCourseById = async (courseId) => {
   try {
-    const response = await apiClient.get(`/instructor/courses/${courseId}`);
+    const response = await apiClient.get(`/api/instructor/courses/${courseId}`);
     return response.data;
   } catch (error) {
     console.error('Error fetching course:', error);
@@ -141,7 +141,7 @@ export const createCourse = async (courseData) => {
  */
 export const updateCourse = async (courseId, courseData) => {
   try {
-    const response = await apiClient.put(`/instructor/courses/${courseId}`, courseData);
+    const response = await apiClient.put(`/api/instructor/courses/${courseId}`, courseData);
     return response.data;
   } catch (error) {
     console.error('Error updating course:', error);
@@ -156,7 +156,7 @@ export const updateCourse = async (courseId, courseData) => {
  */
 export const deleteCourse = async (courseId) => {
   try {
-    const response = await apiClient.delete(`/instructor/courses/${courseId}`);
+    const response = await apiClient.delete(`/api/instructor/courses/${courseId}`);
     return response.data;
   } catch (error) {
     console.error('Error deleting course:', error);
@@ -186,11 +186,17 @@ export const getStudents = async (params = {}) => {
  */
 export const getAnalytics = async (params = {}) => {
   try {
-    const response = await apiClient.get('/instructor/analytics', { params });
+    // Make sure dashboardId is defined to avoid 'undefined' in URL
+    const dashboardId = params.dashboardId || 'overview';
+    const response = await apiClient.get(`/api/instructor/analytics/dashboard/${dashboardId}`, { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching analytics:', error);
-    throw error;
+    return {
+      summary: {},
+      charts: [],
+      insights: []
+    };
   }
 };
 

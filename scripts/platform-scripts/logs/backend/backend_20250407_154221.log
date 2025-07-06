@@ -1,0 +1,396 @@
+compression not installed, skipping response compression
+[32minfo[39m: Running in DEVELOPMENT mode {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.785Z"}
+[32minfo[39m: Passport configuration loaded (OAuth strategies disabled for development) {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.807Z"}
+[32minfo[39m: Passport configuration loaded successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.807Z"}
+[32minfo[39m: Auth routes manually mounted at /api/auth (debug version) {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.947Z"}
+[32minfo[39m: Found 132 route files to load... {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.959Z"}
+[32minfo[39m: Route loading complete: 0 loaded, 132 skipped {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.965Z"}
+[32minfo[39m: Server running on port 5000 in development mode {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.969Z"}
+[32minfo[39m: MongoDB connected successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:23.989Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYyNDk1MywiZXhwIjoxNzUyMjI5NzUzfQ.t_74dZLQ2YOQo12GmGPmMKrWXmnUHiunsJADnSZ-aU8","service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:42.764Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:42.765Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:42.774Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:42.803Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:42.804Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:42.810Z"}
+[0mGET /api/auth/me [32m200[0m 56.304 ms - 877[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYyNDk1MywiZXhwIjoxNzUyMjI5NzUzfQ.t_74dZLQ2YOQo12GmGPmMKrWXmnUHiunsJADnSZ-aU8","service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:50.780Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:50.781Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:50.782Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:50.786Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:50.787Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:50.790Z"}
+[0mGET /api/auth/me [36m304[0m 11.440 ms - -[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYyNDk1MywiZXhwIjoxNzUyMjI5NzUzfQ.t_74dZLQ2YOQo12GmGPmMKrWXmnUHiunsJADnSZ-aU8","service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:51.761Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:51.762Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:51.765Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:51.770Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:51.770Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:42:51.774Z"}
+[0mGET /api/auth/me [36m304[0m 14.072 ms - -[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FkIiwicm9sZSI6Imluc3RydWN0b3IifSwiaWF0IjoxNzUxNjIxMTQ2LCJleHAiOjE3NTIyMjU5NDZ9.maN2T4ff64ZUTDfKM-XLMHJyrVqg6QPIECYYctN8Ay0","service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:24.084Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:24.084Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:24.086Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:24.093Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:24.094Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:24.101Z"}
+[0mGET /api/auth/me [32m200[0m 19.535 ms - 799[0m
+[32minfo[39m: Login attempt with: {"email":"admin@coursefunnels.com","password":"admin123","service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.152Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.155Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.255Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.255Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.255Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.256Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.258Z"}
+[0mPOST /api/auth/login [32m200[0m 106.091 ms - 356[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzAxMCwiZXhwIjoxNzUyMjM3ODEwfQ.b3tQgmYgEvVgllnqzECBMV2Goe-vIFpGQKFoHyqF_bI","service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.604Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.604Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.606Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.610Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.610Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:43:30.614Z"}
+[0mGET /api/auth/me [32m200[0m 11.566 ms - 877[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 2.023 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.582 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.707 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.759 ms - 34[0m
+[0mGET /api/api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.682 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.816 ms - 34[0m
+[0mGET /api/api/admin/system/performance?timeRange=30d [33m404[0m 0.758 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.631 ms - 34[0m
+[0mGET /api/api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.615 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.584 ms - 34[0m
+[0mGET /api/api/admin/system/performance?timeRange=30d [33m404[0m 1.677 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.806 ms - 34[0m
+[0mGET /api/api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.693 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.587 ms - 34[0m
+[0mGET /api/api/admin/system/performance?timeRange=30d [33m404[0m 0.725 ms - 34[0m
+[32minfo[39m: Login attempt with: {"email":"admin@coursefunnels.com","password":"admin123","service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.222Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.226Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.320Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.320Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.320Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.320Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.322Z"}
+[0mPOST /api/auth/login [32m200[0m 100.164 ms - 356[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzMxMiwiZXhwIjoxNzUyMjM4MTEyfQ.d-0lVMrRDKMcwfvEHLXkyybGAdu_GiSdUP2aIWoMWBo","service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.673Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.673Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.675Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.679Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.680Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:32.683Z"}
+[0mGET /api/auth/me [36m304[0m 11.748 ms - -[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.793 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.473 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.485 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform?timeRange=30d [33m404[0m 0.579 ms - 34[0m
+[0mGET /api/api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.634 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.934 ms - 34[0m
+[0mGET /api/api/admin/system/performance?timeRange=30d [33m404[0m 0.656 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzAxMCwiZXhwIjoxNzUyMjM3ODEwfQ.b3tQgmYgEvVgllnqzECBMV2Goe-vIFpGQKFoHyqF_bI","service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:48.272Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:48.272Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:48.274Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:48.280Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:48.281Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:48:48.284Z"}
+[0mGET /api/auth/me [32m200[0m 13.698 ms - 877[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzAxMCwiZXhwIjoxNzUyMjM3ODEwfQ.b3tQgmYgEvVgllnqzECBMV2Goe-vIFpGQKFoHyqF_bI","service":"coursefunnels-backend","timestamp":"2025-07-04T12:52:55.473Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:52:55.474Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:52:55.475Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:52:55.480Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:52:55.480Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:52:55.484Z"}
+[0mGET /api/auth/me [32m200[0m 11.988 ms - 877[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzAxMCwiZXhwIjoxNzUyMjM3ODEwfQ.b3tQgmYgEvVgllnqzECBMV2Goe-vIFpGQKFoHyqF_bI","service":"coursefunnels-backend","timestamp":"2025-07-04T12:53:17.392Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:53:17.393Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:53:17.395Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:53:17.399Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:53:17.399Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:53:17.402Z"}
+[0mGET /api/auth/me [32m200[0m 11.291 ms - 877[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzAxMCwiZXhwIjoxNzUyMjM3ODEwfQ.b3tQgmYgEvVgllnqzECBMV2Goe-vIFpGQKFoHyqF_bI","service":"coursefunnels-backend","timestamp":"2025-07-04T12:55:23.419Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:55:23.419Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:55:23.421Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:55:23.425Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:55:23.426Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T12:55:23.431Z"}
+[0mGET /api/auth/me [32m200[0m 13.871 ms - 877[0m
+[0mGET /api/api/early-access/status [33m404[0m 0.758 ms - 34[0m
+[32minfo[39m: Login attempt with: {"email":"superadmin@coursefunnels.com","password":"superadmin123","rememberMe":true,"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.574Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.578Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.680Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.680Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.681Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.681Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.682Z"}
+[0mPOST /api/auth/login [32m200[0m 108.254 ms - 373[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0MDYwLCJleHAiOjE3NTIyMzg4NjB9.Q9cW1GQ3Yv84CL15JLG-e6BISzF_aFBWBr5wVRu8Leg","service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.830Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.830Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.831Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.833Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.833Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:00.835Z"}
+[0mGET /api/auth/me [32m200[0m 5.982 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.775 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.962 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.705 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0MDYwLCJleHAiOjE3NTIyMzg4NjB9.Q9cW1GQ3Yv84CL15JLG-e6BISzF_aFBWBr5wVRu8Leg","service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.012Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.012Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.014Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0MDYwLCJleHAiOjE3NTIyMzg4NjB9.Q9cW1GQ3Yv84CL15JLG-e6BISzF_aFBWBr5wVRu8Leg","service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.017Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.017Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.019Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.024Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.025Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.031Z"}
+[0mGET /api/auth/me [32m200[0m 21.767 ms - 956[0m
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.039Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.040Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:01:19.043Z"}
+[0mGET /api/auth/me [32m200[0m 27.669 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.042 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.603 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.569 ms - 34[0m
+[0mGET /auth/me [33m404[0m 3.341 ms - 146[0m
+[0mGET /auth/me [33m404[0m 1.005 ms - 146[0m
+[0mPOST /auth/login [33m404[0m 0.424 ms - 150[0m
+[32minfo[39m: Login attempt with: {"email":"superadmin@coursefunnels.com","password":"superadmin123","rememberMe":false,"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.135Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.140Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.287Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.288Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.288Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.288Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.290Z"}
+[0mPOST /api/auth/login [32m200[0m 155.824 ms - 373[0m
+[32minfo[39m: Auth middleware - Headers: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.648Z"}
+[32minfo[39m: Auth middleware - No token provided {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:07.648Z"}
+[0mGET /api/auth/me [33m401[0m 1.001 ms - 44[0m
+[32minfo[39m: Login attempt with: {"email":"superadmin@coursefunnels.com","password":"superadmin123","rememberMe":false,"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.493Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.497Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.603Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.603Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.603Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.603Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.605Z"}
+[0mPOST /api/auth/login [32m200[0m 112.669 ms - 373[0m
+[32minfo[39m: Auth middleware - Headers: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.759Z"}
+[32minfo[39m: Auth middleware - No token provided {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:08:21.760Z"}
+[0mGET /api/auth/me [33m401[0m 1.276 ms - 44[0m
+[32minfo[39m: Login attempt with: {"email":"superadmin@coursefunnels.com","password":"superadmin123","rememberMe":false,"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.054Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.056Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.168Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.168Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.168Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.169Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.170Z"}
+[0mPOST /api/auth/login [32m200[0m 116.833 ms - 373[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.302Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.302Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.303Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.305Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.305Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:11.307Z"}
+[0mGET /api/auth/me [32m200[0m 5.138 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.724 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.700 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.495 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.291Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.292Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.294Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.297Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.297Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.303Z"}
+[0mGET /api/auth/me [32m200[0m 13.678 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.734 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.558Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.558Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.559Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.563Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.563Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:11:56.566Z"}
+[0mGET /api/auth/me [32m200[0m 10.378 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.630 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.789 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.580Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.580Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.583Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.588Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.588Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.592Z"}
+[0mGET /api/auth/me [32m200[0m 14.277 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.661 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.738Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.738Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.740Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.744Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.744Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:36.748Z"}
+[0mGET /api/auth/me [32m200[0m 11.927 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.582 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.604 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:55.868Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:55.868Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:55.870Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:55.874Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:55.875Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:55.879Z"}
+[0mGET /api/auth/me [32m200[0m 12.364 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.535 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:56.154Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:56.155Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:56.157Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:56.160Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:56.161Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:12:56.164Z"}
+[0mGET /api/auth/me [32m200[0m 10.542 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.579 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.598 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.799 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.768 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.974 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.782 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.415 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.475 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.765Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.765Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.768Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.771Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.772Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.774Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.778Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.779Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.781Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.782Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.785Z"}
+[0mGET /api/auth/me [32m200[0m 21.636 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:19:17.789Z"}
+[0mGET /api/auth/me [32m200[0m 18.715 ms - 956[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.878 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.788 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.681 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.289Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.289Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.291Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.294Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.294Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.296Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.298Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.298Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.302Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.302Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.305Z"}
+[0mGET /api/auth/me [32m200[0m 17.581 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:20:54.310Z"}
+[0mGET /api/auth/me [32m200[0m 17.189 ms - 956[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.596 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.694 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.531 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.632Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.632Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.634Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.637Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.637Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.639Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.643Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.643Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.646Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.647Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.650Z"}
+[0mGET /api/auth/me [32m200[0m 19.321 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:21:10.653Z"}
+[0mGET /api/auth/me [32m200[0m 17.053 ms - 956[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 1.072 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.454 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.567 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.188 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.974 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.514 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.769 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.531 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.480 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.722Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.723Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.725Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.727Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.727Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.729Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.732Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.733Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.737Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.738Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.742Z"}
+[0mGET /api/auth/me [32m200[0m 21.565 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:23:20.746Z"}
+[0mGET /api/auth/me [32m200[0m 19.549 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.548 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.823 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.396 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.699 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.775 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.434 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 1.242 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.740 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 1.942 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.820Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.821Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.823Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.826Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.827Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.829Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.832Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.832Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.835Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.835Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.838Z"}
+[0mGET /api/auth/me [32m200[0m 18.766 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:31:05.843Z"}
+[0mGET /api/auth/me [32m200[0m 18.652 ms - 956[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 1.325 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.777 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.850 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.799 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.756 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.685 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.752Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.752Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.754Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.757Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.757Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.759Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.762Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.762Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.767Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.768Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.771Z"}
+[0mGET /api/auth/me [32m200[0m 21.237 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T13:32:52.775Z"}
+[0mGET /api/auth/me [32m200[0m 19.750 ms - 956[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 1.055 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.534 ms - 34[0m
+[0mGET /api/api/admin/analytics/comparative [33m404[0m 0.596 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.799 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.809 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.657 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.815 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.653 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.495 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.655 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.478 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.619 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.572 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.367Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.367Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.369Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.371Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.372Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.373Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.375Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.376Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.379Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.379Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.382Z"}
+[0mGET /api/auth/me [32m200[0m 15.952 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:17:53.384Z"}
+[0mGET /api/auth/me [32m200[0m 13.822 ms - 956[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.473 ms - 34[0m
+^C

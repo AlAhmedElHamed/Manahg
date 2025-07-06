@@ -24,6 +24,11 @@ const BarChart = ({
   width = '100%',
   horizontal = false,
   className = '',
+  // Extract props that would cause React DOM warnings
+  yKey,
+  yAxisFormatter,
+  xAxisDataKey,
+  series,
   ...rest
 }) => {
   // Prepare chart data

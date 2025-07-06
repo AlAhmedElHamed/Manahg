@@ -116,6 +116,33 @@
   align-items: center;
 }
 
+/* Fix for icon display */
+.styled-input-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #888;
+}
+
+.styled-input-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.styled-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+input.with-icon {
+  padding-left: 35px !important;
+}
+
 .form-group input {
   width: 100%;
   padding: 12px 15px;
@@ -156,13 +183,35 @@
   color: #4a90e2;
 }
 
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.remember-me input[type="checkbox"] {
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.remember-me label {
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
 .forgot-password {
-  display: block;
-  text-align: right;
   font-size: 13px;
   color: #4a90e2;
   text-decoration: none;
-  margin-bottom: 20px;
 }
 
 .login-button {

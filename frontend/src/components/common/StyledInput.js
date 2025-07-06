@@ -26,7 +26,11 @@ const StyledInput = ({
     <div className={`styled-input-group ${className}`}>
       {label && <label htmlFor={id}>{label}</label>}
       <div className="styled-input-wrapper">
-        {icon && <div className="styled-input-icon">{icon}</div>}
+        {icon && (
+          <div className="styled-input-icon" data-testid={`icon-${name}`}>
+            {icon}
+          </div>
+        )}
         <input
           type={type}
           id={id}
@@ -45,7 +49,7 @@ const StyledInput = ({
             onClick={togglePassword}
             aria-label={showPassword ? 'Hide password' : 'Show password'}
           >
-            {showPassword ? '👁️' : '👁️‍🗨️'}
+            {showPassword ? <span role="img" aria-label="Hide password">👁️</span> : <span role="img" aria-label="Show password">👁️‍🗨️</span>}
           </button>
         )}
       </div>

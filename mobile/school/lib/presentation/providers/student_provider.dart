@@ -131,6 +131,11 @@ class StudentNotifier extends StateNotifier<StudentState> {
 
   StudentNotifier(this._studentRepository) : super(const StudentState());
 
+  // Load students (convenience method for home page)
+  Future<void> loadStudents() async {
+    await fetchStudents();
+  }
+
   // Fetch students with pagination and filters
   Future<void> fetchStudents({
     int page = 1,

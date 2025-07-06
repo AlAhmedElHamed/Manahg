@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import analyticsService from '../../../services/analyticsService';
 import { 
   FaUsers, 
   FaServer, 
@@ -19,97 +18,101 @@ import {
   FaTachometerAlt
 } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import { useAuth } from '../../../contexts/AuthContext';
+import { DashboardLoadingState, DashboardErrorState, formatNumber, formatPercentage, formatCurrency } from '../../dashboards/saas/utils/uiUtils';
+import { useDataFetching, createTenantService, createSubscriptionService, createSystemService } from '../../dashboards/saas/utils/apiUtils';
 
 const SuperAdminDashboard = () => {
   const { t } = useTranslation(['dashboard', 'courses', 'saas', 'common']);
 
-  // Sample SaaS platform stats
-  const [saasStats, setSaasStats] = useState({
-    totalTenants: 42,
-    activePlans: 38,
-    monthlyRevenue: 28500,
-    storageUsed: 78,
-    systemUptime: 99.98,
-    apiRequests: 1250000,
-    pendingSupport: 5,
-    securityAlerts: 2
-  });
+  const { user } = useAuth();
+  const [timeRange, setTimeRange] = useState('30d');
   
-  // Sample tenant distribution data
-  const [tenantDistribution, setTenantDistribution] = useState({
-    enterprise: 8,
-    professional: 24,
-    basic: 10
-  });
+  // Initialize our services
+  const tenantService = createTenantService();
+  const subscriptionService = createSubscriptionService();
+  const systemService = createSystemService();
   
-  // Sample system health metrics
-  const [systemHealth, setSystemHealth] = useState({
-    databaseLatency: 12, // ms
-    apiResponseTime: 85, // ms
-    cpuUsage: 42, // percent
-    memoryUsage: 65, // percent
-    diskIoWait: 3, // percent
-    activeConnections: 128
-  });
-  
-  // Fetch SaaS platform data
-  useEffect(() => {
-    const fetchPlatformData = async () => {
-      try {
-        console.log('Fetching SaaS platform metrics...');
-        
-        // Fetch analytics data from the service
-        const analyticsData = await analyticsService.getPlatformAnalytics();
-        
-        // Update SaaS stats with real data
-        if (analyticsData.platformStats) {
-          setSaasStats(prevStats => ({
-            ...prevStats,
-            totalTenants: analyticsData.platformStats.totalTenants || prevStats.totalTenants,
-            activePlans: analyticsData.platformStats.activePlans || prevStats.activePlans,
-            monthlyRevenue: analyticsData.revenueStats?.monthlyRevenue || prevStats.monthlyRevenue,
-            apiRequests: analyticsData.platformStats.apiRequests || prevStats.apiRequests,
-            pendingSupport: analyticsData.platformStats.pendingSupport || prevStats.pendingSupport,
-            securityAlerts: analyticsData.platformStats.securityAlerts || prevStats.securityAlerts,
-            systemUptime: analyticsData.systemHealth?.uptime || prevStats.systemUptime
-          }));
-        }
-        
-        // Update tenant distribution with real data
-        if (analyticsData.tenantStats) {
-          setTenantDistribution(prevDist => ({
-            ...prevDist,
-            enterprise: analyticsData.tenantStats.enterprise || prevDist.enterprise,
-            professional: analyticsData.tenantStats.professional || prevDist.professional,
-            basic: analyticsData.tenantStats.basic || prevDist.basic
-          }));
-        }
-        
-        // Update system health with real data
-        if (analyticsData.systemHealth) {
-          setSystemHealth(prevHealth => ({
-            ...prevHealth,
-            databaseLatency: analyticsData.systemHealth.databaseLatency || prevHealth.databaseLatency,
-            apiResponseTime: analyticsData.systemHealth.apiResponseTime || prevHealth.apiResponseTime,
-            cpuUsage: analyticsData.systemHealth.cpuUsage || prevHealth.cpuUsage,
-            memoryUsage: analyticsData.systemHealth.memoryUsage || prevHealth.memoryUsage,
-            activeConnections: analyticsData.systemHealth.activeConnections || prevHealth.activeConnections
-          }));
-        }
-        
-        console.log('SaaS platform metrics loaded successfully');
-      } catch (error) {
-        console.error('Error fetching SaaS platform metrics:', error);
-        // Keep using mock data as fallback
+  // Fetch dashboard data using our standardized data fetching hook
+  const fetchDashboardData = async () => {
+    // Get comprehensive dashboard data using Promise.all for parallel requests
+    const [tenantData, subscriptionData, systemData] = await Promise.all([
+      tenantService.getMetrics({ timeRange }),
+      subscriptionService.getMetrics({ timeRange }),
+      systemService.getMetrics()
+    ]);
+    
+    return {
+      saasStats: {
+        totalTenants: tenantData.totalTenants || 0,
+        activePlans: subscriptionData.activeSubscriptions || 0,
+        monthlyRevenue: subscriptionData.monthlyRevenue || 0,
+        storageUsed: systemData.storageUsedPercentage || 0,
+        systemUptime: systemData.uptime || 0,
+        apiRequests: systemData.apiRequests || 0,
+        pendingSupport: tenantData.pendingSupportTickets || 0,
+        securityAlerts: systemData.securityAlerts || 0
+      },
+      tenantDistribution: tenantData.tenantsByPlan || {
+        enterprise: 0,
+        professional: 0,
+        basic: 0
+      },
+      systemHealth: {
+        databaseLatency: systemData.databaseLatency || 0,
+        apiResponseTime: systemData.apiResponseTime || 0,
+        cpuUsage: systemData.cpuUsage || 0,
+        memoryUsage: systemData.memoryUsage || 0
       }
     };
-    
-    fetchPlatformData();
-    
-    // Refresh data every 5 minutes
-    const interval = setInterval(fetchPlatformData, 5 * 60 * 1000);
-    return () => clearInterval(interval);
-  }, []);
+  };
+  
+  const { data: dashboardData, loading, error, refetch: refreshDashboard } = useDataFetching(
+    fetchDashboardData,
+    [timeRange],
+    true
+  );
+  
+  // Use the fetched data or fallback to empty objects if not loaded yet
+  const saasStats = dashboardData?.saasStats || {
+    totalTenants: 0,
+    activePlans: 0,
+    monthlyRevenue: 0,
+    storageUsed: 0,
+    systemUptime: 0,
+    apiRequests: 0,
+    pendingSupport: 0,
+    securityAlerts: 0
+  };
+  
+  const tenantDistribution = dashboardData?.tenantDistribution || {
+    enterprise: 0,
+    professional: 0,
+    basic: 0
+  };
+  
+  const systemHealth = dashboardData?.systemHealth || {
+    databaseLatency: 0,
+    apiResponseTime: 0,
+    cpuUsage: 0,
+    memoryUsage: 0,
+    diskIoWait: 0,
+    activeConnections: 0
+  };
+  
+  // Time range selector handler
+  const handleTimeRangeChange = (newRange) => {
+    setTimeRange(newRange);
+  };
+  
+  // Handle loading and error states
+  if (loading) {
+    return <DashboardLoadingState message={t('saas:dashboard.loading')} />;
+  }
+  
+  if (error) {
+    return <DashboardErrorState message={t('saas:dashboard.error')} onRetry={refreshDashboard} />;
+  }
 
   return (
     <div className="dashboard-container">
@@ -126,7 +129,7 @@ const SuperAdminDashboard = () => {
             </div>
             <div className="stat-content">
               <h3>{t('saas:totalTenants')}</h3>
-              <p className="stat-value">{saasStats.totalTenants}</p>
+              <p className="stat-value">{formatNumber(saasStats.totalTenants)}</p>
               <p className="stat-trend positive">+3 this month</p>
             </div>
           </div>
@@ -136,7 +139,7 @@ const SuperAdminDashboard = () => {
             </div>
             <div className="stat-content">
               <h3>System Uptime</h3>
-              <p className="stat-value">{saasStats.systemUptime}%</p>
+              <p className="stat-value">{formatPercentage(saasStats.systemUptime)}</p>
               <p className="stat-trend">Last 30 days</p>
             </div>
           </div>
@@ -146,7 +149,7 @@ const SuperAdminDashboard = () => {
             </div>
             <div className="stat-content">
               <h3>{t('saas:monthlyRevenue')}</h3>
-              <p className="stat-value">EGP{saasStats.monthlyRevenue.toLocaleString()}</p>
+              <p className="stat-value">{formatCurrency(saasStats.monthlyRevenue, 'EGP')}</p>
               <p className="stat-trend positive">+12% YoY</p>
             </div>
           </div>
@@ -156,7 +159,7 @@ const SuperAdminDashboard = () => {
             </div>
             <div className="stat-content">
               <h3>Security Alerts</h3>
-              <p className="stat-value">{saasStats.securityAlerts}</p>
+              <p className="stat-value">{formatNumber(saasStats.securityAlerts)}</p>
               <p className="stat-trend">Requires attention</p>
             </div>
           </div>
@@ -220,7 +223,7 @@ const SuperAdminDashboard = () => {
                 <div className="system-health-card">
                   <div className="health-metric">
                     <span className="metric-label">Database Latency</span>
-                    <span className="metric-value">{systemHealth.databaseLatency} ms</span>
+                    <span className="metric-value">{formatNumber(systemHealth.databaseLatency)} ms</span>
                     <div className="progress-bar">
                       <div className="progress" style={{width: `${Math.min(systemHealth.databaseLatency/50*100, 100)}%`, backgroundColor: systemHealth.databaseLatency > 30 ? '#dc2626' : '#059669'}}></div>
                     </div>
@@ -229,7 +232,7 @@ const SuperAdminDashboard = () => {
                 <div className="system-health-card">
                   <div className="health-metric">
                     <span className="metric-label">API Response Time</span>
-                    <span className="metric-value">{systemHealth.apiResponseTime} ms</span>
+                    <span className="metric-value">{formatNumber(systemHealth.apiResponseTime)} ms</span>
                     <div className="progress-bar">
                       <div className="progress" style={{width: `${Math.min(systemHealth.apiResponseTime/200*100, 100)}%`, backgroundColor: systemHealth.apiResponseTime > 150 ? '#dc2626' : '#059669'}}></div>
                     </div>
@@ -238,7 +241,7 @@ const SuperAdminDashboard = () => {
                 <div className="system-health-card">
                   <div className="health-metric">
                     <span className="metric-label">CPU Usage</span>
-                    <span className="metric-value">{systemHealth.cpuUsage}%</span>
+                    <span className="metric-value">{formatPercentage(systemHealth.cpuUsage)}</span>
                     <div className="progress-bar">
                       <div className="progress" style={{width: `${systemHealth.cpuUsage}%`, backgroundColor: systemHealth.cpuUsage > 80 ? '#dc2626' : systemHealth.cpuUsage > 60 ? '#f59e0b' : '#059669'}}></div>
                     </div>
@@ -247,7 +250,7 @@ const SuperAdminDashboard = () => {
                 <div className="system-health-card">
                   <div className="health-metric">
                     <span className="metric-label">Memory Usage</span>
-                    <span className="metric-value">{systemHealth.memoryUsage}%</span>
+                    <span className="metric-value">{formatPercentage(systemHealth.memoryUsage)}</span>
                     <div className="progress-bar">
                       <div className="progress" style={{width: `${systemHealth.memoryUsage}%`, backgroundColor: systemHealth.memoryUsage > 80 ? '#dc2626' : systemHealth.memoryUsage > 60 ? '#f59e0b' : '#059669'}}></div>
                     </div>
@@ -271,17 +274,17 @@ const SuperAdminDashboard = () => {
                   <div className="plan-bar">
                     <div className="plan-label">Enterprise</div>
                     <div className="plan-count-bar" style={{width: `${tenantDistribution.enterprise/42*100}%`, backgroundColor: '#7e22ce'}}></div>
-                    <div className="plan-count">{tenantDistribution.enterprise}</div>
+                    <div className="plan-count">{formatNumber(tenantDistribution.enterprise)}</div>
                   </div>
                   <div className="plan-bar">
                     <div className="plan-label">Professional</div>
                     <div className="plan-count-bar" style={{width: `${tenantDistribution.professional/42*100}%`, backgroundColor: '#0284c7'}}></div>
-                    <div className="plan-count">{tenantDistribution.professional}</div>
+                    <div className="plan-count">{formatNumber(tenantDistribution.professional)}</div>
                   </div>
                   <div className="plan-bar">
                     <div className="plan-label">Basic</div>
                     <div className="plan-count-bar" style={{width: `${tenantDistribution.basic/42*100}%`, backgroundColor: '#059669'}}></div>
-                    <div className="plan-count">{tenantDistribution.basic}</div>
+                    <div className="plan-count">{formatNumber(tenantDistribution.basic)}</div>
                   </div>
                 </div>
               </div>
@@ -291,11 +294,11 @@ const SuperAdminDashboard = () => {
                 <div className="api-chart">
                   <div className="api-stats">
                     <div className="api-stat">
-                      <span className="stat-value">{saasStats.apiRequests.toLocaleString()}</span>
+                      <span className="stat-value">{formatNumber(saasStats.apiRequests)}</span>
                       <span className="stat-label">Total Requests</span>
                     </div>
                     <div className="api-stat">
-                      <span className="stat-value">42.8K</span>
+                      <span className="stat-value">{formatNumber(42800)}</span>
                       <span className="stat-label">Daily Average</span>
                     </div>
                     <div className="api-stat">
@@ -350,7 +353,7 @@ const SuperAdminDashboard = () => {
                   </div>
                   <div className="operations-content">
                     <h3>Support Tickets</h3>
-                    <p>{saasStats.pendingSupport} pending issues</p>
+                    <p>{formatNumber(saasStats.pendingSupport)} pending issues</p>
                   </div>
                 </Link>
               </div>

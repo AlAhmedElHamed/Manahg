@@ -11,6 +11,14 @@ class AnalyticsOverview {
   final List<ChartData> enrollmentChart;
   final List<TopCourse> topCourses;
   final List<RecentActivity> recentActivities;
+  
+  // Additional fields for stats overview
+  final int totalActiveStudents;
+  final double studentGrowthRate;
+  final double averageCompletionRate;
+  final double completionRateChange;
+  final double ratingChange;
+  final double revenueGrowthRate;
 
   AnalyticsOverview({
     required this.totalStudents,
@@ -23,6 +31,12 @@ class AnalyticsOverview {
     required this.enrollmentChart,
     required this.topCourses,
     required this.recentActivities,
+    required this.totalActiveStudents,
+    required this.studentGrowthRate,
+    required this.averageCompletionRate,
+    required this.completionRateChange,
+    required this.ratingChange,
+    required this.revenueGrowthRate,
   });
 
   factory AnalyticsOverview.fromJson(Map<String, dynamic> json) {
@@ -45,6 +59,12 @@ class AnalyticsOverview {
       recentActivities: (json['recent_activities'] as List<dynamic>? ?? [])
           .map((e) => RecentActivity.fromJson(e))
           .toList(),
+      totalActiveStudents: json['total_active_students'] as int? ?? 0,
+      studentGrowthRate: (json['student_growth_rate'] as num?)?.toDouble() ?? 0.0,
+      averageCompletionRate: (json['average_completion_rate'] as num?)?.toDouble() ?? 0.0,
+      completionRateChange: (json['completion_rate_change'] as num?)?.toDouble() ?? 0.0,
+      ratingChange: (json['rating_change'] as num?)?.toDouble() ?? 0.0,
+      revenueGrowthRate: (json['revenue_growth_rate'] as num?)?.toDouble() ?? 0.0,
     );
   }
 
@@ -60,6 +80,12 @@ class AnalyticsOverview {
       'enrollment_chart': enrollmentChart.map((e) => e.toJson()).toList(),
       'top_courses': topCourses.map((e) => e.toJson()).toList(),
       'recent_activities': recentActivities.map((e) => e.toJson()).toList(),
+      'total_active_students': totalActiveStudents,
+      'student_growth_rate': studentGrowthRate,
+      'average_completion_rate': averageCompletionRate,
+      'completion_rate_change': completionRateChange,
+      'rating_change': ratingChange,
+      'revenue_growth_rate': revenueGrowthRate,
     };
   }
 }

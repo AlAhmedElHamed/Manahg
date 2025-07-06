@@ -17,7 +17,8 @@ const Login = () => {
   const { t } = useTranslation('auth');
   const [formData, setFormData] = useState({
     email: '',
-    password: ''
+    password: '',
+    rememberMe: false
   });
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -26,10 +27,11 @@ const Login = () => {
   const [resendSuccess, setResendSuccess] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
 
-  const { email, password } = formData;
+  const { email, password, rememberMe } = formData;
 
   const onChange = e => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+    setFormData({ ...formData, [e.target.name]: value });
   };
 
   const onSubmit = async e => {
@@ -49,14 +51,17 @@ const Login = () => {
       setLoading(true);
       
       // Use AuthService for login
-      const result = await AuthService.login(email, password);
+      const result = await AuthService.login(email, password, rememberMe);
       
       if (result.success) {
         console.log('Login successful, user role:', result.user.role);
         
-        // Store user info (token is already stored in AuthService)
-        localStorage.setItem('user', JSON.stringify(result.user));
-        localStorage.setItem('currentUser', JSON.stringify(result.user));
+        // Store user info in the appropriate storage based on rememberMe setting
+        // (token is already stored in AuthService)
+        const storageType = rememberMe ? localStorage : sessionStorage;
+        storageType.setItem('user', JSON.stringify(result.user));
+        storageType.setItem('currentUser', JSON.stringify(result.user));
+        console.log(`User data stored in ${rememberMe ? 'localStorage' : 'sessionStorage'} (Remember Me: ${rememberMe})`);
         
         // Determine the appropriate dashboard URL based on role
         let dashboardUrl = '/dashboard';
@@ -191,7 +196,19 @@ const Login = () => {
                 showPassword={showPassword}
               />
               
-              <Link to="/forgot-password" className="forgot-password">{t('forgotPassword')}?</Link>
+              <div className="login-options">
+                <div className="remember-me">
+                  <input
+                    type="checkbox"
+                    id="rememberMe"
+                    name="rememberMe"
+                    checked={rememberMe}
+                    onChange={onChange}
+                  />
+                  <label htmlFor="rememberMe">{t('rememberMe')}</label>
+                </div>
+                <Link to="/forgot-password" className="forgot-password">{t('forgotPassword')}?</Link>
+              </div>
               
               <StyledButton 
                 type="submit" 

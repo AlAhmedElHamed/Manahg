@@ -17,9 +17,9 @@
 .superadmin-dashboard-header {
   background: linear-gradient(135deg, #f9fafb 0%, #ede9fe 100%);
   border-bottom: 1px solid #e5e7eb;
-  padding: 24px;
+  padding: 16px 20px; /* Reduced padding */
   border-radius: 8px;
-  margin-bottom: 24px;
+  margin-bottom: 16px; /* Reduced margin-bottom */
 }
 
 .superadmin-role {
@@ -38,7 +38,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  margin-top: 24px;
+  margin-top: 12px; /* Reduced margin-top */
 }
 
 .stat-card {

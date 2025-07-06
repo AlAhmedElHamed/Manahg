@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../providers/auth_provider.dart';
+import '../../providers/analytics_provider.dart';
+import '../../providers/course_provider.dart';
+import '../../providers/student_provider.dart';
 import '../../routes/app_router.dart';
 import '../../widgets/common/custom_button.dart';
 import '../../widgets/home/dashboard_card.dart';
@@ -356,6 +359,10 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
   
   Widget _buildDashboardCards(ThemeData theme) {
+    final analyticsState = ref.watch(analyticsProvider);
+    final courseState = ref.watch(courseProvider);
+    final studentState = ref.watch(studentProvider);
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -376,35 +383,35 @@ class _HomePageState extends ConsumerState<HomePage> {
           children: [
             DashboardCard(
               title: 'Active Courses',
-              value: '12',
+              value: analyticsState.analyticsOverview?.totalCourses.toString() ?? '0',
               icon: Icons.school,
               color: Colors.blue,
               onTap: () => context.pushCourses(),
+              isLoading: analyticsState.isLoading,
             ),
             DashboardCard(
               title: 'Total Students',
-              value: '248',
+              value: analyticsState.analyticsOverview?.totalActiveStudents.toString() ?? '0',
               icon: Icons.people,
               color: Colors.green,
               onTap: () => context.pushStudents(),
+              isLoading: analyticsState.isLoading,
             ),
             DashboardCard(
-              title: 'Assignments',
-              value: '8',
+              title: 'Enrollments',
+              value: analyticsState.analyticsOverview?.totalEnrollments.toString() ?? '0',
               icon: Icons.assignment,
               color: Colors.orange,
-              onTap: () {
-                // TODO: Navigate to assignments
-              },
+              onTap: () => context.pushStudents(),
+              isLoading: analyticsState.isLoading,
             ),
             DashboardCard(
-              title: 'Messages',
-              value: '15',
-              icon: Icons.message,
+              title: 'Avg Rating',
+              value: analyticsState.analyticsOverview?.averageRating.toStringAsFixed(1) ?? '0.0',
+              icon: Icons.star,
               color: Colors.purple,
-              onTap: () {
-                // TODO: Navigate to messages
-              },
+              onTap: () => context.pushAnalytics(),
+              isLoading: analyticsState.isLoading,
             ),
           ],
         ),

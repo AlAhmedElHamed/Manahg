@@ -40,7 +40,13 @@ const getNestedValue = (obj, path) => {
 };
 
 export const translateNavItem = (t, role, item) => {
-  if (!t || !role || !item) return item;
+  // Safety check: ensure we're not trying to translate an object
+  if (typeof item === 'object') {
+    console.error('Attempted to translate an object instead of a string:', item);
+    return ''; // Return empty string instead of the object
+  }
+  
+  if (!t || !role || !item) return String(item || '');
   
   // Manual language detection from HTML element
   const htmlLang = document.documentElement.lang || document.documentElement.getAttribute('lang');
@@ -66,22 +72,13 @@ export const translateNavItem = (t, role, item) => {
     currentLang = 'ar';
   }
   
-  // For debugging
-  console.log(`Navigation translation for ${item}:`, {
-    detectedLang: currentLang,
-    htmlLang,
-    htmlDir,
-    i18nLang: i18n.language,
-    localStorageLang: localStorage.getItem('i18nextLng')
-  });
-  
   // Special case for Arabic UI - hardcoded translations for critical navigation items
   if (currentLang === 'ar') {
     // Use imported Arabic translations
     // These are now maintained in defaultTranslationData.js
     
     if (arabicTranslations[item]) {
-      return arabicTranslations[item];
+      return String(arabicTranslations[item] || '');
     }
   }
   
@@ -89,11 +86,11 @@ export const translateNavItem = (t, role, item) => {
   const path = `navigation.${role}.${item}`;
   const directTranslation = getNestedValue(translations[currentLang], path);
   
-  // If we found a direct translation, use it
-  if (directTranslation) {
-    return directTranslation;
+  // If we found a direct translation, use it and ensure it's a string
+  if (directTranslation !== undefined && directTranslation !== null) {
+    return String(directTranslation);
   }
   
-  // Otherwise fall back to the original item title
-  return item;
+  // Otherwise fall back to the original item title, ensuring it's a string
+  return String(item || '');
 };

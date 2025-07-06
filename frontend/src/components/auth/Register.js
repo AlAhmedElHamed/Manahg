@@ -32,7 +32,8 @@ const Register = () => {
   const [passwordStrength, setPasswordStrength] = useState({
     score: 0,
     level: t('passwordStrength.veryWeak'),
-    color: '#dc3545'
+    color: '#dc3545', // Red
+    strengthClass: 'password-strength-very-weak'
   });
 
   const { name, email, password, confirmPassword, invitationCode } = formData;
@@ -69,25 +70,30 @@ const Register = () => {
       if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) score += 15; // Special chars
       
       // Set strength level based on score
-      let level, color;
+      let level, color, strengthClass;
       if (score < 30) {
         level = t('passwordStrength.veryWeak');
         color = '#dc3545'; // Red
+        strengthClass = 'password-strength-very-weak';
       } else if (score < 50) {
         level = t('passwordStrength.weak');
         color = '#fd7e14'; // Orange
+        strengthClass = 'password-strength-weak';
       } else if (score < 70) {
         level = t('passwordStrength.moderate');
         color = '#ffc107'; // Yellow
+        strengthClass = 'password-strength-moderate';
       } else if (score < 90) {
         level = t('passwordStrength.strong');
         color = '#28a745'; // Green
+        strengthClass = 'password-strength-strong';
       } else {
         level = t('passwordStrength.veryStrong');
         color = '#20c997'; // Teal
+        strengthClass = 'password-strength-very-strong';
       }
       
-      setPasswordStrength({ score, level, color });
+      setPasswordStrength({ score, level, color, strengthClass });
     } else {
       setPasswordStrength({
         score: 0,
@@ -269,8 +275,8 @@ const Register = () => {
                 togglePassword={() => setShowPassword(!showPassword)}
                 showPassword={showPassword}
               />
-              <small className="form-text text-muted">
-                {t('passwordStrength.label')}: <span style={{ color: passwordStrength.color }}>{passwordStrength.level}</span>
+              <small className="form-text password-strength-indicator">
+                <span>{t('passwordStrength.label')}:</span> <span className={passwordStrength.strengthClass} style={{ fontWeight: 'bold' }}>{passwordStrength.level}</span>
               </small>
               <div className="password-strength-meter">
                 <div 

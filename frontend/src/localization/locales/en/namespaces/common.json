@@ -1,5 +1,9 @@
 {
-    "loading":  "Loading...",
+    "loadingText":  "Loading...",
+    "loading": {
+        "title": "Loading",
+        "description": "Please wait while we load the data..."
+    },
     "back":  "Back",
     "next":  "Next",
     "previous":  "Previous",
@@ -17,6 +21,8 @@
     "type":  "Type",
     "refresh":  "Refresh",
     "actions.refresh": "Refresh",
+    "actions.edit": "Edit",
+    "actions.view": "View",
     "pages":  "Pages",
     "active":  "Active",
     "inactive":  "Inactive",
@@ -24,6 +30,13 @@
     "visit":  "Visit",
     "markAllRead":  "Mark All as Read",
     "close":  "Close",
+    "error": {
+        "title": "Error",
+        "generic": "An error occurred. Please try again."
+    },
+    "components": {
+        "component": "Component"
+    },
     "stripe":  "Stripe",
     "personalMessage":  "Personal Message (Optional)",
     "paypal":  "PayPal",

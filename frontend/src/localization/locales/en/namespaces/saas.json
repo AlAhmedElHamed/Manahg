@@ -1,5 +1,9 @@
 {
   "saas.dashboard": "SaaS Dashboard",
+  "dashboard": {
+    "loading": "Loading dashboard data...",
+    "error": "Error loading dashboard data"
+  },
   "saas.title": "SaaS Platform Management",
   "saas.subtitle": "Manage your multi-tenant SaaS platform",
   "saas.tenants": "Tenants",

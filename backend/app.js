@@ -123,6 +123,13 @@ const notificationRoutes = require('./routes/notification.routes');
 const marketplaceRoutes = require('./routes/marketplace.routes');
 const systemManagementRoutes = require('./routes/systemManagement.routes');
 
+// Newly implemented API routes
+const financialInsightsRoutes = require('./routes/financialInsights.routes');
+const studentEngagementRoutes = require('./routes/studentEngagement.routes');
+const helpDocumentRoutes = require('./routes/helpDocument.routes');
+const courseReportRoutes = require('./routes/courseReport.routes');
+const tenantRoutes = require('./routes/tenant.routes');
+
 // Dashboard routes
 const adminDashboardRoutes = require('./routes/adminDashboard.routes');
 const studentDashboardRoutes = require('./routes/studentDashboard.routes');
@@ -193,6 +200,13 @@ app.use('/api/users', userManagementRoutes);
 // System Management routes
 app.use('/api/system-management', systemManagementRoutes);
 
+// SaaS Dashboard API routes
+app.use('/api/course-reports', courseReportRoutes);
+app.use('/api/help', helpDocumentRoutes);
+app.use('/api/insights/financial', financialInsightsRoutes);
+app.use('/api/insights/student-engagement', studentEngagementRoutes);
+app.use('/api/tenants', tenantRoutes);
+
 // Admin routes
 const adminRoutes = require('./routes/admin.routes');
 const adminRolePermissionsRoutes = require('./routes/adminRolePermissions.routes');
@@ -220,12 +234,16 @@ app.get('/api/admin/courses/content-moderation', adminCourseManagementController
 app.post('/api/admin/courses/content-moderation/:courseId', adminCourseManagementController.moderateCourseContent);
 
 // Admin analytics routes
-app.post('/api/admin/reports/custom', adminAnalyticsController.buildCustomReport);
+app.post('/api/admin/reports/custom', adminAnalyticsController.createCustomReport);
 app.get('/api/admin/reports/scheduled', adminAnalyticsController.getScheduledReports);
 app.post('/api/admin/reports/scheduled', adminAnalyticsController.createScheduledReport);
 app.get('/api/admin/reports/export/:reportId', adminAnalyticsController.exportReport);
 app.get('/api/admin/analytics/real-time', adminAnalyticsController.getRealTimeAnalytics);
 app.get('/api/admin/analytics/comparative', adminAnalyticsController.getComparativeAnalytics);
+app.get('/api/admin/analytics/platform', adminAnalyticsController.getPlatformAnalytics);
+app.get('/api/admin/system/performance', adminAnalyticsController.getSystemPerformance);
+app.get('/api/admin/analytics/engagement', adminAnalyticsController.getUserEngagementAnalytics);
+app.get('/api/admin/analytics/revenue', adminAnalyticsController.getRevenueAnalytics);
 
 // Record API usage for monitoring
 app.use('/api/', rateLimitMonitoringController.recordApiUsageMiddleware());

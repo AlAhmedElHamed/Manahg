@@ -91,6 +91,11 @@ class CourseNotifier extends StateNotifier<CourseState> {
 
   CourseNotifier(this._courseRepository) : super(const CourseState());
 
+  // Load courses (convenience method for home page)
+  Future<void> loadCourses() async {
+    await fetchCourses();
+  }
+
   // Fetch courses with pagination and filters
   Future<void> fetchCourses({
     int page = 1,

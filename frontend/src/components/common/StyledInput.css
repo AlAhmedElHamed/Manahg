@@ -26,6 +26,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 2;
+  pointer-events: none;
+  width: 20px;
+  height: 20px;
+}
+
+.styled-input-icon svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: currentColor;
+  opacity: 0.9;
 }
 
 .styled-input-group input {
@@ -41,6 +53,8 @@
 
 .styled-input-group input.with-icon {
   padding-left: 45px;
+  text-indent: 0;
+  box-sizing: border-box;
 }
 
 .styled-input-group input:focus {

@@ -9,6 +9,23 @@ class AnalyticsRepository {
   
   AnalyticsRepository(this._analyticsService);
   
+  /// Get dashboard analytics overview
+  Future<AnalyticsOverview> getDashboardAnalytics({
+    AnalyticsTimeRange timeRange = AnalyticsTimeRange.last30Days,
+    DateTime? startDate,
+    DateTime? endDate,
+  }) async {
+    try {
+      return await _analyticsService.getDashboardAnalytics(
+        timeRange: timeRange,
+        startDate: startDate,
+        endDate: endDate,
+      );
+    } catch (e) {
+      throw ServerException('Failed to fetch dashboard analytics: ${e.toString()}');
+    }
+  }
+  
   /// Get overview analytics data
   Future<AnalyticsData> getOverviewAnalytics({
     AnalyticsTimeRange timeRange = AnalyticsTimeRange.last30Days,

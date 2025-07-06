@@ -186,6 +186,24 @@ class AnalyticsNotifier extends StateNotifier<AnalyticsState> {
     super.dispose();
   }
 
+  ///// Load dashboard analytics (convenience method for home page)
+  Future<void> loadDashboardAnalytics() async {
+    state = state.copyWith(isLoading: true, error: null);
+    
+    try {
+      final analyticsOverview = await _analyticsRepository.getDashboardAnalytics();
+      state = state.copyWith(
+        analyticsOverview: analyticsOverview,
+        isLoading: false,
+      );
+    } catch (e) {
+      state = state.copyWith(
+        error: e.toString(),
+        isLoading: false,
+      );
+    }
+  }
+
   // Fetch analytics overview
   Future<void> fetchAnalyticsOverview({
     DateTime? startDate,

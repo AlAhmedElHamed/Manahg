@@ -442,6 +442,32 @@
   margin-top: 10px;
 }
 
+.password-strength-indicator {
+  margin-top: 5px;
+  display: block;
+}
+
+/* Password strength level colors */
+.password-strength-very-weak {
+  color: #dc3545 !important; /* Red */
+}
+
+.password-strength-weak {
+  color: #fd7e14 !important; /* Orange */
+}
+
+.password-strength-moderate {
+  color: #ffc107 !important; /* Yellow */
+}
+
+.password-strength-strong {
+  color: #28a745 !important; /* Green */
+}
+
+.password-strength-very-strong {
+  color: #20c997 !important; /* Teal */
+}
+
 .strength-meter {
   height: 6px;
   background-color: #e9ecef;

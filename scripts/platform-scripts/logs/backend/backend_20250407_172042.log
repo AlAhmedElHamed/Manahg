@@ -1,0 +1,1288 @@
+compression not installed, skipping response compression
+[32minfo[39m: Running in DEVELOPMENT mode {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.674Z"}
+[32minfo[39m: Passport configuration loaded (OAuth strategies disabled for development) {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.707Z"}
+[32minfo[39m: Passport configuration loaded successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.707Z"}
+[32minfo[39m: Auth routes manually mounted at /api/auth (debug version) {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.874Z"}
+[32minfo[39m: Found 132 route files to load... {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.888Z"}
+[32minfo[39m: Route loading complete: 0 loaded, 132 skipped {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.891Z"}
+[32minfo[39m: Server running on port 5000 in development mode {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.896Z"}
+[32minfo[39m: MongoDB connected successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:20:44.915Z"}
+[0mGET /main.22e1124cdb80996abb81.hot-update.json [33m404[0m 6.440 ms - 180[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg0ZDkwOTRhNjkwMjBlYmE4NDdhM2FhIiwicm9sZSI6ImFkbWluIn0sImlhdCI6MTc1MTYzMzMxMiwiZXhwIjoxNzUyMjM4MTEyfQ.d-0lVMrRDKMcwfvEHLXkyybGAdu_GiSdUP2aIWoMWBo","service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:01.304Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:01.305Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:01.310Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:01.336Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:01.337Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:01.343Z"}
+[0mGET /api/auth/me [36m304[0m 47.428 ms - -[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.635Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.635Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.638Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.643Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.644Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.646Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.652Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.653Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.662Z"}
+[0mGET /api/auth/me [32m200[0m 30.327 ms - 956[0m
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.677Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.677Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:21:02.682Z"}
+[0mGET /api/auth/me [32m200[0m 41.186 ms - 956[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 1.921 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.385Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.385Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.387Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.392Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.393Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.395Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.398Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.398Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.403Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.403Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.409Z"}
+[0mGET /api/auth/me [32m200[0m 25.725 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:25:50.415Z"}
+[0mGET /api/auth/me [32m200[0m 25.113 ms - 956[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.955 ms - 34[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 1.124 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.836Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.837Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.841Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.845Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.846Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.848Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.852Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.853Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.857Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.857Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.861Z"}
+[0mGET /api/auth/me [32m200[0m 26.840 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:31:38.866Z"}
+[0mGET /api/auth/me [32m200[0m 22.833 ms - 956[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 1.096 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.531Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.531Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.533Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.537Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.537Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.540Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.545Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.545Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.550Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.550Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.557Z"}
+[0mGET /api/auth/me [32m200[0m 27.933 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:32:08.561Z"}
+[0mGET /api/auth/me [32m200[0m 26.246 ms - 956[0m
+[0mPOST /api/api/admin/reports/custom [33m404[0m 0.955 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.047 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.837 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.174Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.175Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.177Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.181Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.182Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.184Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.190Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.190Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.197Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.197Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.202Z"}
+[0mGET /api/auth/me [32m200[0m 28.787 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:34:40.207Z"}
+[0mGET /api/auth/me [32m200[0m 27.602 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.689 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.343Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.346Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.348Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.350Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.350Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.352Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.356Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.356Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.360Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.361Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.366Z"}
+[0mGET /api/auth/me [32m200[0m 25.343 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:35:01.371Z"}
+[0mGET /api/auth/me [32m200[0m 22.612 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.166 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.316 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.830 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.312Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.313Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.315Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.320Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.321Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.323Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.326Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.326Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.329Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.330Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.335Z"}
+[0mGET /api/auth/me [32m200[0m 24.207 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:36:50.340Z"}
+[0mGET /api/auth/me [32m200[0m 21.321 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.937 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.299Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.300Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.302Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.305Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.305Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.307Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.309Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.310Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.313Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.313Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.316Z"}
+[0mGET /api/auth/me [32m200[0m 18.693 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:27.322Z"}
+[0mGET /api/auth/me [32m200[0m 17.970 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.711 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.768Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.768Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.770Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.772Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.772Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.774Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.776Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.776Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.779Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.780Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.783Z"}
+[0mGET /api/auth/me [32m200[0m 17.059 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:40:51.788Z"}
+[0mGET /api/auth/me [32m200[0m 16.633 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.954 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.491Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.492Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.495Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.499Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.499Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.501Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.504Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.504Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.506Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.506Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.508Z"}
+[0mGET /api/auth/me [32m200[0m 18.782 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:44:38.512Z"}
+[0mGET /api/auth/me [32m200[0m 14.352 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.052 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.005 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.228Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.228Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.230Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.233Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.233Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.235Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.239Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.239Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.242Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.242Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.245Z"}
+[0mGET /api/auth/me [32m200[0m 19.478 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:00.249Z"}
+[0mGET /api/auth/me [32m200[0m 17.739 ms - 956[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:06.995Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:06.996Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:06.998Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjM0NjcxLCJleHAiOjE3NTIyMzk0NzF9.7-ru_4j3Zx7rSoCPvzsJPdtG_fsbV4Om_lZWxxhoJZA","service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.001Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.001Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.003Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.006Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.006Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.008Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.008Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.013Z"}
+[0mGET /api/auth/me [32m200[0m 18.811 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:07.017Z"}
+[0mGET /api/auth/me [32m200[0m 17.416 ms - 956[0m
+[32minfo[39m: Login attempt with: {"email":"superadmin@coursefunnels.com","password":"superadmin123","rememberMe":true,"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.072Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.075Z"}
+[32minfo[39m: Password match: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.197Z"}
+[32minfo[39m: User verification status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.198Z"}
+[32minfo[39m: User active status: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.198Z"}
+[32minfo[39m: Creating token for user: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.198Z"}
+[32minfo[39m: Token created successfully {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.202Z"}
+[0mPOST /api/auth/login [32m200[0m 131.569 ms - 373[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.545Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.545Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.546Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.548Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.548Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:46.550Z"}
+[0mGET /api/auth/me [32m200[0m 5.944 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.894 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:59.565Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:59.565Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:59.567Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:59.569Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:59.569Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:52:59.571Z"}
+[0mGET /api/auth/me [32m200[0m 6.682 ms - 956[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:01.344Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:01.345Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:01.345Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:01.347Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:01.347Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:01.349Z"}
+[0mGET /api/auth/me [32m200[0m 4.776 ms - 956[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:04.987Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:04.988Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:04.990Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:04.992Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:04.992Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T14:53:04.996Z"}
+[0mGET /api/auth/me [32m200[0m 9.080 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.127 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.464Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.464Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.468Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.472Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.472Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.474Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.478Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.478Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.481Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.481Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.484Z"}
+[0mGET /api/auth/me [32m200[0m 21.922 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:00:19.489Z"}
+[0mGET /api/auth/me [32m200[0m 19.317 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.637 ms - 34[0m
+[0mGET /api/placeholder/150/150 [33m404[0m 0.981 ms - 34[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 1.271 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.717Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.717Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.720Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.724Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.724Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.726Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.728Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.729Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.730Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.731Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.732Z"}
+[0mGET /api/auth/me [32m200[0m 16.204 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:03:32.734Z"}
+[0mGET /api/auth/me [32m200[0m 11.653 ms - 956[0m
+[0mGET /api/api/admin/analytics/platform [33m404[0m 0.682 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.146Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.146Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.148Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.151Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.151Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.153Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.156Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.156Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.160Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.161Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.165Z"}
+[0mGET /api/auth/me [32m200[0m 20.690 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:06:40.168Z"}
+[0mGET /api/auth/me [32m200[0m 19.233 ms - 956[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.805Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.805Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.807Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.810Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.811Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.813Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.816Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.816Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.819Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.819Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.824Z"}
+[0mGET /api/auth/me [32m200[0m 20.589 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:11:41.827Z"}
+[0mGET /api/auth/me [32m200[0m 18.377 ms - 956[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.655Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.655Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.657Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.659Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.660Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.662Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.666Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.666Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.671Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.671Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.674Z"}
+[0mGET /api/auth/me [32m200[0m 20.054 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:12:08.677Z"}
+[0mGET /api/auth/me [32m200[0m 20.001 ms - 956[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 1.222 ms - 34[0m
+[0mGET /api/security/permissions [33m404[0m 0.997 ms - 34[0m
+[0mGET /api/security/roles [33m404[0m 0.657 ms - 34[0m
+[0mGET /api/security/logs [33m404[0m 0.692 ms - 34[0m
+[0mGET /api/security/two-factor [33m404[0m 0.623 ms - 34[0m
+[0mGET /api/security/sessions [33m404[0m 0.494 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.813 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 1.292 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.876 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.705 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.912 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 2.274 ms - 34[0m
+[0mGET /api/admin/analytics/platform [33m404[0m 0.730 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.182Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.183Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.185Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.189Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.189Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.191Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.195Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.196Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.200Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.200Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.202Z"}
+[0mGET /api/auth/me [32m200[0m 21.688 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T15:31:37.206Z"}
+[0mGET /api/auth/me [32m200[0m 18.221 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 1.158 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.743 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.743 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.858 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.295Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.298Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.301Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.311Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.312Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.313Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.318Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.318Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.320Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.320Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.322Z"}
+[0mGET /api/auth/me [32m200[0m 33.707 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:02:23.327Z"}
+[0mGET /api/auth/me [32m200[0m 16.538 ms - 956[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.077Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.077Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.079Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.082Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.082Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.084Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.087Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.087Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.091Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.091Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.093Z"}
+[0mGET /api/auth/me [32m200[0m 17.566 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:07:09.096Z"}
+[0mGET /api/auth/me [32m200[0m 15.938 ms - 956[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.914 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 1.060 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.851 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.804 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.471 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.757 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.827 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.931 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.944 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.502 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.777 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.753 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.869 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.807 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.979 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.731 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.839 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.543 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.950 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.787 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.994 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.798 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.838 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.758 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.784 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.571 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.628 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.858 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.709 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.644 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.795 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.801 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.785 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.756 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.884 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.748 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.762 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.820 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.821 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.461 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.613 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 2.911 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.737 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.555 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.569 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.835 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.687 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.790 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 2.663 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.538 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.529 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.819 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.719 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.618 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.694 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.443 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.616 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.685 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.472 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.414 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.691 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.785 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.877 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.525 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.665 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.764 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.474 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.501 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.978 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.897 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.744 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.725 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.613 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.645 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.486 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.713 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.625 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.436 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.694 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.574 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.491 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.545 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.496 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.589 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.541 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.938 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.801 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.641 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.675 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.574 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.590 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.629 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.469 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.449 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.628 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.835 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.697 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.579 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.449 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.386 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.597 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.984 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.372 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.601 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.567 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.753 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.691 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.858 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.745 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.588 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.700 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.569 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.595 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.818 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.686 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.615 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.655 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.546 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.699 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.448 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.727 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.453 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.667 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.616 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.731 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.876 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.773 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.453 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.759 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.001 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.961 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.687 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.721 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.644 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.460 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.567 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.686 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.782 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.825 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.954 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.806 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.656 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.776 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.525 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.610 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.869 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.802 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.731 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.634 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.724 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.751 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.771 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.666 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.718 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.593 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.653 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.674 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.526 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.681 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.619 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.767 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.747 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.736 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.721 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.905 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.966 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.777 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.628 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.583 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.615 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.710 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.651 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.616 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.707 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.631 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.896 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.653 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.707 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.678 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.627 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.676 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.695 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.497 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.563 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.582 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.723 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.752 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.788 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.801 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.926 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.754 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.745 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.696 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.848 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.825 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 1.027 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.508 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.674 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.600 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.610 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.805 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.748 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.653 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.732 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.843 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.571 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.691 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.538 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.575 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.655 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.907 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.568 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.475 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.677 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.658 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.748 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.750 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.534 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.434 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.833 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.852 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.218 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.514 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.496 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.546 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 1.694 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 1.051 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.731 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.733 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.723 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.746 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 1.115 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.060 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.798 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.813 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.451 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.487 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.564 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.578 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.695 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.620 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.720 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.605 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.554 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.531 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.774 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.769 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.993 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.831 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.715 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.822 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.783 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.830 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.900 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.803 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 1.035 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 1.018 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.932 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.847 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.947 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.713 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.939 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.461 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.901 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.730 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.855 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.995 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.536 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.538 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.516 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.473 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.731 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.547 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.671 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.580 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.481 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.415 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.430 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.492 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.606 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.538 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.702 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.575 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 1.159 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.768 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.511 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.622 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.421 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.421 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.449 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.588 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.702 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.664 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.595 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.700 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.601 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.517 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.662 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.584 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.481 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.717 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.782 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.917 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.563 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.668 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.487 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.668 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.816 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.515 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.688 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.474 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.456 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.728 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.691 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.663 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.552 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.559 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.409 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.606 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.511 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.704 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.759 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.627 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.624 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.569 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.478 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.777 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.757 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.418 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.623 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.582 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.651 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.592 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.794 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.959 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.563 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.697 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.798 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.944 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.560 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.692 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.659 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.738 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.835 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.892 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.766 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.709 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.735Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.735Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.737Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.740Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.740Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.742Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.744Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.745Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.747Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.747Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.750Z"}
+[0mGET /api/auth/me [32m200[0m 17.169 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:15:59.754Z"}
+[0mGET /api/auth/me [32m200[0m 14.659 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.686 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.633 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.626 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.846 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.672 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.649 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.767 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.979 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.520 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.810 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.843 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.844 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.484 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.732 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.472 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.651 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.532 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.505 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.711 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.557 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.723 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.708 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.505 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.591 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.390 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.423 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.618 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.398 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.397 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.461 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.601 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.851 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.596 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.719 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.445 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.024 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.438 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.658 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.507 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.555 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.547 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.545 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.531 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.671 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.556 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.867 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.471 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.598 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.772 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.493 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.742 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.590 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.714 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.691 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.744 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 1.280 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.621 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.727 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.707 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.681 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.505 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.438 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.408 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.563 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.742 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.608 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.598 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.873 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.679 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.816 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.516 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.701 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.459 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.666 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.571 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.599 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.827 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.717 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.795 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.771 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.806 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.610 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.695 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.835 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.601 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.879 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.815 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.523 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.593 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.576 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.554 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.578 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.442 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.621 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.468 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.647 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.717 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.527 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.577 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.518 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.580 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.628 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.596 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.408 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.394 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 3.455 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.613 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.485 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.761 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.665 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.662 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.835 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.580 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.541 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.845 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.340 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.474 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.638 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.481 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.622 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.848 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.797 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.537 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.488 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.375 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.550 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.642 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.406 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.536 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.538 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.620 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.715 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.700 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.462 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 3.756 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.852 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.777 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.609 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.763 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.575 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.551 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.584 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.559 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.576 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.588 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.519 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.658 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.642 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.424 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.482 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.403 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.608 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.405 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.466 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.594 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.642 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.651 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.855 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.509 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.659 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.689 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.588 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.758 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.644 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.515 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.918 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.494 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.670 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.618 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.566 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.718 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.841 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.529 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.897 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.943 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.399 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.617 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.602 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.898 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.745 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.899 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.675 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.672 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.631 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.613 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.506 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.509 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.419 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.446 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.497 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.489 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.529 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.609 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.611 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.526 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.591 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.549 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.501 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.511 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.535 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.542 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.817 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.683 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.648 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.556 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.452 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.427 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.389 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.735 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.047 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.622 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.412 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.634 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.429 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.478 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.418 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.538 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.733 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.682 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.741 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.598 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.858 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.733 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.695 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.689 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.602 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.687 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.642 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.871 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.578 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.534 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.617 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.661 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.619 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.699 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.562 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.756 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.694 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.771 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.531 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.561 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.511 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.576 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.612 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.471 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.766 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.652 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.465 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.657 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.665 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.594 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 1.048 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.474 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.422 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.696 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.669 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.561 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.618 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.609 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.416 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.677 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.944 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.505 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.509 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.543 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.443 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.539 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.543 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 1.017 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.607 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.763 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.493 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.537 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.732 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 1.213 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.672 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 1.083 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.608 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.769 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.651 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.623 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.540 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.577 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.825 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.771 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.783 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.671 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.385 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.447 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.711 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.600 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.469 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.399 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.449 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.565 ms - 34[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.702 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.963 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.905 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.403 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.361 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.481 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.636 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.542 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.441 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.474 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.479 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.805 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.492 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.474 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.489 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.537 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.429 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.589 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.660 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.599 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.605 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.529 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.598 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.560 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.514 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.338 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.726 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.857 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.450 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.621 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.763 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.524 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.572 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.721 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.638 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.569 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.537 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.574 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.511 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.525 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.429 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.428 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.606 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.370 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.415 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.591 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.458 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.482 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.816 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.561 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.863 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.752 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.457 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.699 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.578 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.473 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.545 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.598 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.317 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.446 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.630 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.595 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.500 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.627 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.506 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.476 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.583 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.628 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.663 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.607 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.426 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.493 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.828 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.818 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.686 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.895 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.434 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.378 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.591 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.393 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.439 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.596 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.553 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.730 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.647 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.517 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.849 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.530 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.710 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.602 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.659 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.710 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.549 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.579 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.732 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.611 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.527 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.685 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.545 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.795 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.435 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.524 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.848 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.424 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.374 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.377 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.634 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.616 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.768 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.675 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.607 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.706 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.470 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.670 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.402 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.390 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.346 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.533 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.605 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.639 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 1.114 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.574 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.561 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.682 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.450 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.384 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.450 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.466 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.481 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.686 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.519 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.610 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.838 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.609 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.594 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.431 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.565 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.739 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.571 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.663 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.523 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.590 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.442 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.440 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.597 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.551 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.520 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.615 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.574 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.631 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.485 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.543 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.807 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.865 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.483 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.429 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 1.015 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.531 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.539 ms - 34[0m
+[0mGET /api/subscriptions/metrics?timeRange=30d [33m404[0m 0.562 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.752 ms - 34[0m
+[0mGET /api/system/metrics [33m404[0m 0.468 ms - 34[0m
+[0mGET /api/tenants/[object%20Object]/metrics [33m404[0m 0.834 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.902Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.903Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.905Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.910Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.910Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.912Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.915Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.915Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.917Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.917Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.920Z"}
+[0mGET /api/auth/me [32m200[0m 18.483 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:31:17.923Z"}
+[0mGET /api/auth/me [32m200[0m 14.341 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.520 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.512 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.562 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.629 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.142Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.143Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.146Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.149Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.149Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.151Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.154Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.154Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.157Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.157Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.159Z"}
+[0mGET /api/auth/me [32m200[0m 18.505 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:33:47.162Z"}
+[0mGET /api/auth/me [32m200[0m 14.898 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.791 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.794 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.555 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.669 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.238Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.238Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.240Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.242Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.242Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.244Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.245Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.246Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.247Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.247Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.249Z"}
+[0mGET /api/auth/me [32m200[0m 12.778 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:01.251Z"}
+[0mGET /api/auth/me [32m200[0m 10.505 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.696 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.563 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.640 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.587 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.443Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.443Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.445Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.448Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.448Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.450Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.453Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.453Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.456Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.456Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.458Z"}
+[0mGET /api/auth/me [32m200[0m 16.955 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:13.461Z"}
+[0mGET /api/auth/me [32m200[0m 14.658 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.573 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.550 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.545 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.660 ms - 34[0m
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.091Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.091Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.094Z"}
+[32minfo[39m: Auth middleware - Headers: {"authorization":"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1N2I2ZTYyNjliMGQyY2VkYzQwNjYzIiwicm9sZSI6InN1cGVyYWRtaW4ifSwiaWF0IjoxNzUxNjQwNzY2LCJleHAiOjE3NTIyNDU1NjZ9.-qTAPYs_DnRll-QjwQcy4GQQv6oNSd5nDmv35UuhoUE","service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.096Z"}
+[32minfo[39m: Auth middleware - Token received: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.096Z"}
+[32minfo[39m: Auth middleware - Token verified, userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.098Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.100Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.100Z"}
+[32minfo[39m: Auth middleware - User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.102Z"}
+[32minfo[39m: GET /me request received with userId: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.102Z"}
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.103Z"}
+[0mGET /api/auth/me [32m200[0m 13.482 ms - 956[0m
+[32minfo[39m: User found: {"service":"coursefunnels-backend","timestamp":"2025-07-04T20:34:44.106Z"}
+[0mGET /api/auth/me [32m200[0m 11.140 ms - 956[0m
+[0mGET /api/admin/analytics/platform?timeRange=30d [33m404[0m 0.710 ms - 34[0m
+[0mGET /api/admin/analytics/engagement?timeRange=30d [33m404[0m 0.781 ms - 34[0m
+[0mGET /api/api/admin/analytics/revenue?timeRange=30d [33m404[0m 0.562 ms - 34[0m
+[0mGET /api/admin/system/performance?timeRange=30d [33m404[0m 0.681 ms - 34[0m
+^C

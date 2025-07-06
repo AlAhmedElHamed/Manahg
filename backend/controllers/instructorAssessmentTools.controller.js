@@ -702,6 +702,1054 @@ class InstructorAssessmentToolsController {
     // Log assessment activity for audit purposes
     console.log(`Assessment activity: ${action} by instructor ${instructorId}`, details);
   }
+
+  /**
+   * Get all assessments for an instructor
+   */
+  async getAssessments(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { courseId, type, status, page = 1, limit = 10 } = req.query;
+
+      // Build query
+      const query = { instructor: instructorId };
+      if (courseId) query.course = courseId;
+      if (type && type !== 'all') query.type = type;
+      if (status && status !== 'all') query.status = status;
+
+      // Get assessments with pagination
+      const skip = (page - 1) * limit;
+      
+      // Combine quizzes and assignments as assessments
+      const [quizzes, assignments] = await Promise.all([
+        Quiz.find(query)
+          .populate('course', 'title')
+          .skip(skip)
+          .limit(Number(limit))
+          .lean(),
+        Assignment.find(query)
+          .populate('course', 'title')
+          .skip(skip)
+          .limit(Number(limit))
+          .lean()
+      ]);
+
+      // Transform and combine results
+      const assessments = [
+        ...quizzes.map(quiz => ({
+          ...quiz,
+          assessmentType: 'quiz'
+        })),
+        ...assignments.map(assignment => ({
+          ...assignment,
+          assessmentType: 'assignment'
+        }))
+      ];
+
+      // Sort by createdAt date
+      assessments.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      // Get total counts
+      const [totalQuizzes, totalAssignments] = await Promise.all([
+        Quiz.countDocuments(query),
+        Assignment.countDocuments(query)
+      ]);
+
+      const totalAssessments = totalQuizzes + totalAssignments;
+      const totalPages = Math.ceil(totalAssessments / limit);
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          assessments,
+          pagination: {
+            total: totalAssessments,
+            page: Number(page),
+            limit: Number(limit),
+            pages: totalPages
+          },
+          stats: {
+            quizzes: totalQuizzes,
+            assignments: totalAssignments
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in getAssessments:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve assessments',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Get a specific assessment by ID
+   */
+  async getAssessmentById(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const { assessmentId } = req.params;
+      const instructorId = req.user._id;
+
+      // Try to find as quiz first
+      let assessment = await Quiz.findOne({ 
+        _id: assessmentId, 
+        instructor: instructorId 
+      })
+      .populate('course', 'title')
+      .lean();
+
+      let assessmentType = 'quiz';
+
+      // If not found as quiz, try as assignment
+      if (!assessment) {
+        assessment = await Assignment.findOne({ 
+          _id: assessmentId, 
+          instructor: instructorId 
+        })
+        .populate('course', 'title')
+        .lean();
+        
+        assessmentType = 'assignment';
+      }
+
+      if (!assessment) {
+        return res.status(404).json({
+          success: false,
+          message: 'Assessment not found'
+        });
+      }
+
+      // Add assessment type to response
+      assessment.assessmentType = assessmentType;
+
+      return res.status(200).json({
+        success: true,
+        data: assessment
+      });
+    } catch (error) {
+      console.error('Error in getAssessmentById:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Create a new assessment
+   */
+  async createAssessment(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { 
+        title, 
+        type, 
+        courseId, 
+        dueDate, 
+        totalPoints, 
+        questions,
+        instructions,
+        timeLimit 
+      } = req.body;
+
+      // Verify course exists and belongs to instructor
+      const course = await Course.findOne({ 
+        _id: courseId, 
+        instructor: instructorId 
+      });
+
+      if (!course) {
+        return res.status(404).json({
+          success: false,
+          message: 'Course not found or you do not have permission'
+        });
+      }
+
+      // Create assessment based on type
+      let assessment;
+      if (type === 'quiz') {
+        assessment = new Quiz({
+          title,
+          course: courseId,
+          instructor: instructorId,
+          questions: questions || [],
+          totalPoints,
+          timeLimit,
+          dueDate,
+          instructions,
+          status: 'draft'
+        });
+      } else if (type === 'assignment') {
+        assessment = new Assignment({
+          title,
+          course: courseId,
+          instructor: instructorId,
+          instructions,
+          totalPoints,
+          dueDate,
+          status: 'draft'
+        });
+      } else {
+        // Handle exam or other types
+        return res.status(400).json({
+          success: false,
+          message: 'Unsupported assessment type'
+        });
+      }
+
+      await assessment.save();
+
+      return res.status(201).json({
+        success: true,
+        message: 'Assessment created successfully',
+        data: assessment
+      });
+    } catch (error) {
+      console.error('Error in createAssessment:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to create assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Update an assessment
+   */
+  async updateAssessment(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const { assessmentId } = req.params;
+      const instructorId = req.user._id;
+      const updateData = { ...req.body };
+
+      // Try to find and update as quiz first
+      let assessment = await Quiz.findOneAndUpdate(
+        { _id: assessmentId, instructor: instructorId },
+        updateData,
+        { new: true }
+      );
+
+      let assessmentType = 'quiz';
+
+      // If not found as quiz, try as assignment
+      if (!assessment) {
+        assessment = await Assignment.findOneAndUpdate(
+          { _id: assessmentId, instructor: instructorId },
+          updateData,
+          { new: true }
+        );
+        
+        assessmentType = 'assignment';
+      }
+
+      if (!assessment) {
+        return res.status(404).json({
+          success: false,
+          message: 'Assessment not found or you do not have permission'
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: 'Assessment updated successfully',
+        data: {
+          ...assessment.toObject(),
+          assessmentType
+        }
+      });
+    } catch (error) {
+      console.error('Error in updateAssessment:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to update assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Delete an assessment
+   */
+  async deleteAssessment(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const { assessmentId } = req.params;
+      const instructorId = req.user._id;
+
+      // Try to delete as quiz first
+      let deleted = await Quiz.findOneAndDelete({ 
+        _id: assessmentId, 
+        instructor: instructorId 
+      });
+
+      // If not found as quiz, try as assignment
+      if (!deleted) {
+        deleted = await Assignment.findOneAndDelete({ 
+          _id: assessmentId, 
+          instructor: instructorId 
+        });
+      }
+
+      if (!deleted) {
+        return res.status(404).json({
+          success: false,
+          message: 'Assessment not found or you do not have permission'
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: 'Assessment deleted successfully'
+      });
+    } catch (error) {
+      console.error('Error in deleteAssessment:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to delete assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Get questions from the question bank
+   */
+  async getQuestionBank(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { 
+        category, 
+        difficulty, 
+        type, 
+        search,
+        page = 1, 
+        limit = 20 
+      } = req.query;
+
+      // Build query
+      const query = { instructor: instructorId };
+      if (category) query.category = category;
+      if (difficulty && difficulty !== 'all') query.difficulty = difficulty;
+      if (type && type !== 'all') query.type = type;
+      if (search) query.$text = { $search: search };
+
+      // Get questions with pagination
+      const skip = (page - 1) * limit;
+      
+      // For now, we'll use the Quiz model's questions as our question bank
+      // In a real implementation, you might have a dedicated QuestionBank model
+      const questions = await Quiz.aggregate([
+        { $match: { instructor: instructorId } },
+        { $unwind: '$questions' },
+        { $replaceRoot: { newRoot: '$questions' } },
+        { $skip: skip },
+        { $limit: Number(limit) }
+      ]);
+
+      // Get total count
+      const totalQuestions = await Quiz.aggregate([
+        { $match: { instructor: instructorId } },
+        { $unwind: '$questions' },
+        { $count: 'total' }
+      ]);
+
+      const total = totalQuestions.length > 0 ? totalQuestions[0].total : 0;
+      const totalPages = Math.ceil(total / limit);
+
+      // Mock categories and statistics for the question bank
+      const categories = [
+        { name: 'Programming', count: Math.floor(total * 0.4) },
+        { name: 'Web Development', count: Math.floor(total * 0.3) },
+        { name: 'Data Science', count: Math.floor(total * 0.2) },
+        { name: 'General', count: Math.floor(total * 0.1) }
+      ];
+
+      const difficultyStats = {
+        easy: Math.floor(total * 0.3),
+        medium: Math.floor(total * 0.5),
+        hard: Math.floor(total * 0.2)
+      };
+
+      const typeStats = {
+        'multiple-choice': Math.floor(total * 0.6),
+        'true-false': Math.floor(total * 0.2),
+        'short-answer': Math.floor(total * 0.15),
+        'essay': Math.floor(total * 0.05)
+      };
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          questions,
+          pagination: {
+            total,
+            page: Number(page),
+            limit: Number(limit),
+            pages: totalPages
+          },
+          categories,
+          stats: {
+            difficulty: difficultyStats,
+            type: typeStats
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in getQuestionBank:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve question bank',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Add a question to the question bank
+   */
+  async addQuestionToBank(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { 
+        question, 
+        type, 
+        category, 
+        difficulty, 
+        options, 
+        correctAnswer,
+        points 
+      } = req.body;
+
+      // In a real implementation, you would have a dedicated QuestionBank model
+      // For now, we'll create a special quiz to store shared questions
+      let questionBank = await Quiz.findOne({ 
+        instructor: instructorId, 
+        isQuestionBank: true 
+      });
+
+      if (!questionBank) {
+        // Create a new question bank quiz if it doesn't exist
+        questionBank = new Quiz({
+          title: 'Question Bank',
+          instructor: instructorId,
+          isQuestionBank: true,
+          questions: []
+        });
+      }
+
+      // Create new question object
+      const newQuestion = {
+        text: question,
+        type,
+        category: category || 'General',
+        difficulty: difficulty || 'medium',
+        options: options || [],
+        correctAnswer,
+        points: points || 1,
+        createdAt: new Date()
+      };
+
+      // Add question to question bank
+      questionBank.questions.push(newQuestion);
+      await questionBank.save();
+
+      return res.status(201).json({
+        success: true,
+        message: 'Question added to bank successfully',
+        data: newQuestion
+      });
+    } catch (error) {
+      console.error('Error in addQuestionToBank:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to add question to bank',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
 }
+
+  /**
+   * Get all assessments for an instructor
+   */
+  async getAssessments(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { courseId, type, status, page = 1, limit = 10 } = req.query;
+
+      // Build query
+      const query = { instructor: instructorId };
+      if (courseId) query.course = courseId;
+      if (type && type !== 'all') query.type = type;
+      if (status && status !== 'all') query.status = status;
+
+      // Get assessments with pagination
+      const skip = (page - 1) * limit;
+      
+      // Combine quizzes and assignments as assessments
+      const [quizzes, assignments] = await Promise.all([
+        Quiz.find(query)
+          .populate('course', 'title')
+          .skip(skip)
+          .limit(Number(limit))
+          .lean(),
+        Assignment.find(query)
+          .populate('course', 'title')
+          .skip(skip)
+          .limit(Number(limit))
+          .lean()
+      ]);
+
+      // Transform and combine results
+      const assessments = [
+        ...quizzes.map(quiz => ({
+          ...quiz,
+          assessmentType: 'quiz'
+        })),
+        ...assignments.map(assignment => ({
+          ...assignment,
+          assessmentType: 'assignment'
+        }))
+      ];
+
+      // Sort by createdAt date
+      assessments.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+      // Get total counts
+      const [totalQuizzes, totalAssignments] = await Promise.all([
+        Quiz.countDocuments(query),
+        Assignment.countDocuments(query)
+      ]);
+
+      const totalAssessments = totalQuizzes + totalAssignments;
+      const totalPages = Math.ceil(totalAssessments / limit);
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          assessments,
+          pagination: {
+            total: totalAssessments,
+            page: Number(page),
+            limit: Number(limit),
+            pages: totalPages
+          },
+          stats: {
+            quizzes: totalQuizzes,
+            assignments: totalAssignments
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in getAssessments:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve assessments',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Get a specific assessment by ID
+   */
+  async getAssessmentById(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const { assessmentId } = req.params;
+      const instructorId = req.user._id;
+
+      // Try to find as quiz first
+      let assessment = await Quiz.findOne({ 
+        _id: assessmentId, 
+        instructor: instructorId 
+      })
+      .populate('course', 'title')
+      .lean();
+
+      let assessmentType = 'quiz';
+
+      // If not found as quiz, try as assignment
+      if (!assessment) {
+        assessment = await Assignment.findOne({ 
+          _id: assessmentId, 
+          instructor: instructorId 
+        })
+        .populate('course', 'title')
+        .lean();
+        
+        assessmentType = 'assignment';
+      }
+
+      if (!assessment) {
+        return res.status(404).json({
+          success: false,
+          message: 'Assessment not found'
+        });
+      }
+
+      // Add assessment type to response
+      assessment.assessmentType = assessmentType;
+
+      return res.status(200).json({
+        success: true,
+        data: assessment
+      });
+    } catch (error) {
+      console.error('Error in getAssessmentById:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Create a new assessment
+   */
+  async createAssessment(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { 
+        title, 
+        type, 
+        courseId, 
+        dueDate, 
+        totalPoints, 
+        questions,
+        instructions,
+        timeLimit 
+      } = req.body;
+
+      // Verify course exists and belongs to instructor
+      const course = await Course.findOne({ 
+        _id: courseId, 
+        instructor: instructorId 
+      });
+
+      if (!course) {
+        return res.status(404).json({
+          success: false,
+          message: 'Course not found or you do not have permission'
+        });
+      }
+
+      // Create assessment based on type
+      let assessment;
+      if (type === 'quiz') {
+        assessment = new Quiz({
+          title,
+          course: courseId,
+          instructor: instructorId,
+          questions: questions || [],
+          totalPoints,
+          timeLimit,
+          dueDate,
+          instructions,
+          status: 'draft'
+        });
+      } else if (type === 'assignment') {
+        assessment = new Assignment({
+          title,
+          course: courseId,
+          instructor: instructorId,
+          instructions,
+          totalPoints,
+          dueDate,
+          status: 'draft'
+        });
+      } else {
+        // Handle exam or other types
+        return res.status(400).json({
+          success: false,
+          message: 'Unsupported assessment type'
+        });
+      }
+
+      await assessment.save();
+
+      return res.status(201).json({
+        success: true,
+        message: 'Assessment created successfully',
+        data: assessment
+      });
+    } catch (error) {
+      console.error('Error in createAssessment:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to create assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Update an assessment
+   */
+  async updateAssessment(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const { assessmentId } = req.params;
+      const instructorId = req.user._id;
+      const updateData = { ...req.body };
+
+      // Try to find and update as quiz first
+      let assessment = await Quiz.findOneAndUpdate(
+        { _id: assessmentId, instructor: instructorId },
+        updateData,
+        { new: true }
+      );
+
+      let assessmentType = 'quiz';
+
+      // If not found as quiz, try as assignment
+      if (!assessment) {
+        assessment = await Assignment.findOneAndUpdate(
+          { _id: assessmentId, instructor: instructorId },
+          updateData,
+          { new: true }
+        );
+        
+        assessmentType = 'assignment';
+      }
+
+      if (!assessment) {
+        return res.status(404).json({
+          success: false,
+          message: 'Assessment not found or you do not have permission'
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: 'Assessment updated successfully',
+        data: {
+          ...assessment.toObject(),
+          assessmentType
+        }
+      });
+    } catch (error) {
+      console.error('Error in updateAssessment:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to update assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Delete an assessment
+   */
+  async deleteAssessment(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const { assessmentId } = req.params;
+      const instructorId = req.user._id;
+
+      // Try to delete as quiz first
+      let deleted = await Quiz.findOneAndDelete({ 
+        _id: assessmentId, 
+        instructor: instructorId 
+      });
+
+      // If not found as quiz, try as assignment
+      if (!deleted) {
+        deleted = await Assignment.findOneAndDelete({ 
+          _id: assessmentId, 
+          instructor: instructorId 
+        });
+      }
+
+      if (!deleted) {
+        return res.status(404).json({
+          success: false,
+          message: 'Assessment not found or you do not have permission'
+        });
+      }
+
+      return res.status(200).json({
+        success: true,
+        message: 'Assessment deleted successfully'
+      });
+    } catch (error) {
+      console.error('Error in deleteAssessment:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to delete assessment',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Get questions from the question bank
+   */
+  async getQuestionBank(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { 
+        category, 
+        difficulty, 
+        type, 
+        search,
+        page = 1, 
+        limit = 20 
+      } = req.query;
+
+      // Build query
+      const query = { instructor: instructorId };
+      if (category) query.category = category;
+      if (difficulty && difficulty !== 'all') query.difficulty = difficulty;
+      if (type && type !== 'all') query.type = type;
+      if (search) query.$text = { $search: search };
+
+      // Get questions with pagination
+      const skip = (page - 1) * limit;
+      
+      // For now, we'll use the Quiz model's questions as our question bank
+      // In a real implementation, you might have a dedicated QuestionBank model
+      const questions = await Quiz.aggregate([
+        { $match: { instructor: instructorId } },
+        { $unwind: '$questions' },
+        { $replaceRoot: { newRoot: '$questions' } },
+        { $skip: skip },
+        { $limit: Number(limit) }
+      ]);
+
+      // Get total count
+      const totalQuestions = await Quiz.aggregate([
+        { $match: { instructor: instructorId } },
+        { $unwind: '$questions' },
+        { $count: 'total' }
+      ]);
+
+      const total = totalQuestions.length > 0 ? totalQuestions[0].total : 0;
+      const totalPages = Math.ceil(total / limit);
+
+      // Mock categories and statistics for the question bank
+      const categories = [
+        { name: 'Programming', count: Math.floor(total * 0.4) },
+        { name: 'Web Development', count: Math.floor(total * 0.3) },
+        { name: 'Data Science', count: Math.floor(total * 0.2) },
+        { name: 'General', count: Math.floor(total * 0.1) }
+      ];
+
+      const difficultyStats = {
+        easy: Math.floor(total * 0.3),
+        medium: Math.floor(total * 0.5),
+        hard: Math.floor(total * 0.2)
+      };
+
+      const typeStats = {
+        'multiple-choice': Math.floor(total * 0.6),
+        'true-false': Math.floor(total * 0.2),
+        'short-answer': Math.floor(total * 0.15),
+        'essay': Math.floor(total * 0.05)
+      };
+
+      return res.status(200).json({
+        success: true,
+        data: {
+          questions,
+          pagination: {
+            total,
+            page: Number(page),
+            limit: Number(limit),
+            pages: totalPages
+          },
+          categories,
+          stats: {
+            difficulty: difficultyStats,
+            type: typeStats
+          }
+        }
+      });
+    } catch (error) {
+      console.error('Error in getQuestionBank:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to retrieve question bank',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
+
+  /**
+   * Add a question to the question bank
+   */
+  async addQuestionToBank(req, res) {
+    try {
+      const errors = validationResult(req);
+      if (!errors.isEmpty()) {
+        return res.status(400).json({ 
+          success: false, 
+          errors: errors.array() 
+        });
+      }
+
+      const instructorId = req.user._id;
+      const { 
+        question, 
+        type, 
+        category, 
+        difficulty, 
+        options, 
+        correctAnswer,
+        points 
+      } = req.body;
+
+      // In a real implementation, you would have a dedicated QuestionBank model
+      // For now, we'll create a special quiz to store shared questions
+      let questionBank = await Quiz.findOne({ 
+        instructor: instructorId, 
+        isQuestionBank: true 
+      });
+
+      if (!questionBank) {
+        // Create a new question bank quiz if it doesn't exist
+        questionBank = new Quiz({
+          title: 'Question Bank',
+          instructor: instructorId,
+          isQuestionBank: true,
+          questions: []
+        });
+      }
+
+      // Create new question object
+      const newQuestion = {
+        text: question,
+        type,
+        category: category || 'General',
+        difficulty: difficulty || 'medium',
+        options: options || [],
+        correctAnswer,
+        points: points || 1,
+        createdAt: new Date()
+      };
+
+      // Add question to question bank
+      questionBank.questions.push(newQuestion);
+      await questionBank.save();
+
+      return res.status(201).json({
+        success: true,
+        message: 'Question added to bank successfully',
+        data: newQuestion
+      });
+    } catch (error) {
+      console.error('Error in addQuestionToBank:', error);
+      return res.status(500).json({
+        success: false,
+        message: 'Failed to add question to bank',
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+  }
 
 module.exports = new InstructorAssessmentToolsController();

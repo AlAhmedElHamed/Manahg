@@ -65,6 +65,9 @@ export const AdminStudentManagement = createPlaceholder('Admin Student Managemen
 export const AdminAccessAnalytics = createPlaceholder('Admin Access Analytics');
 export const AdminSubscriptionAnalytics = createPlaceholder('Admin Subscription Analytics');
 export const AdminSystemSettings = createPlaceholder('Admin System Settings');
+export const SecurityManagement = createPlaceholder('Security Management');
+export const SystemConfiguration = createPlaceholder('System Configuration');
+export const IntegrationHub = createPlaceholder('Integration Hub');
 
 // Instructor Dashboard Components
 export const InstructorDashboardHome = createPlaceholder('Instructor Dashboard Home');

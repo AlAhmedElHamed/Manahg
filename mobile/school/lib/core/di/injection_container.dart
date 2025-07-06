@@ -11,7 +11,12 @@ import '../services/analytics_service.dart';
 import '../services/notification_service.dart';
 import '../services/firebase_messaging_service.dart';
 import '../storage/secure_storage_service.dart';
+import '../storage/secure_storage.dart';
 import '../storage/local_storage_service.dart';
+import '../../data/services/auth_service.dart' as DataAuthService;
+import '../../data/services/course_service.dart' as DataCourseService;
+import '../../data/services/student_service.dart' as DataStudentService;
+import '../../data/services/analytics_service.dart' as DataAnalyticsService;
 import '../../data/repositories/auth_repository.dart';
 import '../../data/repositories/course_repository.dart';
 import '../../data/repositories/student_repository.dart';
@@ -44,11 +49,14 @@ Future<void> init() async {
   sl.registerLazySingleton<SecureStorageService>(
     () => SecureStorageService(sl()),
   );
+  sl.registerLazySingleton<SecureStorage>(
+    () => SecureStorageImpl(sl<SecureStorageService>()),
+  );
   sl.registerLazySingleton<LocalStorageService>(
     () => LocalStorageService(sl()),
   );
   
-  // Business services
+  // Core business services
   sl.registerLazySingleton<AuthService>(
     () => AuthService(sl(), sl()),
   );
@@ -61,6 +69,20 @@ Future<void> init() async {
   sl.registerLazySingleton<AnalyticsService>(
     () => AnalyticsService(sl()),
   );
+  
+  // Data services (for API calls)
+  sl.registerLazySingleton<DataAuthService.AuthService>(
+    () => DataAuthService.AuthService(sl(), sl()),
+  );
+  sl.registerLazySingleton<DataCourseService.CourseService>(
+    () => DataCourseService.CourseService(sl()),
+  );
+  sl.registerLazySingleton<DataStudentService.StudentService>(
+    () => DataStudentService.StudentService(sl()),
+  );
+  sl.registerLazySingleton<DataAnalyticsService.AnalyticsService>(
+    () => DataAnalyticsService.AnalyticsService(sl()),
+  );
   sl.registerLazySingleton<NotificationService>(
     () => NotificationService(),
   );
@@ -68,18 +90,18 @@ Future<void> init() async {
     () => FirebaseMessagingService(),
   );
   
-  // Repositories
+  // Repositories (using data services)
   sl.registerLazySingleton<AuthRepository>(
-    () => AuthRepository(sl()),
+    () => AuthRepository(sl<DataAuthService.AuthService>()),
   );
   sl.registerLazySingleton<CourseRepository>(
-    () => CourseRepository(sl()),
+    () => CourseRepository(sl<DataCourseService.CourseService>()),
   );
   sl.registerLazySingleton<StudentRepository>(
-    () => StudentRepository(sl()),
+    () => StudentRepository(sl<DataStudentService.StudentService>()),
   );
   sl.registerLazySingleton<AnalyticsRepository>(
-    () => AnalyticsRepository(sl()),
+    () => AnalyticsRepository(sl<DataAnalyticsService.AnalyticsService>()),
   );
   
   // Providers

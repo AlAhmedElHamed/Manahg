@@ -24,6 +24,9 @@ const LineChart = ({
   width = '100%',
   fill = false,
   className = '',
+  // Extract props that would cause React DOM warnings
+  yKey,
+  yAxisFormatter,
   ...rest
 }) => {
   // Prepare chart data

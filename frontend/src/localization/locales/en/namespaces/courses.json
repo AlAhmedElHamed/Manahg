@@ -1,4 +1,4 @@
-﻿{
+{
     "courseManagement":  "Course Management",
     "createCourse":  "Create Course",
     "editCourse":  "Edit Course",
@@ -168,5 +168,46 @@
     "Video Providers":  "Video Providers",
     "videoTutorials":  "Video Tutorials",
     "withdrawalRequestSubmitted":  "Your withdrawal request has been submitted successfully. You will receive your payment according to the payout schedule.",
+    "instructor": {
+        "scheduling": {
+            "past": "Past",
+            "drafts": "Drafts",
+            "calendar": "Calendar",
+            "selectContent": "Select Content",
+            "selectContentDesc": "Choose content to schedule"
+        },
+        "contentScheduling": {
+            "scheduledContent": "Scheduled Content",
+            "searchContent": "Search Content",
+            "scheduled": "Scheduled",
+            "video": "Video"
+        },
+        "progress": {
+            "avgProgress": "Average Progress",
+            "progressDistribution": "Progress Distribution",
+            "courseCompletionRates": "Course Completion Rates",
+            "title": "Student Progress",
+            "overview": "Progress Overview",
+            "students": "Students",
+            "courses": "Courses",
+            "totalStudents": "Total Students",
+            "activeStudents": "Active Students",
+            "atRiskStudents": "At-Risk Students",
+            "engagementDistribution": "Engagement Distribution",
+            "engagement": {
+                "high": "High Engagement",
+                "medium": "Medium Engagement",
+                "low": "Low Engagement"
+            },
+            "weeklyActivity": "Weekly Activity",
+            "recommendations": "Recommendations",
+            "atRiskRecommendation": "At-Risk Students",
+            "atRiskRecommendationDesc": "Some students are falling behind. Consider reaching out to them.",
+            "contactStudents": "Contact Students",
+            "contentRecommendation": "Content Improvement",
+            "contentRecommendationDesc": "Some content areas may need improvement based on student performance.",
+            "reviewContent": "Review Content"
+        }
+    },
     "withdrawFunds":  "Withdraw Funds"
 }

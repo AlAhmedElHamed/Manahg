@@ -26,6 +26,18 @@ const gradingLimit = rateLimit({
   message: 'Too many auto-grading requests, please try again later.'
 });
 
+const assessmentLimit = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 50, // limit each IP to 50 assessment requests per windowMs
+  message: 'Too many assessment requests, please try again later.'
+});
+
+const questionBankLimit = rateLimit({
+  windowMs: 15 * 60 * 1000, // 15 minutes
+  max: 50, // limit each IP to 50 question bank requests per windowMs
+  message: 'Too many question bank requests, please try again later.'
+});
+
 // Apply middleware to all routes
 router.use(auth);
 router.use(roleCheck(['instructor']));
@@ -468,5 +480,238 @@ router.use((error, req, res, next) => {
     error: process.env.NODE_ENV === 'development' ? error.message : undefined
   });
 });
+
+/**
+ * @route GET /api/instructor/assessments
+ * @desc Get all assessments for an instructor
+ * @access Private (Instructor)
+ */
+router.get('/assessments',
+  assessmentLimit,
+  [
+    query('courseId')
+      .optional()
+      .isMongoId()
+      .withMessage('Course ID must be a valid MongoDB ObjectId'),
+    query('type')
+      .optional()
+      .isIn(['quiz', 'assignment', 'exam', 'all'])
+      .withMessage('Type must be one of: quiz, assignment, exam, all'),
+    query('status')
+      .optional()
+      .isIn(['draft', 'published', 'archived', 'all'])
+      .withMessage('Status must be one of: draft, published, archived, all'),
+    query('page')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Page must be a positive integer'),
+    query('limit')
+      .optional()
+      .isInt({ min: 1, max: 100 })
+      .withMessage('Limit must be between 1 and 100')
+  ],
+  auditLog('VIEW_ASSESSMENTS'),
+  instructorAssessmentToolsController.getAssessments
+);
+
+/**
+ * @route GET /api/instructor/assessments/:assessmentId
+ * @desc Get a specific assessment by ID
+ * @access Private (Instructor)
+ */
+router.get('/assessments/:assessmentId',
+  assessmentLimit,
+  [
+    param('assessmentId')
+      .isMongoId()
+      .withMessage('Assessment ID must be a valid MongoDB ObjectId')
+  ],
+  auditLog('VIEW_ASSESSMENT_DETAILS'),
+  instructorAssessmentToolsController.getAssessmentById
+);
+
+/**
+ * @route POST /api/instructor/assessments
+ * @desc Create a new assessment
+ * @access Private (Instructor)
+ */
+router.post('/assessments',
+  assessmentLimit,
+  [
+    body('title')
+      .isString()
+      .isLength({ min: 3, max: 200 })
+      .withMessage('Title must be between 3 and 200 characters'),
+    body('type')
+      .isIn(['quiz', 'assignment', 'exam'])
+      .withMessage('Type must be one of: quiz, assignment, exam'),
+    body('courseId')
+      .isMongoId()
+      .withMessage('Course ID must be a valid MongoDB ObjectId'),
+    body('dueDate')
+      .optional()
+      .isISO8601()
+      .withMessage('Due date must be a valid ISO 8601 date'),
+    body('totalPoints')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Total points must be a positive integer'),
+    body('questions')
+      .optional()
+      .isArray()
+      .withMessage('Questions must be an array'),
+    body('instructions')
+      .optional()
+      .isString()
+      .withMessage('Instructions must be a string'),
+    body('timeLimit')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Time limit must be a positive integer')
+  ],
+  auditLog('CREATE_ASSESSMENT'),
+  instructorAssessmentToolsController.createAssessment
+);
+
+/**
+ * @route PUT /api/instructor/assessments/:assessmentId
+ * @desc Update an assessment
+ * @access Private (Instructor)
+ */
+router.put('/assessments/:assessmentId',
+  assessmentLimit,
+  [
+    param('assessmentId')
+      .isMongoId()
+      .withMessage('Assessment ID must be a valid MongoDB ObjectId'),
+    body('title')
+      .optional()
+      .isString()
+      .isLength({ min: 3, max: 200 })
+      .withMessage('Title must be between 3 and 200 characters'),
+    body('type')
+      .optional()
+      .isIn(['quiz', 'assignment', 'exam'])
+      .withMessage('Type must be one of: quiz, assignment, exam'),
+    body('dueDate')
+      .optional()
+      .isISO8601()
+      .withMessage('Due date must be a valid ISO 8601 date'),
+    body('totalPoints')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Total points must be a positive integer'),
+    body('questions')
+      .optional()
+      .isArray()
+      .withMessage('Questions must be an array'),
+    body('instructions')
+      .optional()
+      .isString()
+      .withMessage('Instructions must be a string'),
+    body('timeLimit')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Time limit must be a positive integer'),
+    body('status')
+      .optional()
+      .isIn(['draft', 'published', 'archived'])
+      .withMessage('Status must be one of: draft, published, archived')
+  ],
+  auditLog('UPDATE_ASSESSMENT'),
+  instructorAssessmentToolsController.updateAssessment
+);
+
+/**
+ * @route DELETE /api/instructor/assessments/:assessmentId
+ * @desc Delete an assessment
+ * @access Private (Instructor)
+ */
+router.delete('/assessments/:assessmentId',
+  assessmentLimit,
+  [
+    param('assessmentId')
+      .isMongoId()
+      .withMessage('Assessment ID must be a valid MongoDB ObjectId')
+  ],
+  auditLog('DELETE_ASSESSMENT'),
+  instructorAssessmentToolsController.deleteAssessment
+);
+
+/**
+ * @route GET /api/instructor/question-bank
+ * @desc Get questions from the question bank
+ * @access Private (Instructor)
+ */
+router.get('/question-bank',
+  questionBankLimit,
+  [
+    query('category')
+      .optional()
+      .isString()
+      .withMessage('Category must be a string'),
+    query('difficulty')
+      .optional()
+      .isIn(['easy', 'medium', 'hard', 'all'])
+      .withMessage('Difficulty must be one of: easy, medium, hard, all'),
+    query('type')
+      .optional()
+      .isIn(['multiple-choice', 'true-false', 'short-answer', 'essay', 'all'])
+      .withMessage('Type must be one of: multiple-choice, true-false, short-answer, essay, all'),
+    query('search')
+      .optional()
+      .isString()
+      .withMessage('Search must be a string'),
+    query('page')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Page must be a positive integer'),
+    query('limit')
+      .optional()
+      .isInt({ min: 1, max: 100 })
+      .withMessage('Limit must be between 1 and 100')
+  ],
+  auditLog('VIEW_QUESTION_BANK'),
+  instructorAssessmentToolsController.getQuestionBank
+);
+
+/**
+ * @route POST /api/instructor/question-bank
+ * @desc Add a question to the question bank
+ * @access Private (Instructor)
+ */
+router.post('/question-bank',
+  questionBankLimit,
+  [
+    body('question')
+      .isString()
+      .isLength({ min: 3 })
+      .withMessage('Question must be at least 3 characters'),
+    body('type')
+      .isIn(['multiple-choice', 'true-false', 'short-answer', 'essay'])
+      .withMessage('Type must be one of: multiple-choice, true-false, short-answer, essay'),
+    body('category')
+      .optional()
+      .isString()
+      .withMessage('Category must be a string'),
+    body('difficulty')
+      .optional()
+      .isIn(['easy', 'medium', 'hard'])
+      .withMessage('Difficulty must be one of: easy, medium, hard'),
+    body('options')
+      .optional()
+      .isArray()
+      .withMessage('Options must be an array'),
+    body('correctAnswer')
+      .optional()
+      .withMessage('Correct answer is required for non-essay questions'),
+    body('points')
+      .optional()
+      .isInt({ min: 1 })
+      .withMessage('Points must be a positive integer')
+  ],
+  auditLog('ADD_QUESTION_TO_BANK'),
+  instructorAssessmentToolsController.addQuestionToBank
+);
 
 module.exports = router;

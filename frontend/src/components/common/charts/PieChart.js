@@ -30,6 +30,10 @@ const PieChart = ({
   height = '300px',
   width = '100%',
   className = '',
+  // Extract props that would cause React DOM warnings
+  nameKey,
+  valueKey,
+  yAxisFormatter,
   ...rest
 }) => {
   // Default colors for pie chart segments
