@@ -13,8 +13,9 @@ The Certificate Marketplace allows users to:
 - Sell their own certificate designs to other educators
 - Customize purchased certificates for their courses
 - Verify certificate authenticity through blockchain integration
+- Transfer ownership of blockchain-verified certificates
 
-[Learn more about the Certificate Marketplace](./certificate-marketplace.md)
+[Learn more about the Certificate Marketplace](../developer-docs/marketplace/certificate-marketplace.md)
 
 ### Integration Marketplace
 

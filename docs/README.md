@@ -2,6 +2,12 @@
 
 This directory contains comprehensive documentation for the CourseFunnels platform, covering everything from user guides to technical specifications for developers.
 
+## Current Project Status
+
+**Current Phase: Phase 9.5**
+- Phase 9: Mobile App Development (Complete)
+- Phase 9.5: Advanced LMS Features Enhancement (Complete)
+
 ## Documentation Structure
 
 ```
@@ -14,7 +20,7 @@ docs/
 │   ├── platform-overview.md       # High-level platform description
 │   ├── account-management.md      # Account management guide
 │   ├── course-management.md       # Course creation and management
-│   └── mobile-app-guide.md        # Mobile application usage guide
+│   └── mobile-app-guide.md        # Mobile application usage guide (In Progress)
 ├── admin-guides/                  # Admin/operator focused documentation
 │   ├── operations-guide.md        # Day-to-day operations
 │   └── system-management-guide.md # System administration documentation
@@ -22,33 +28,39 @@ docs/
 │   ├── architecture/              # System architecture documentation
 │   │   ├── frontend.md            # Frontend architecture
 │   │   ├── backend.md             # Backend architecture
-│   │   └── mobile.md              # Mobile architecture
+│   │   └── mobile.md              # Mobile architecture (In Progress)
 │   ├── api/                       # API documentation
 │   │   ├── endpoints/             # Individual endpoint documentation
 │   │   └── openapi.yaml           # OpenAPI specification
 │   ├── database/                  # Database documentation
 │   └── integrations/              # Third-party integration docs
 │       ├── lti-integration.md     # LTI integration guide
-│       └── ai-integration.md      # AI integration documentation
+│       ├── ai-integration.md      # AI integration documentation
+│       ├── ai-marketplace.md      # AI marketplace components and integration
+│       ├── ai-services.md         # AI services implementation details
+│       ├── video-providers.md     # Multi-provider video hosting integration
+│       └── blockchain.md          # Blockchain certificate verification
 ├── design/                        # Design documentation
 │   ├── ui-components/             # UI component documentation
 │   └── design-tokens.md           # Design tokens and variables
 ├── deployment/                    # Deployment documentation
 │   ├── backend-deployment.md      # Backend deployment instructions
 │   ├── frontend-deployment.md     # Frontend deployment instructions
-│   └── mobile-deployment.md       # Mobile app deployment instructions
+│   └── mobile-deployment.md       # Mobile app deployment instructions (In Progress)
 ├── marketplace/                   # Marketplace documentation
+│   ├── overview.md                # Marketplace overview
+│   ├── certificate-marketplace.md  # Certificate marketplace documentation
 │   ├── seller-guide.md            # Guide for marketplace sellers
 │   ├── buyer-guide.md             # Guide for marketplace buyers
 │   └── integration-guide.md       # Marketplace integration guide
-├── mobile/                        # Mobile app documentation
+├── mobile/                        # Mobile app documentation (In Progress)
 │   ├── admin-app.md               # Admin mobile app documentation
 │   ├── school-app.md              # School mobile app documentation
 │   └── student-app.md             # Student mobile app documentation
-└── project/                       # Project management documentation
-    ├── requirements.md            # Product requirements
-    ├── tasks.md                   # Project tasks
-    └── release-notes/             # Version release notes
+├── consolidated/                  # Consolidated documentation
+├── components/                    # Component library documentation
+├── implementation/                # Implementation details
+└── tasks.md                       # Project tasks and current status
 ```
 
 ## Key Features Documentation

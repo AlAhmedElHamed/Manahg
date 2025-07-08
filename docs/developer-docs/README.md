@@ -19,9 +19,18 @@ This directory contains technical documentation for developers working with the 
   - Migration guides
   - Data models
   
+- **Marketplace/** - Marketplace documentation
+  - Overview
+  - Certificate marketplace
+  - Integration guides
+  
 - **Integrations/** - Third-party integration documentation
   - LTI integration
   - AI integration
+  - AI marketplace components
+  - AI services implementation
+  - Video providers integration
+  - Blockchain certificate verification
   - Payment gateway integration
 
 ## For Developers

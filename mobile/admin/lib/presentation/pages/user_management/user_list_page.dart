@@ -110,6 +110,7 @@ class _UserListPageState extends State<UserListPage> {
         },
         child: const Icon(Icons.person_add),
       ),
+    );
   }
 
   Widget _buildFilters() {

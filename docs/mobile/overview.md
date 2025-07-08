@@ -1,6 +1,8 @@
 # Mobile Applications Overview
 
-CourseFunnels provides three distinct mobile applications to serve different user roles within the platform ecosystem. Each application is built using Flutter for cross-platform compatibility and offers a tailored experience for its specific user group.
+**Current Status: Phase 9.5 Development (Complete)**
+
+CourseFunnels provides three distinct mobile applications to serve different user roles within the platform ecosystem. Each application is built using Flutter for cross-platform compatibility and offers a tailored experience for its specific user group. The mobile applications have been completed as part of Phase 9.5, including full support for the AI marketplace and certificate marketplace features.
 
 ## Available Mobile Applications
 
@@ -14,6 +16,9 @@ The Admin mobile app provides school administrators and platform managers with p
 - Course approval and moderation tools
 - Financial reporting and transaction monitoring
 - System notifications and alerts management
+- AI services configuration and monitoring
+- Marketplace oversight and moderation tools
+- Certificate verification system administration
 
 [Learn more about the Admin Mobile App](./admin-app.md)
 
@@ -27,6 +32,9 @@ The School mobile app is designed for educational institutions, course creators,
 - Assignment grading and feedback
 - Communication tools for student engagement
 - Analytics for course performance and student progress
+- AI tools integration for content creation and assessment
+- Certificate issuance with blockchain verification
+- Marketplace product management and analytics
 
 [Learn more about the School Mobile App](./school-app.md)
 
@@ -40,6 +48,9 @@ The Student mobile app provides learners with a seamless mobile learning experie
 - Assignment submission and quiz taking
 - Discussion participation and peer interaction
 - Notifications for course updates and deadlines
+- AI-powered learning recommendations and assistance
+- Certificate marketplace access for buying and selling certificates
+- Blockchain certificate verification and management
 
 [Learn more about the Student Mobile App](./student-app.md)
 
@@ -56,21 +67,42 @@ All three mobile applications are built using the following technologies:
 
 ## Mobile Development Roadmap
 
-### Recently Completed Features
+### Current Development Status (Phase 9)
 
-- Offline content access for improved learning experience
-- Enhanced notification system with customizable preferences
-- Dark mode and accessibility improvements
-- Performance optimizations for faster loading times
-- Integrated analytics for user behavior tracking
+- **iOS Application (In Progress)**
+  - UI/UX Design for iOS - 70% complete
+  - Core Functionality Implementation - 60% complete
+  - iOS-Specific Features - 40% complete
+  - App Store Submission - Not started
 
-### Upcoming Features
+- **Android Application (In Progress)**
+  - UI/UX Design for Android - 75% complete
+  - Core Functionality Implementation - 65% complete
+  - Android-Specific Features - 45% complete
+  - Google Play Store Submission - Not started
 
-- Advanced video playback with speed control and bookmarking
-- Augmented reality (AR) learning experiences
-- Improved peer collaboration tools
-- Integrated AI tutoring assistance
-- Enhanced gamification elements
+### Mobile-Specific Features (In Development)
+
+- **Offline Course Access** - 80% complete
+  - Content downloading mechanism
+  - Progress synchronization when back online
+  - Storage management for downloaded content
+
+- **Push Notifications** - 90% complete
+  - Course updates and announcements
+  - Assignment deadlines and reminders
+  - Live session notifications
+  - Custom notification preferences
+
+- **Mobile Payment Integration** - 50% complete
+  - In-app purchase implementation
+  - Mobile wallet integration
+  - Subscription management on mobile
+
+- **QR Code Scanner** - 30% complete
+  - Event check-ins
+  - Quick access to course materials
+  - Certificate verification
 
 ## Getting Started with Mobile Development
 

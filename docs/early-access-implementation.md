@@ -1,5 +1,7 @@
 # Early Access Feature Implementation
 
+> **Historical Document**: This document describes a feature that has been fully implemented and is now in production. It is maintained for historical reference.
+
 ## Overview
 This document outlines the implementation of the "Get Early Access" feature, which allows users to register for beta testing through a multi-step wizard form. The system collects user information, enables admin approval, generates invitation codes, and integrates with the existing registration system.
 
