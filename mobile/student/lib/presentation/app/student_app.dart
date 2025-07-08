@@ -12,6 +12,8 @@ import '../pages/auth/register_page.dart';
 import '../pages/auth/forgot_password_page.dart';
 import '../pages/home/home_page.dart';
 import '../pages/onboarding/onboarding_page.dart';
+import '../pages/quiz/quiz_taking_page.dart';
+import '../pages/assignment/assignment_detail_page.dart';
 
 /// Main Student App Widget
 class StudentApp extends ConsumerWidget {
@@ -88,8 +90,46 @@ class StudentApp extends ConsumerWidget {
         name: 'home',
         builder: (context, state) => const HomePage(),
         routes: [
-          // Nested routes will be added here as we implement features
+          // Quiz Routes
+          GoRoute(
+            path: '/quiz/:quizId',
+            name: 'quiz-taking',
+            builder: (context, state) {
+              final quizId = state.pathParameters['quizId']!;
+              return QuizTakingPage(quizId: quizId);
+            },
+          ),
+          
+          // Assignment Routes
+          GoRoute(
+            path: '/assignment/:assignmentId',
+            name: 'assignment-detail',
+            builder: (context, state) {
+              final assignmentId = state.pathParameters['assignmentId']!;
+              return AssignmentDetailPage(assignmentId: assignmentId);
+            },
+          ),
         ],
+      ),
+      
+      // Direct Quiz Route (for external access)
+      GoRoute(
+        path: '/quiz/:quizId',
+        name: 'quiz',
+        builder: (context, state) {
+          final quizId = state.pathParameters['quizId']!;
+          return QuizTakingPage(quizId: quizId);
+        },
+      ),
+      
+      // Direct Assignment Route (for external access)
+      GoRoute(
+        path: '/assignment/:assignmentId',
+        name: 'assignment',
+        builder: (context, state) {
+          final assignmentId = state.pathParameters['assignmentId']!;
+          return AssignmentDetailPage(assignmentId: assignmentId);
+        },
       ),
     ],
     

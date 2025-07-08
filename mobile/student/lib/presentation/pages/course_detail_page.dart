@@ -9,7 +9,7 @@ import '../widgets/common/error_widget.dart';
 import '../widgets/course/course_content_widget.dart';
 import '../widgets/course/course_info_widget.dart';
 import '../widgets/course/course_enrollment_widget.dart';
-import '../../core/theme/app_theme.dart';
+import '../themes/app_theme.dart';
 import '../../core/utils/app_logger.dart';
 
 class CourseDetailPage extends ConsumerStatefulWidget {

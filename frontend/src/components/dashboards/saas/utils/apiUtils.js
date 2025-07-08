@@ -5,7 +5,7 @@
  * SaaS dashboard components to ensure consistency and avoid duplication.
  */
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 
 /**
  * Custom hook for data fetching with loading, error, and retry functionality
@@ -19,12 +19,23 @@ export const useDataFetching = (fetchFn, dependencies = [], immediate = true) =>
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(immediate);
   const [error, setError] = useState(null);
+  const loadingRef = useRef(false);
   
+  // Stabilize fetchFn with useCallback if it changes
+  const stableFetchFn = useCallback(fetchFn, [fetchFn]);
+  
+  // Memoize fetchData to prevent recreation on every render
   const fetchData = useCallback(async () => {
+    // Prevent multiple simultaneous fetches
+    if (loadingRef.current) return null;
+    
     try {
+      loadingRef.current = true;
       setLoading(true);
       setError(null);
-      const result = await fetchFn();
+      const result = await stableFetchFn();
+      
+      // Only update state if not unmounted and data actually changed
       setData(result);
       return result;
     } catch (err) {
@@ -32,15 +43,25 @@ export const useDataFetching = (fetchFn, dependencies = [], immediate = true) =>
       setError(err.message || 'An error occurred while fetching data');
       return null;
     } finally {
+      loadingRef.current = false;
       setLoading(false);
     }
-  }, [fetchFn]);
+  }, [stableFetchFn]);
   
+  // Separate immediate fetching from dependency-triggered fetching
   useEffect(() => {
     if (immediate) {
       fetchData();
     }
-  }, [...dependencies, fetchFn]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // Only run on mount with immediate=true
+  
+  // Handle dependency changes
+  useEffect(() => {
+    if (!immediate) return; // Only refetch if immediate was true initially
+    fetchData();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, dependencies); // Refetch when dependencies change
   
   return { data, loading, error, refetch: fetchData };
 };
@@ -78,11 +99,15 @@ export const useDataMutation = (mutationFn) => {
 /**
  * Creates a standardized API service for SaaS dashboard components
  * 
- * @param {string} baseUrl - Base URL for API endpoints
+ * @param {string} endpointPath - API endpoint path (will be appended to base URL)
  * @param {Object} options - Additional options for the API service
  * @returns {Object} - API service object with CRUD methods
  */
-export const createApiService = (baseUrl, options = {}) => {
+export const createApiService = (endpointPath, options = {}) => {
+  // Use port 5000 for the backend API instead of the default frontend port
+  const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
+  const baseUrl = `${API_BASE_URL}${endpointPath}`;
+  
   const { 
     defaultHeaders = {}, 
     errorHandler = (err) => console.error(err),
@@ -94,6 +119,8 @@ export const createApiService = (baseUrl, options = {}) => {
   const apiRequest = async (endpoint, method = 'GET', data = null) => {
     try {
       const url = `${baseUrl}${endpoint}`;
+      console.log(`Making API request to: ${url}`);
+      
       const headers = {
         'Content-Type': 'application/json',
         ...defaultHeaders
@@ -101,8 +128,8 @@ export const createApiService = (baseUrl, options = {}) => {
       
       const config = {
         method,
-        headers,
-        credentials: 'include'
+        headers
+        // Removed credentials: 'include' to fix CORS issues with wildcard origin
       };
       
       if (data && ['POST', 'PUT', 'PATCH'].includes(method)) {
@@ -157,13 +184,16 @@ export const createApiService = (baseUrl, options = {}) => {
  * @returns {Object} - Tenant service object with CRUD methods
  */
 export const createTenantService = () => {
-  const baseService = createApiService('/api/tenants');
+  const baseService = createApiService('/tenants');
   
   return {
     ...baseService,
     
     // Get tenant metrics
-    getMetrics: (tenantId) => baseService.custom(`/${tenantId}/metrics`, 'GET'),
+    getMetrics: (params = {}) => {
+      const queryString = new URLSearchParams(params).toString();
+      return baseService.custom(`/metrics${queryString ? `?${queryString}` : ''}`, 'GET');
+    },
     
     // Get tenant users
     getUsers: (tenantId, params = {}) => {
@@ -191,7 +221,7 @@ export const createTenantService = () => {
  * @returns {Object} - Subscription service object with CRUD methods
  */
 export const createSubscriptionService = () => {
-  const baseService = createApiService('/api/subscriptions');
+  const baseService = createApiService('/subscriptions');
   
   return {
     ...baseService,
@@ -222,7 +252,7 @@ export const createSubscriptionService = () => {
  * @returns {Object} - Billing service object with CRUD methods
  */
 export const createBillingService = () => {
-  const baseService = createApiService('/api/billing');
+  const baseService = createApiService('/billing');
   
   return {
     ...baseService,
@@ -256,7 +286,7 @@ export const createBillingService = () => {
  * @returns {Object} - System service object with methods
  */
 export const createSystemService = () => {
-  const baseService = createApiService('/api/system');
+  const baseService = createApiService('/system');
   
   return {
     ...baseService,

@@ -3,9 +3,15 @@ import 'package:equatable/equatable.dart';
 import '../../data/models/models.dart';
 import '../../data/services/course_service.dart';
 import '../../core/services/network_service.dart';
-import '../../core/utils/app_logger.dart';
+import '../../core/utils/logger.dart';
+import '../../core/di/injection_container.dart' as di;
 
 // ==================== PROVIDERS ====================
+
+/// Network service provider
+final networkServiceProvider = Provider<NetworkService>((ref) {
+  return di.sl<NetworkService>();
+});
 
 /// Course service provider
 final courseServiceProvider = Provider<CourseService>((ref) {

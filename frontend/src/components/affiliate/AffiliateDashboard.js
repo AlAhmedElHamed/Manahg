@@ -1,8 +1,8 @@
-import React, {useState, useEffect, useCallback} from 'react';
+import React, {useState, useEffect} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getAffiliateStats, getAffiliatePayments, getAffiliateReferrals } from '../../services/affiliateService';
-import { getAffiliateProfile } from '../../services/affiliate.service';
+import AffiliateService from '../../services/affiliate.service';
 import { useAuth } from '../../contexts/AuthContext';
 import './AffiliateDashboard.css';
 
@@ -28,7 +28,7 @@ const AffiliateDashboard = () => {
       
       try {
         // Fetch affiliate profile
-        const profileData = await getAffiliateProfile();
+        const profileData = await AffiliateService.getAffiliateProfile();
         
         // Fetch affiliate stats
         const statsData = await getAffiliateStats(user.id, { dateRange });

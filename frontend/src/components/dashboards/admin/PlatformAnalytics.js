@@ -13,7 +13,7 @@ const PlatformAnalytics = () => {
   
   const { t } = useTranslation('courses');
   const { user } = useAuth();
-  const [error, setError] = useState(null);
+  const [, setError] = useState(null);
 
   // Move fetchAnalyticsData outside useEffect with useCallback
   const fetchAnalyticsData = useCallback(async () => {
@@ -75,7 +75,7 @@ const PlatformAnalytics = () => {
     } finally {
       setLoading(false);
     }
-  }, [timeRange, user]);
+  }, [timeRange]);
   
   // Use the memoized fetchAnalyticsData function in useEffect
   useEffect(() => {
@@ -276,6 +276,20 @@ const PlatformAnalytics = () => {
     if (!analyticsData || !analyticsData[activeMetric]) return null;
     
     const data = analyticsData[activeMetric];
+    const timelineData = generateTimelineData(activeMetric);
+    
+    // Prepare data for LineChart component
+    const chartLabels = timelineData.map(item => item.date);
+    const chartDatasets = [{
+      label: t(`admin.analytics.${activeMetric}`),
+      data: timelineData.map(item => item.value),
+      borderColor: getMetricColor(activeMetric),
+      backgroundColor: getMetricColor(activeMetric) + '20', // Add transparency
+      borderWidth: 2,
+      pointRadius: 4,
+      pointHoverRadius: 6,
+      tension: 0.4
+    }];
     
     return (
       <div className="analytics-charts">
@@ -283,12 +297,19 @@ const PlatformAnalytics = () => {
           <div className="chart-container timeline-chart">
             <h3>{t(`admin.analytics.${activeMetric}OverTime`)}</h3>
             <LineChart 
-              data={data.timeline}
-              xKey="date"
-              yKey="value"
-              color={getMetricColor(activeMetric)}
-              height={300}
-              yAxisFormatter={activeMetric === 'revenue' ? formatCurrency : formatNumber}
+              labels={chartLabels}
+              datasets={chartDatasets}
+              height="300px"
+              options={{
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    ticks: {
+                      callback: activeMetric === 'revenue' ? formatCurrency : formatNumber
+                    }
+                  }
+                }
+              }}
             />
           </div>
         </div>
@@ -299,19 +320,22 @@ const PlatformAnalytics = () => {
               <div className="chart-container">
                 <h3>{t('admin.analytics.usersByRole')}</h3>
                 <PieChart 
-                  data={data.byRole}
-                  namekey="name"
-                  valuekey="value"
-                  height={300}
+                  labels={data.byRole ? data.byRole.map(item => item.name) : []}
+                  data={data.byRole ? data.byRole.map(item => item.value) : []}
+                  backgroundColor={['#4285F4', '#34A853', '#FBBC05', '#EA4335', '#9AA0A6']}
+                  height="300px"
                 />
               </div>
               <div className="chart-container">
                 <h3>{t('admin.analytics.usersByPlan')}</h3>
                 <BarChart 
-                  data={data.byPlan}
-                  xKey="name"
-                  yKey="value"
-                  height={300}
+                  labels={data.byPlan ? data.byPlan.map(item => item.name) : []}
+                  datasets={[{
+                    label: t('admin.analytics.users'),
+                    data: data.byPlan ? data.byPlan.map(item => item.value) : [],
+                    backgroundColor: getMetricColor('users')
+                  }]}
+                  height="300px"
                 />
               </div>
             </>
@@ -322,21 +346,31 @@ const PlatformAnalytics = () => {
               <div className="chart-container">
                 <h3>{t('admin.analytics.revenueByPlan')}</h3>
                 <PieChart 
-                  data={data.byPlan}
-                  namekey="name"
-                  valuekey="value"
-                  height={300}
-                  valueFormatter={formatCurrency}
+                  labels={data.byPlan ? data.byPlan.map(item => item.name) : []}
+                  data={data.byPlan ? data.byPlan.map(item => item.value) : []}
+                  backgroundColor={['#34A853', '#4285F4', '#FBBC05', '#EA4335', '#9AA0A6']}
+                  height="300px"
                 />
               </div>
               <div className="chart-container">
                 <h3>{t('admin.analytics.revenueByPaymentMethod')}</h3>
                 <BarChart 
-                  data={data.byPaymentMethod}
-                  xKey="name"
-                  yKey="value"
-                  height={300}
-                  yAxisFormatter={formatCurrency}
+                  labels={data.byPaymentMethod ? data.byPaymentMethod.map(item => item.name) : []}
+                  datasets={[{
+                    label: t('admin.analytics.revenue'),
+                    data: data.byPaymentMethod ? data.byPaymentMethod.map(item => item.value) : [],
+                    backgroundColor: getMetricColor('revenue')
+                  }]}
+                  height="300px"
+                  options={{
+                    scales: {
+                      y: {
+                        ticks: {
+                          callback: formatCurrency
+                        }
+                      }
+                    }
+                  }}
                 />
               </div>
             </>
@@ -347,19 +381,22 @@ const PlatformAnalytics = () => {
               <div className="chart-container">
                 <h3>{t('admin.analytics.coursesByCategory')}</h3>
                 <PieChart 
-                  data={data.byCategory}
-                  namekey="name"
-                  valuekey="value"
-                  height={300}
+                  labels={data.byCategory ? data.byCategory.map(item => item.name) : []}
+                  data={data.byCategory ? data.byCategory.map(item => item.value) : []}
+                  backgroundColor={['#FBBC05', '#4285F4', '#34A853', '#EA4335', '#9AA0A6']}
+                  height="300px"
                 />
               </div>
               <div className="chart-container">
                 <h3>{t('admin.analytics.coursesByRating')}</h3>
                 <BarChart 
-                  data={data.byRating}
-                  xKey="name"
-                  yKey="value"
-                  height={300}
+                  labels={data.byRating ? data.byRating.map(item => item.name) : []}
+                  datasets={[{
+                    label: t('admin.analytics.courses'),
+                    data: data.byRating ? data.byRating.map(item => item.value) : [],
+                    backgroundColor: getMetricColor('courses')
+                  }]}
+                  height="300px"
                 />
               </div>
             </>
@@ -370,21 +407,32 @@ const PlatformAnalytics = () => {
               <div className="chart-container">
                 <h3>{t('admin.analytics.responseTimeByEndpoint')}</h3>
                 <BarChart 
-                  data={data.byEndpoint}
-                  xKey="name"
-                  yKey="value"
-                  height={300}
-                  yAxisLabel="ms"
+                  labels={data.byEndpoint ? data.byEndpoint.map(item => item.name) : []}
+                  datasets={[{
+                    label: 'Response Time (ms)',
+                    data: data.byEndpoint ? data.byEndpoint.map(item => item.value) : [],
+                    backgroundColor: getMetricColor('system')
+                  }]}
+                  height="300px"
+                  options={{
+                    scales: {
+                      y: {
+                        title: {
+                          display: true,
+                          text: 'ms'
+                        }
+                      }
+                    }
+                  }}
                 />
               </div>
               <div className="chart-container">
                 <h3>{t('admin.analytics.requestsByStatus')}</h3>
                 <PieChart 
-                  data={data.byStatus}
-                  namekey="name"
-                  valuekey="value"
-                  height={300}
-                  valueFormatter={(value) => `${value}%`}
+                  labels={data.byStatus ? data.byStatus.map(item => item.name) : []}
+                  data={data.byStatus ? data.byStatus.map(item => item.value) : []}
+                  backgroundColor={['#34A853', '#FBBC05', '#EA4335', '#9AA0A6']}
+                  height="300px"
                 />
               </div>
             </>

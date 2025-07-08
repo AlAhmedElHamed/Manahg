@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { FaStore, FaBoxes, FaDollarSign, FaStar, FaChartLine, FaPlus, FaDownload, FaEye, FaUser, FaCog, FaFileAlt } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { useAuth } from '../../../contexts/AuthContext';
 import MarketplaceLayout from '../common/MarketplaceLayout';
 import ListingManager from './ListingManager';
 import VendorAnalytics from './VendorAnalytics';
 import VendorProfile from './VendorProfile';
 import PayoutHistory from './PayoutHistory';
+import MarketplaceService from '../../../services/marketplaceService';
 import './VendorDashboard.css';
 
 const VendorDashboard = () => {
@@ -39,23 +39,25 @@ const VendorDashboard = () => {
 
   const fetchVendorData = async () => {
     try {
-      // Mock vendor data for demonstration
-      const mockVendorData = {
-        businessName: 'TechCorp Solutions',
-        email: user?.email || 'vendor@example.com',
-        phone: '+1 (555) 123-4567',
-        website: 'https://techcorp.com',
-        description: 'Leading provider of educational technology solutions',
-        verified: true,
-        joinDate: '2023-01-15'
-      };
-      setVendorData(mockVendorData);
+      const vendorProfile = await MarketplaceService.getVendorProfile();
+      setVendorData(vendorProfile);
     } catch (error) {
       console.error('Error fetching vendor data:', error);
       if (error.response?.status === 404) {
         navigate('/marketplace/vendor/register');
       } else {
         setError('Failed to load vendor profile');
+        // Fallback to mock data if API fails
+        const mockVendorData = {
+          businessName: 'TechCorp Solutions',
+          email: user?.email || 'vendor@example.com',
+          phone: '+1 (555) 123-4567',
+          website: 'https://techcorp.com',
+          description: 'Leading provider of educational technology solutions',
+          verified: true,
+          joinDate: '2023-01-15'
+        };
+        setVendorData(mockVendorData);
       }
     }
   };
@@ -63,7 +65,12 @@ const VendorDashboard = () => {
   const fetchDashboardStats = async () => {
     try {
       setLoading(true);
-      // Mock dashboard stats for demonstration
+      const dashboardData = await MarketplaceService.getVendorDashboard();
+      setDashboardStats(dashboardData);
+    } catch (error) {
+      console.error('Error fetching dashboard stats:', error);
+      setError('Failed to load dashboard statistics');
+      // Fallback to mock data if API fails
       const mockStats = {
         totalListings: 24,
         activeListings: 18,
@@ -100,9 +107,6 @@ const VendorDashboard = () => {
         ]
       };
       setDashboardStats(mockStats);
-    } catch (error) {
-      console.error('Error fetching dashboard stats:', error);
-      setError('Failed to load dashboard statistics');
     } finally {
       setLoading(false);
     }

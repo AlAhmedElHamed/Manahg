@@ -21,7 +21,7 @@ import Chart from './Chart';
  */
 const PieChart = ({
   labels = [],
-  data = [],
+  data,
   backgroundColor,
   borderColor,
   borderWidth = 1,
@@ -36,6 +36,21 @@ const PieChart = ({
   yAxisFormatter,
   ...rest
 }) => {
+  // Convert height to string if it's a number
+  const normalizedHeight = typeof height === 'number' ? `${height}px` : height;
+  
+  // Handle undefined or empty data gracefully
+  if (!data || data.length === 0) {
+    return (
+      <div 
+        className={`chart-container chart-no-data ${className}`}
+        style={{ height: normalizedHeight, width }}
+      >
+        <div className="chart-error-message">No data available</div>
+      </div>
+    );
+  }
+  
   // Default colors for pie chart segments
   const defaultColors = [
     'rgba(var(--primary-rgb), 0.7)',
@@ -78,7 +93,7 @@ const PieChart = ({
       type={doughnut ? 'doughnut' : 'pie'}
       data={chartData}
       options={mergedOptions}
-      height={height}
+      height={normalizedHeight}
       width={width}
       className={className}
       {...rest}
@@ -87,15 +102,15 @@ const PieChart = ({
 };
 
 PieChart.propTypes = {
-  labels: PropTypes.array.isRequired,
-  data: PropTypes.array.isRequired,
+  labels: PropTypes.array,
+  data: PropTypes.array,
   backgroundColor: PropTypes.array,
   borderColor: PropTypes.array,
   borderWidth: PropTypes.number,
   doughnut: PropTypes.bool,
   options: PropTypes.object,
-  height: PropTypes.string,
-  width: PropTypes.string,
+  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   className: PropTypes.string
 };
 

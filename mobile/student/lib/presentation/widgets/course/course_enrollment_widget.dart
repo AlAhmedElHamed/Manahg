@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/models.dart';
 import '../../providers/course_provider.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../themes/app_theme.dart';
 import '../../../core/utils/app_logger.dart';
 
 class CourseEnrollmentWidget extends ConsumerStatefulWidget {

@@ -90,7 +90,7 @@ function App() {
           <ThemeProvider>
             <AuthProvider>
               <AnnouncementProvider>
-                <Router>
+                <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                   <div className="App">
                     <SkipNavigation links={[
                       { href: '#main-content', label: 'Skip to main content' },

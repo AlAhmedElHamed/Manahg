@@ -9,7 +9,7 @@ const axios = require('axios');
 const chalk = require('chalk'); // For colorful console output
 
 // Configuration
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 5000;
 const API_BASE_URL = `http://localhost:${PORT}/api`;
 const AUTH_TOKEN = process.env.AUTH_TOKEN || 'YOUR_AUTH_TOKEN'; // Replace with a valid token or set via env var
 

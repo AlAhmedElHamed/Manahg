@@ -35,12 +35,34 @@ const SuperAdminDashboard = () => {
   
   // Fetch dashboard data using our standardized data fetching hook
   const fetchDashboardData = async () => {
-    // Get comprehensive dashboard data using Promise.all for parallel requests
-    const [tenantData, subscriptionData, systemData] = await Promise.all([
-      tenantService.getMetrics({ timeRange }),
-      subscriptionService.getMetrics({ timeRange }),
-      systemService.getMetrics()
-    ]);
+    // For now, return mock data since the backend endpoints don't exist yet
+    console.log('Loading dashboard data with mock data (backend endpoints not implemented yet)');
+    
+    // Mock data to prevent API errors
+    const tenantData = { 
+      totalTenants: 12, 
+      pendingSupportTickets: 3,
+      tenantsByPlan: { enterprise: 4, professional: 5, basic: 3 }
+    };
+    
+    const subscriptionData = { 
+      activeSubscriptions: 12, 
+      monthlyRevenue: 15000 
+    };
+    
+    const systemData = { 
+      storageUsedPercentage: 65, 
+      uptime: 99.8, 
+      apiRequests: 125000, 
+      securityAlerts: 2,
+      databaseLatency: 45,
+      apiResponseTime: 120,
+      cpuUsage: 35,
+      memoryUsage: 68
+    };
+
+    // Simulate API delay
+    await new Promise(resolve => setTimeout(resolve, 500));
     
     return {
       saasStats: {

@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const affiliateController = require('../controllers/affiliate.controller');
+const affiliateDashboardController = require('../controllers/affiliateDashboard.controller');
 const authenticate = require('../middleware/auth') // Import directly, not destructured;
 const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
@@ -67,6 +68,31 @@ router.get('/:id/commissions', authenticate, affiliateController.getCommissions)
  * @access  Public
  */
 router.post('/track/:code', affiliateController.trackClick);
+
+/**
+ * Affiliate Dashboard Routes
+ */
+
+/**
+ * @route   GET /api/affiliate/dashboard/stats
+ * @desc    Get affiliate dashboard statistics
+ * @access  Private (Affiliate)
+ */
+router.get('/dashboard/stats', authenticate, affiliateDashboardController.getDashboardStats);
+
+/**
+ * @route   GET /api/affiliate/products
+ * @desc    Get products available for affiliate promotion
+ * @access  Private (Affiliate)
+ */
+router.get('/products', authenticate, affiliateDashboardController.getProducts);
+
+/**
+ * @route   GET /api/affiliate/payouts
+ * @desc    Get affiliate payout history
+ * @access  Private (Affiliate)
+ */
+router.get('/payouts', authenticate, affiliateDashboardController.getPayouts);
 
 module.exports = router;
 

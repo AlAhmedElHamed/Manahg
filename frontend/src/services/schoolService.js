@@ -1209,7 +1209,7 @@ export const getClassmates = async (studentId, params = {}) => {
  */
 export const inviteTeachers = async (inviteData) => {
   try {
-    const response = await apiClient.post('/school/teachers/invite', inviteData);
+    const response = await apiClient.post('/school-admin/teachers/invite', inviteData);
     return response.data;
   } catch (error) {
     console.error('Error inviting teachers:', error);
@@ -1224,7 +1224,7 @@ export const inviteTeachers = async (inviteData) => {
  */
 export const processTeacherInviteCsv = async (formData) => {
   try {
-    const response = await apiClient.post('/school/teachers/invite/csv', formData, {
+    const response = await apiClient.post('/school-admin/teachers/invite/csv', formData, {
       headers: {
         'Content-Type': 'multipart/form-data'
       }
@@ -1701,20 +1701,30 @@ export const exportAnalyticsReport = async (params = {}) => {
  */
 export const getSchoolStats = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/stats', { params });
-    return response;
+    const response = await apiClient.get('/school-admin/dashboard', { params });
+    return response.data;
   } catch (error) {
     console.error('Error fetching school stats:', error);
     return {
-      data: {
-        totalTeachers: 0,
-        totalStudents: 0,
-        totalCourses: 0,
-        monthlyRevenue: 0,
-        activeEnrollments: 0,
-        completionRate: 0,
-        pendingApprovals: [],
-        upcomingEvents: []
+      overview: {
+        teacherCount: 0,
+        studentCount: 0,
+        courseCount: 0,
+        pendingInvitations: 0
+      },
+      recentActivity: {
+        teachers: [],
+        courses: []
+      },
+      subscription: {
+        currentTeachers: 0,
+        maxTeachers: 10,
+        currentStudents: 0,
+        maxStudents: 100,
+        currentCourses: 0,
+        maxCourses: 50,
+        storageUsed: 0,
+        maxStorage: 1000
       }
     };
   }
@@ -1727,15 +1737,24 @@ export const getSchoolStats = async (params = {}) => {
  */
 export const getRecentActivity = async (params = {}) => {
   try {
-    const response = await apiClient.get('/school/activity/recent', { params });
-    return response;
+    const response = await apiClient.get('/school-admin/analytics', { params });
+    return response.data;
   } catch (error) {
     console.error('Error fetching recent activity:', error);
     return {
-      data: []
-    };
-  }
-};
+       teachers: {
+         growth: { current: 0, previous: 0, percentage: 0 }
+       },
+       students: {
+         growth: { current: 0, previous: 0, percentage: 0 }
+       },
+       courses: {
+         growth: { current: 0, previous: 0, percentage: 0 },
+         topPerforming: []
+       }
+     };
+   }
+ };
 
 /**
  * Get instructor by ID (alias for getTeacherById)

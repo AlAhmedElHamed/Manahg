@@ -134,6 +134,8 @@ const tenantRoutes = require('./routes/tenant.routes');
 const adminDashboardRoutes = require('./routes/adminDashboard.routes');
 const studentDashboardRoutes = require('./routes/studentDashboard.routes');
 const instructorDashboardRoutes = require('./routes/instructorDashboard.routes');
+const schoolAdminDashboardRoutes = require('./routes/schoolAdminDashboard.routes');
+const superAdminDashboardRoutes = require('./routes/superAdminDashboard.routes');
 
 // Instructor specific routes
 const instructorAssessmentToolsRoutes = require('./routes/instructorAssessmentTools.routes');
@@ -185,6 +187,8 @@ app.use('/api/student/courses', studentDashboardRoutes); // For continue-learnin
 app.use('/api/instructor/dashboard', instructorDashboardRoutes);
 app.use('/api/instructor/analytics', instructorDashboardRoutes); // For course-performance endpoint
 app.use('/api/instructor', instructorDashboardRoutes); // For students endpoint
+app.use('/api/school-admin', schoolAdminDashboardRoutes);
+app.use('/api/superadmin', superAdminDashboardRoutes);
 
 // Instructor specific routes
 app.use('/api/instructor/assignments', instructorAssessmentToolsRoutes);

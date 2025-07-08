@@ -1,7 +1,7 @@
 import 'package:dio/dio.dart';
 import '../models/models.dart';
 import '../../core/services/network_service.dart';
-import '../../core/utils/app_logger.dart';
+import '../../core/utils/logger.dart';
 
 /// Service for handling course-related API calls
 class CourseService {
@@ -201,7 +201,7 @@ class CourseService {
   }
 
   /// Get lesson details
-  Future<CourseLessonModel> getLessonDetails(
+  Future<LessonModel> getLessonDetails(
     String courseId,
     String lessonId,
   ) async {
@@ -210,7 +210,7 @@ class CourseService {
         '/api/courses/$courseId/lessons/$lessonId',
       );
 
-      return CourseLessonModel.fromJson(response.data['data']);
+      return LessonModel.fromJson(response.data['data']);
     } catch (e) {
       _logger.error('Error fetching lesson details: $e');
       rethrow;

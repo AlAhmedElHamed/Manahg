@@ -58,23 +58,27 @@ class AnalyticsService {
    */
   async getPlatformAnalytics(params = {}) {
     return this.retryRequest(async () => {
-      console.log('Fetching SaaS platform metrics...');
+      console.log('Fetching admin dashboard stats...');
       try {
-        // Use our dedicated platform analytics endpoint
-        const response = await this.api.get('/admin/analytics/platform', { params });
+        // Use the correct admin dashboard stats endpoint
+        const response = await this.api.get('/api/admin/dashboard/stats', { params });
         
-        console.log('Successfully fetched platform metrics');
+        console.log('Successfully fetched admin dashboard stats');
         return response.data;
       } catch (err) {
-        console.error('Failed to fetch platform metrics:', err);
+        console.error('Failed to fetch admin dashboard stats:', err);
         // Return mock data to prevent UI breaking
         return {
           success: true,
           data: {
-            users: { total: 0, active: 0, growth: 0 },
-            courses: { total: 0, published: 0, draft: 0 },
-            revenue: { total: 0, monthly: 0, growth: 0 },
-            enrollments: { total: 0, completed: 0, inProgress: 0 }
+            totalUsers: 0,
+            newUsersThisMonth: 0,
+            totalSubscriptions: 0,
+            subscriptionRevenue: 0,
+            totalRevenue: 0,
+            revenueGrowth: 0,
+            monthlyRevenue: [],
+            planDistribution: []
           },
           message: 'Mock data - API endpoint unavailable'
         };
@@ -108,80 +112,86 @@ class AnalyticsService {
   async getSystemPerformance(params = {}) {
     return this.retryRequest(async () => {
       try {
-        console.log('Fetching system performance metrics...');
-        // Use our dedicated system performance endpoint
-        const response = await this.api.get('/admin/system/performance', { params });
-        console.log('Successfully fetched system performance');
+        console.log('Fetching system health metrics...');
+        // Use the correct admin dashboard system health endpoint
+        const response = await this.api.get('/api/admin/dashboard/system-health', { params });
+        console.log('Successfully fetched system health');
         return response.data;
       } catch (err) {
-        console.error('Error fetching system performance metrics:', err);
+        console.error('Error fetching system health metrics:', err);
         // Return mock data to prevent UI breaking
         return {
           success: true,
           data: {
-            serverLoad: { current: 25, average: 30, peak: 45 },
-            responseTime: { average: 120, p95: 250, p99: 350 },
-            errorRate: { current: 0.5, trend: 'stable' },
-            uptime: 99.95
+            serverStatus: 'unknown',
+            databaseStatus: 'unknown',
+            errorCount: 0,
+            securityAlerts: 0,
+            uptime: 0,
+            averageResponseTime: 0
           },
-          message: 'Mock system performance data - API endpoint unavailable'
+          message: 'Mock system health data - API endpoint unavailable'
         };
       }
     });
   }
 
   /**
-   * Get user engagement analytics
+   * Get user engagement analytics (recent activity)
    */
   async getUserEngagementAnalytics(params = {}) {
     return this.retryRequest(async () => {
       try {
-        console.log('Fetching user engagement analytics...');
-        // Use our dedicated engagement analytics endpoint
-        const response = await this.api.get('/admin/analytics/engagement', { params });
-        console.log('Successfully fetched engagement analytics');
+        console.log('Fetching recent activity analytics...');
+        // Use the correct admin dashboard recent activity endpoint
+        const response = await this.api.get('/api/admin/dashboard/recent-activity', { params });
+        console.log('Successfully fetched recent activity');
         return response.data;
       } catch (err) {
-        console.error('Error fetching user engagement analytics:', err);
+        console.error('Error fetching recent activity:', err);
         // Return mock data to prevent UI breaking
         return {
           success: true,
           data: {
-            dailyActiveUsers: [/* mock data */],
-            averageSessionTime: 15.2,
-            retentionRate: 68.5,
-            courseCompletionRate: 45.3,
-            userSatisfaction: 4.2
+            activeUsers: 0,
+            recentActivities: [],
+            userGrowthRate: 0
           },
-          message: 'Mock engagement data - API endpoint unavailable'
+          message: 'Mock recent activity data - API endpoint unavailable'
         };
       }
     });
   }
 
   /**
-   * Get revenue analytics for admin
+   * Get revenue analytics for admin (included in dashboard stats)
    */
   async getAdminRevenueAnalytics(params = {}) {
     return this.retryRequest(async () => {
       try {
-        console.log('Fetching revenue analytics...');
-        // Use our dedicated revenue analytics endpoint
-        const response = await this.api.get('/api/admin/analytics/revenue', { params });
-        console.log('Successfully fetched revenue analytics');
-        return response.data;
+        console.log('Fetching admin revenue analytics...');
+        // Revenue data is included in the main dashboard stats endpoint
+        const response = await this.api.get('/api/admin/dashboard/stats', { params });
+        console.log('Successfully fetched admin revenue analytics');
+        return {
+          success: true,
+          data: {
+            totalRevenue: response.data?.totalRevenue || 0,
+            monthlyRevenue: response.data?.monthlyRevenue || [],
+            revenueGrowth: response.data?.revenueGrowth || 0,
+            revenueByTier: response.data?.revenueByTier || []
+          }
+        };
       } catch (err) {
-        console.error('Error fetching revenue analytics:', err);
+        console.error('Error fetching admin revenue analytics:', err);
         // Return mock data to prevent UI breaking
         return {
           success: true,
           data: {
-            totalRevenue: 125000,
-            monthlyRecurring: 25000,
-            averageOrderValue: 149.99,
-            conversionRate: 2.8,
-            revenueByProduct: [/* mock data */],
-            revenueByMonth: [/* mock data */]
+            totalRevenue: 0,
+            monthlyRevenue: [],
+            revenueGrowth: 0,
+            revenueByTier: []
           },
           message: 'Mock revenue data - API endpoint unavailable'
         };

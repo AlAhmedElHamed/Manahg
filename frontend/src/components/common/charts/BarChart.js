@@ -18,7 +18,7 @@ import Chart from './Chart';
  */
 const BarChart = ({
   labels = [],
-  datasets = [],
+  datasets,
   options = {},
   height = '300px',
   width = '100%',
@@ -31,6 +31,21 @@ const BarChart = ({
   series,
   ...rest
 }) => {
+  // Convert height to string if it's a number
+  const normalizedHeight = typeof height === 'number' ? `${height}px` : height;
+  
+  // Handle undefined datasets gracefully
+  if (!datasets) {
+    return (
+      <div 
+        className={`chart-container chart-no-data ${className}`}
+        style={{ height: normalizedHeight, width }}
+      >
+        <div className="chart-error-message">No data available</div>
+      </div>
+    );
+  }
+  
   // Prepare chart data
   const data = {
     labels,
@@ -55,7 +70,7 @@ const BarChart = ({
       type="bar"
       data={data}
       options={mergedOptions}
-      height={height}
+      height={normalizedHeight}
       width={width}
       className={className}
       {...rest}
@@ -64,7 +79,7 @@ const BarChart = ({
 };
 
 BarChart.propTypes = {
-  labels: PropTypes.array.isRequired,
+  labels: PropTypes.array,
   datasets: PropTypes.arrayOf(
     PropTypes.shape({
       label: PropTypes.string.isRequired,
@@ -74,10 +89,10 @@ BarChart.propTypes = {
       borderWidth: PropTypes.number,
       borderRadius: PropTypes.number
     })
-  ).isRequired,
+  ),
   options: PropTypes.object,
-  height: PropTypes.string,
-  width: PropTypes.string,
+  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
+  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   horizontal: PropTypes.bool,
   className: PropTypes.string
 };

@@ -9,9 +9,15 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../services/network_service.dart';
 import '../services/storage_service.dart';
 import '../services/auth_service.dart';
+import '../services/quiz_service.dart';
+import '../services/assignment_service.dart';
 // import '../services/firebase_messaging_service.dart';
 import '../services/localization_service.dart';
 import '../services/analytics_service.dart';
+
+// Network
+import '../network/api_client.dart';
+import '../network/network_info.dart';
 // import '../services/offline_service.dart';
 // import '../services/download_service.dart';
 // import '../services/notification_service.dart';
@@ -29,6 +35,8 @@ import '../services/analytics_service.dart';
 // import '../../data/datasources/social_local_datasource.dart';
 
 // Repositories
+import '../../data/repositories/quiz_repository.dart';
+import '../../data/repositories/assignment_repository.dart';
 // import '../../data/repositories/auth_repository_impl.dart';
 // import '../../data/repositories/course_repository_impl.dart';
 // import '../../data/repositories/progress_repository_impl.dart';
@@ -72,6 +80,19 @@ Future<void> init() async {
   sl.registerLazySingleton(() => Connectivity());
   sl.registerLazySingleton(() => const FlutterSecureStorage());
   
+  // Network Info
+  sl.registerLazySingleton<NetworkInfo>(
+    () => NetworkInfo(),
+  );
+  
+  // API Client
+  sl.registerLazySingleton<ApiClient>(
+    () => ApiClient(
+      storageService: sl(),
+      networkInfo: sl(),
+    ),
+  );
+  
   // Hive boxes
   await _initHiveBoxes();
   
@@ -98,6 +119,15 @@ Future<void> init() async {
   
   sl.registerLazySingleton<AnalyticsService>(
     () => AnalyticsServiceImpl(),
+  );
+  
+  // Assessment Services
+  sl.registerLazySingleton<QuizService>(
+    () => QuizService(),
+  );
+  
+  sl.registerLazySingleton<AssignmentService>(
+    () => AssignmentService(),
   );
   
   // sl.registerLazySingleton<OfflineService>(
@@ -184,6 +214,21 @@ void _registerDataSources() {
 }
 
 void _registerRepositories() {
+  // Assessment Repositories
+  sl.registerLazySingleton<QuizRepository>(
+    () => QuizRepository(
+      apiClient: sl(),
+      localStorage: sl(),
+    ),
+  );
+  
+  sl.registerLazySingleton<AssignmentRepository>(
+    () => AssignmentRepository(
+      apiClient: sl(),
+      localStorage: sl(),
+    ),
+  );
+  
   // sl.registerLazySingleton<AuthRepository>(
   //   () => AuthRepositoryImpl(
   //     remoteDataSource: sl(),

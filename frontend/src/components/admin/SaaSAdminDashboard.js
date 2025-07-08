@@ -117,13 +117,54 @@ const SaaSAdminDashboard = () => {
     try {
       setLoading(true);
       
-      // Fetch data in parallel from both services
-      const [dashboardStats, analyticsData, status, activity] = await Promise.all([
-        getDashboardStats(),
-        analyticsService.getPlatformAnalytics(),
-        getSystemStatus(),
-        getRecentActivity(5)
-      ]);
+      // Use individual try/catch blocks to prevent one API failure from breaking everything
+      let dashboardStats = {};
+      let analyticsData = {};
+      let status = {};
+      let activity = [];
+      
+      try {
+        dashboardStats = await getDashboardStats();
+      } catch (error) {
+        console.error('Error fetching dashboard stats:', error);
+        dashboardStats = {
+          users: { total: 0, active: 0, new: 0, growth: 0 },
+          revenue: { total: 0, monthly: 0, growth: 0, arpu: 0 },
+          tenants: { total: 0, active: 0, new: 0 },
+          conversions: { rate: 0, trials: 0, upgrades: 0 }
+        };
+      }
+      
+      try {
+        analyticsData = await analyticsService.getPlatformAnalytics();
+      } catch (error) {
+        console.error('Error fetching platform analytics:', error);
+        analyticsData = {
+          userStats: {},
+          revenueStats: {},
+          platformStats: {},
+          conversionStats: {}
+        };
+      }
+      
+      try {
+        status = await getSystemStatus();
+      } catch (error) {
+        console.error('Error fetching system status:', error);
+        status = {
+          status: 'unknown',
+          services: [],
+          uptime: 0,
+          load: 0
+        };
+      }
+      
+      try {
+        activity = await getRecentActivity(5);
+      } catch (error) {
+        console.error('Error fetching recent activity:', error);
+        activity = [];
+      }
       
       // Merge analytics data with dashboard stats
       const mergedStats = {
@@ -159,7 +200,7 @@ const SaaSAdminDashboard = () => {
       
       setLoading(false);
     } catch (error) {
-      console.error('Error fetching dashboard data:', error);
+      console.error('Error in fetchDashboardData:', error);
       setLoading(false);
     }
   }, []);

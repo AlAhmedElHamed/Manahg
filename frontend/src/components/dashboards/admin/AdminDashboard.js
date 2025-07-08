@@ -4,7 +4,7 @@ import StateManager from '../../common/state-management/StateManager';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '../../../contexts/LanguageContext';
-import analyticsService from '../../../services/analyticsService';
+import { getDashboardStats, getSystemHealth, getRecentActivity } from '../../../services/adminService';
 import { 
   FaUsers, 
   FaDollarSign, 
@@ -56,52 +56,51 @@ const AdminDashboard = () => {
     try {
       setLoading(true);
       
-      // Fetch platform analytics (use this for admin dashboard as well)
-      const platformData = await analyticsService.getPlatformAnalytics({
-        timeRange: '30d'
-      });
-      
-      // Fetch user engagement analytics
-      const engagementData = await analyticsService.getUserEngagementAnalytics({
+      // Fetch admin dashboard stats
+      const dashboardData = await getDashboardStats({
         timeRange: '30d'
       });
       
       // Fetch system health data
-      const systemData = await analyticsService.getSystemPerformance({
-        timeRange: '24h'
+      const systemData = await getSystemHealth();
+      
+      // Fetch recent activity
+      const activityData = await getRecentActivity({
+        limit: 10
       });
       
-      // Update user stats from engagement data
+      // Update user stats from dashboard data
       setUserStats({
-        totalUsers: platformData?.totalUsers || 0,
-        newUsersThisMonth: platformData?.newUsersThisMonth || 0,
-        activeUsers: engagementData?.activeUsers || 0,
-        userGrowthRate: platformData?.userGrowthRate || 0
+        totalUsers: dashboardData?.users?.total || 0,
+        newUsersThisMonth: dashboardData?.users?.new || 0,
+        activeUsers: dashboardData?.users?.active || 0,
+        userGrowthRate: dashboardData?.users?.growth || 0,
+        monthlyGrowth: [] // Will be populated from additional API calls if needed
       });
       
-      // Update subscription stats
+      // Update subscription stats from dashboard data
       setSubscriptionStats({
-        planDistribution: platformData?.subscriptionStats || [],
-        totalSubscriptions: platformData?.totalSubscriptions || 0,
-        subscriptionRevenue: platformData?.subscriptionRevenue || 0
+        planDistribution: [],
+        totalSubscriptions: dashboardData?.tenants?.total || 0,
+        subscriptionRevenue: dashboardData?.revenue?.monthly || 0
       });
       
       // Update revenue stats
       setRevenueStats({
-        totalRevenue: platformData?.totalRevenue || 0,
-        monthlyRevenue: platformData?.monthlyRevenue || [],
-        revenueGrowth: platformData?.revenueGrowth || 0,
-        revenueByTier: platformData?.revenueByTier || []
+        totalRevenue: dashboardData?.revenue?.total || 0,
+        monthlyRevenue: [], // Will be populated from additional API calls if needed
+        revenueGrowth: dashboardData?.revenue?.growth || 0,
+        revenueByTier: []
       });
       
       // Update system health
       setSystemHealth({
-        serverStatus: systemData?.serverStatus || 'unknown',
-        databaseStatus: systemData?.databaseStatus || 'unknown',
-        recentErrors: systemData?.errorCount || 0,
-        securityAlerts: systemData?.securityAlerts || 0,
+        serverStatus: systemData?.status || 'unknown',
+        databaseStatus: systemData?.database?.status || 'unknown',
+        recentErrors: systemData?.errors || 0,
+        securityAlerts: 0, // Not directly available in current response
         uptime: systemData?.uptime || 0,
-        responseTime: systemData?.averageResponseTime || 0
+        responseTime: 0 // Not directly available in current response
       });
       
       setLoading(false);

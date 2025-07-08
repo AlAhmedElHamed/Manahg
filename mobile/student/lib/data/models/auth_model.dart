@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:hive/hive.dart';
+import 'user_model.dart';
 
 part 'auth_model.g.dart';
 
@@ -706,6 +707,3 @@ class DeviceInfoModel extends Equatable {
         isCurrentDevice,
       ];
 }
-
-// Import UserModel from user_model.dart
-import 'user_model.dart';

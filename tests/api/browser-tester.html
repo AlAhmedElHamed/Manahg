@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Browser Tester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #response {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+        .endpoint-list {
+            margin-top: 20px;
+        }
+        .endpoint-item {
+            cursor: pointer;
+            padding: 5px;
+            margin: 2px 0;
+            border-radius: 4px;
+        }
+        .endpoint-item:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <h1>API Browser Tester</h1>
+    
+    <div class="form-group">
+        <label for="baseUrl">Base URL:</label>
+        <input type="text" id="baseUrl" value="http://localhost:5000" />
+    </div>
+    
+    <div class="form-group">
+        <label for="endpoint">Endpoint:</label>
+        <input type="text" id="endpoint" value="/api/health" />
+    </div>
+    
+    <div class="form-group">
+        <label for="method">Method:</label>
+        <select id="method">
+            <option value="GET">GET</option>
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="DELETE">DELETE</option>
+        </select>
+    </div>
+    
+    <div class="form-group">
+        <label for="requestBody">Request Body (JSON):</label>
+        <textarea id="requestBody" rows="5" style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;"></textarea>
+    </div>
+    
+    <button onclick="testApi()">Send Request</button>
+    
+    <h3>Common Endpoints:</h3>
+    <div class="endpoint-list">
+        <div class="endpoint-item" onclick="setEndpoint('/api/health')">GET /api/health</div>
+        <div class="endpoint-item" onclick="setEndpoint('/api/tenants')">GET /api/tenants</div>
+        <div class="endpoint-item" onclick="setEndpoint('/api/course-reports')">GET /api/course-reports</div>
+        <div class="endpoint-item" onclick="setEndpoint('/api/help')">GET /api/help</div>
+        <div class="endpoint-item" onclick="setEndpoint('/api/insights/financial')">GET /api/insights/financial</div>
+        <div class="endpoint-item" onclick="setEndpoint('/api/insights/student-engagement')">GET /api/insights/student-engagement</div>
+        <div class="endpoint-item" onclick="setEndpoint('/api/saas/tenants')">GET /api/saas/tenants</div>
+        <div class="endpoint-item" onclick="setEndpoint('/saas/tenants')">GET /saas/tenants</div>
+    </div>
+    
+    <h3>Response:</h3>
+    <div id="response">No response yet</div>
+    
+    <script>
+        function setEndpoint(endpoint) {
+            document.getElementById('endpoint').value = endpoint;
+            document.getElementById('method').value = 'GET';
+            document.getElementById('requestBody').value = '';
+        }
+        
+        async function testApi() {
+            const baseUrl = document.getElementById('baseUrl').value;
+            const endpoint = document.getElementById('endpoint').value;
+            const method = document.getElementById('method').value;
+            const requestBodyElement = document.getElementById('requestBody');
+            const responseElement = document.getElementById('response');
+            
+            const url = baseUrl + endpoint;
+            responseElement.textContent = `Sending ${method} request to ${url}...`;
+            
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                if (method !== 'GET' && requestBodyElement.value.trim()) {
+                    try {
+                        options.body = JSON.stringify(JSON.parse(requestBodyElement.value));
+                    } catch (e) {
+                        responseElement.textContent = `Error parsing JSON: ${e.message}`;
+                        return;
+                    }
+                }
+                
+                const response = await fetch(url, options);
+                const contentType = response.headers.get('content-type');
+                
+                let data;
+                if (contentType && contentType.includes('application/json')) {
+                    data = await response.json();
+                    responseElement.textContent = `Status: ${response.status}\n\nResponse:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    data = await response.text();
+                    responseElement.textContent = `Status: ${response.status}\n\nResponse:\n${data}`;
+                }
+            } catch (error) {
+                responseElement.textContent = `Error: ${error.message}`;
+            }
+        }
+        
+        // Test the health endpoint on load
+        window.onload = function() {
+            testApi();
+        };
+    </script>
+</body>
+</html>

@@ -13,7 +13,7 @@ import {
   faInfoCircle
 } from '@fortawesome/free-solid-svg-icons';
 import { useTranslation } from 'react-i18next';
-import { getPopularProducts } from '../../services/affiliate.service';
+import AffiliateService from '../../services/affiliate.service';
 import { useAuth } from '../../contexts/AuthContext';
 import apiClient from '../../services/apiClient';
 import './AffiliateMarketingMaterials.css';
@@ -51,7 +51,7 @@ const AffiliateMarketingMaterials = () => {
       
       try {
         // Fetch available courses/products for affiliate marketing
-        const coursesData = await getPopularProducts();
+        const coursesData = await AffiliateService.getPopularProducts();
         setCourses(coursesData || []);
         
         // Fetch marketing materials from backend
