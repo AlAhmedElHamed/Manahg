@@ -4,7 +4,7 @@ import {
   Alert, Tabs, Tab, Spinner, Modal, Badge, InputGroup
 } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import PortfolioItemForm from './PortfolioItemForm';
 import './Portfolio.css';
@@ -62,7 +62,7 @@ const PortfolioManager = () => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get('/api/portfolios/my-portfolio');
+        const response = await api.get('/portfolios/my-portfolio');
         const portfolioData = response.data;
         
         setPortfolio(portfolioData);
@@ -213,7 +213,7 @@ const PortfolioManager = () => {
       }
       
       // Send request
-      const response = await axios.post('/api/portfolios', formData, {
+      const response = await api.post('/portfolios', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -268,7 +268,7 @@ const PortfolioManager = () => {
       
       if (editingItem) {
         // Update existing item
-        response = await axios.put(`/api/portfolios/items/${editingItem._id}`, formData, {
+        response = await api.put(`/portfolios/items/${editingItem._id}`, formData, {
           headers: {
             'Content-Type': 'multipart/form-data'
           }
@@ -285,7 +285,7 @@ const PortfolioManager = () => {
         setSuccessMessage('Portfolio item updated successfully');
       } else {
         // Add new item
-        response = await axios.post('/api/portfolios/items', formData, {
+        response = await api.post('/portfolios/items', formData, {
           headers: {
             'Content-Type': 'multipart/form-data'
           }
@@ -319,7 +319,7 @@ const PortfolioManager = () => {
       setError('');
       setSuccessMessage('');
       
-      await axios.delete(`/api/portfolios/items/${itemId}`);
+      await api.delete(`/portfolios/items/${itemId}`);
       
       // Update portfolio items
       setPortfolio({

@@ -4,7 +4,7 @@ import {
   Alert, Form, InputGroup, Dropdown
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './StudyGroupList.css';
  
@@ -41,11 +41,11 @@ const StudyGroupList = () => {
         setError('');
         
         // Fetch course details
-        const courseResponse = await axios.get(`/api/courses/${courseId}`);
+        const courseResponse = await api.get(`/courses/${courseId}`);
         setCourse(courseResponse.data);
         
         // Fetch study groups
-        const groupsResponse = await axios.get(`/api/courses/${courseId}/study-groups`);
+        const groupsResponse = await api.get(`/courses/${courseId}/study-groups`);
         setStudyGroups(groupsResponse.data);
         
         setLoading(false);

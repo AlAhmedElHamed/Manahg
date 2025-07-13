@@ -2,10 +2,177 @@ const OAuthClient = require('../models/oauthClient.model');
 const OAuthToken = require('../models/oauthToken.model');
 const User = require('../models/user.model');
 const AuditLog = require('../models/audit.model');
+const SSOProvider = require('../models/ssoProvider.model');
 const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
-const { mockData } = require('../frontend/src/utconst oauthController = mockData.oauth_controller_oauthController;it log
+
+/**
+ * OAuth Controller
+ * Handles OAuth 2.0 client management and authorization flows
+ */
+const oauthController = {
+  /**
+   * Create a new OAuth client
+   */
+  async createClient(req, res) {
+    try {
+      const { name, description, redirectUris, website, logoUrl } = req.body;
+      const userId = req.user._id;
+      
+      // Validate required fields
+      if (!name) {
+        return res.status(400).json({ message: 'Client name is required' });
+      }
+      
+      if (!redirectUris || !Array.isArray(redirectUris) || redirectUris.length === 0) {
+        return res.status(400).json({ message: 'At least one redirect URI is required' });
+      }
+      
+      // Validate redirect URIs format
+      for (const uri of redirectUris) {
+        try {
+          new URL(uri);
+        } catch (error) {
+          return res.status(400).json({ message: `Invalid redirect URI format: ${uri}` });
+        }
+      }
+      
+      // Generate client ID and secret
+      const clientId = crypto.randomBytes(16).toString('hex');
+      const clientSecret = crypto.randomBytes(32).toString('hex');
+      
+      // Create new OAuth client
+      const oauthClient = new OAuthClient({
+        name,
+        description: description || '',
+        clientId,
+        clientSecret: crypto.createHash('sha256').update(clientSecret).digest('hex'),
+        redirectUris,
+        website: website || '',
+        logoUrl: logoUrl || '',
+        owner: userId,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      });
+      
+      await oauthClient.save();
+      
+      // Log the action
+      const auditLog = new AuditLog({
+        user: userId,
+        action: 'create',
+        resourceType: 'oauthClient',
+        resourceId: oauthClient._id,
+        description: `Created OAuth client: ${name}`,
+        metadata: {
+          clientId,
+          clientName: name
+        },
+        ipAddress: req.ip,
+        userAgent: req.headers['user-agent'],
+        status: 'success',
+        createdAt: new Date()
+      });
+      
+      await auditLog.save();
+      
+      res.status(201).json({
+        client: {
+          _id: oauthClient._id,
+          name: oauthClient.name,
+          description: oauthClient.description,
+          clientId: oauthClient.clientId,
+          redirectUris: oauthClient.redirectUris,
+          website: oauthClient.website,
+          logoUrl: oauthClient.logoUrl,
+          createdAt: oauthClient.createdAt,
+          updatedAt: oauthClient.updatedAt
+        },
+        clientSecret,
+        message: 'OAuth client created successfully. Please save your client secret as it won\'t be shown again.'
+      });
+    } catch (error) {
+      console.error('Error creating OAuth client:', error);
+      res.status(500).json({ message: 'Error creating OAuth client', error: error.message });
+    }
+  },
+
+  /**
+   * Get all OAuth clients for the current user
+   */
+  async getClients(req, res) {
+    try {
+      const userId = req.user._id;
+      
+      // Find all OAuth clients owned by the user
+      const oauthClients = await OAuthClient.find({ owner: userId })
+        .select('-clientSecret')
+        .sort({ createdAt: -1 });
+      
+      res.status(200).json({ clients: oauthClients });
+    } catch (error) {
+      console.error('Error getting OAuth clients:', error);
+      res.status(500).json({ message: 'Error getting OAuth clients', error: error.message });
+    }
+  },
+
+  /**
+   * Get a specific OAuth client by ID
+   */
+  async getClient(req, res) {
+    try {
+      const { id } = req.params;
+      const userId = req.user._id;
+      
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ message: 'Invalid OAuth client ID' });
+      }
+      
+      // Find the OAuth client
+      const oauthClient = await OAuthClient.findById(id).select('-clientSecret');
+      
+      if (!oauthClient) {
+        return res.status(404).json({ message: 'OAuth client not found' });
+      }
+      
+      // Check if the user owns this OAuth client
+      if (oauthClient.owner.toString() !== userId.toString()) {
+        return res.status(403).json({ message: 'Not authorized to view this OAuth client' });
+      }
+      
+      res.status(200).json({ client: oauthClient });
+    } catch (error) {
+      console.error('Error getting OAuth client:', error);
+      res.status(500).json({ message: 'Error getting OAuth client', error: error.message });
+    }
+  },
+
+  /**
+   * Update an OAuth client
+   */
+  async updateClient(req, res) {
+    try {
+      const { id } = req.params;
+      const { name, description, redirectUris, website, logoUrl } = req.body;
+      const userId = req.user._id;
+      
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ message: 'Invalid OAuth client ID' });
+      }
+      
+      // Find the OAuth client
+      const oauthClient = await OAuthClient.findById(id);
+      
+      if (!oauthClient) {
+        return res.status(404).json({ message: 'OAuth client not found' });
+      }
+      
+      // Check if the user owns this OAuth client
+      if (oauthClient.owner.toString() !== userId.toString()) {
+        return res.status(403).json({ message: 'Not authorized to update this OAuth client' });
+      }
+      
       const previousState = { ...oauthClient.toObject() };
       
       // Update fields
@@ -310,223 +477,231 @@ const { mockData } = require('../frontend/src/utconst oauthController = mockData
       const { grant_type, code, redirect_uri, client_id, client_secret } = req.body;
       
       // Validate grant type
-      if (grant_type !== 'authorization_code') {
+      if (grant_type !== 'authorization_code' && grant_type !== 'refresh_token') {
         return res.status(400).json({
           error: 'unsupported_grant_type',
-          error_description: 'Only authorization_code grant type is supported'
+          error_description: 'Only authorization_code and refresh_token grant types are supported'
         });
       }
       
-      // Validate required parameters
-      if (!code || !redirect_uri || !client_id || !client_secret) {
-        return res.status(400).json({
-          error: 'invalid_request',
-          error_description: 'Missing required parameters'
-        });
-      }
-      
-      // Validate client credentials
-      const oauthClient = await OAuthClient.findOne({ clientId: client_id });
-      
-      if (!oauthClient) {
-        return res.status(401).json({
-          error: 'invalid_client',
-          error_description: 'Invalid client credentials'
-        });
-      }
-      
-      // Verify client secret
-      const hashedSecret = crypto.createHash('sha256').update(client_secret).digest('hex');
-      if (hashedSecret !== oauthClient.clientSecret) {
-        return res.status(401).json({
-          error: 'invalid_client',
-          error_description: 'Invalid client credentials'
-        });
-      }
-      
-      // Validate authorization code
-      if (!global.authorizationCodes || !global.authorizationCodes[code]) {
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: 'Invalid authorization code'
-        });
-      }
-      
-      const authCode = global.authorizationCodes[code];
-      
-      // Check if the code has expired
-      if (authCode.expiresAt < new Date()) {
+      // Handle authorization code grant type
+      if (grant_type === 'authorization_code') {
+        // Validate required parameters
+        if (!code || !redirect_uri || !client_id || !client_secret) {
+          return res.status(400).json({
+            error: 'invalid_request',
+            error_description: 'Missing required parameters'
+          });
+        }
+        
+        // Validate client credentials
+        const oauthClient = await OAuthClient.findOne({ clientId: client_id });
+        
+        if (!oauthClient) {
+          return res.status(401).json({
+            error: 'invalid_client',
+            error_description: 'Invalid client credentials'
+          });
+        }
+        
+        // Verify client secret
+        const hashedSecret = crypto.createHash('sha256').update(client_secret).digest('hex');
+        if (hashedSecret !== oauthClient.clientSecret) {
+          return res.status(401).json({
+            error: 'invalid_client',
+            error_description: 'Invalid client credentials'
+          });
+        }
+        
+        // Validate authorization code
+        if (!global.authorizationCodes || !global.authorizationCodes[code]) {
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'Invalid authorization code'
+          });
+        }
+        
+        const authCode = global.authorizationCodes[code];
+        
+        // Check if the code has expired
+        if (authCode.expiresAt < new Date()) {
+          delete global.authorizationCodes[code];
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'Authorization code has expired'
+          });
+        }
+        
+        // Verify client ID and redirect URI
+        if (authCode.clientId !== client_id || authCode.redirectUri !== redirect_uri) {
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'Authorization code was issued for a different client or redirect URI'
+          });
+        }
+        
+        // Delete the used authorization code
         delete global.authorizationCodes[code];
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: 'Authorization code has expired'
-        });
-      }
-      
-      // Verify client ID and redirect URI
-      if (authCode.clientId !== client_id || authCode.redirectUri !== redirect_uri) {
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: 'Authorization code was issued for a different client or redirect URI'
-        });
-      }
-      
-      // Delete the used authorization code
-      delete global.authorizationCodes[code];
-      
-      // Get the user
-      const user = await User.findById(authCode.userId);
-      if (!user) {
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: 'User not found'
-        });
-      }
-      
-      // Generate access token
-      const accessToken = jwt.sign(
-        {
-          sub: user._id,
+        
+        // Get the user
+        const user = await User.findById(authCode.userId);
+        if (!user) {
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'User not found'
+          });
+        }
+        
+        // Generate access token
+        const accessToken = jwt.sign(
+          {
+            sub: user._id,
+            clientId: client_id,
+            scope: authCode.scope,
+            type: 'access_token'
+          },
+          process.env.JWT_SECRET || 'coursefunnels-secret-key',
+          { expiresIn: '1h' }
+        );
+        
+        // Generate refresh token
+        const refreshToken = crypto.randomBytes(32).toString('hex');
+        
+        // Store the refresh token
+        const oauthToken = new OAuthToken({
+          token: crypto.createHash('sha256').update(refreshToken).digest('hex'),
           clientId: client_id,
+          userId: user._id,
           scope: authCode.scope,
-          type: 'access_token'
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: '1h' }
-      );
-      
-      // Generate refresh token
-      const refreshToken = crypto.randomBytes(32).toString('hex');
-      
-      // Store the tokens
-      const oauthToken = new OAuthToken({
-        accessToken,
-        refreshToken: crypto.createHash('sha256').update(refreshToken).digest('hex'),
-        clientId: client_id,
-        userId: user._id,
-        scope: authCode.scope,
-        expiresAt: new Date(Date.now() + 60 * 60 * 1000), // 1 hour
-        createdAt: new Date()
-      });
-      
-      await oauthToken.save();
-      
-      // Return the tokens
-      res.status(200).json({
-        access_token: accessToken,
-        token_type: 'Bearer',
-        expires_in: 3600, // 1 hour in seconds
-        refresh_token: refreshToken,
-        scope: authCode.scope
-      });
+          type: 'refresh_token',
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
+          createdAt: new Date()
+        });
+        
+        await oauthToken.save();
+        
+        // Return the tokens
+        res.status(200).json({
+          access_token: accessToken,
+          token_type: 'Bearer',
+          expires_in: 3600, // 1 hour
+          refresh_token: refreshToken,
+          scope: authCode.scope
+        });
+      } 
+      // Handle refresh token grant type
+      else if (grant_type === 'refresh_token') {
+        // Implementation for refresh token flow
+        const { refresh_token, client_id, client_secret } = req.body;
+        
+        // Validate required parameters
+        if (!refresh_token || !client_id || !client_secret) {
+          return res.status(400).json({
+            error: 'invalid_request',
+            error_description: 'Missing required parameters'
+          });
+        }
+        
+        // Validate client credentials
+        const oauthClient = await OAuthClient.findOne({ clientId: client_id });
+        
+        if (!oauthClient) {
+          return res.status(401).json({
+            error: 'invalid_client',
+            error_description: 'Invalid client credentials'
+          });
+        }
+        
+        // Verify client secret
+        const hashedSecret = crypto.createHash('sha256').update(client_secret).digest('hex');
+        if (hashedSecret !== oauthClient.clientSecret) {
+          return res.status(401).json({
+            error: 'invalid_client',
+            error_description: 'Invalid client credentials'
+          });
+        }
+        
+        // Validate refresh token
+        const hashedRefreshToken = crypto.createHash('sha256').update(refresh_token).digest('hex');
+        const oauthToken = await OAuthToken.findOne({
+          token: hashedRefreshToken,
+          clientId: client_id,
+          type: 'refresh_token',
+          revoked: false
+        });
+        
+        if (!oauthToken) {
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'Invalid refresh token'
+          });
+        }
+        
+        // Check if the token has expired
+        if (oauthToken.expiresAt < new Date()) {
+          oauthToken.revoked = true;
+          oauthToken.revokedAt = new Date();
+          await oauthToken.save();
+          
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'Refresh token has expired'
+          });
+        }
+        
+        // Get the user
+        const user = await User.findById(oauthToken.userId);
+        if (!user) {
+          return res.status(400).json({
+            error: 'invalid_grant',
+            error_description: 'User not found'
+          });
+        }
+        
+        // Generate new access token
+        const accessToken = jwt.sign(
+          {
+            sub: user._id,
+            clientId: client_id,
+            scope: oauthToken.scope,
+            type: 'access_token'
+          },
+          process.env.JWT_SECRET || 'coursefunnels-secret-key',
+          { expiresIn: '1h' }
+        );
+        
+        // Generate new refresh token
+        const newRefreshToken = crypto.randomBytes(32).toString('hex');
+        
+        // Revoke the old refresh token
+        oauthToken.revoked = true;
+        oauthToken.revokedAt = new Date();
+        await oauthToken.save();
+        
+        // Store the new refresh token
+        const newOauthToken = new OAuthToken({
+          token: crypto.createHash('sha256').update(newRefreshToken).digest('hex'),
+          clientId: client_id,
+          userId: user._id,
+          scope: oauthToken.scope,
+          type: 'refresh_token',
+          expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days
+          createdAt: new Date()
+        });
+        
+        await newOauthToken.save();
+        
+        // Return the new tokens
+        res.status(200).json({
+          access_token: accessToken,
+          token_type: 'Bearer',
+          expires_in: 3600, // 1 hour
+          refresh_token: newRefreshToken,
+          scope: oauthToken.scope
+        });
+      }
     } catch (error) {
       console.error('Error in OAuth token endpoint:', error);
-      res.status(500).json({
-        error: 'server_error',
-        error_description: 'An error occurred while processing the request'
-      });
-    }
-  },
-
-  /**
-   * Refresh an access token
-   */
-  async refreshToken(req, res) {
-    try {
-      const { grant_type, refresh_token, client_id, client_secret } = req.body;
-      
-      // Validate grant type
-      if (grant_type !== 'refresh_token') {
-        return res.status(400).json({
-          error: 'unsupported_grant_type',
-          error_description: 'Invalid grant type for this endpoint'
-        });
-      }
-      
-      // Validate required parameters
-      if (!refresh_token || !client_id || !client_secret) {
-        return res.status(400).json({
-          error: 'invalid_request',
-          error_description: 'Missing required parameters'
-        });
-      }
-      
-      // Validate client credentials
-      const oauthClient = await OAuthClient.findOne({ clientId: client_id });
-      
-      if (!oauthClient) {
-        return res.status(401).json({
-          error: 'invalid_client',
-          error_description: 'Invalid client credentials'
-        });
-      }
-      
-      // Verify client secret
-      const hashedSecret = crypto.createHash('sha256').update(client_secret).digest('hex');
-      if (hashedSecret !== oauthClient.clientSecret) {
-        return res.status(401).json({
-          error: 'invalid_client',
-          error_description: 'Invalid client credentials'
-        });
-      }
-      
-      // Find the token
-      const hashedRefreshToken = crypto.createHash('sha256').update(refresh_token).digest('hex');
-      const oauthToken = await OAuthToken.findOne({
-        refreshToken: hashedRefreshToken,
-        clientId: client_id,
-        revoked: false
-      });
-      
-      if (!oauthToken) {
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: 'Invalid refresh token'
-        });
-      }
-      
-      // Get the user
-      const user = await User.findById(oauthToken.userId);
-      if (!user) {
-        return res.status(400).json({
-          error: 'invalid_grant',
-          error_description: 'User not found'
-        });
-      }
-      
-      // Generate new access token
-      const accessToken = jwt.sign(
-        {
-          sub: user._id,
-          clientId: client_id,
-          scope: oauthToken.scope,
-          type: 'access_token'
-        },
-        process.env.JWT_SECRET,
-        { expiresIn: '1h' }
-      );
-      
-      // Generate new refresh token
-      const newRefreshToken = crypto.randomBytes(32).toString('hex');
-      
-      // Update the token
-      oauthToken.accessToken = accessToken;
-      oauthToken.refreshToken = crypto.createHash('sha256').update(newRefreshToken).digest('hex');
-      oauthToken.expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
-      oauthToken.updatedAt = new Date();
-      
-      await oauthToken.save();
-      
-      // Return the new tokens
-      res.status(200).json({
-        access_token: accessToken,
-        token_type: 'Bearer',
-        expires_in: 3600, // 1 hour in seconds
-        refresh_token: newRefreshToken,
-        scope: oauthToken.scope
-      });
-    } catch (error) {
-      console.error('Error refreshing token:', error);
       res.status(500).json({
         error: 'server_error',
         error_description: 'An error occurred while processing the request'
@@ -568,21 +743,75 @@ const { mockData } = require('../frontend/src/utconst oauthController = mockData
         });
       }
       
-      // Find and revoke the token
-      let tokenField = 'accessToken';
-      if (token_type_hint === 'refresh_token') {
-        tokenField = 'refreshToken';
-        // Hash the refresh token
-        token = crypto.createHash('sha256').update(token).digest('hex');
+      // Determine token type
+      let tokenType = token_type_hint;
+      if (!tokenType || (tokenType !== 'access_token' && tokenType !== 'refresh_token')) {
+        // If token_type_hint is not provided or is invalid, try to determine the token type
+        // For access tokens (JWT), try to decode it
+        try {
+          const decoded = jwt.verify(token, process.env.JWT_SECRET || 'coursefunnels-secret-key');
+          if (decoded.type === 'access_token') {
+            tokenType = 'access_token';
+          }
+        } catch (err) {
+          // If it's not a valid JWT, assume it's a refresh token
+          tokenType = 'refresh_token';
+        }
       }
       
-      const query = { [tokenField]: token, clientId: client_id };
-      const update = { $set: { revoked: true, revokedAt: new Date() } };
+      // Handle access token revocation
+      if (tokenType === 'access_token') {
+        try {
+          // Verify the token to get the client ID and user ID
+          const decoded = jwt.verify(token, process.env.JWT_SECRET || 'coursefunnels-secret-key');
+          
+          // Check if the token was issued for this client
+          if (decoded.clientId !== client_id) {
+            return res.status(400).json({
+              error: 'invalid_request',
+              error_description: 'Token was not issued for this client'
+            });
+          }
+          
+          // For access tokens, we don't need to do anything else since they are stateless
+          // In a real application, you might want to add the token to a blacklist
+          
+          // Return success
+          return res.status(200).json({ message: 'Token revoked successfully' });
+        } catch (err) {
+          // If the token is invalid or expired, consider it already revoked
+          return res.status(200).json({ message: 'Token revoked successfully' });
+        }
+      }
+      // Handle refresh token revocation
+      else if (tokenType === 'refresh_token') {
+        // Hash the token for lookup
+        const hashedToken = crypto.createHash('sha256').update(token).digest('hex');
+        
+        // Find the token
+        const oauthToken = await OAuthToken.findOne({
+          token: hashedToken,
+          clientId: client_id,
+          type: 'refresh_token',
+          revoked: false
+        });
+        
+        if (oauthToken) {
+          // Revoke the token
+          oauthToken.revoked = true;
+          oauthToken.revokedAt = new Date();
+          await oauthToken.save();
+        }
+        
+        // Return success even if the token was not found or already revoked
+        return res.status(200).json({ message: 'Token revoked successfully' });
+      }
       
-      await OAuthToken.updateOne(query, update);
-      
-      // The spec requires a 200 OK response with an empty JSON object
-      res.status(200).json({});
+      // If we get here, the token type is unknown
+      return res.status(400).json({
+        error: 'unsupported_token_type',
+        error_description: 'Unsupported token type'
+      });
     } catch (error) {
       console.error('Error revoking token:', error);
       res.status(500).json({
@@ -593,7 +822,7 @@ const { mockData } = require('../frontend/src/utconst oauthController = mockData
   },
 
   /**
-   * Get user info (OpenID Connect)
+   * Get user info from access token
    */
   async userInfo(req, res) {
     try {
@@ -607,26 +836,17 @@ const { mockData } = require('../frontend/src/utconst oauthController = mockData
         });
       }
       
-      // Return user info based on scopes
-      const scopes = req.oauth.scope.split(' ');
-      const userInfo = {
-        sub: user._id.toString()
-      };
-      
-      if (scopes.includes('profile')) {
-        userInfo.name = `${user.firstName} ${user.lastName}`;
-        userInfo.given_name = user.firstName;
-        userInfo.family_name = user.lastName;
-        userInfo.preferred_username = user.username;
-        if (user.avatar) userInfo.picture = user.avatar;
-      }
-      
-      if (scopes.includes('email')) {
-        userInfo.email = user.email;
-        userInfo.email_verified = user.emailVerified || false;
-      }
-      
-      res.status(200).json(userInfo);
+      // Return user info based on the requested scope
+      // For simplicity, we'll return basic user info
+      res.status(200).json({
+        sub: user._id,
+        name: `${user.firstName} ${user.lastName}`,
+        given_name: user.firstName,
+        family_name: user.lastName,
+        email: user.email,
+        email_verified: user.isVerified,
+        picture: user.profileImage || ''
+      });
     } catch (error) {
       console.error('Error getting user info:', error);
       res.status(500).json({

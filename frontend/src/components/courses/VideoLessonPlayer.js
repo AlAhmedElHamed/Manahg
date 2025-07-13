@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useParams } from 'react-router-dom';
 import UniversalVideoPlayer from '../media/UniversalVideoPlayer';
 import './VideoLessonPlayer.css';
@@ -29,7 +29,7 @@ const VideoLessonPlayer = () => {
       setLoading(true);
       setError(null);
       
-      const response = await axios.get(`/api/courses/${courseId}/lessons/${lessonId}`);
+      const response = await api.get(`/courses/${courseId}/lessons/${lessonId}`);
       setLesson(response.data);
       
       // Process video data
@@ -127,7 +127,7 @@ const VideoLessonPlayer = () => {
   // Track progress on the server
   const trackProgress = async (currentTime, completed) => {
     try {
-      await axios.post(`/api/courses/${courseId}/lessons/${lessonId}/progress`, {
+      await api.post(`/courses/${courseId}/lessons/${lessonId}/progress`, {
         currentTime,
         completed,
         duration: progress.duration

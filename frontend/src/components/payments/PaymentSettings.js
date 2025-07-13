@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import axios from 'axios';
+import api from '../../utils/api';
 import './PaymentSettings.css';
 
 const PaymentSettings = () => {

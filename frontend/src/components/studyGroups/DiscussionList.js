@@ -5,7 +5,7 @@ import {
   Dropdown, Modal, ListGroup
 } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './DiscussionList.css';
 
@@ -69,7 +69,7 @@ const DiscussionList = ({ studyGroupId, isModerator }) => {
         }
         
         // Fetch discussions
-        const response = await axios.get(`/api/study-groups/${studyGroupId}/discussions?${params.toString()}`);
+        const response = await api.get(`/study-groups/${studyGroupId}/discussions?${params.toString()}`);
         
         setDiscussions(response.data.discussions);
         setPinnedDiscussions(response.data.pinnedDiscussions || []);
@@ -91,7 +91,7 @@ const DiscussionList = ({ studyGroupId, isModerator }) => {
     try {
       setCreatingDiscussion(true);
       
-      const response = await axios.post(`/api/study-groups/${studyGroupId}/discussions`, newDiscussion);
+      const response = await api.post(`/study-groups/${studyGroupId}/discussions`, newDiscussion);
       
       // Add new discussion to the list
       if (newDiscussion.isPinned) {
@@ -146,7 +146,7 @@ const DiscussionList = ({ studyGroupId, isModerator }) => {
   // Handle liking a discussion
   const handleLikeDiscussion = async (discussionId) => {
     try {
-      const response = await axios.post(`/api/discussions/${discussionId}/like`);
+      const response = await api.post(`/discussions/${discussionId}/like`);
       
       // Update discussion in the list
       const updatedDiscussions = discussions.map(discussion => {

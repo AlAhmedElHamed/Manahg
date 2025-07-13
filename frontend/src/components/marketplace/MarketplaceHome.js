@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { Container, Row, Col, Card, Button, Form, InputGroup, Spinner, Alert } from 'react-bootstrap';
 import { FaSearch, FaFilter, FaStar, FaArrowUp, FaFire, FaShoppingCart, FaEye, FaDownload } from 'react-icons/fa';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import MarketplaceLayout from './common/MarketplaceLayout';
 import SearchBar from './common/SearchBar';
 import CategoryNavigation from './common/CategoryNavigation';
@@ -46,7 +46,7 @@ const MarketplaceHome = () => {
       setLoading(true);
       setError('');
       
-      const response = await axios.get('/api/marketplace', {
+      const response = await api.get('/marketplace', {
         headers: {
           'Authorization': `Bearer ${localStorage.getItem('token')}`
         }

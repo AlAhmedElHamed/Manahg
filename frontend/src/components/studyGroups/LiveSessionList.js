@@ -5,7 +5,7 @@ import {
   Modal, ListGroup, Row, Col
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './LiveSessionList.css';
 
@@ -90,7 +90,9 @@ const LiveSessionList = ({ studyGroupId }) => {
         }
         
         // Fetch sessions
-        const response = await axios.get(`${endpoint}?${params.toString()}`);
+        // Remove /api prefix from endpoint since api instance already has baseURL set to /api
+        const endpointWithoutApiPrefix = endpoint.replace('/api/', '/');
+        const response = await api.get(`${endpointWithoutApiPrefix}?${params.toString()}`);
         
         setSessions(response.data.sessions);
         setPagination(response.data.pagination);
@@ -119,7 +121,7 @@ const LiveSessionList = ({ studyGroupId }) => {
       };
       
       // Send request
-      const response = await axios.post('/api/live-sessions', sessionData);
+      const response = await api.post('/live-sessions', sessionData);
       
       // Add new session to the list if it's upcoming
       if (activeTab === 'upcoming') {
@@ -159,7 +161,7 @@ const LiveSessionList = ({ studyGroupId }) => {
   // Handle joining a session
   const handleJoinSession = async (sessionId) => {
     try {
-      await axios.post(`/api/live-sessions/${sessionId}/join`);
+      await api.post(`/live-sessions/${sessionId}/join`);
       navigate(`/live-sessions/${sessionId}`);
     } catch (err) {
       console.error('Error joining session:', err);

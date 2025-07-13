@@ -4,7 +4,7 @@ import {
   Alert, Spinner, Modal, Tabs, Tab
 } from 'react-bootstrap';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import './Portfolio.css';
 
 /**
@@ -31,7 +31,7 @@ const PublicPortfolio = () => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/portfolios/${identifier}`);
+        const response = await api.get(`/portfolios/${identifier}`);
         setPortfolio(response.data);
         
         setLoading(false);

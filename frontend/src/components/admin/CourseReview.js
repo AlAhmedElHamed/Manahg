@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import './CourseReview.css';
 
 const CourseReview = () => {
@@ -18,7 +18,7 @@ const CourseReview = () => {
 const fetchCourseData = useCallback(async () => {
     try {
       // Fetch course data from API
-      const response = await axios.get(`/api/courses/${courseId}`);
+      const response = await api.get(`/courses/${courseId}`);
       setCourse(response.data);
       setLoading(false);
     } catch (err) {
@@ -37,7 +37,7 @@ const fetchCourseData = useCallback(async () => {
     try {
       setSubmitting(true);
       
-      const response = await axios.post(`/api/courses/${courseId}/approve`, { 
+      const response = await api.post(`/courses/${courseId}/approve`, { 
         notes: reviewNotes 
       });
       
@@ -66,7 +66,7 @@ const fetchCourseData = useCallback(async () => {
       
       setSubmitting(true);
       
-      const response = await axios.post(`/api/courses/${courseId}/reject`, { 
+      const response = await api.post(`/courses/${courseId}/reject`, { 
         notes: reviewNotes 
       });
       

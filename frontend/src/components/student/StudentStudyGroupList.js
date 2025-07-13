@@ -4,7 +4,7 @@ import {
   Alert, Form, InputGroup, Dropdown
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './StudentStudyGroup.css';
 
@@ -42,7 +42,7 @@ const StudentStudyGroupList = () => {
         setError(null);
         
         // API call to get study groups for the course
-        const response = await axios.get(`/api/courses/${courseId}/study-groups`);
+        const response = await api.get(`/courses/${courseId}/study-groups`);
         setStudyGroups(response.data);
       } catch (err) {
         console.error('Error fetching study groups:', err);
@@ -110,7 +110,7 @@ const StudentStudyGroupList = () => {
       }
       
       // API call to create new study group
-      const response = await axios.post(`/api/courses/${courseId}/study-groups`, {
+      const response = await api.post(`/courses/${courseId}/study-groups`, {
         ...newGroupData,
         courseId,
         createdBy: currentUser.id
@@ -140,7 +140,7 @@ const StudentStudyGroupList = () => {
   const handleJoinGroup = async (groupId) => {
     try {
       // API call to join study group
-      await axios.post(`/api/study-groups/${groupId}/join`);
+      await api.post(`/study-groups/${groupId}/join`);
       
       // Update local state
       setStudyGroups(prev => prev.map(group => {
@@ -167,7 +167,7 @@ const StudentStudyGroupList = () => {
   const handleLeaveGroup = async (groupId) => {
     try {
       // API call to leave study group
-      await axios.post(`/api/study-groups/${groupId}/leave`);
+      await api.post(`/study-groups/${groupId}/leave`);
       
       // Update local state
       setStudyGroups(prev => prev.map(group => {

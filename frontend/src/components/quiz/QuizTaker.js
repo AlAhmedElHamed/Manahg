@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useTranslation } from 'react-i18next';
 import { 
   DragAndDropQuestion,
@@ -35,13 +35,13 @@ const QuizTaker = () => {
         setLoading(true);
         
         // Fetch quiz details
-        const quizResponse = await axios.get(`/api/quizzes/${quizId}`);
+        const quizResponse = await api.get(`/quizzes/${quizId}`);
         const quizData = quizResponse.data;
         
         setQuiz(quizData);
         
         // Start a new quiz attempt
-        const attemptResponse = await axios.post(`/api/quiz-attempts/start`, {
+        const attemptResponse = await api.post(`/quiz-attempts/start`, {
           quizId: quizId
         });
         
@@ -145,7 +145,7 @@ const QuizTaker = () => {
       if (JSON.stringify(answers) !== JSON.stringify(savedAnswers)) {
         setSavingStatus('Saving...');
         
-        await axios.post(`/api/quiz-attempts/${attempt._id}/save-answers`, {
+        await api.post(`/quiz-attempts/${attempt._id}/save-answers`, {
           answers: answers
         });
         
@@ -234,7 +234,7 @@ const QuizTaker = () => {
       await saveAnswers();
       
       // Submit the quiz attempt
-      const response = await axios.post(`/api/quiz-attempts/${attempt._id}/submit`, {
+      const response = await api.post(`/quiz-attempts/${attempt._id}/submit`, {
         answers: answers
       });
       

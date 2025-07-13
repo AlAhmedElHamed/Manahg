@@ -92,14 +92,10 @@ const RoleBasedRedirect = () => {
   
   const dashboardUrl = getDashboardUrl();
   
-  // If we can't determine the dashboard URL, show an error
+  // If we can't determine the dashboard URL, redirect to login
   if (!dashboardUrl) {
-    return (
-      <div className="dashboard-error">
-        <h2>User information not available</h2>
-        <p>Please try logging in again</p>
-      </div>
-    );
+    console.log('User information not available, redirecting to login');
+    return <Navigate to="/login" replace />;
   }
   
   // Redirect to the appropriate dashboard

@@ -21,7 +21,7 @@ const CertificateVerification = () => {
     setVerificationResult(null);
 
     try {
-      const response = await api.get(`/api/certificates/verify/${certificateId}`);
+      const response = await api.get(`/certificates/verify/${certificateId}`);
       setVerificationResult(response.data);
     } catch (err) {
       console.error('Certificate verification failed:', err);

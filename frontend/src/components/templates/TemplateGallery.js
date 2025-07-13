@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import axios from 'axios';
+import api from '../../utils/api';
 import TemplateCard from './TemplateCard';
 import TemplateFilters from './TemplateFilters';
 import './TemplateGallery.css';
@@ -31,7 +31,7 @@ const TemplateGallery = ({ onSelectTemplate, showFilters = true }) => {
       const { category, search, tags, sortBy, sortOrder } = filters;
       const { page, limit } = pagination;
 
-      const response = await axios.get('/api/templates', {
+      const response = await api.get('/templates', {
         params: {
           category,
           search,

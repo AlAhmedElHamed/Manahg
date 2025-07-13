@@ -5,7 +5,7 @@ import {
   Badge, Alert, Spinner, Modal
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './LiveSessionRoom.css';
  
@@ -69,7 +69,7 @@ const LiveSessionRoom = () => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/live-sessions/${sessionId}`);
+        const response = await api.get(`/live-sessions/${sessionId}`);
         setSession(response.data);
         setParticipants(response.data.participants);
         
@@ -91,7 +91,7 @@ const LiveSessionRoom = () => {
     // Join the session
     const joinSession = async () => {
       try {
-        await axios.post(`/api/live-sessions/${sessionId}/join`);
+        await api.post(`/live-sessions/${sessionId}/join`);
       } catch (err) {
         console.error('Error joining session:', err);
       }
@@ -298,7 +298,7 @@ const LiveSessionRoom = () => {
   // Leave the session
   const leaveSession = async () => {
     try {
-      await axios.post(`/api/live-sessions/${sessionId}/leave`);
+      await api.post(`/live-sessions/${sessionId}/leave`);
       
       // Stop all media streams
       if (localStream) {

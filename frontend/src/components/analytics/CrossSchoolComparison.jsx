@@ -41,7 +41,7 @@ import {
   Pie,
   Cell
 } from 'recharts';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 // Define chart colors for visualization
 const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8', '#82ca9d', '#ffc658', '#8dd1e1', '#a4de6c', '#d0ed57'];
@@ -61,7 +61,7 @@ const CrossSchoolComparison = () => {
   useEffect(() => {
     const fetchSchools = async () => {
       try {
-        const response = await axios.get('/api/schools', {
+        const response = await api.get('/schools', {
           headers: {
             Authorization: `Bearer ${currentUser.token}`
           }
@@ -95,22 +95,22 @@ const CrossSchoolComparison = () => {
       let endpoint;
       switch (comparisonType) {
         case 'overview':
-          endpoint = '/api/analytics/cross-school/comparative-overview';
+          endpoint = '/analytics/cross-school/comparative-overview';
           break;
         case 'engagement':
-          endpoint = '/api/analytics/cross-school/engagement-comparison';
+          endpoint = '/analytics/cross-school/engagement-comparison';
           break;
         case 'course-performance':
-          endpoint = '/api/analytics/cross-school/course-performance';
+          endpoint = '/analytics/cross-school/course-performance';
           break;
         case 'growth-trends':
-          endpoint = '/api/analytics/cross-school/growth-trends';
+          endpoint = '/analytics/cross-school/growth-trends';
           break;
         default:
-          endpoint = '/api/analytics/cross-school/comparative-overview';
+          endpoint = '/analytics/cross-school/comparative-overview';
       }
 
-      const response = await axios.post(
+      const response = await api.post(
         endpoint,
         {
           schoolIds: selectedSchools,

@@ -4,7 +4,7 @@ import {
   Alert, Form, InputGroup, Dropdown,
   Modal, ListGroup, OverlayTrigger, Tooltip
 } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './ResourceList.css';
  
@@ -55,7 +55,7 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/study-groups/${studyGroupId}/resources`);
+        const response = await api.get(`/study-groups/${studyGroupId}/resources`);
         setResources(response.data);
         
         setLoading(false);
@@ -97,8 +97,8 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
         formData.append('file', newResource.file);
       }
       
-      const response = await axios.post(
-        `/api/study-groups/${studyGroupId}/resources`, 
+      const response = await api.post(
+        `/study-groups/${studyGroupId}/resources`, 
         formData,
         {
           headers: {
@@ -144,7 +144,7 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
   // Handle downloading a resource
   const handleDownloadResource = async (resourceId) => {
     try {
-      window.open(`/api/resources/${resourceId}/download`, '_blank');
+      window.open(`${process.env.REACT_APP_API_URL || ''}/api/resources/${resourceId}/download`, '_blank');
     } catch (err) {
       console.error('Error downloading resource:', err);
     }
@@ -153,7 +153,7 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
   // Handle liking a resource
   const handleLikeResource = async (resourceId) => {
     try {
-      const response = await axios.post(`/api/resources/${resourceId}/like`);
+      const response = await api.post(`/resources/${resourceId}/like`);
       
       // Update resource in the list
       const updatedResources = resources.map(resource => {
@@ -191,7 +191,7 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
     try {
       setAddingComment(true);
       
-      const response = await axios.post(`/api/resources/${selectedResource._id}/comments`, {
+      const response = await api.post(`/resources/${selectedResource._id}/comments`, {
         content: newComment
       });
       
@@ -227,7 +227,7 @@ const ResourceList = ({ studyGroupId, isModerator }) => {
   // Handle approving a resource
   const handleApproveResource = async (resourceId) => {
     try {
-      const response = await axios.post(`/api/resources/${resourceId}/approve`);
+      const response = await api.post(`/resources/${resourceId}/approve`);
       
       // Update resource in the list
       const updatedResources = resources.map(resource => {

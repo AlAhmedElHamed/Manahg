@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
+import api from '../../utils/api';
 import DripRuleForm from './DripRuleForm';
 import DripRuleList from './DripRuleList';
 import './ContentDripScheduler.css';
@@ -31,15 +31,15 @@ const ContentDripScheduler = () => {
         setError(null);
         
         // Fetch drip schedule
-        const scheduleRes = await axios.get(`/api/content-dripping/courses/${courseId}/schedule`);
+        const scheduleRes = await api.get(`/content-dripping/courses/${courseId}/schedule`);
         setSchedule(scheduleRes.data);
         
         // Fetch course data (modules, lessons, and quizzes)
-        const courseRes = await axios.get(`/api/courses/${courseId}/structure`);
+        const courseRes = await api.get(`/courses/${courseId}/structure`);
         setCourseData(courseRes.data);
         
         // Fetch notification templates
-        const templatesRes = await axios.get('/api/notification-templates?type=content-drip');
+        const templatesRes = await api.get('/notification-templates?type=content-drip');
         setNotificationTemplates(templatesRes.data);
         
         setLoading(false);

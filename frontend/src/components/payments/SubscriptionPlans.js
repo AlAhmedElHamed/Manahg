@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, Component } from 'react';
 import { Container, Row, Col, Card, Button, Alert, Badge, Tabs, Tab, Modal, Form, Spinner, Table } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';

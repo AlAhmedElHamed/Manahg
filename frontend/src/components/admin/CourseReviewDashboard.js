@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import './CourseReviewDashboard.css';
 
 const CourseReviewDashboard = () => {
@@ -15,11 +15,11 @@ const fetchCourses = useCallback(async () => {
         setLoading(true);
         
         // Fetch pending courses
-        const pendingResponse = await axios.get('/api/courses/pending-review');
+        const pendingResponse = await api.get('/courses/pending-review');
         setPendingCourses(pendingResponse.data);
         
         // Fetch recently reviewed courses (approved or rejected in the last 30 days)
-        const reviewedResponse = await axios.get('/api/courses?status=reviewed&limit=5');
+        const reviewedResponse = await api.get('/courses?status=reviewed&limit=5');
         setRecentlyReviewed(reviewedResponse.data);
         
       } catch (err) {

@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import './QuizManager.css';
 
 const QuizManager = () => {
@@ -29,15 +29,15 @@ const QuizManager = () => {
 const fetchData = useCallback(async () => {
     try {
       // Fetch course details
-      const courseResponse = await axios.get(`/api/courses/${courseId}`);
+      const courseResponse = await api.get(`/courses/${courseId}`);
       setCourse(courseResponse.data);
       
       // Fetch modules with lessons
-      const modulesResponse = await axios.get(`/api/courses/${courseId}/modules?includeLessons=true`);
+      const modulesResponse = await api.get(`/courses/${courseId}/modules?includeLessons=true`);
       setModules(modulesResponse.data);
       
       // Fetch quizzes
-      const quizzesResponse = await axios.get(`/api/courses/${courseId}/quizzes`);
+      const quizzesResponse = await api.get(`/courses/${courseId}/quizzes`);
       setQuizzes(quizzesResponse.data);
     } catch (err) {
       setError('Failed to load course data');
@@ -71,7 +71,7 @@ const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      const response = await axios.post(`/api/courses/${courseId}/quizzes`, {
+      const response = await api.post(`/courses/${courseId}/quizzes`, {
         ...newQuiz,
         courseId
       });
@@ -106,7 +106,7 @@ const fetchData = useCallback(async () => {
     try {
       setLoading(true);
       
-      await axios.delete(`/api/quizzes/${quizId}`);
+      await api.delete(`/quizzes/${quizId}`);
       
       // Remove quiz from state
       setQuizzes(prev => prev.filter(quiz => quiz._id !== quizId));

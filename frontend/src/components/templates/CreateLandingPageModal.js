@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import axios from 'axios';
+import api from '../../utils/api';
 import './CreateLandingPageModal.css';
 
 const CreateLandingPageModal = ({ template, onClose, onLandingPageCreated }) => {
@@ -20,7 +20,7 @@ const fetchCourses = useCallback(async () => {
       try {
         setCourseLoading(true);
         
-        const response = await axios.get('/api/courses');
+        const response = await api.get('/courses');
         setCourses(response.data);
         
         setCourseLoading(false);

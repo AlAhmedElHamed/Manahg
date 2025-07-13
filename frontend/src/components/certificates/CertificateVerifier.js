@@ -3,7 +3,7 @@ import {
   Container, Card, Form, Button, Alert, 
   Spinner, Row, Col, Badge
 } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 import './CertificateVerifier.css';
@@ -34,7 +34,7 @@ const CertificateVerifier = () => {
       setError('');
       setVerificationResult(null);
       
-      const response = await axios.get(`/api/certificates/${certificateId.trim()}/verify`);
+      const response = await api.get(`/certificates/${certificateId.trim()}/verify`);
       
       setVerificationResult(response.data);
       setLoading(false);

@@ -14,7 +14,7 @@ class AssignmentService {
    */
   async getInstructorAssignments(params = {}) {
     try {
-      const response = await apiClient.get('/api/instructor/assignments', { params });
+      const response = await apiClient.get('/instructor/assignments', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching instructor assignments:', error);
@@ -30,7 +30,7 @@ class AssignmentService {
    */
   async createAssignment(assignmentData) {
     try {
-      const response = await apiClient.post('/api/instructor/assignments/create', assignmentData);
+      const response = await apiClient.post('/instructor/assignments/create', assignmentData);
       return response.data;
     } catch (error) {
       console.error('Error creating assignment:', error);
@@ -46,7 +46,7 @@ class AssignmentService {
    */
   async updateAssignment(assignmentId, assignmentData) {
     try {
-      const response = await apiClient.put(`/api/instructor/assignments/${assignmentId}`, assignmentData);
+      const response = await apiClient.put(`/instructor/assignments/${assignmentId}`, assignmentData);
       return response.data;
     } catch (error) {
       console.error('Error updating assignment:', error);
@@ -61,7 +61,7 @@ class AssignmentService {
    */
   async deleteAssignment(assignmentId) {
     try {
-      const response = await apiClient.delete(`/api/instructor/assignments/${assignmentId}`);
+      const response = await apiClient.delete(`/instructor/assignments/${assignmentId}`);
       return response.data;
     } catch (error) {
       console.error('Error deleting assignment:', error);
@@ -76,7 +76,7 @@ class AssignmentService {
    */
   async getAssignmentSubmissions(assignmentId) {
     try {
-      const response = await apiClient.get(`/api/instructor/assignments/${assignmentId}/submissions`);
+      const response = await apiClient.get(`/instructor/assignments/${assignmentId}/submissions`);
       return response.data;
     } catch (error) {
       console.error('Error fetching assignment submissions:', error);
@@ -92,7 +92,7 @@ class AssignmentService {
    */
   async gradeSubmission(submissionId, gradeData) {
     try {
-      const response = await apiClient.post(`/api/instructor/assignments/submissions/${submissionId}/grade`, gradeData);
+      const response = await apiClient.post(`/instructor/assignments/submissions/${submissionId}/grade`, gradeData);
       return response.data;
     } catch (error) {
       console.error('Error grading submission:', error);
@@ -107,7 +107,7 @@ class AssignmentService {
    */
   async bulkGradeSubmissions(submissions) {
     try {
-      const response = await apiClient.post('/api/instructor/assignments/bulk-grading', { submissions });
+      const response = await apiClient.post('/instructor/assignments/bulk-grading', { submissions });
       return response.data;
     } catch (error) {
       console.error('Error bulk grading submissions:', error);
@@ -121,7 +121,7 @@ class AssignmentService {
    */
   async getRubrics() {
     try {
-      const response = await apiClient.get('/api/instructor/assignments/rubrics');
+      const response = await apiClient.get('/instructor/assignments/rubrics');
       return response.data;
     } catch (error) {
       console.error('Error fetching rubrics:', error);
@@ -137,8 +137,8 @@ class AssignmentService {
   async saveRubric(rubricData) {
     try {
       const url = rubricData.id 
-        ? `/api/instructor/assignments/rubrics/${rubricData.id}`
-        : '/api/instructor/assignments/rubrics';
+        ? `/instructor/assignments/rubrics/${rubricData.id}`
+        : '/instructor/assignments/rubrics';
       const method = rubricData.id ? 'put' : 'post';
       const response = await apiClient[method](url, rubricData);
       return response.data;
@@ -155,7 +155,7 @@ class AssignmentService {
    */
   async checkPlagiarism(assignmentId) {
     try {
-      const response = await apiClient.post(`/api/instructor/assignments/${assignmentId}/plagiarism`);
+      const response = await apiClient.post(`/instructor/assignments/${assignmentId}/plagiarism`);
       return response.data;
     } catch (error) {
       console.error('Error checking plagiarism:', error);
@@ -172,7 +172,7 @@ class AssignmentService {
    */
   async getStudentAssignments(params = {}) {
     try {
-      const response = await apiClient.get('/api/student/assignments', { params });
+      const response = await apiClient.get('/student/assignments', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching student assignments:', error);
@@ -188,7 +188,7 @@ class AssignmentService {
    */
   async submitAssignment(assignmentId, submissionData) {
     try {
-      const response = await apiClient.post(`/api/student/assignments/${assignmentId}/submit`, submissionData, {
+      const response = await apiClient.post(`/student/assignments/${assignmentId}/submit`, submissionData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -206,7 +206,7 @@ class AssignmentService {
    */
   async getPeerReviewAssignments() {
     try {
-      const response = await apiClient.get('/api/student/assignments/peer-review');
+      const response = await apiClient.get('/student/assignments/peer-review');
       return response.data;
     } catch (error) {
       console.error('Error fetching peer review assignments:', error);
@@ -222,7 +222,7 @@ class AssignmentService {
    */
   async submitPeerReview(reviewId, reviewData) {
     try {
-      const response = await apiClient.post(`/api/student/assignments/peer-review/${reviewId}`, reviewData);
+      const response = await apiClient.post(`/student/assignments/peer-review/${reviewId}`, reviewData);
       return response.data;
     } catch (error) {
       console.error('Error submitting peer review:', error);

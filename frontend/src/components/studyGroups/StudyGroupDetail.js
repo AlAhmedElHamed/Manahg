@@ -5,7 +5,7 @@ import {
   Modal, Form, ListGroup
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import DiscussionList from './DiscussionList';
 import ResourceList from './ResourceList';
@@ -49,7 +49,7 @@ const StudyGroupDetail = () => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/study-groups/${groupId}`);
+        const response = await api.get(`/study-groups/${groupId}`);
         setStudyGroup(response.data);
         
         setLoading(false);
@@ -81,7 +81,7 @@ const StudyGroupDetail = () => {
       setJoiningGroup(true);
       setJoinError('');
       
-      const response = await axios.post(`/api/study-groups/${groupId}/join`, {
+      const response = await api.post(`/study-groups/${groupId}/join`, {
         joinCode: studyGroup.isPrivate ? joinCode : undefined
       });
       
@@ -105,7 +105,7 @@ const StudyGroupDetail = () => {
     try {
       setLeavingGroup(true);
       
-      await axios.post(`/api/study-groups/${groupId}/leave`);
+      await api.post(`/study-groups/${groupId}/leave`);
       
       // Update study group without the member
       const updatedMembers = studyGroup.members.filter(
@@ -130,7 +130,7 @@ const StudyGroupDetail = () => {
   // Handle adding a moderator
   const handleAddModerator = async (userId) => {
     try {
-      const response = await axios.post(`/api/study-groups/${groupId}/moderators`, {
+      const response = await api.post(`/study-groups/${groupId}/moderators`, {
         userId
       });
       
@@ -144,7 +144,7 @@ const StudyGroupDetail = () => {
   // Handle removing a moderator
   const handleRemoveModerator = async (userId) => {
     try {
-      const response = await axios.delete(`/api/study-groups/${groupId}/moderators/${userId}`);
+      const response = await api.delete(`/study-groups/${groupId}/moderators/${userId}`);
       
       // Update study group without the moderator
       setStudyGroup(response.data);
@@ -156,7 +156,7 @@ const StudyGroupDetail = () => {
   // Handle removing a member
   const handleRemoveMember = async (userId) => {
     try {
-      const response = await axios.delete(`/api/study-groups/${groupId}/members/${userId}`);
+      const response = await api.delete(`/study-groups/${groupId}/members/${userId}`);
       
       // Update study group without the member
       setStudyGroup(response.data);

@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import './ContentNotifications.css';
@@ -27,15 +27,15 @@ const ContentNotifications = () => {
   const fetchData = useCallback(async () => {
     try {
       // Fetch course details
-      const courseResponse = await axios.get(`/api/courses/${courseId}`);
+      const courseResponse = await api.get(`/courses/${courseId}`);
       setCourse(courseResponse.data);
       
       // Fetch modules with lessons
-      const modulesResponse = await axios.get(`/api/courses/${courseId}/modules?includeLessons=true`);
+      const modulesResponse = await api.get(`/courses/${courseId}/modules?includeLessons=true`);
       setModules(modulesResponse.data);
       
       // Fetch notifications
-      const notificationsResponse = await axios.get(`/api/courses/${courseId}/notifications`);
+      const notificationsResponse = await api.get(`/courses/${courseId}/notifications`);
       setNotifications(notificationsResponse.data);
     } catch (err) {
       setError('Failed to load course data');

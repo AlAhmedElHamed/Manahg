@@ -5,7 +5,7 @@ import {
   Spinner, Alert, Tabs, Tab
 } from 'react-bootstrap';
 import { useNavigate, useLocation } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import CertificateMarketplaceListing from './CertificateMarketplaceListing';
 import './CertificateMarketplace.css';
 
@@ -69,7 +69,7 @@ const CertificateMarketplace = () => {
         params.append('limit', 12);
         
         // Make API request
-        const response = await axios.get(`/api/marketplace/certificates?${params.toString()}`);
+        const response = await api.get(`/marketplace/certificates?${params.toString()}`);
         
         setCertificates(response.data.certificates);
         setPagination(response.data.pagination);
@@ -96,15 +96,15 @@ const CertificateMarketplace = () => {
     const fetchFeaturedListings = async () => {
       try {
         // Fetch popular listings
-        const popularResponse = await axios.get('/api/marketplace/popular?limit=5');
+        const popularResponse = await api.get('/marketplace/popular?limit=5');
         setPopularListings(popularResponse.data);
         
         // Fetch recent listings
-        const recentResponse = await axios.get('/api/marketplace/recent?limit=5');
+        const recentResponse = await api.get('/marketplace/recent?limit=5');
         setRecentListings(recentResponse.data);
         
         // Fetch marketplace stats
-        const statsResponse = await axios.get('/api/marketplace/stats');
+        const statsResponse = await api.get('/marketplace/stats');
         setMarketplaceStats(statsResponse.data);
       } catch (err) {
         console.error('Error fetching featured listings:', err);

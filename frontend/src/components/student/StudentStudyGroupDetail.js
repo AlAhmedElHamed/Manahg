@@ -5,7 +5,7 @@ import {
   Modal, Form, ListGroup
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import DiscussionList from '../studyGroups/DiscussionList';
 import ResourceList from '../studyGroups/ResourceList';
@@ -47,7 +47,7 @@ const StudentStudyGroupDetail = () => {
         setError(null);
         
         // API call to get study group details
-        const response = await axios.get(`/api/study-groups/${groupId}`);
+        const response = await api.get(`/study-groups/${groupId}`);
         setStudyGroup(response.data);
         
         // Initialize edit form with current values
@@ -92,7 +92,7 @@ const StudentStudyGroupDetail = () => {
       }
       
       // API call to update study group
-      const response = await axios.put(`/api/study-groups/${groupId}`, editFormData);
+      const response = await api.put(`/study-groups/${groupId}`, editFormData);
       
       // Update local state
       setStudyGroup(prev => ({
@@ -112,7 +112,7 @@ const StudentStudyGroupDetail = () => {
   const handleDeleteGroup = async () => {
     try {
       // API call to delete study group
-      await axios.delete(`/api/study-groups/${groupId}`);
+      await api.delete(`/study-groups/${groupId}`);
       
       // Navigate back to study groups list
       navigate(-1);
@@ -134,7 +134,7 @@ const StudentStudyGroupDetail = () => {
       }
       
       // API call to send invitation
-      await axios.post(`/api/study-groups/${groupId}/invite`, {
+      await api.post(`/study-groups/${groupId}/invite`, {
         email: inviteEmail,
         message: inviteMessage
       });
@@ -155,7 +155,7 @@ const StudentStudyGroupDetail = () => {
   const handleJoinGroup = async () => {
     try {
       // API call to join study group
-      await axios.post(`/api/study-groups/${groupId}/join`);
+      await api.post(`/study-groups/${groupId}/join`);
       
       // Update local state
       setStudyGroup(prev => ({
@@ -177,7 +177,7 @@ const StudentStudyGroupDetail = () => {
   const handleLeaveGroup = async () => {
     try {
       // API call to leave study group
-      await axios.post(`/api/study-groups/${groupId}/leave`);
+      await api.post(`/study-groups/${groupId}/leave`);
       
       // Update local state
       setStudyGroup(prev => ({
@@ -194,7 +194,7 @@ const StudentStudyGroupDetail = () => {
   const handlePromoteMember = async (userId) => {
     try {
       // API call to promote member to admin
-      await axios.post(`/api/study-groups/${groupId}/members/${userId}/promote`);
+      await api.post(`/study-groups/${groupId}/members/${userId}/promote`);
       
       // Update local state
       setStudyGroup(prev => ({
@@ -215,7 +215,7 @@ const StudentStudyGroupDetail = () => {
   const handleRemoveMember = async (userId) => {
     try {
       // API call to remove member
-      await axios.delete(`/api/study-groups/${groupId}/members/${userId}`);
+      await api.delete(`/study-groups/${groupId}/members/${userId}`);
       
       // Update local state
       setStudyGroup(prev => ({

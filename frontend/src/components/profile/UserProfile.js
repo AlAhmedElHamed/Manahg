@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaUser, FaEnvelope, FaPhone, FaGlobe, FaCalendarAlt } from 'react-icons/fa';
 import { Spinner, Alert } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 import './UserProfile.css';
 
 /**
@@ -46,7 +46,7 @@ const UserProfile = ({ role }) => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/users/${currentUser.id}/profile`);
+        const response = await api.get(`/users/${currentUser.id}/profile`);
         
         setProfileData({
           name: response.data.name || '',
@@ -85,7 +85,7 @@ const UserProfile = ({ role }) => {
         setError('');
         
         // Send updated profile data to API
-        await axios.put(`/api/users/${currentUser.id}/profile`, profileData);
+        await api.put(`/users/${currentUser.id}/profile`, profileData);
         
         setIsEditing(false);
         setLoading(false);
@@ -102,7 +102,7 @@ const UserProfile = ({ role }) => {
     try {
       // Reset form data to original values from API
       setLoading(true);
-      const response = await axios.get(`/api/users/${currentUser.id}/profile`);
+      const response = await api.get(`/users/${currentUser.id}/profile`);
       
       setProfileData({
         name: response.data.name || '',

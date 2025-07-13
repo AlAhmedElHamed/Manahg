@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Card, ListGroup, Badge, Alert, Spinner } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCheck, faTimes, faInfoCircle, faLock, faUnlock } from '@fortawesome/free-solid-svg-icons';
@@ -11,25 +11,27 @@ const UserRolePermissions = () => {
   const [subscription, setSubscription] = useState(null);
   const [permissions, setPermissions] = useState([]);
   
-const fetchData = useCallback(async () => { {
-      try {
-        setLoading(true);
-        
-        // Fetch current user's subscription
-        const subscriptionResponse = await axios.get('/api/subscriptions/current');
-        setSubscription(subscriptionResponse.data);
-        
-        // Fetch user permissions
-        const userResponse = await axios.get('/api/auth/me');
-        setPermissions(userResponse.data.permissions || []);
-        
-        setLoading(false);
-      } catch (err) {
-        console.error('Error fetching user role data:', err);
-        setError('Failed to load user role information');
-        setLoading(false);
-      }
-    }, []);\n\nconst { currentUser } = useAuth();
+  const { currentUser } = useAuth();
+
+  const fetchData = useCallback(async () => {
+    try {
+      setLoading(true);
+      
+      // Fetch current user's subscription
+      const subscriptionResponse = await api.get('/subscriptions/current');
+      setSubscription(subscriptionResponse.data);
+      
+      // Fetch user permissions
+      const userResponse = await api.get('/auth/me');
+      setPermissions(userResponse.data.permissions || []);
+      
+      setLoading(false);
+    } catch (err) {
+      console.error('Error fetching user role data:', err);
+      setError('Failed to load user role information');
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
     

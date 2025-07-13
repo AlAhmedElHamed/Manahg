@@ -2,7 +2,7 @@ import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { Container, Row, Col, Card, Button, Badge, Spinner, Alert, Modal, Form, Tab, Tabs } from 'react-bootstrap';
 import { FaStar, FaHeart, FaShare, FaDownload, FaShoppingCart, FaEye, FaCalendar, FaUser, FaTag, FaExternalLinkAlt, FaPlay, FaImage, FaFileAlt } from 'react-icons/fa';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import MarketplaceLayout from './common/MarketplaceLayout';
 import ItemCard from './common/ItemCard';
@@ -63,7 +63,7 @@ const MarketplaceItemDetail = () => {
     try {
       setUiState(prev => ({ ...prev, loading: true, error: '' }));
       
-      const response = await axios.get(`/api/marketplace/items/${itemId}`, {
+      const response = await api.get(`/marketplace/items/${itemId}`, {
         headers: {
           'Authorization': isAuthenticated ? `Bearer ${localStorage.getItem('token')}` : undefined
         }
@@ -74,7 +74,7 @@ const MarketplaceItemDetail = () => {
         
         // Check user interactions if authenticated
         if (isAuthenticated) {
-          const userResponse = await axios.get(`/api/marketplace/items/${itemId}/user-status`, {
+          const userResponse = await api.get(`/marketplace/items/${itemId}/user-status`, {
             headers: {
               'Authorization': `Bearer ${localStorage.getItem('token')}`
             }
@@ -112,8 +112,8 @@ const MarketplaceItemDetail = () => {
     }
     
     try {
-      const response = await axios.post(
-        `/api/marketplace/items/${itemId}/favorite`,
+      const response = await api.post(
+        `/marketplace/items/${itemId}/favorite`,
         { action: uiState.isFavorite ? 'remove' : 'add' },
         {
           headers: {
@@ -138,8 +138,8 @@ const MarketplaceItemDetail = () => {
     }
     
     try {
-      const response = await axios.post(
-        `/api/marketplace/cart/add`,
+      const response = await api.post(
+        `/marketplace/cart/add`,
         { itemId },
         {
           headers: {
@@ -164,8 +164,8 @@ const MarketplaceItemDetail = () => {
     }
     
     try {
-      const response = await axios.post(
-        `/api/marketplace/purchase`,
+      const response = await api.post(
+        `/marketplace/purchase`,
         { itemId },
         {
           headers: {
@@ -192,8 +192,8 @@ const MarketplaceItemDetail = () => {
     }
     
     try {
-      const response = await axios.post(
-        `/api/marketplace/items/${itemId}/reviews`,
+      const response = await api.post(
+        `/marketplace/items/${itemId}/reviews`,
         reviewForm,
         {
           headers: {

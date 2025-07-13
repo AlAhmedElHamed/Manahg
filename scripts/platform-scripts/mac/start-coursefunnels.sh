@@ -99,6 +99,17 @@ echo "========================================================="
 echo "Backend server started at $(date)" > "$BACKEND_LOG"
 echo "=========================================================" >> "$BACKEND_LOG"
 
+# Check if port 5000 is in use and terminate the process if needed
+echo
+echo "Checking if port 5000 is already in use..."
+PORT_5000_PID=$(lsof -ti:5000)
+if [ ! -z "$PORT_5000_PID" ]; then
+    echo "Port 5000 is in use by process with PID: $PORT_5000_PID"
+    echo "Terminating process..."
+    kill -9 $PORT_5000_PID
+    echo "Process terminated."
+fi
+
 # Set environment variables for development mode
 export NODE_ENV=development
 export PORT=5000
@@ -109,6 +120,17 @@ BACKEND_PID=$!
 
 # Give the backend a moment to start
 sleep 3
+
+# Check if port 3000 is in use and terminate the process if needed
+echo
+echo "Checking if port 3000 is already in use..."
+PORT_3000_PID=$(lsof -ti:3000)
+if [ ! -z "$PORT_3000_PID" ]; then
+    echo "Port 3000 is in use by process with PID: $PORT_3000_PID"
+    echo "Terminating process..."
+    kill -9 $PORT_3000_PID
+    echo "Process terminated."
+fi
 
 # Start the frontend server
 echo

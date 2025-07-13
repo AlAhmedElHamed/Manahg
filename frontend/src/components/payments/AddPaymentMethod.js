@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import './AddPaymentMethod.css';
 
 // Import Stripe.js if using Stripe Elements
@@ -62,19 +62,19 @@ const AddPaymentMethod = () => {
   const fetchPaymentSettings = useCallback(async () => {
     try {
       // Fetch Stripe settings
-      const stripeResponse = await axios.get('/api/payment-settings/stripe');
+      const stripeResponse = await api.get('/payment-settings/stripe');
       setStripeEnabled(stripeResponse.data.enabled);
       
       // Fetch PayPal settings
-      const paypalResponse = await axios.get('/api/payment-settings/paypal');
+      const paypalResponse = await api.get('/payment-settings/paypal');
       setPaypalEnabled(paypalResponse.data.enabled);
       
       // Fetch Fawry settings
-      const fawryResponse = await axios.get('/api/payment-settings/fawry');
+      const fawryResponse = await api.get('/payment-settings/fawry');
       setFawryEnabled(fawryResponse.data.enabled);
       
       // Fetch Paymob settings
-      const paymobResponse = await axios.get('/api/payment-settings/paymob');
+      const paymobResponse = await api.get('/payment-settings/paymob');
       setPaymobEnabled(paymobResponse.data.enabled);
       
       // If Stripe is not enabled but another gateway is, default to that one
@@ -296,7 +296,7 @@ const AddPaymentMethod = () => {
       let response;
       
       if (paymentType === 'card') {
-        response = await axios.post('/api/payment-methods/card', {
+        response = await api.post('/payment-methods/card', {
           cardNumber: cardForm.cardNumber.replace(/\s/g, ''),
           cardHolder: cardForm.cardHolder,
           expiryMonth: cardForm.expiryMonth,
@@ -305,12 +305,12 @@ const AddPaymentMethod = () => {
           setAsDefault: cardForm.setAsDefault
         });
       } else if (paymentType === 'paypal') {
-        response = await axios.post('/api/payment-methods/paypal', {
+        response = await api.post('/payment-methods/paypal', {
           email: paypalForm.email,
           setAsDefault: paypalForm.setAsDefault
         });
       } else if (paymentType === 'bank') {
-        response = await axios.post('/api/payment-methods/bank', {
+        response = await api.post('/payment-methods/bank', {
           accountNumber: bankForm.accountNumber.replace(/\s/g, ''),
           routingNumber: bankForm.routingNumber.replace(/\s/g, ''),
           accountHolder: bankForm.accountHolder,
@@ -318,13 +318,13 @@ const AddPaymentMethod = () => {
           setAsDefault: bankForm.setAsDefault
         });
       } else if (paymentType === 'fawry') {
-        response = await axios.post('/api/payment-methods/fawry', {
+        response = await api.post('/payment-methods/fawry', {
           mobileNumber: fawryForm.mobileNumber.replace(/\s/g, ''),
           email: fawryForm.email,
           setAsDefault: fawryForm.setAsDefault
         });
       } else if (paymentType === 'paymob') {
-        response = await axios.post('/api/payment-methods/paymob', {
+        response = await api.post('/payment-methods/paymob', {
           cardNumber: paymobForm.cardNumber.replace(/\s/g, ''),
           cardHolder: paymobForm.cardHolder,
           expiryMonth: paymobForm.expiryMonth,

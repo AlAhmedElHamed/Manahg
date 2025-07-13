@@ -1,7 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
+import api from '../../utils/api';
 import './ModuleManager.css';
 
 const ModuleManager = () => {
@@ -57,11 +57,11 @@ const StatusBadge = useCallback((status) => {
   const fetchData = useCallback(async () => {
     try {
       // Fetch course details
-      const courseResponse = await axios.get(`/api/courses/${courseId}`);
+      const courseResponse = await api.get(`/courses/${courseId}`);
       setCourse(courseResponse.data);
       
       // Fetch modules
-      const modulesResponse = await axios.get(`/api/courses/${courseId}/modules`);
+      const modulesResponse = await api.get(`/courses/${courseId}/modules`);
       setModules(modulesResponse.data);
       
       // Initialize expanded state
@@ -88,7 +88,7 @@ const StatusBadge = useCallback((status) => {
     try {
       setLoading(true);
       
-      const response = await axios.put(`/api/courses/${courseId}/modules/${moduleId}/status`, {
+      const response = await api.put(`/courses/${courseId}/modules/${moduleId}/status`, {
         status: newStatus
       });
       
@@ -149,7 +149,7 @@ const StatusBadge = useCallback((status) => {
     try {
       setLoading(true);
       
-      const response = await axios.put(`/api/courses/${courseId}/modules/${moduleId}/visibility`, visibilityData);
+      const response = await api.put(`/courses/${courseId}/modules/${moduleId}/visibility`, visibilityData);
       
       // Update the module in state
       setModules(prevModules => 
@@ -194,7 +194,7 @@ const StatusBadge = useCallback((status) => {
     }
     
     try {
-      const response = await axios.post(`/api/courses/${courseId}/modules`, {
+      const response = await api.post(`/courses/${courseId}/modules`, {
         title: newModuleTitle,
         description: newModuleDescription
       });
@@ -221,7 +221,7 @@ const StatusBadge = useCallback((status) => {
     }
     
     try {
-      await axios.delete(`/api/courses/${courseId}/modules/${moduleId}`);
+      await api.delete(`/courses/${courseId}/modules/${moduleId}`);
       
       setModules(modules.filter(module => module._id !== moduleId));
       setSuccessMessage('Module deleted successfully');
@@ -251,7 +251,7 @@ const StatusBadge = useCallback((status) => {
     }
     
     try {
-      const response = await axios.put(`/api/courses/${courseId}/modules/${moduleId}`, {
+      const response = await api.put(`/courses/${courseId}/modules/${moduleId}`, {
         title: editTitle,
         description: editDescription
       });
@@ -305,7 +305,7 @@ const StatusBadge = useCallback((status) => {
       
       // Send updated order to server
       try {
-        await axios.put(`/api/courses/${courseId}/modules/reorder`, {
+        await api.put(`/courses/${courseId}/modules/reorder`, {
           moduleOrders: updatedModules.map(module => ({
             id: module._id,
             order: module.order
@@ -352,7 +352,7 @@ const StatusBadge = useCallback((status) => {
         
         // Send updated order to server
         try {
-          await axios.put(`/api/courses/${courseId}/modules/${sourceModuleId}/lessons/reorder`, {
+          await api.put(`/courses/${courseId}/modules/${sourceModuleId}/lessons/reorder`, {
             lessonOrders: updatedLessons.map(lesson => ({
               id: lesson._id,
               order: lesson.order
@@ -403,7 +403,7 @@ const StatusBadge = useCallback((status) => {
         
         // Send updated order to server (this would require a different API endpoint)
         try {
-          await axios.post(`/api/courses/${courseId}/modules/${sourceModuleId}/lessons/${movedLesson._id}/move`, {
+          await api.post(`/courses/${courseId}/modules/${sourceModuleId}/lessons/${movedLesson._id}/move`, {
             targetModuleId: destModuleId,
             newOrder: destination.index
           });
@@ -419,7 +419,7 @@ const StatusBadge = useCallback((status) => {
   // Fetch modules (used after reordering errors)
   const fetchModules = async () => {
     try {
-      const response = await axios.get(`/api/courses/${courseId}/modules`);
+      const response = await api.get(`/courses/${courseId}/modules`);
       setModules(response.data);
     } catch (err) {
       setError('Failed to refresh modules');
@@ -435,7 +435,7 @@ const StatusBadge = useCallback((status) => {
     try {
       setMigratingLessons(true);
       
-      const response = await axios.post(`/api/courses/${courseId}/migrate-lessons`);
+      const response = await api.post(`/courses/${courseId}/migrate-lessons`);
       
       // Refresh modules after migration
       await fetchModules();

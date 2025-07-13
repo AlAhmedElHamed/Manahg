@@ -1,8 +1,8 @@
 # Mobile API Reference
 
-**Current Status: Phase 9 Implementation**
+**Current Status: Phase 9.5 Implementation**
 
-This document provides comprehensive documentation for the mobile-specific API endpoints implemented as part of Phase 9 mobile app development.
+This document provides comprehensive documentation for the mobile-specific API endpoints implemented as part of Phase 9.5 mobile app development. The API has been enhanced with push notifications, offline data synchronization, and improved device management capabilities.
 
 ## Base URL
 
@@ -550,6 +550,357 @@ In addition to standard HTTP status codes, the mobile API uses the following cus
 - `5000`: Payment verification failed
 - `5001`: Subscription expired
 - `6000`: QR code invalid or expired
+
+### Push Notification System
+
+#### Get User Notifications
+
+```
+GET /mobile/notifications
+```
+
+Retrieve notifications for the authenticated user.
+
+**Query Parameters:**
+- `read` (optional): Filter by read status (true/false)
+- `type` (optional): Notification type
+- `limit` (optional): Number of items to return (default: 20)
+- `offset` (optional): Pagination offset (default: 0)
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "notifications": [
+      {
+        "id": "notification-id",
+        "type": "course_announcement|assignment_due|grade_posted|message_received",
+        "title": "Notification Title",
+        "message": "Notification message content",
+        "read": false,
+        "createdAt": "2023-12-15T10:30:00Z",
+        "metadata": {
+          "courseId": "course-id",
+          "assignmentId": "assignment-id"
+        }
+      }
+    ],
+    "total": 42,
+    "unreadCount": 5
+  }
+}
+```
+
+#### Mark Notification as Read
+
+```
+PUT /mobile/notifications/:notificationId/read
+```
+
+Mark a specific notification as read.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "notification-id",
+    "read": true,
+    "readAt": "2023-12-15T10:35:00Z"
+  }
+}
+```
+
+#### Update Notification Preferences
+
+```
+PUT /mobile/notifications/preferences
+```
+
+Update user notification preferences.
+
+**Request Body:**
+```json
+{
+  "preferences": {
+    "course_announcement": true,
+    "assignment_due": true,
+    "grade_posted": true,
+    "message_received": false
+  },
+  "quietHours": {
+    "enabled": true,
+    "start": "22:00",
+    "end": "07:00",
+    "timezone": "America/New_York"
+  }
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "preferences": {
+      "course_announcement": true,
+      "assignment_due": true,
+      "grade_posted": true,
+      "message_received": false
+    },
+    "quietHours": {
+      "enabled": true,
+      "start": "22:00",
+      "end": "07:00",
+      "timezone": "America/New_York"
+    }
+  }
+}
+```
+
+### Offline Data Synchronization
+
+#### Get Offline Course Data
+
+```
+GET /mobile/offline/courses/:courseId
+```
+
+Retrieve course data for offline use.
+
+**Query Parameters:**
+- `includeContent` (optional): Include full content (default: false)
+- `includeAssignments` (optional): Include assignments (default: true)
+- `includeDiscussions` (optional): Include discussions (default: false)
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "course": {
+      "id": "course-id",
+      "title": "Course Title",
+      "description": "Course description",
+      "modules": [
+        {
+          "id": "module-id",
+          "title": "Module Title",
+          "items": [
+            {
+              "id": "item-id",
+              "title": "Item Title",
+              "type": "video|document|quiz",
+              "content": "Content data or URL",
+              "offlineAvailable": true
+            }
+          ]
+        }
+      ],
+      "assignments": [
+        {
+          "id": "assignment-id",
+          "title": "Assignment Title",
+          "dueDate": "2023-12-20T23:59:59Z",
+          "points": 100,
+          "instructions": "Assignment instructions",
+          "offlineSubmissionAllowed": true
+        }
+      ],
+      "lastSynced": "2023-12-15T10:40:00Z",
+      "offlineExpiresAt": "2023-12-22T10:40:00Z"
+    }
+  }
+}
+```
+
+#### Sync Offline Progress
+
+```
+POST /mobile/offline/sync
+```
+
+Synchronize offline progress with the server.
+
+**Request Body:**
+```json
+{
+  "activities": [
+    {
+      "type": "content_view",
+      "itemId": "item-id",
+      "courseId": "course-id",
+      "progress": 0.75,
+      "timestamp": "2023-12-15T15:30:00Z",
+      "duration": 1200,
+      "offlineId": "local-offline-id-1"
+    },
+    {
+      "type": "assignment_submission",
+      "assignmentId": "assignment-id",
+      "courseId": "course-id",
+      "content": "Submission content",
+      "timestamp": "2023-12-15T16:45:00Z",
+      "offlineId": "local-offline-id-2"
+    }
+  ]
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "synced": [
+      {
+        "offlineId": "local-offline-id-1",
+        "serverId": "server-activity-id-1",
+        "status": "synced"
+      },
+      {
+        "offlineId": "local-offline-id-2",
+        "serverId": "server-activity-id-2",
+        "status": "synced"
+      }
+    ],
+    "conflicts": [],
+    "lastSyncedAt": "2023-12-15T17:00:00Z"
+  }
+}
+```
+
+### Enhanced Device Management
+
+#### Register Multiple Devices
+
+```
+POST /mobile/devices
+```
+
+Register a new device for the authenticated user.
+
+**Request Body:**
+```json
+{
+  "deviceId": "unique-device-identifier",
+  "name": "My iPhone",
+  "platform": "ios|android",
+  "model": "iPhone 13 Pro|Samsung Galaxy S21",
+  "osVersion": "15.0|12.0",
+  "pushToken": "firebase-fcm-token",
+  "appVersion": "2.5.0"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "deviceId": "device-id",
+    "name": "My iPhone",
+    "registeredAt": "2023-12-15T10:30:00Z",
+    "lastActive": "2023-12-15T10:30:00Z"
+  }
+}
+```
+
+#### List User Devices
+
+```
+GET /mobile/devices
+```
+
+List all devices registered to the authenticated user.
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "devices": [
+      {
+        "deviceId": "device-id-1",
+        "name": "My iPhone",
+        "platform": "ios",
+        "model": "iPhone 13 Pro",
+        "osVersion": "15.0",
+        "appVersion": "2.5.0",
+        "registeredAt": "2023-11-01T10:30:00Z",
+        "lastActive": "2023-12-15T09:45:00Z",
+        "currentDevice": true
+      },
+      {
+        "deviceId": "device-id-2",
+        "name": "My iPad",
+        "platform": "ios",
+        "model": "iPad Pro",
+        "osVersion": "15.0",
+        "appVersion": "2.5.0",
+        "registeredAt": "2023-11-15T14:20:00Z",
+        "lastActive": "2023-12-10T18:30:00Z",
+        "currentDevice": false
+      }
+    ]
+  }
+}
+```
+
+#### Update Device Settings
+
+```
+PUT /mobile/devices/:deviceId
+```
+
+Update settings for a specific device.
+
+**Request Body:**
+```json
+{
+  "name": "My New iPhone Name",
+  "pushToken": "updated-firebase-fcm-token",
+  "settings": {
+    "downloadOverCellular": false,
+    "autoPlayVideos": true,
+    "cacheSize": "500MB"
+  }
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "deviceId": "device-id",
+    "name": "My New iPhone Name",
+    "settings": {
+      "downloadOverCellular": false,
+      "autoPlayVideos": true,
+      "cacheSize": "500MB"
+    },
+    "updatedAt": "2023-12-15T11:00:00Z"
+  }
+}
+```
+
+#### Remove Device
+
+```
+DELETE /mobile/devices/:deviceId
+```
+
+Remove a device from the user's account.
+
+**Response:**
+```json
+{
+  "success": true,
+  "message": "Device successfully removed"
+}
+```
 
 ## Mobile API Versioning
 

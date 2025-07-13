@@ -101,6 +101,16 @@ REM No need to create a simplified server.js as we now use the consolidated serv
 echo.
 echo Using consolidated server for development...
 
+REM Check if port 5000 is in use and terminate the process if needed
+echo.
+echo Checking if port 5000 is already in use...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :5000 ^| findstr LISTENING') do (
+    echo Port 5000 is in use by process with PID: %%a
+    echo Terminating process...
+    taskkill /F /PID %%a
+    echo Process terminated.
+)
+
 REM Start the backend server
 echo.
 echo =========================================================
@@ -119,6 +129,16 @@ start "CourseFunnels Backend" cmd /c "cd /d "%BACKEND_PATH%" && node server.js >
 
 REM Give the backend a moment to start
 timeout /t 3 /nobreak > nul
+
+REM Check if port 3000 is in use and terminate the process if needed
+echo.
+echo Checking if port 3000 is already in use...
+for /f "tokens=5" %%a in ('netstat -ano ^| findstr :3000 ^| findstr LISTENING') do (
+    echo Port 3000 is in use by process with PID: %%a
+    echo Terminating process...
+    taskkill /F /PID %%a
+    echo Process terminated.
+)
 
 REM Start the frontend server
 echo.

@@ -4,7 +4,7 @@ import {
   Spinner, Row, Col, Tabs, Tab, InputGroup
 } from 'react-bootstrap';
 import { SketchPicker } from 'react-color';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useParams, useNavigate } from 'react-router-dom';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
@@ -150,7 +150,7 @@ const CertificateDesigner = () => {
     formData.append('file', file);
     
     try {
-      const response = await axios.post('/api/uploads', formData, {
+      const response = await api.post('/uploads', formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -184,7 +184,7 @@ const CertificateDesigner = () => {
       const canvas = await html2canvas(certificateRef.current);
       const previewUrl = canvas.toDataURL('image/png');
       
-      const response = await axios.put(`/api/courses/${courseId}/certificate-settings`, {
+      const response = await api.put(`/courses/${courseId}/certificate-settings`, {
         template,
         certificate,
         previewUrl

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Form, Button, Spinner, Alert, Modal } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { format } from 'date-fns';
 import { useAuth } from '../../contexts/AuthContext';
  
@@ -36,16 +36,16 @@ const StudentOfficeHoursBooking = () => {
         setError(null);
         
         // Fetch available office hours sessions
-        const sessionsResponse = await axios.get('/api/office-hours/available');
+        const sessionsResponse = await api.get('/office-hours/available');
         setSessions(sessionsResponse.data);
         setFilteredSessions(sessionsResponse.data);
         
         // Fetch instructors
-        const instructorsResponse = await axios.get('/api/instructors');
+        const instructorsResponse = await api.get('/instructors');
         setInstructors(instructorsResponse.data);
         
         // Fetch courses the student is enrolled in
-        const coursesResponse = await axios.get('/api/student/courses');
+        const coursesResponse = await api.get('/student/courses');
         setCourses(coursesResponse.data);
         
         // If courseId is provided in URL, set it as filter
@@ -142,7 +142,7 @@ const StudentOfficeHoursBooking = () => {
       setBookingError(null);
       
       // Make API call to book the session
-      await axios.post('/api/office-hours/book', {
+      await api.post('/office-hours/book', {
         sessionId: selectedSession.id,
         studentId: user.id,
         reason: bookingReason

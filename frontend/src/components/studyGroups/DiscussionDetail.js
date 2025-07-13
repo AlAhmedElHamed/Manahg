@@ -5,7 +5,7 @@ import {
   Row, Col, ListGroup, Dropdown
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './DiscussionDetail.css';
 
@@ -43,7 +43,7 @@ const DiscussionDetail = () => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/discussions/${discussionId}`);
+        const response = await api.get(`/discussions/${discussionId}`);
         setDiscussion(response.data);
         
         setLoading(false);
@@ -66,7 +66,7 @@ const DiscussionDetail = () => {
     try {
       setSubmittingReply(true);
       
-      const response = await axios.post(`/api/discussions/${discussionId}/replies`, {
+      const response = await api.post(`/discussions/${discussionId}/replies`, {
         content: replyContent
       });
       
@@ -104,7 +104,7 @@ const DiscussionDetail = () => {
         [replyId]: true
       });
       
-      const response = await axios.post(`/api/discussions/${discussionId}/replies/${replyId}`, {
+      const response = await api.post(`/discussions/${discussionId}/replies/${replyId}`, {
         content: nestedReplyContent[replyId]
       });
       
@@ -152,7 +152,7 @@ const DiscussionDetail = () => {
   // Handle liking a discussion
   const handleLikeDiscussion = async () => {
     try {
-      const response = await axios.post(`/api/discussions/${discussionId}/like`);
+      const response = await api.post(`/discussions/${discussionId}/like`);
       
       // Update discussion
       setDiscussion({
@@ -169,7 +169,7 @@ const DiscussionDetail = () => {
   // Handle liking a reply
   const handleLikeReply = async (replyId) => {
     try {
-      const response = await axios.post(`/api/discussions/${discussionId}/replies/${replyId}/like`);
+      const response = await api.post(`/discussions/${discussionId}/replies/${replyId}/like`);
       
       // Update discussion
       const updatedReplies = discussion.replies.map(reply => {

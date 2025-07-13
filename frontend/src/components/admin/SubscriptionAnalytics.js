@@ -2,7 +2,7 @@ import React, {useState, useEffect, useCallback} from 'react';
 import { Container, Row, Col, Card, Table, Badge, Spinner, Alert, Form, Button } from 'react-bootstrap';
 import { Line, Bar, Pie } from 'react-chartjs-2';
 import { Chart as ChartJS, CategoryScale, LinearScale, PointElement, LineElement, BarElement, ArcElement, Title, Tooltip, Legend } from 'chart.js';
-import axios from 'axios';
+import api from '../../utils/api';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUsers, faMoneyBillWave, faChartLine, faCalendarAlt, faExclamationTriangle, faDownload } from '@fortawesome/free-solid-svg-icons';
 

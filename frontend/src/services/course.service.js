@@ -26,7 +26,7 @@ const CourseService = {
    */
   async getCourse(id) {
     try {
-      const response = await api.getCourse(id);
+      const response = await api.get(`/courses/${id}`);
       return response.data;
     } catch (error) {
       return handleApiError(`Error fetching course ${id}`, error);
@@ -40,7 +40,7 @@ const CourseService = {
    */
   async createCourse(courseData) {
     try {
-      const response = await api.createCourse(courseData);
+      const response = await api.post('/courses', courseData);
       return response.data;
     } catch (error) {
       return handleApiError('Error creating course', error);
@@ -159,7 +159,7 @@ const CourseService = {
    */
   async deleteCourse(id) {
     try {
-      const response = await api.deleteCourse(id);
+      const response = await api.delete(`/courses/${id}`);
       return response.data;
     } catch (error) {
       return handleApiError(`Error deleting course ${id}`, error);

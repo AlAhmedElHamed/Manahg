@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import axios from 'axios';
+import api from '../../utils/api';
 import './RoleAssignment.css';
 
 const RoleAssignment = () => {
@@ -32,11 +32,11 @@ const fetchData = useCallback(async () => {
       setLoading(true);
       
       // Fetch invitations
-      const invitationsResponse = await axios.get('/api/admin/invitations', config);
+      const invitationsResponse = await api.get('/admin/invitations', config);
       setInvitations(invitationsResponse.data);
       
       // Fetch roles
-      const rolesResponse = await axios.get('/api/admin/roles', config);
+      const rolesResponse = await api.get('/admin/roles', config);
       setRoles(rolesResponse.data);
       
       setLoading(false);
@@ -85,8 +85,8 @@ const fetchData = useCallback(async () => {
       };
       
       // Send invitation
-      const response = await axios.post(
-        '/api/admin/invitations', 
+      const response = await api.post(
+        '/admin/invitations', 
         formData, 
         config
       );
@@ -135,8 +135,8 @@ const fetchData = useCallback(async () => {
       };
       
       // Resend invitation
-      const response = await axios.post(
-        `/api/admin/invitations/${id}/resend`, 
+      const response = await api.post(
+        `/admin/invitations/${id}/resend`, 
         {}, 
         config
       );
@@ -181,7 +181,7 @@ const fetchData = useCallback(async () => {
       };
       
       // Delete invitation
-      await axios.delete(`/api/admin/invitations/${id}`, config);
+      await api.delete(`/admin/invitations/${id}`, config);
       
       // Remove invitation from the list
       setInvitations(prevInvitations => 

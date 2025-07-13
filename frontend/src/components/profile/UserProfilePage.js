@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../contexts/AuthContext';
 import { FaUser, FaEnvelope, FaPhone, FaGlobe, FaCalendarAlt } from 'react-icons/fa';
 import { Spinner, Alert } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 import './UserProfile.css';
 
 /**
@@ -38,7 +38,7 @@ const UserProfilePage = ({ role }) => {
         setError(null);
         
         // API call to get user profile data
-        const response = await axios.get(`/api/users/${currentUser.id}/profile`);
+        const response = await api.get(`/users/${currentUser.id}/profile`);
         setProfileData(response.data);
         
         // Initialize edit form with current values
@@ -95,7 +95,7 @@ const UserProfilePage = ({ role }) => {
       setSaveSuccess(false);
       
       // API call to update user profile
-      const response = await axios.put(`/api/users/${currentUser.id}/profile`, editFormData);
+      const response = await api.put(`/users/${currentUser.id}/profile`, editFormData);
       
       // Update local state
       setProfileData(response.data);
@@ -153,7 +153,7 @@ const UserProfilePage = ({ role }) => {
       formData.append('profilePicture', file);
       
       // API call to upload profile picture
-      const response = await axios.post(`/api/users/${currentUser.id}/profile-picture`, formData, {
+      const response = await api.post(`/users/${currentUser.id}/profile-picture`, formData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }

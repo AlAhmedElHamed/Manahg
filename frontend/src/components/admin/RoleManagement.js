@@ -3,7 +3,7 @@ import { Container, Row, Col, Card, Table, Form, Button, Modal, Alert, Spinner, 
 import { useTranslation } from 'react-i18next';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faUserShield, faEdit, faTrash, faPlus, faCheck, faTimes, faInfoCircle, faSave, faSearch, faFilter, faDownload, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
-import axios from 'axios';
+import api from '../../utils/api';
 
 const RoleManagement = () => {
   const { t } = useTranslation(['common', 'admin']);
@@ -29,10 +29,10 @@ const RoleManagement = () => {
       
       // Make actual API calls to get the data
       const [usersResponse, rolesResponse, permissionsResponse, auditLogsResponse] = await Promise.all([
-        axios.get('/api/admin/users'),
-        axios.get('/api/admin/roles'),
-        axios.get('/api/admin/permissions'),
-        axios.get('/api/admin/audit-logs')
+        api.get('/admin/users'),
+        api.get('/admin/roles'),
+        api.get('/admin/permissions'),
+        api.get('/admin/audit-logs')
       ]);
       
       const fetchedUsers = usersResponse.data;

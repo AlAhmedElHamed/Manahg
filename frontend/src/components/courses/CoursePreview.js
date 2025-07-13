@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { useParams, Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import './CoursePreview.css';
 
 const CoursePreview = () => {
@@ -16,7 +16,7 @@ const CoursePreview = () => {
   const fetchCoursePreview = useCallback(async () => {
     try {
       // Fetch course preview data
-      const response = await axios.get(`/api/courses/${courseId}/preview?token=${token}`);
+      const response = await api.get(`/courses/${courseId}/preview?token=${token}`);
       setCourse(response.data);
       
       // Calculate remaining days if there's an expiration date
@@ -49,7 +49,7 @@ const CoursePreview = () => {
     
     try {
       // Send the comment to the server
-      const response = await axios.post(`/api/courses/${courseId}/comments`, {
+      const response = await api.post(`/courses/${courseId}/comments`, {
         content: commentText,
         token: token
       });

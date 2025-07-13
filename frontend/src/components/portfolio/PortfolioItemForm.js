@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Form, Button, Row, Col, Spinner, Badge } from 'react-bootstrap';
-import axios from 'axios';
+import api from '../../utils/api';
 
 /**
  * PortfolioItemForm Component
@@ -68,7 +68,7 @@ const PortfolioItemForm = ({ item, onSubmit, onCancel }) => {
       try {
         setLoadingCourses(true);
         
-        const response = await axios.get('/api/courses/my-courses');
+        const response = await api.get('/courses/my-courses');
         setCourses(response.data);
         
         setLoadingCourses(false);

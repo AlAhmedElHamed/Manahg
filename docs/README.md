@@ -12,6 +12,9 @@ This directory contains comprehensive documentation for the CourseFunnels platfo
 
 ```
 docs/
+├── _server/                       # Documentation server files
+│   ├── server.js                  # Documentation server implementation
+│   └── styles.css                 # Documentation styling
 ├── getting-started/               # Onboarding documentation
 │   ├── installation.md            # Setup instructions
 │   ├── quick-start.md             # First steps for new users
@@ -20,7 +23,9 @@ docs/
 │   ├── platform-overview.md       # High-level platform description
 │   ├── account-management.md      # Account management guide
 │   ├── course-management.md       # Course creation and management
-│   └── mobile-app-guide.md        # Mobile application usage guide (In Progress)
+│   ├── mobile-app-guide.md        # Mobile application usage guide
+│   ├── UserJourney.md             # User journey documentation
+│   └── user-training-materials.md # Training materials for users
 ├── admin-guides/                  # Admin/operator focused documentation
 │   ├── operations-guide.md        # Day-to-day operations
 │   └── system-management-guide.md # System administration documentation
@@ -28,13 +33,16 @@ docs/
 │   ├── architecture/              # System architecture documentation
 │   │   ├── frontend.md            # Frontend architecture
 │   │   ├── backend.md             # Backend architecture
-│   │   └── mobile.md              # Mobile architecture (In Progress)
+│   │   └── mobile.md              # Mobile architecture
 │   ├── api/                       # API documentation
 │   │   ├── endpoints/             # Individual endpoint documentation
 │   │   └── openapi.yaml           # OpenAPI specification
 │   ├── database/                  # Database documentation
+│   ├── testing-guidelines.md      # Testing guidelines and best practices
+│   ├── url.md                     # URL structure and routing documentation
 │   └── integrations/              # Third-party integration docs
-│       ├── lti-integration.md     # LTI integration guide
+│       ├── lti-integration-guide.md # LTI integration guide
+│       ├── dashboard-ai-integration-plan.md # AI dashboard integration
 │       ├── ai-integration.md      # AI integration documentation
 │       ├── ai-marketplace.md      # AI marketplace components and integration
 │       ├── ai-services.md         # AI services implementation details
@@ -42,11 +50,18 @@ docs/
 │       └── blockchain.md          # Blockchain certificate verification
 ├── design/                        # Design documentation
 │   ├── ui-components/             # UI component documentation
-│   └── design-tokens.md           # Design tokens and variables
+│   ├── design-tokens.md           # Design tokens and variables
+│   └── ui-development-plan.md     # UI development planning
 ├── deployment/                    # Deployment documentation
 │   ├── backend-deployment.md      # Backend deployment instructions
 │   ├── frontend-deployment.md     # Frontend deployment instructions
-│   └── mobile-deployment.md       # Mobile app deployment instructions (In Progress)
+│   └── mobile-deployment.md       # Mobile app deployment instructions
+├── components/                    # Component documentation
+│   └── component-documentation.md # Documentation for components
+├── implementation/                # Implementation documentation
+│   └── early-access-implementation.md # Early access feature implementation
+├── project/                       # Project management documentation
+│   └── tasks.md                   # Project tasks and progress tracking
 ├── marketplace/                   # Marketplace documentation
 │   ├── overview.md                # Marketplace overview
 │   ├── certificate-marketplace.md  # Certificate marketplace documentation

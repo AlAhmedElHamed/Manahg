@@ -6,7 +6,7 @@ import {
 } from 'react-bootstrap';
 import { useParams, useNavigate } from 'react-router-dom';
 import { format } from 'date-fns';
-import axios from 'axios';
+import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import './CertificateMarketplaceDetail.css';
 
@@ -43,7 +43,7 @@ const CertificateMarketplaceDetail = () => {
         setLoading(true);
         setError('');
         
-        const response = await axios.get(`/api/marketplace/certificates/${certificateId}`);
+        const response = await api.get(`/marketplace/certificates/${certificateId}`);
         setCertificate(response.data);
         
         setLoading(false);
@@ -73,7 +73,7 @@ const CertificateMarketplaceDetail = () => {
       setActionError('');
       
       // Call API to purchase certificate
-      await axios.post(`/api/certificates/${certificateId}/marketplace/transfer`, {
+      await api.post(`/certificates/${certificateId}/marketplace/transfer`, {
         toUserId: currentUser._id,
         price: certificate.marketplace.price,
         currency: certificate.marketplace.currency
@@ -102,7 +102,7 @@ const CertificateMarketplaceDetail = () => {
       setActionError('');
       
       // Call API to transfer certificate
-      await axios.post(`/api/certificates/${certificateId}/marketplace/transfer`, {
+      await api.post(`/certificates/${certificateId}/marketplace/transfer`, {
         toUserEmail: transferEmail,
         price: parseFloat(transferPrice),
         currency: transferCurrency

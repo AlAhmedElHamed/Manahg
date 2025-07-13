@@ -119,7 +119,14 @@ const AuthService = {
   async getCurrentUser() {
     try {
       const response = await api.get('/auth/me');
-      return response.data;
+      // Extract user object from response if it exists
+      if (response.data && response.data.user) {
+        console.log('User data received from API:', response.data.user);
+        return response.data.user; // Return the user object directly
+      } else {
+        console.warn('User data not found in API response:', response.data);
+        return response.data; // Fallback to returning the whole response
+      }
     } catch (error) {
       return handleApiError('Error getting current user', error);
     }

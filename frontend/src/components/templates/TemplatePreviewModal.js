@@ -1,5 +1,5 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import axios from 'axios';
+import api from '../../utils/api';
 import './TemplatePreviewModal.css';
 
 const TemplatePreviewModal = ({ template, onClose, onUseTemplate }) => {
@@ -12,7 +12,7 @@ const TemplatePreviewModal = ({ template, onClose, onUseTemplate }) => {
 const fetchTemplateDetails = useCallback(async () => {
     try {
       // Fetch full template data including HTML, CSS, and JS
-      const response = await axios.get(`/api/templates/${template.id}`);
+      const response = await api.get(`/templates/${template.id}`);
       setFullTemplate(response.data);
     } catch (err) {
       setError('Failed to load template details');

@@ -1,6 +1,6 @@
 import React, {useState, useEffect, useCallback} from 'react';
-import axios from 'axios';
 import { useParams, Link } from 'react-router-dom';
+import api from '../../utils/api';
 import './CoursePreviewGenerator.css';
 
 const CoursePreviewGenerator = () => {
@@ -24,7 +24,7 @@ const CoursePreviewGenerator = () => {
     const fetchCourse = async () => {
       try {
         setLoading(true);
-        const response = await axios.get(`/api/courses/${courseId}`);
+        const response = await api.get(`/courses/${courseId}`);
         setCourse(response.data);
         
         // If preview is already enabled, set the preview URL
@@ -72,7 +72,7 @@ const CoursePreviewGenerator = () => {
       setError('');
       setSuccess('');
       
-      const response = await axios.post(`/api/courses/${courseId}/preview`, previewSettings);
+      const response = await api.post(`/courses/${courseId}/preview`, previewSettings);
       
       setPreviewUrl(response.data.previewUrl);
       setExpiresAt(new Date(response.data.expiresAt));
@@ -95,7 +95,7 @@ const CoursePreviewGenerator = () => {
       setError('');
       setSuccess('');
       
-      await axios.delete(`/api/courses/${courseId}/preview`);
+      await api.delete(`/courses/${courseId}/preview`);
       
       setPreviewUrl('');
       setExpiresAt(null);

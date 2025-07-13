@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Container, Row, Col, Card, Badge, Button, Spinner, Alert, Modal, Form, Tabs, Tab } from 'react-bootstrap';
 import { useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import api from '../../utils/api';
 import { format } from 'date-fns';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -33,7 +33,7 @@ const StudentMyBookings = () => {
         setError(null);
         
         // Fetch student's bookings
-        const response = await axios.get('/api/student/bookings');
+        const response = await api.get('/student/bookings');
         setBookings(response.data);
       } catch (err) {
         console.error('Error fetching bookings:', err);
@@ -142,7 +142,7 @@ const StudentMyBookings = () => {
       setActionError(null);
       
       // Make API call to cancel the booking
-      await axios.post(`/api/office-hours/cancel/${currentBooking.id}`, {
+      await api.post(`/office-hours/cancel/${currentBooking.id}`, {
         reason: cancellationReason
       });
       
@@ -167,7 +167,7 @@ const StudentMyBookings = () => {
       setActionError(null);
       
       // Make API call to submit feedback
-      await axios.post(`/api/office-hours/feedback/${currentBooking.id}`, {
+      await api.post(`/office-hours/feedback/${currentBooking.id}`, {
         rating: feedbackForm.rating,
         comments: feedbackForm.comments
       });
