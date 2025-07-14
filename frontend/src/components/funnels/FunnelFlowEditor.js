@@ -25,6 +25,10 @@ import AnalyticsOverlay from '../analytics/AnalyticsOverlay';
 import LandingPageNode from './nodes/LandingPageNode';
 import ConditionNode from './nodes/ConditionNode';
 import ActionNode from './nodes/ActionNode';
+import OfferNode from './nodes/OfferNode';
+import EmailSequenceNode from './nodes/EmailSequenceNode';
+import AnalyticsNode from './nodes/AnalyticsNode';
+import DelayNode from './nodes/DelayNode';
 import FunnelEditorSidebar from './sidebar/FunnelEditorSidebar';
 import PropertyEditorPanel from './panels/PropertyEditorPanel';
 
@@ -32,7 +36,11 @@ import PropertyEditorPanel from './panels/PropertyEditorPanel';
 const nodeTypes = {
   landingPage: LandingPageNode,
   condition: ConditionNode,
-  action: ActionNode
+  action: ActionNode,
+  offer: OfferNode,
+  emailSequence: EmailSequenceNode,
+  analytics: AnalyticsNode,
+  delay: DelayNode
 };
 
 // Custom edge with animated path and labels
@@ -523,6 +531,130 @@ const FunnelFlowEditor = () => {
   const onNodeClick = (event, node) => {
     setSelectedNode(node);
     setPropertyPanelOpen(true);
+  };
+
+  const onDragOver = useCallback((event) => {
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+  }, []);
+
+  const onDrop = useCallback(
+    (event) => {
+      event.preventDefault();
+
+      const reactFlowBounds = reactFlowWrapper.current.getBoundingClientRect();
+      const type = event.dataTransfer.getData('application/reactflow');
+
+      if (typeof type === 'undefined' || !type) {
+        return;
+      }
+
+      const position = reactFlowInstance.project({
+        x: event.clientX - reactFlowBounds.left,
+        y: event.clientY - reactFlowBounds.top,
+      });
+
+      const newNode = {
+        id: `${type}-${Date.now()}`,
+        type,
+        position,
+        data: getDefaultNodeData(type),
+      };
+
+      setNodes((nds) => nds.concat(newNode));
+      saveToHistory();
+    },
+    [reactFlowInstance, saveToHistory]
+  );
+
+  const getDefaultNodeData = (type) => {
+    switch (type) {
+      case 'landingPage':
+        return {
+          label: 'New Landing Page',
+          url: '',
+          status: 'draft',
+          thumbnail: null,
+          stats: { visitors: 0, conversions: 0, conversionRate: 0 },
+          onEdit: () => console.log('Edit landing page'),
+          onPreview: () => console.log('Preview landing page'),
+          onDelete: () => console.log('Delete landing page'),
+        };
+      case 'condition':
+        return {
+          label: 'New Condition',
+          conditionType: 'form_submitted',
+          description: 'Check if form is submitted',
+          onEdit: () => console.log('Edit condition'),
+          onDelete: () => console.log('Delete condition'),
+        };
+      case 'action':
+        return {
+          label: 'New Action',
+          actionType: 'redirect',
+          description: 'Redirect to another page',
+          onEdit: () => console.log('Edit action'),
+          onDelete: () => console.log('Delete action'),
+        };
+      case 'offer':
+        return {
+          label: 'New Offer',
+          offerType: 'product',
+          price: 0,
+          currency: 'USD',
+          status: 'draft',
+          thumbnail: null,
+          stats: { conversions: 0, revenue: 0, conversionRate: 0 },
+          onEdit: () => console.log('Edit offer'),
+          onPreview: () => console.log('Preview offer'),
+          onDelete: () => console.log('Delete offer'),
+        };
+      case 'emailSequence':
+        return {
+          label: 'New Email Sequence',
+          emailCount: 0,
+          duration: '7 days',
+          status: 'draft',
+          stats: { subscribers: 0, openRate: 0, clickRate: 0 },
+          trigger: 'manual',
+          onEdit: () => console.log('Edit email sequence'),
+          onAnalytics: () => console.log('View email analytics'),
+          onDelete: () => console.log('Delete email sequence'),
+        };
+      case 'analytics':
+        return {
+          label: 'Analytics Dashboard',
+          metrics: {
+            visitors: 0,
+            conversions: 0,
+            revenue: 0,
+            conversionRate: 0,
+          },
+          trends: {
+            visitors: 0,
+            conversions: 0,
+            revenue: 0,
+            conversionRate: 0,
+          },
+          onViewDetails: () => console.log('View detailed analytics'),
+          onExport: () => console.log('Export analytics'),
+        };
+      case 'delay':
+        return {
+          label: 'New Delay',
+          delayType: 'fixed',
+          duration: 1,
+          unit: 'hours',
+          status: 'active',
+          progress: 0,
+          stats: { waiting: 0, completed: 0 },
+          onEdit: () => console.log('Edit delay'),
+          onAnalytics: () => console.log('View delay analytics'),
+          onDelete: () => console.log('Delete delay'),
+        };
+      default:
+        return { label: 'New Node' };
+    }
   };
 
   // Prepare data for preview mode

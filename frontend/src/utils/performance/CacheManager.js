@@ -419,20 +419,72 @@ export class CacheWarmer {
     }
   }
 
-  // Mock API calls (replace with actual API calls)
+  // Real API calls using backend services
   static async fetchSearchResults(query, filters) {
-    // Replace with actual API call
-    return { items: [], total: 0, page: 1 };
+    try {
+      const { default: courseFunnelsService } = await import('../../services/courseFunnels.service');
+      const response = await courseFunnelsService.searchMarketplace({
+        query,
+        filters,
+        page: 1,
+        limit: 20
+      });
+      
+      if (response.success) {
+        return {
+          items: response.data.items || [],
+          total: response.data.total || 0,
+          page: response.data.page || 1
+        };
+      }
+      
+      return { items: [], total: 0, page: 1 };
+    } catch (error) {
+      console.error('Error fetching search results for cache:', error);
+      return { items: [], total: 0, page: 1 };
+    }
   }
 
   static async fetchRecommendations(userId, type) {
-    // Replace with actual API call
-    return [];
+    try {
+      const { default: courseFunnelsService } = await import('../../services/courseFunnels.service');
+      const response = await courseFunnelsService.getCourseRecommendations({
+        userId,
+        type,
+        context: 'cache_warming'
+      });
+      
+      if (response.success) {
+        return response.data || [];
+      }
+      
+      return [];
+    } catch (error) {
+      console.error('Error fetching recommendations for cache:', error);
+      return [];
+    }
   }
 
   static async fetchCategories() {
-    // Replace with actual API call
-    return [];
+    try {
+      const { default: courseFunnelsService } = await import('../../services/courseFunnels.service');
+      const response = await courseFunnelsService.getCourses({
+        categoriesOnly: true
+      });
+      
+      if (response.success) {
+        // Extract unique categories from courses
+        const categories = [...new Set(
+          response.data.map(course => course.category).filter(Boolean)
+        )];
+        return categories;
+      }
+      
+      return [];
+    } catch (error) {
+      console.error('Error fetching categories for cache:', error);
+      return [];
+    }
   }
 }
 

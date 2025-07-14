@@ -1420,41 +1420,22 @@ const PaymentGatewayManager = () => {
 - Advanced conditional logic with performance optimization
 
 ### Phase 4: Payment Integration Enhancement (Weeks 10-11)
+**Note**: Payment integration tasks have been moved to `payment.md` for consolidated payment system development.
 
-#### **Week 10: Enhanced Payment Gateways**
-**Task 10.1: Advanced Stripe Integration (Days 46-48)**
-- Subtask 10.1.1: Implement Stripe Payment Intents with 3D Secure
-- Subtask 10.1.2: Add Stripe Connect for marketplace functionality
-- Subtask 10.1.3: Integrate Stripe Radar for fraud prevention
-- Subtask 10.1.4: Implement Stripe Billing for subscriptions
-- **Deliverable**: Advanced Stripe payment system
+**Refer to**: `payment.md` - Phase 7: Funnel-Specific Payment Integration Enhancement (Weeks 13-14)
 
-**Task 10.2: Enhanced Security and Compliance (Days 49-50)**
-- Subtask 10.2.1: Implement PCI DSS Level 1 compliance
-- Subtask 10.2.2: Add tokenization for stored payment methods
-- Subtask 10.2.3: Create fraud detection algorithms
-- Subtask 10.2.4: Implement payment audit logging
-- **Deliverable**: Enterprise-grade payment security
-
-#### **Week 11: Extended Payment Options**
-**Task 11.1: Additional Gateway Integrations (Days 51-53)**
-- Subtask 11.1.1: Integrate Square payment processing
-- Subtask 11.1.2: Add Authorize.Net gateway support
-- Subtask 11.1.3: Implement Braintree for PayPal integration
-- Subtask 11.1.4: Add regional payment gateways (Razorpay, Mollie)
-- **Deliverable**: Multi-gateway payment system
-
-**Task 11.2: Cryptocurrency and BNPL Support (Days 54-55)**
-- Subtask 11.2.1: Integrate Bitcoin and Ethereum payments
-- Subtask 11.2.2: Add Klarna Buy Now Pay Later
-- Subtask 11.2.3: Implement Afterpay integration
-- Subtask 11.2.4: Create payment method recommendation engine
-- **Deliverable**: Modern payment options suite
+**Phase 4 Overview**:
+- Advanced payment gateway integration for sales funnels
+- Enhanced security and compliance for funnel payments
+- Multi-gateway support with 11+ payment options
+- Cryptocurrency and BNPL integration for modern payment methods
+- Funnel-specific payment analytics and conversion tracking
 
 **Phase 4 Deliverables**:
-- 11+ payment gateways with advanced fraud protection
-- Cryptocurrency and BNPL payment options
-- PCI DSS compliant payment processing system
+- 11+ payment gateways with advanced fraud protection for funnels
+- Cryptocurrency and BNPL payment options in funnel checkouts
+- PCI DSS compliant payment processing system for sales funnels
+- Funnel-specific payment analytics and conversion tracking
 
 ---
 

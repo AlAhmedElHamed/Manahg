@@ -1,5 +1,6 @@
 const Webhook = require('../models/webhook.model');
 const AuditLog = require('../models/audit.model');
+const stripeWebhookService = require('../services/stripe-webhook.service');
 const mongoose = require('mongoose');
 const axios = require('axios');
  
@@ -502,6 +503,79 @@ const webhookController = {
     } catch (error) {
       console.error('Error fetching webhook deliveries:', error);
       res.status(500).json({ message: 'Error fetching webhook deliveries', error: error.message });
+    }
+  },
+
+  /**
+   * Handle Stripe webhook events
+   */
+  async handleStripeWebhook(req, res) {
+    try {
+      // Get the raw body and signature
+      const payload = req.body;
+      const signature = req.get('stripe-signature');
+
+      if (!signature) {
+        console.error('Missing Stripe signature header');
+        return res.status(400).json({ error: 'Missing signature header' });
+      }
+
+      // Verify the webhook signature
+      const event = stripeWebhookService.verifyWebhookSignature(payload, signature);
+      if (!event) {
+        console.error('Invalid webhook signature');
+        return res.status(400).json({ error: 'Invalid signature' });
+      }
+
+      // Process the webhook event
+      await stripeWebhookService.processWebhookEvent(event);
+
+      // Respond to Stripe
+      res.status(200).json({ received: true });
+    } catch (error) {
+      console.error('Error handling Stripe webhook:', error);
+      res.status(500).json({ error: 'Webhook processing failed' });
+    }
+  },
+
+  /**
+   * Handle PayPal webhook events (placeholder for future implementation)
+   */
+  async handlePayPalWebhook(req, res) {
+    try {
+      // TODO: Implement PayPal webhook handling
+      console.log('PayPal webhook received:', req.body);
+      res.status(200).json({ received: true });
+    } catch (error) {
+      console.error('Error handling PayPal webhook:', error);
+      res.status(500).json({ error: 'Webhook processing failed' });
+    }
+  },
+
+  /**
+   * Get payment webhook status and statistics
+   */
+  async getPaymentWebhookStatus(req, res) {
+    try {
+      const status = {
+        stripe: {
+          configured: !!process.env.STRIPE_WEBHOOK_SECRET,
+          lastProcessed: null, // TODO: Get from database
+          totalProcessed: 0,   // TODO: Get from database
+          failureRate: 0       // TODO: Calculate from database
+        },
+        paypal: {
+          configured: false,   // TODO: Check PayPal configuration
+          lastProcessed: null,
+          totalProcessed: 0,
+          failureRate: 0
+        }
+      };
+
+      res.status(200).json(status);
+    } catch (error) {
+      console.error('Error getting payment webhook status:', error);
+      res.status(500).json({ error: 'Failed to get webhook status' });
     }
   }
 };

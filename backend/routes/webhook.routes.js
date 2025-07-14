@@ -60,4 +60,25 @@ router.post('/:id/test', auth, webhookController.testWebhook);
  */
 router.get('/:id/deliveries', auth, webhookController.getWebhookDeliveries);
 
+/**
+ * @route   POST /api/webhooks/stripe
+ * @desc    Handle Stripe webhook events
+ * @access  Public (called by Stripe)
+ */
+router.post('/stripe', express.raw({ type: 'application/json' }), webhookController.handleStripeWebhook);
+
+/**
+ * @route   POST /api/webhooks/paypal
+ * @desc    Handle PayPal webhook events
+ * @access  Public (called by PayPal)
+ */
+router.post('/paypal', webhookController.handlePayPalWebhook);
+
+/**
+ * @route   GET /api/webhooks/payment/status
+ * @desc    Get payment webhook status and statistics
+ * @access  Private
+ */
+router.get('/payment/status', auth, webhookController.getPaymentWebhookStatus);
+
 module.exports = router;

@@ -1,0 +1,506 @@
+.course-offer-node {
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 280px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.course-offer-node:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+.course-offer-node.selected {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+/* Node Header */
+.node-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.node-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.node-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #212529;
+  flex: 1;
+}
+
+.node-price {
+  font-weight: 700;
+  color: #28a745;
+  font-size: 14px;
+}
+
+.node-status {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #28a745;
+}
+
+.node-status.inactive {
+  background: #dc3545;
+}
+
+.node-status.draft {
+  background: #ffc107;
+}
+
+/* Node Content */
+.node-content {
+  margin-bottom: 12px;
+}
+
+.course-thumbnail {
+  width: 100%;
+  height: 120px;
+  border-radius: 8px;
+  object-fit: cover;
+  margin-bottom: 8px;
+}
+
+.course-details h4 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: #212529;
+}
+
+.course-details p {
+  font-size: 12px;
+  color: #6c757d;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.course-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Stats */
+.offer-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 6px;
+}
+
+.stat-value {
+  font-weight: 700;
+  font-size: 14px;
+  color: #212529;
+  display: block;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Timer */
+.offer-timer {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.timer-label {
+  font-size: 10px;
+  opacity: 0.9;
+  margin-bottom: 2px;
+}
+
+.timer-value {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Actions */
+.node-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.node-action-btn {
+  padding: 4px 6px;
+  border: none;
+  border-radius: 4px;
+  background: #f8f9fa;
+  color: #495057;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 28px;
+  justify-content: center;
+}
+
+.node-action-btn:hover {
+  background: #e9ecef;
+  transform: translateY(-1px);
+}
+
+.node-action-btn.ai-recommendations {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.node-action-btn.course-integration {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: white;
+}
+
+.node-action-btn.bundle-recommendations {
+  background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  color: white;
+}
+
+.node-action-btn.performance-tracker {
+  background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  color: white;
+}
+
+.node-action-btn.details {
+  background: #6c757d;
+  color: white;
+}
+
+.node-action-btn.edit {
+  background: #007bff;
+  color: white;
+}
+
+.node-action-btn.preview {
+  background: #17a2b8;
+  color: white;
+}
+
+.node-action-btn.delete {
+  background: #dc3545;
+  color: white;
+}
+
+/* Details Panel */
+.details-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e9ecef;
+  animation: slideDown 0.3s ease;
+}
+
+.details-section {
+  margin-bottom: 12px;
+}
+
+.details-section h5 {
+  font-size: 12px;
+  font-weight: 600;
+  color: #495057;
+  margin: 0 0 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 11px;
+}
+
+.detail-label {
+  color: #6c757d;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: #212529;
+}
+
+/* Course Selection */
+.course-selection {
+  margin-top: 12px;
+}
+
+.selected-courses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.course-tag {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.course-selection-btn {
+  width: 100%;
+  padding: 8px;
+  border: 1px dashed #dee2e6;
+  background: transparent;
+  color: #6c757d;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: all 0.2s ease;
+}
+
+.course-selection-btn:hover {
+  border-color: #007bff;
+  color: #007bff;
+  background: #f8f9ff;
+}
+
+/* AI Recommendations */
+.ai-recommendations {
+  margin-top: 12px;
+  padding: 8px;
+  background: linear-gradient(135deg, #667eea20 0%, #764ba220 100%);
+  border-radius: 6px;
+  border: 1px solid #667eea40;
+}
+
+.ai-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.ai-icon {
+  color: #667eea;
+  font-size: 12px;
+}
+
+.ai-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: #667eea;
+}
+
+.ai-suggestion {
+  font-size: 10px;
+  color: #495057;
+  line-height: 1.4;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+  padding: 20px;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 90vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  animation: slideInUp 0.3s ease;
+  position: relative;
+}
+
+.modal-content.course-integration-modal {
+  max-width: 1200px;
+  width: 95vw;
+}
+
+.modal-content.bundle-recommendations-modal {
+  max-width: 1000px;
+  width: 90vw;
+}
+
+.modal-content.performance-tracker-modal {
+  max-width: 1400px;
+  width: 95vw;
+  max-height: 95vh;
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #6c757d;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: #f8f9fa;
+  color: #495057;
+}
+
+/* Handles */
+.react-flow__handle {
+  width: 12px;
+  height: 12px;
+  border: 2px solid white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.react-flow__handle.react-flow__handle-top {
+  background: #6c757d;
+}
+
+.react-flow__handle.react-flow__handle-bottom {
+  background: #28a745;
+}
+
+.react-flow__handle.react-flow__handle-bottom.declined {
+  background: #dc3545;
+}
+
+.handle-label {
+  position: absolute;
+  font-size: 10px;
+  color: #6c757d;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.accepted-label {
+  bottom: -18px;
+  left: -10px;
+}
+
+.declined-label {
+  bottom: -18px;
+  right: -10px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+  }
+  to {
+    opacity: 1;
+    max-height: 200px;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .course-offer-node {
+    min-width: 240px;
+    padding: 12px;
+  }
+  
+  .node-actions {
+    gap: 2px;
+  }
+  
+  .node-action-btn {
+    padding: 3px 5px;
+    font-size: 11px;
+  }
+  
+  .modal-content {
+    padding: 16px;
+    margin: 10px;
+  }
+  
+  .modal-content.course-integration-modal,
+  .modal-content.bundle-recommendations-modal,
+  .modal-content.performance-tracker-modal {
+    width: 95vw;
+    max-width: none;
+  }
+}

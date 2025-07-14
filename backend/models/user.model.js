@@ -241,6 +241,9 @@ const userSchema = new mongoose.Schema({
       type: String
     }
   }],
+  lastSuccessfulPayment: {
+    type: Date
+  },
   isVerified: {
     type: Boolean,
     default: false

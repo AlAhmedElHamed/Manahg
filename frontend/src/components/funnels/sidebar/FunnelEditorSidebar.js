@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import { FaArrowLeft, FaArrowRight, FaSearch, FaPlus, FaFile, FaCodeBranch, FaBolt, FaFilter } from 'react-icons/fa';
+import { FaArrowLeft, FaArrowRight, FaSearch, FaPlus, FaFile, FaCodeBranch, FaBolt, FaFilter, FaGift, FaEnvelope, FaChartLine, FaClock } from 'react-icons/fa';
 import './FunnelEditorSidebar.css';
 
 const FunnelEditorSidebar = ({ 
@@ -24,25 +24,53 @@ const FunnelEditorSidebar = ({
   // Node types with descriptions
   const nodeTypes = [
     {
+      id: 'landingPage',
+      name: t('funnels.landingPageNode', 'Landing Page'),
+      description: t('funnels.landingPageNodeDesc', 'Create entry points for your funnel'),
+      icon: <FaFile />,
+      color: '#28a745'
+    },
+    {
       id: 'condition',
-      name: t('funnels.conditionNode'),
+      name: t('funnels.conditionNode', 'Condition'),
       description: t('funnels.conditionNodeDesc', 'Create branching logic based on user actions'),
       icon: <FaCodeBranch />,
       color: '#f8d775'
     },
     {
       id: 'action',
-      name: t('funnels.actionNode'),
+      name: t('funnels.actionNode', 'Action'),
       description: t('funnels.actionNodeDesc', 'Perform actions like redirects or email sends'),
       icon: <FaBolt />,
       color: '#75c9f8'
     },
     {
+      id: 'offer',
+      name: t('funnels.offerNode', 'Offer'),
+      description: t('funnels.offerNodeDesc', 'Present products, services, or special deals'),
+      icon: <FaGift />,
+      color: '#dc3545'
+    },
+    {
+      id: 'emailSequence',
+      name: t('funnels.emailSequenceNode', 'Email Sequence'),
+      description: t('funnels.emailSequenceNodeDesc', 'Automated email campaigns and sequences'),
+      icon: <FaEnvelope />,
+      color: '#6f42c1'
+    },
+    {
       id: 'delay',
-      name: t('funnels.delayNode'),
+      name: t('funnels.delayNode', 'Delay'),
       description: t('funnels.delayNodeDesc', 'Add timed delays between funnel steps'),
-      icon: <FaFilter />,
-      color: '#b175f8'
+      icon: <FaClock />,
+      color: '#fd7e14'
+    },
+    {
+      id: 'analytics',
+      name: t('funnels.analyticsNode', 'Analytics'),
+      description: t('funnels.analyticsNodeDesc', 'Track performance and conversion metrics'),
+      icon: <FaChartLine />,
+      color: '#20c997'
     }
   ];
 

@@ -12,7 +12,7 @@ const paymentMethodSchema = new Schema({
   },
   type: {
     type: String,
-    enum: ['card', 'paypal', 'bank_transfer', 'crypto', 'other'],
+    enum: ['card', 'paypal', 'bank_transfer', 'crypto', 'fawry', 'paymob', 'other'],
     required: true
   },
   isDefault: {
@@ -44,6 +44,19 @@ const paymentMethodSchema = new Schema({
   crypto: {
     walletType: String,
     walletAddress: String
+  },
+  // Fawry specific details
+  fawry: {
+    customerMobile: String,
+    customerEmail: String,
+    customerName: String
+  },
+  // Paymob specific details
+  paymob: {
+    customerEmail: String,
+    customerPhone: String,
+    customerName: String,
+    integrationId: String
   },
   // External payment gateway reference
   gatewayId: String,
@@ -97,6 +110,11 @@ const paymentTransactionSchema = new Schema({
   paymentMethod: {
     type: Schema.Types.ObjectId,
     ref: 'PaymentMethod'
+  },
+  paymentGateway: {
+    type: String,
+    enum: ['stripe', 'paypal', 'fawry', 'paymob'],
+    default: 'fawry'
   },
   paymentType: {
     type: String,
