@@ -186,8 +186,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       <div className={`sidebar ${isOpen ? '' : 'closed'}`}>
         <div className="sidebar-header">
           <Link to="/dashboard" className="sidebar-logo">
-            <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="CourseFunnels" />
-            <span>CourseFunnels</span>
+            <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="Manahg" />
+            <span>Manahg</span>
           </Link>
           <button className="sidebar-toggle" onClick={toggleSidebar}>
             <span></span>

@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:coursefunnels_student/presentation/app/student_app.dart';
+import 'package:manahg_student/presentation/app/student_app.dart';
 
 void main() {
   testWidgets('Student app smoke test', (WidgetTester tester) async {

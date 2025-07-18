@@ -134,7 +134,7 @@ const SaaSAdminLayout = ({ children }) => {
           <Navbar.Brand as={Link} to="/admin/saas" className="me-auto d-flex align-items-center">
             <img 
               src="https://cdn.salla.network/images/logo/logo-wide.svg" 
-              alt="CourseFunnels" 
+              alt="Manahg" 
               height="30" 
               className="d-inline-block align-top me-2" 
             />

@@ -1,13 +1,13 @@
 @echo off
-REM Fix Dependencies Script for CourseFunnels
+REM Fix Dependencies Script for Manahg
 REM This script will fix dependency issues by downgrading to React 18 and installing all required packages
 
-title CourseFunnels Dependency Fixer
+title Manahg Dependency Fixer
 
 color 0B
 echo.
 echo =========================================================
-echo        COURSEFUNNELS DEPENDENCY FIXER UTILITY
+echo        MANAHG DEPENDENCY FIXER UTILITY
 echo =========================================================
 echo.
 echo This script will:
@@ -19,7 +19,7 @@ echo.
 echo Press any key to continue or CTRL+C to cancel...
 pause > nul
 
-cd /d "%~dp0coursefunnels\frontend"
+cd /d "%~dp0manahg\frontend"
 
 echo.
 echo Step 1: Clearing NPM cache...
@@ -67,7 +67,7 @@ echo                DEPENDENCY FIX COMPLETE
 echo =========================================================
 echo.
 echo All dependencies have been installed. You can now run the project using:
-echo   run-coursefunnels.bat
+echo   run-manahg.bat
 echo.
 echo Press any key to exit...
 pause > nul

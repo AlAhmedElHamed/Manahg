@@ -37,7 +37,7 @@ Future<void> init() async {
   // Core services
   sl.registerLazySingleton<Dio>(() {
     final dio = Dio();
-    dio.options.baseUrl = 'https://api.coursefunnels.com/api/v1';
+    dio.options.baseUrl = 'https://api.manahg.com/api/v1';
     dio.options.connectTimeout = const Duration(seconds: 30);
     dio.options.receiveTimeout = const Duration(seconds: 30);
     return dio;

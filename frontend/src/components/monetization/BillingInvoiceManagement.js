@@ -1,8 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { FaDownload, FaSearch, FaFilter, FaEnvelope, FaFileInvoiceDollar, FaCreditCard, FaExclamationTriangle, FaCheck, FaEye, FaReceipt } from 'react-icons/fa';
 import './BillingInvoiceManagement.css';
- 
-
+import * as mockData from '../../utils/defaultData';
 
 const BillingInvoiceManagement = () => {
   const [invoices, setInvoices] = useState([]);
@@ -17,10 +16,9 @@ const BillingInvoiceManagement = () => {
   
   // Fetch invoices, customers, and billing stats
   useEffect(() => {
-    // Mocconst mockInvoices = mockData.BillingInvoiceManagement_mockInvoices;
-        senconst mockCustomers = mockData.BillingInvoiceManagement_mockCustomers;n Enterpriseconst mockBillingStats = mockData.BillingInvoiceManagement_mockBillingStats;V-2025-0001', amount: 149.99 }
-      ]
-    };
+    const mockInvoices = mockData.BillingInvoiceManagement_mockInvoices;
+    const mockCustomers = mockData.BillingInvoiceManagement_mockCustomers;
+    const mockBillingStats = mockData.BillingInvoiceManagement_mockBillingStats;
     
     setInvoices(mockInvoices);
     setFilteredInvoices(mockInvoices);
@@ -28,7 +26,8 @@ const BillingInvoiceManagement = () => {
     setBillingStats(mockBillingStats);
   }, []);
   
-  // Filter invoices based on seconst filtered = mockData.BillingInvoiceManagement_filtered;fect(() => {
+  // Filter invoices based on search term and status
+  useEffect(() => {
     let filtered = [...invoices];
     
     if (searchTerm) {
@@ -374,7 +373,7 @@ const BillingInvoiceManagement = () => {
             <div className="invoice-details">
               <div className="invoice-header">
                 <div className="company-info">
-                  <h4>CourseFunnels</h4>
+                  <h4>Manahg</h4>
                   <p>123 E-Learning Street</p>
                   <p>San Francisco, CA 94103</p>
                   <p>support@coursefunnels.com</p>

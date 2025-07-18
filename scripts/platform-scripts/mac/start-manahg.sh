@@ -1,6 +1,6 @@
 #!/bin/bash
-# CourseFunnels Project Runner (Mac Version)
-# This shell script starts both the backend and frontend servers for the CourseFunnels project
+# Manahg Project Runner (Mac Version)
+# This shell script starts both the backend and frontend servers for the Manahg project
 
 # Create logs directory if it doesn't exist
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -14,7 +14,7 @@ FRONTEND_LOG="$PROJECT_ROOT/logs/frontend/frontend_$TIMESTAMP.log"
 
 echo
 echo "========================================================="
-echo "           COURSEFUNNELS PROJECT LAUNCHER              "
+echo "           MANAHG PROJECT LAUNCHER              "
 echo "========================================================="
 echo
 echo "Log files will be created at:"
@@ -149,7 +149,7 @@ FRONTEND_PID=$!
 # Display success message and instructions
 echo
 echo "========================================================="
-echo "CourseFunnels servers are starting!"
+echo "Manahg servers are starting!"
 echo "========================================================="
 echo
 echo "Backend server (Consolidated) should be running at: http://localhost:5000"

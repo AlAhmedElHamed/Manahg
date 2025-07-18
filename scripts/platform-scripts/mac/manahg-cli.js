@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * CourseFunnels CLI (Mac Version)
+ * Manahg CLI (Mac Version)
  * 
- * A unified command-line interface for managing the CourseFunnels project
+ * A unified command-line interface for managing the Manahg project
  * Optimized for macOS
  */
 
@@ -115,9 +115,9 @@ function runCommand(command, args, cwd, onData, onError, onClose) {
   return proc;
 }
 
-// Start CourseFunnels (Frontend + Backend)
-function startCourseFunnels() {
-  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} STARTING COURSEFUNNELS ${colors.reset}\n`);
+// Start Manahg (Frontend + Backend)
+function startManahg() {
+  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} STARTING MANAHG ${colors.reset}\n`);
   
   if (!checkDirectories() || !checkNodejs()) {
     rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
@@ -165,13 +165,13 @@ function startCourseFunnels() {
     console.log(`\n${colors.cyan}Starting Frontend server...${colors.reset}`);
     const frontendProcess = runCommand('npm', ['start'], FRONTEND_PATH);
     
-    console.log(`\n${colors.green}CourseFunnels is now running!${colors.reset}`);
+    console.log(`\n${colors.green}Manahg is now running!${colors.reset}`);
     console.log(`${colors.cyan}Backend: http://localhost:5000${colors.reset}`);
     console.log(`${colors.cyan}Frontend: http://localhost:3000${colors.reset}`);
     
     // Handle graceful shutdown
     process.on('SIGINT', () => {
-      console.log(`\n${colors.yellow}Shutting down CourseFunnels...${colors.reset}`);
+      console.log(`\n${colors.yellow}Shutting down Manahg...${colors.reset}`);
       backendProcess.kill();
       frontendProcess.kill();
       process.exit(0);
@@ -353,9 +353,9 @@ function checkProjectStructure() {
 // Main menu
 function showMainMenu() {
   console.clear();
-  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} COURSEFUNNELS CLI ${colors.reset}\n`);
+  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} MANAHG CLI ${colors.reset}\n`);
   console.log(`${colors.cyan}Please select an option:${colors.reset}\n`);
-  console.log(`${colors.green}1.${colors.reset} Start CourseFunnels (Frontend + Backend)`);
+  console.log(`${colors.green}1.${colors.reset} Start Manahg (Frontend + Backend)`);
   console.log(`${colors.green}2.${colors.reset} Start Backend Only`);
   console.log(`${colors.green}3.${colors.reset} Start Frontend Only`);
   console.log(`${colors.green}4.${colors.reset} Run Tests`);
@@ -365,7 +365,7 @@ function showMainMenu() {
   rl.question(`${colors.cyan}Enter your choice: ${colors.reset}`, (choice) => {
     switch (choice) {
       case '1':
-        startCourseFunnels();
+        startManahg();
         break;
       case '2':
         startBackend();

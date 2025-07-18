@@ -1,4 +1,4 @@
-# CourseFunnels School Mobile App - Development Tasks
+# Manahg School Mobile App - Development Tasks
 
 ## 🎉 **PROJECT COMPLETED** - Production Ready ✅
 

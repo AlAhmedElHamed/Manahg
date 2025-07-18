@@ -239,7 +239,7 @@ const MarketplaceLayout = ({ children, breadcrumbs = [], showBreadcrumbs = true 
         <Container>
           <div className="row">
             <div className="col-md-6">
-              <h6>CourseFunnels Marketplace</h6>
+              <h6>Manahg Marketplace</h6>
               <p className="text-muted mb-0">
                 Discover and share educational resources with our global community.
               </p>

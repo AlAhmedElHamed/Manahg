@@ -33,10 +33,8 @@ const DeveloperDocumentation = () => {
       return;
     }
     
-    // Mock search results - would be const mockResults = mockData.DeveloperDocumentation_mockResults;...',
-        relevance: 0.65
-      }
-    ];
+    // Mock search results - would be const mockResults = mockData.DeveloperDocumentation_mockResults;
+    const mockResults = [];
     
     setSearchResults(mockResults);
     setShowSearchResults(true);
@@ -52,10 +50,9 @@ const DeveloperDocumentation = () => {
   // Copy code snippet to clipboard
   const copyToClipboard = (code, id) => {
     navigator.clipboard.writeText(code);
-    setCopiedSconst navigation = mockData.DeveloperDocumentation_navigation;', title: 'Error Codes' }
-      ]
-    }
-  ];
+    setCopiedSnippet(id);
+    setTimeout(() => setCopiedSnippet(null), 2000);
+  };
   
   // Render documentation content based on active section and topic
   const renderDocContent = () => {
@@ -65,11 +62,11 @@ const DeveloperDocumentation = () => {
     if (activeSection === 'getting-started' && activeTopic === 'introduction') {
       return (
         <div className="doc-content">
-          <h1>Introduction to CourseFunnels API</h1>
+          <h1>Introduction to Manahg API</h1>
           
           <p>
-            Welcome to the CourseFunnels Developer Documentation. This guide will help you integrate your application 
-            with CourseFunnels, allowing you to extend functionality, automate workflows, and create custom experiences 
+            Welcome to the Manahg Developer Documentation. This guide will help you integrate your application 
+            with Manahg, allowing you to extend functionality, automate workflows, and create custom experiences 
             for your users.
           </p>
           
@@ -90,7 +87,7 @@ const DeveloperDocumentation = () => {
           <h2>What You Can Do With Our API</h2>
           
           <p>
-            The CourseFunnels API allows you to:
+            The Manahg API allows you to:
           </p>
           
           <ul>

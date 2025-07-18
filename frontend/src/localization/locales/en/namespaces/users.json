@@ -1,4 +1,4 @@
-﻿{
+{
     "userManagement":  "User Management",
     "users":  "Users",
     "students":  "Students",
@@ -132,7 +132,7 @@
     "loadingRoleManagement":  "Loading role management data...",
     "loadingUserData":  "Loading user data...",
     "roleAssignment":  "Role Assignment",
-    "courseFunnelsAdmin":  "CourseFunnels Admin",
+    "manahgAdmin":  "Manahg Admin",
     "rolesPermissions":  "Roles \u0026 Permissions",
     "teamCollaboration":  "Team Collaboration",
     "userEngagement":  "User Engagement",

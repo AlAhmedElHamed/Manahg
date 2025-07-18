@@ -1,27 +1,27 @@
 class AppConfig {
-  static const String appName = 'CourseFunnels School';
+  static const String appName = 'Manahg School';
   static const String appVersion = '1.0.0';
   static const String appBuildNumber = '1';
   
   // API Configuration
-  static const String baseUrl = 'https://api.coursefunnels.com/api/v1';
-  static const String websocketUrl = 'wss://api.coursefunnels.com/ws';
+  static const String baseUrl = 'https://api.manahg.com/api/v1';
+  static const String websocketUrl = 'wss://api.manahg.com/ws';
   
   // App Store URLs
-  static const String iosAppStoreUrl = 'https://apps.apple.com/app/coursefunnels-school';
-  static const String androidPlayStoreUrl = 'https://play.google.com/store/apps/details?id=com.coursefunnels.school';
+  static const String iosAppStoreUrl = 'https://apps.apple.com/app/manahg-school';
+  static const String androidPlayStoreUrl = 'https://play.google.com/store/apps/details?id=com.manahg.school';
   
   // Support URLs
-  static const String supportEmail = 'support@coursefunnels.com';
-  static const String supportUrl = 'https://coursefunnels.com/support';
-  static const String privacyPolicyUrl = 'https://coursefunnels.com/privacy';
-  static const String termsOfServiceUrl = 'https://coursefunnels.com/terms';
+  static const String supportEmail = 'support@manahg.com';
+  static const String supportUrl = 'https://manahg.com/support';
+  static const String privacyPolicyUrl = 'https://manahg.com/privacy';
+  static const String termsOfServiceUrl = 'https://manahg.com/terms';
   
   // Social Media URLs
-  static const String facebookUrl = 'https://facebook.com/coursefunnels';
-  static const String twitterUrl = 'https://twitter.com/coursefunnels';
-  static const String linkedinUrl = 'https://linkedin.com/company/coursefunnels';
-  static const String instagramUrl = 'https://instagram.com/coursefunnels';
+  static const String facebookUrl = 'https://facebook.com/manahg';
+  static const String twitterUrl = 'https://twitter.com/manahg';
+  static const String linkedinUrl = 'https://linkedin.com/company/manahg';
+  static const String instagramUrl = 'https://instagram.com/manahg';
   
   // Feature Flags
   static const bool enableAnalytics = true;
@@ -67,22 +67,22 @@ class AppConfig {
   // Get environment-specific base URL
   static String get apiBaseUrl {
     if (isProduction) {
-      return 'https://api.coursefunnels.com/api/v1';
+      return 'https://api.manahg.com/api/v1';
     } else if (isStaging) {
-      return 'https://staging-api.coursefunnels.com/api/v1';
+      return 'https://staging-api.manahg.com/api/v1';
     } else {
-      return 'https://dev-api.coursefunnels.com/api/v1';
+      return 'https://dev-api.manahg.com/api/v1';
     }
   }
   
   // Get environment-specific WebSocket URL
   static String get wsBaseUrl {
     if (isProduction) {
-      return 'wss://api.coursefunnels.com/ws';
+      return 'wss://api.manahg.com/ws';
     } else if (isStaging) {
-      return 'wss://staging-api.coursefunnels.com/ws';
+      return 'wss://staging-api.manahg.com/ws';
     } else {
-      return 'wss://dev-api.coursefunnels.com/ws';
+      return 'wss://dev-api.manahg.com/ws';
     }
   }
   

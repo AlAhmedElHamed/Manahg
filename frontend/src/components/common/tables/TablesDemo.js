@@ -49,7 +49,7 @@ const TablesDemo = () => {
     <div className="tables-demo">
       <h1>Data Display Components</h1>
       <p className="description">
-        This demo showcases various data display components available in the CourseFunnels application.
+        This demo showcases various data display components available in the Manahg application.
         Each component is designed to be reusable, accessible, and consistent with the application's design system.
       </p>
 

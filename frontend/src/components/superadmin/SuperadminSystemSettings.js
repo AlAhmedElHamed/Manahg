@@ -70,7 +70,7 @@ const SuperadminSystemSettings = () => {
       
       const mockSettings = {
         general: {
-          siteName: 'CourseFunnels Platform',
+          siteName: 'Manahg Platform',
           siteDescription: 'Advanced Learning Management System',
           adminEmail: 'admin@coursefunnels.com',
           supportEmail: 'support@coursefunnels.com',
@@ -94,7 +94,7 @@ const SuperadminSystemSettings = () => {
           smtpUsername: 'noreply@coursefunnels.com',
           smtpPassword: '••••••••••••',
           smtpEncryption: 'tls',
-          fromName: 'CourseFunnels',
+          fromName: 'Manahg',
           fromEmail: 'noreply@coursefunnels.com',
           replyToEmail: 'support@coursefunnels.com',
           emailTemplatesEnabled: true,

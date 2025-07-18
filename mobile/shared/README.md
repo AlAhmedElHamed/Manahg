@@ -1,4 +1,4 @@
-# CourseFunnels Mobile - Shared Components
+# Manahg Mobile - Shared Components
 
 This directory contains shared components, models, services, and utilities that are used across both the Admin and School mobile applications.
 
@@ -67,15 +67,15 @@ To use shared components in your app:
 1. Add the shared directory to your pubspec.yaml:
 ```yaml
 dependencies:
-  coursefunnels_shared:
+  manahg_shared:
     path: ../shared
 ```
 
 2. Import shared components:
 ```dart
-import 'package:coursefunnels_shared/components/buttons/primary_button.dart';
-import 'package:coursefunnels_shared/models/user/user_model.dart';
-import 'package:coursefunnels_shared/services/api/api_service.dart';
+import 'package:manahg_shared/components/buttons/primary_button.dart';
+import 'package:manahg_shared/models/user/user_model.dart';
+import 'package:manahg_shared/services/api/api_service.dart';
 ```
 
 ## Development Guidelines

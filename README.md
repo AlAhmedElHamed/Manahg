@@ -1,20 +1,20 @@
-# 🚀 CourseFunnels
+# 🚀 Manahg (مناهج)
 
 <div align="center">
 
-![CourseFunnels Logo](frontend/public/logo192.png)
+![Manahg Logo](frontend/public/logo192.png)
 
 **A powerful SaaS platform enabling educators and course creators to build high-converting sales funnels, manage course content, and process payments seamlessly.**
 
-[![GitHub license](https://img.shields.io/github/license/AlAhmedElHamed/coursefunnels)](https://github.com/AlAhmedElHamed/coursefunnels/blob/master/LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/AlAhmedElHamed/coursefunnels/pulls)
-[![Current Phase](https://img.shields.io/badge/Current%20Phase-9.5-blue)](https://github.com/AlAhmedElHamed/coursefunnels/blob/master/docs/tasks.md)
+[![GitHub license](https://img.shields.io/github/license/AlAhmedElHamed/manahg)](https://github.com/AlAhmedElHamed/manahg/blob/master/LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](https://github.com/AlAhmedElHamed/manahg/pulls)
+[![Current Phase](https://img.shields.io/badge/Current%20Phase-9.5-blue)](https://github.com/AlAhmedElHamed/manahg/blob/master/docs/tasks.md)
 
 </div>
 
 ## 📋 Overview
 
-CourseFunnels is a comprehensive platform designed to help course creators, educators, and digital product sellers maximize their sales through optimized marketing funnels, seamless course delivery, and integrated payment processing. The platform now includes mobile applications, advanced LMS features, AI-powered tools, multi-provider video hosting, and blockchain-verified certificates.
+Manahg (مناهج) is a comprehensive platform designed to help course creators, educators, and digital product sellers maximize their sales through optimized marketing funnels, seamless course delivery, and integrated payment processing. The platform now includes mobile applications, advanced LMS features, AI-powered tools, multi-provider video hosting, and blockchain-verified certificates.
 
 ## 🔧 Setup Instructions
 
@@ -29,8 +29,8 @@ CourseFunnels is a comprehensive platform designed to help course creators, educ
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/AlAhmedElHamed/coursefunnels.git
-   cd coursefunnels
+   git clone https://github.com/AlAhmedElHamed/manahg.git
+   cd manahg
    ```
 
 2. Install dependencies:
@@ -97,7 +97,7 @@ CourseFunnels is a comprehensive platform designed to help course creators, educ
 ## 📁 Project Structure
 
 ```
-coursefunnels/
+manahg/
 ├── frontend/           # React.js frontend application
 ├── backend/            # Node.js backend API
 ├── mobile/             # Mobile applications (iOS, Android, Flutter)

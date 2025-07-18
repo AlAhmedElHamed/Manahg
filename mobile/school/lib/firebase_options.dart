@@ -44,9 +44,9 @@ class DefaultFirebaseOptions {
     apiKey: 'your-web-api-key',
     appId: '1:123456789:web:abcdef123456',
     messagingSenderId: '123456789',
-    projectId: 'coursefunnels-school',
-    authDomain: 'coursefunnels-school.firebaseapp.com',
-    storageBucket: 'coursefunnels-school.appspot.com',
+    projectId: 'manahg-school',
+    authDomain: 'manahg-school.firebaseapp.com',
+    storageBucket: 'manahg-school.appspot.com',
     measurementId: 'G-XXXXXXXXXX',
   );
 
@@ -54,33 +54,33 @@ class DefaultFirebaseOptions {
     apiKey: 'your-android-api-key',
     appId: '1:123456789:android:abcdef123456',
     messagingSenderId: '123456789',
-    projectId: 'coursefunnels-school',
-    storageBucket: 'coursefunnels-school.appspot.com',
+    projectId: 'manahg-school',
+    storageBucket: 'manahg-school.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'your-ios-api-key',
     appId: '1:123456789:ios:abcdef123456',
     messagingSenderId: '123456789',
-    projectId: 'coursefunnels-school',
-    storageBucket: 'coursefunnels-school.appspot.com',
-    iosBundleId: 'com.coursefunnels.school',
+    projectId: 'manahg-school',
+    storageBucket: 'manahg-school.appspot.com',
+    iosBundleId: 'com.manahg.school',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'your-macos-api-key',
     appId: '1:123456789:macos:abcdef123456',
     messagingSenderId: '123456789',
-    projectId: 'coursefunnels-school',
-    storageBucket: 'coursefunnels-school.appspot.com',
-    iosBundleId: 'com.coursefunnels.school',
+    projectId: 'manahg-school',
+    storageBucket: 'manahg-school.appspot.com',
+    iosBundleId: 'com.manahg.school',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'your-windows-api-key',
     appId: '1:123456789:windows:abcdef123456',
     messagingSenderId: '123456789',
-    projectId: 'coursefunnels-school',
-    storageBucket: 'coursefunnels-school.appspot.com',
+    projectId: 'manahg-school',
+    storageBucket: 'manahg-school.appspot.com',
   );
 }

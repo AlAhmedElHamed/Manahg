@@ -40,11 +40,11 @@ const MainNavigation = () => {
         <Navbar.Brand as={Link} to="/" onClick={closeNavbar}>
           <Image 
             src="/logo.png" 
-            alt="CourseFunnels Logo" 
+            alt="Manahg Logo" 
             height="30" 
             className="d-inline-block align-top me-2"
           />
-          CourseFunnels
+          Manahg
         </Navbar.Brand>
         
         <Navbar.Toggle aria-controls="main-navbar" />

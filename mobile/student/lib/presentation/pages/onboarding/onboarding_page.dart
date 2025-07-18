@@ -20,7 +20,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
 
   final List<OnboardingItem> _onboardingItems = [
     OnboardingItem(
-      title: 'Welcome to CourseFunnels',
+      title: 'Welcome to Manahg',
       description: 'Your journey to knowledge starts here. Access thousands of courses and learn at your own pace.',
       icon: Icons.school,
       color: const Color(0xFF2196F3),

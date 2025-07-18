@@ -44,9 +44,9 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyC8Q9YjJ5x4K2L3M6N7O8P9Q0R1S2T3U4V5',
     appId: '1:123456789012:web:abcdef1234567890abcdef',
     messagingSenderId: '123456789012',
-    projectId: 'coursefunnels-student',
-    authDomain: 'coursefunnels-student.firebaseapp.com',
-    storageBucket: 'coursefunnels-student.appspot.com',
+    projectId: 'manahg-student',
+    authDomain: 'manahg-student.firebaseapp.com',
+    storageBucket: 'manahg-student.appspot.com',
     measurementId: 'G-ABCDEFGHIJ',
   );
 
@@ -54,35 +54,35 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyD9R0S1T2U3V4W5X6Y7Z8A9B0C1D2E3F4G5',
     appId: '1:123456789012:android:fedcba0987654321fedcba',
     messagingSenderId: '123456789012',
-    projectId: 'coursefunnels-student',
-    storageBucket: 'coursefunnels-student.appspot.com',
+    projectId: 'manahg-student',
+    storageBucket: 'manahg-student.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'AIzaSyE0F1G2H3I4J5K6L7M8N9O0P1Q2R3S4T5U6',
     appId: '1:123456789012:ios:1234567890abcdef1234567890abcdef',
     messagingSenderId: '123456789012',
-    projectId: 'coursefunnels-student',
-    storageBucket: 'coursefunnels-student.appspot.com',
-    iosBundleId: 'com.coursefunnels.student',
+    projectId: 'manahg-student',
+    storageBucket: 'manahg-student.appspot.com',
+    iosBundleId: 'com.manahg.student',
   );
 
   static const FirebaseOptions macos = FirebaseOptions(
     apiKey: 'AIzaSyE0F1G2H3I4J5K6L7M8N9O0P1Q2R3S4T5U6',
     appId: '1:123456789012:ios:1234567890abcdef1234567890abcdef',
     messagingSenderId: '123456789012',
-    projectId: 'coursefunnels-student',
-    storageBucket: 'coursefunnels-student.appspot.com',
-    iosBundleId: 'com.coursefunnels.student',
+    projectId: 'manahg-student',
+    storageBucket: 'manahg-student.appspot.com',
+    iosBundleId: 'com.manahg.student',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
     apiKey: 'AIzaSyC8Q9YjJ5x4K2L3M6N7O8P9Q0R1S2T3U4V5',
     appId: '1:123456789012:web:abcdef1234567890abcdef',
     messagingSenderId: '123456789012',
-    projectId: 'coursefunnels-student',
-    authDomain: 'coursefunnels-student.firebaseapp.com',
-    storageBucket: 'coursefunnels-student.appspot.com',
+    projectId: 'manahg-student',
+    authDomain: 'manahg-student.firebaseapp.com',
+    storageBucket: 'manahg-student.appspot.com',
     measurementId: 'G-ABCDEFGHIJ',
   );
 }

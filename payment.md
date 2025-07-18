@@ -1,8 +1,8 @@
-# Payment System Documentation - CourseFunnels Platform
+# Payment System Documentation - Manahg Platform
 
 ## Overview
 
-CourseFunnels currently has a foundational payment system with basic Stripe and PayPal integration. This document outlines the enhancement plan to expand into a comprehensive multi-gateway system supporting Egyptian payment methods (Fawry, Paymob) and advanced features like automated revenue sharing and multi-currency support.
+Manahg currently has a foundational payment system with basic Stripe and PayPal integration. This document outlines the enhancement plan to expand into a comprehensive multi-gateway system supporting Egyptian payment methods (Fawry, Paymob) and advanced features like automated revenue sharing and multi-currency support.
 
 ### Current Implementation Status:
 - ✅ Basic payment models and controllers
@@ -677,8 +677,8 @@ PAYOUT_SCHEDULE=weekly # weekly or monthly
 - Security best practices
 
 ### Support Contacts
-- Technical support: tech@coursefunnels.com
-- Business inquiries: business@coursefunnels.com
+- Technical support: tech@manahg.com
+- Business inquiries: business@manahg.com
 - Emergency payment issues: +20-xxx-xxx-xxxx
 
 ### External Documentation
@@ -689,4 +689,4 @@ PAYOUT_SCHEDULE=weekly # weekly or monthly
 
 ---
 
-*This documentation covers the comprehensive payment system for CourseFunnels, supporting global and regional payment preferences while maintaining security, compliance, and optimal user experience.*
+*This documentation covers the comprehensive payment system for Manahg, supporting global and regional payment preferences while maintaining security, compliance, and optimal user experience.*

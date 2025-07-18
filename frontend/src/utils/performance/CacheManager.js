@@ -422,8 +422,8 @@ export class CacheWarmer {
   // Real API calls using backend services
   static async fetchSearchResults(query, filters) {
     try {
-      const { default: courseFunnelsService } = await import('../../services/courseFunnels.service');
-      const response = await courseFunnelsService.searchMarketplace({
+      const { default: manahgService } = await import('../../services/manahg.service');
+      const response = await manahgService.searchMarketplace({
         query,
         filters,
         page: 1,
@@ -447,8 +447,8 @@ export class CacheWarmer {
 
   static async fetchRecommendations(userId, type) {
     try {
-      const { default: courseFunnelsService } = await import('../../services/courseFunnels.service');
-      const response = await courseFunnelsService.getCourseRecommendations({
+      const { default: manahgService } = await import('../../services/manahg.service');
+      const response = await manahgService.getCourseRecommendations({
         userId,
         type,
         context: 'cache_warming'
@@ -467,8 +467,8 @@ export class CacheWarmer {
 
   static async fetchCategories() {
     try {
-      const { default: courseFunnelsService } = await import('../../services/courseFunnels.service');
-      const response = await courseFunnelsService.getCourses({
+      const { default: manahgService } = await import('../../services/manahg.service');
+      const response = await manahgService.getCourses({
         categoriesOnly: true
       });
       

@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
 /**
- * CourseFunnels CLI (Windows Version)
+ * Manahg CLI (Windows Version)
  * 
- * A unified command-line interface for managing the CourseFunnels project
+ * A unified command-line interface for managing the Manahg project
  * Optimized for Windows
  */
 
@@ -116,9 +116,9 @@ function runCommand(command, args, cwd, onData, onError, onClose) {
   return proc;
 }
 
-// Start CourseFunnels (Frontend + Backend)
-function startCourseFunnels() {
-  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} STARTING COURSEFUNNELS ${colors.reset}\n`);
+// Start Manahg (Frontend + Backend)
+function startManahg() {
+  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} STARTING MANAHG ${colors.reset}\n`);
   
   if (!checkDirectories() || !checkNodejs()) {
     rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
@@ -128,8 +128,8 @@ function startCourseFunnels() {
   }
   
   // Run the batch file
-  console.log(`\n${colors.cyan}Starting CourseFunnels using batch file...${colors.reset}`);
-  const batchPath = path.join(PROJECT_ROOT, 'scripts', 'platform-scripts', 'win', 'start-coursefunnels.bat');
+  console.log(`\n${colors.cyan}Starting Manahg using batch file...${colors.reset}`);
+  const batchPath = path.join(PROJECT_ROOT, 'scripts', 'platform-scripts', 'win', 'start-manahg.bat');
   
   try {
     // Check if batch file exists
@@ -144,12 +144,12 @@ function startCourseFunnels() {
     // Execute the batch file
     execSync(`start "" "${batchPath}"`, { stdio: 'inherit' });
     
-    console.log(`\n${colors.green}CourseFunnels has been started in a new window.${colors.reset}`);
+    console.log(`\n${colors.green}Manahg has been started in a new window.${colors.reset}`);
     rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
       showMainMenu();
     });
   } catch (error) {
-    console.error(`${colors.red}ERROR: Failed to start CourseFunnels.${colors.reset}`);
+    console.error(`${colors.red}ERROR: Failed to start Manahg.${colors.reset}`);
     console.error(`${colors.red}${error.message}${colors.reset}`);
     rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
       showMainMenu();
@@ -182,7 +182,7 @@ function startBackend() {
   
   try {
     // Create a new command prompt window to run the backend server
-    execSync(`start "CourseFunnels Backend" cmd /c "cd /d "${BACKEND_PATH}" && node server.js && pause"`, { stdio: 'inherit' });
+    execSync(`start "Manahg Backend" cmd /c "cd /d "${BACKEND_PATH}" && node server.js && pause"`, { stdio: 'inherit' });
     
     console.log(`\n${colors.green}Backend server has been started in a new window.${colors.reset}`);
     console.log(`${colors.cyan}Backend: http://localhost:5000${colors.reset}`);
@@ -215,7 +215,7 @@ function startFrontend() {
   
   try {
     // Create a new command prompt window to run the frontend server
-    execSync(`start "CourseFunnels Frontend" cmd /c "cd /d "${FRONTEND_PATH}" && npm start && pause"`, { stdio: 'inherit' });
+    execSync(`start "Manahg Frontend" cmd /c "cd /d "${FRONTEND_PATH}" && npm start && pause"`, { stdio: 'inherit' });
     
     console.log(`\n${colors.green}Frontend server has been started in a new window.${colors.reset}`);
     console.log(`${colors.cyan}Frontend: http://localhost:3000${colors.reset}`);
@@ -301,7 +301,7 @@ function runTests() {
       case '1':
         console.log(`\n${colors.cyan}Running Backend Tests...${colors.reset}`);
         try {
-          execSync(`start "CourseFunnels Backend Tests" cmd /c "cd /d "${BACKEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
+          execSync(`start "Manahg Backend Tests" cmd /c "cd /d "${BACKEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
           console.log(`\n${colors.green}Backend Tests have been started in a new window.${colors.reset}`);
           rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
             showMainMenu();
@@ -316,7 +316,7 @@ function runTests() {
       case '2':
         console.log(`\n${colors.cyan}Running Frontend Tests...${colors.reset}`);
         try {
-          execSync(`start "CourseFunnels Frontend Tests" cmd /c "cd /d "${FRONTEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
+          execSync(`start "Manahg Frontend Tests" cmd /c "cd /d "${FRONTEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
           console.log(`\n${colors.green}Frontend Tests have been started in a new window.${colors.reset}`);
           rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
             showMainMenu();
@@ -331,8 +331,8 @@ function runTests() {
       case '3':
         console.log(`\n${colors.cyan}Running All Tests...${colors.reset}`);
         try {
-          execSync(`start "CourseFunnels Backend Tests" cmd /c "cd /d "${BACKEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
-          execSync(`start "CourseFunnels Frontend Tests" cmd /c "cd /d "${FRONTEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
+          execSync(`start "Manahg Backend Tests" cmd /c "cd /d "${BACKEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
+          execSync(`start "Manahg Frontend Tests" cmd /c "cd /d "${FRONTEND_PATH}" && npm test && pause"`, { stdio: 'inherit' });
           console.log(`\n${colors.green}All Tests have been started in new windows.${colors.reset}`);
           rl.question(`\n${colors.yellow}Press Enter to return to the main menu...${colors.reset}`, () => {
             showMainMenu();
@@ -415,9 +415,9 @@ function checkProjectStructure() {
 // Main menu
 function showMainMenu() {
   console.clear();
-  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} COURSEFUNNELS CLI - WINDOWS VERSION ${colors.reset}\n`);
+  console.log(`\n${colors.bgBlue}${colors.white}${colors.bright} MANAHG CLI - WINDOWS VERSION ${colors.reset}\n`);
   console.log(`${colors.cyan}Select an option:${colors.reset}`);
-  console.log(`${colors.white}1. Start CourseFunnels (Frontend + Backend)${colors.reset}`);
+  console.log(`${colors.white}1. Start Manahg (Frontend + Backend)${colors.reset}`);
   console.log(`${colors.white}2. Start Backend Only${colors.reset}`);
   console.log(`${colors.white}3. Start Frontend Only${colors.reset}`);
   console.log(`${colors.white}4. Fix Dependencies${colors.reset}`);
@@ -428,7 +428,7 @@ function showMainMenu() {
   rl.question(`\n${colors.yellow}Enter your choice (1-7): ${colors.reset}`, (choice) => {
     switch (choice) {
       case '1':
-        startCourseFunnels();
+        startManahg();
         break;
       case '2':
         startBackend();
@@ -446,7 +446,7 @@ function showMainMenu() {
         checkProjectStructure();
         break;
       case '7':
-        console.log(`\n${colors.green}Exiting CourseFunnels CLI. Goodbye!${colors.reset}`);
+        console.log(`\n${colors.green}Exiting Manahg CLI. Goodbye!${colors.reset}`);
         rl.close();
         process.exit(0);
         break;

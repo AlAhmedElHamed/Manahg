@@ -1,7 +1,7 @@
 /**
  * Automated API Integration Tests
  * 
- * This script automatically tests all API endpoints implemented for the CourseFunnels SaaS dashboard.
+ * This script automatically tests all API endpoints implemented for the Manahg SaaS dashboard.
  * It runs through each endpoint, verifies responses, and reports success/failure.
  */
 

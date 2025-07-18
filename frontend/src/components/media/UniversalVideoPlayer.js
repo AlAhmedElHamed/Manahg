@@ -523,12 +523,12 @@ const UniversalVideoPlayer = ({
     // Create logo image
     const logoImg = document.createElement('img');
     logoImg.src = logo;
-    logoImg.alt = 'CourseFunnels';
+    logoImg.alt = 'Manahg';
     
     // Create branding text
     const brandingText = document.createElement('div');
     brandingText.className = 'branding-text';
-    brandingText.textContent = 'CourseFunnels';
+    brandingText.textContent = 'Manahg';
     
     // Assemble branding elements
     logoContainer.appendChild(logoImg);

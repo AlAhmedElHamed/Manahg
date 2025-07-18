@@ -10,9 +10,7 @@ import './CustomPlayerDemo.css';
 const CustomPlayerDemo = () => {
   const [selectedProvider, setSelectedProvider] = useState('youtube');
   
-  const videoData = mockData.CustomPlayerDemo_videoData;o video with CourseFunnels branding'
-    }
-  };
+  const videoData = mockData.CustomPlayerDemo_videoData;
   
   return (
     <div className="custom-player-demo">
@@ -52,7 +50,7 @@ const CustomPlayerDemo = () => {
         <div className="feature-list">
           <h3>Features Implemented:</h3>
           <ul>
-            <li>Custom CourseFunnels branding overlay</li>
+            <li>Custom Manahg branding overlay</li>
             <li>Responsive design that works on all screen sizes</li>
             <li>Brand logo and text display</li>
             <li>Automatic fade-in/fade-out of branding</li>

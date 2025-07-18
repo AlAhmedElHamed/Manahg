@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Unified Server
+ * Manahg Unified Server
  * 
  * This is a single, comprehensive server implementation that combines all functionality
  * from previous server variants (server.js, server-consolidated.js, server-core.js, 
@@ -79,7 +79,7 @@ const logger = winston ? winston.createLogger({
     winston.format.timestamp(),
     winston.format.json()
   ),
-  defaultMeta: { service: 'coursefunnels-api' },
+  defaultMeta: { service: 'manahg-api' },
   transports: [
     new winston.transports.Console({
       format: winston.format.combine(

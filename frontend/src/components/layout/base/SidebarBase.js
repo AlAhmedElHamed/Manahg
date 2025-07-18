@@ -138,10 +138,10 @@ const SidebarBase = ({ items = [], role, logoUrl, title }) => {
             <>
               <img 
                 src={logoUrl || defaultLogo} 
-                alt={title || "CourseFunnels"} 
+                alt={title || "Manahg"} 
                 className="sidebar-logo" 
               />
-              <span className="sidebar-title">{title || "CourseFunnels"}</span>
+              <span className="sidebar-title">{title || "Manahg"}</span>
             </>
           ) : (
             <img 

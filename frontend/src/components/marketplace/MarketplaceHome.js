@@ -12,7 +12,7 @@ import './MarketplaceHome.css';
 /**
  * Unified Marketplace Home Component
  * 
- * Main entry point for the CourseFunnels marketplace featuring:
+ * Main entry point for the Manahg marketplace featuring:
  * - Featured items
  * - Trending items
  * - Category browsing

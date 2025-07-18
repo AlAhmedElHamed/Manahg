@@ -1,8 +1,8 @@
-# Marketplace Enhancement Plan for CourseFunnels
+# Marketplace Enhancement Plan for Manahg
 
 ## Executive Summary
 
-Based on analysis of the current marketplace structure and comparison with the Shopify App Store <mcreference link="https://apps.shopify.com/" index="0">0</mcreference>, this document outlines a comprehensive plan to enhance the CourseFunnels marketplace. The current platform has basic certificate and integration marketplaces, but lacks the sophisticated structure, features, and user experience found in successful marketplaces.
+Based on analysis of the current marketplace structure and comparison with the Shopify App Store <mcreference link="https://apps.shopify.com/" index="0">0</mcreference>, this document outlines a comprehensive plan to enhance the Manahg marketplace. The current platform has basic certificate and integration marketplaces, but lacks the sophisticated structure, features, and user experience found in successful marketplaces.
 
 ## Current State Analysis
 
@@ -73,7 +73,7 @@ The Shopify App Store demonstrates several key marketplace principles <mcreferen
 
 #### Main Categories
 ```
-CourseFunnels Marketplace/
+Manahg Marketplace/
 ├── Learning Content/
 │   ├── Courses/
 │   ├── Templates/
@@ -625,4 +625,4 @@ The enhanced marketplace will:
 4. **Vendor Outreach**: Begin engaging potential marketplace vendors
 5. **User Research**: Conduct user interviews to validate assumptions
 
-This marketplace enhancement will position CourseFunnels as a comprehensive platform for educational content and tools, significantly expanding its value proposition and revenue potential.
+This marketplace enhancement will position Manahg as a comprehensive platform for educational content and tools, significantly expanding its value proposition and revenue potential.

@@ -1,4 +1,4 @@
-# CourseFunnels School App - Project Structure
+# Manahg School App - Project Structure
 
 This document outlines the project structure and architecture for the School mobile application.
 

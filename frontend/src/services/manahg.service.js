@@ -5,7 +5,7 @@ import apiClient from './apiClient';
  * Handles all API calls for Enhanced Offer System features
  * Integrates with real backend endpoints instead of mock data
  */
-class CourseFunnelsService {
+class ManahgService {
   
   // ==================== COURSE INTEGRATION APIs ====================
   
@@ -502,8 +502,8 @@ class CourseFunnelsService {
 }
 
 // Export singleton instance
-const courseFunnelsService = new CourseFunnelsService();
-export default courseFunnelsService;
+const manahgService = new ManahgService();
+export default manahgService;
 
 // Export the class for testing
-export { CourseFunnelsService };
+export { ManahgService };

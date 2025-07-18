@@ -1,6 +1,6 @@
-# coursefunnels_student
+# manahg_student
 
-CourseFunnels Student Mobile App - Comprehensive mobile learning experience for students
+Manahg Student Mobile App - Comprehensive mobile learning experience for students
 
 ## Getting Started
 

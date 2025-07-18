@@ -1,9 +1,9 @@
 #!/bin/bash
-# Fix Dependencies Script for CourseFunnels (Mac Version)
+# Fix Dependencies Script for Manahg (Mac Version)
 # This script will fix dependency issues by downgrading to React 18 and installing all required packages
 
 echo "========================================================="
-echo "        COURSEFUNNELS DEPENDENCY FIXER UTILITY"
+echo "        MANAHG DEPENDENCY FIXER UTILITY"
 echo "========================================================="
 echo
 echo "This script will:"
@@ -16,7 +16,7 @@ echo "Press Enter to continue or Ctrl+C to cancel..."
 read
 
 # Navigate to frontend directory
-cd "$(dirname "$0")/../coursefunnels/frontend" || exit 1
+cd "$(dirname "$0")/../manahg/frontend" || exit 1
 
 echo
 echo "Step 1: Clearing NPM cache..."
@@ -65,7 +65,7 @@ echo "                DEPENDENCY FIX COMPLETE"
 echo "========================================================="
 echo
 echo "All dependencies have been installed. You can now run the project using:"
-echo "  ./start-coursefunnels.sh"
+echo "  ./start-manahg.sh"
 echo
 echo "Press Enter to exit..."
 read

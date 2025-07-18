@@ -1,8 +1,8 @@
 @echo off
-REM CourseFunnels Project Runner (Fixed Version)
-REM This batch file starts both the backend and frontend servers for the CourseFunnels project
+REM Manahg Project Runner (Fixed Version)
+REM This batch file starts both the backend and frontend servers for the Manahg project
 
-title CourseFunnels Project Launcher
+title Manahg Project Launcher
 
 REM Set console colors for better readability
 color 0B
@@ -20,7 +20,7 @@ set "FRONTEND_LOG=%~dp0..\logs\frontend\frontend_%TIMESTAMP%.log"
 
 echo.
 echo =========================================================
-echo           COURSEFUNNELS PROJECT LAUNCHER              
+echo           MANAHG PROJECT LAUNCHER              
 echo =========================================================
 echo.
 echo Log files will be created at:
@@ -45,7 +45,7 @@ echo Node.js Version:
 node -v
 
 REM Define project paths
-set "PROJECT_ROOT=C:\Users\alahm\Desktop\coursefunnels"
+set "PROJECT_ROOT=C:\Users\alahm\Desktop\manahg"
 set "BACKEND_PATH=%PROJECT_ROOT%\backend"
 set "FRONTEND_PATH=%PROJECT_ROOT%\frontend"
 
@@ -125,7 +125,7 @@ REM Set environment variables for development mode
 set "NODE_ENV=development"
 set "PORT=5000"
 
-start "CourseFunnels Backend" cmd /c "cd /d "%BACKEND_PATH%" && node server.js > "%BACKEND_LOG%" 2>&1"
+start "Manahg Backend" cmd /c "cd /d "%BACKEND_PATH%" && node server.js > "%BACKEND_LOG%" 2>&1"
 
 REM Give the backend a moment to start
 timeout /t 3 /nobreak > nul
@@ -151,13 +151,13 @@ echo Frontend server started at %date% %time% > "%FRONTEND_LOG%"
 echo ========================================================= >> "%FRONTEND_LOG%"
 
 REM Set PORT=3000 for frontend to avoid conflict with backend
-start "CourseFunnels Frontend" cmd /c "cd /d "%FRONTEND_PATH%" && set "PORT=3000" && npm start > "%FRONTEND_LOG%" 2>&1"
+start "Manahg Frontend" cmd /c "cd /d "%FRONTEND_PATH%" && set "PORT=3000" && npm start > "%FRONTEND_LOG%" 2>&1"
 
 REM Display success message and instructions
 color 0A
 echo.
 echo =========================================================
-echo CourseFunnels servers are starting!
+echo Manahg servers are starting!
 echo =========================================================
 echo.
 echo Backend server (Consolidated) should be running at: http://localhost:5000

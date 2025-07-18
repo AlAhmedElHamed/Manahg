@@ -1,4 +1,4 @@
-# CourseFunnels School App - Data Models
+# Manahg School App - Data Models
 
 This document defines the data models used in the School mobile application for course and student management.
 

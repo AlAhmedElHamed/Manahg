@@ -69,7 +69,7 @@ const logger = createLogger({
   levels: logLevels,
   level: process.env.NODE_ENV === 'production' ? 'info' : 'debug',
   format: fileFormat,
-  defaultMeta: { service: 'coursefunnels-api' },
+  defaultMeta: { service: 'manahg-api' },
   transports: [
     // Write all logs with level 'error' and below to error.log
     new transports.File({ 

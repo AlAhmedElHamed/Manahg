@@ -78,7 +78,7 @@ void main() async {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Failed to initialize CourseFunnels Student App',
+                  'Failed to initialize Manahg Student App',
                   style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                   textAlign: TextAlign.center,
                 ),

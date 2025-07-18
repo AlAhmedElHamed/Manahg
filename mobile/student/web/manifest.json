@@ -1,11 +1,11 @@
 {
-    "name": "coursefunnels_student",
-    "short_name": "coursefunnels_student",
+    "name": "manahg_student",
+    "short_name": "manahg_student",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "CourseFunnels Student Mobile App - Comprehensive mobile learning experience for students",
+    "description": "Manahg Student Mobile App - Comprehensive mobile learning experience for students",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

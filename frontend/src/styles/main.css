@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Main Stylesheet
+ * Manahg Main Stylesheet
  * Inspired by Salla.com design system
  */
 
@@ -363,7 +363,7 @@
   box-shadow: var(--shadow-lg) !important;
 }
 
-/* Custom CourseFunnels Specific Styles */
+/* Custom Manahg Specific Styles */
 .auth-container {
   max-width: 500px;
   margin: 2rem auto;

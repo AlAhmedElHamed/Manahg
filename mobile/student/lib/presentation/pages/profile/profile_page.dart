@@ -246,9 +246,9 @@ class _ProfilePageState extends ConsumerState<ProfilePage> {
                 onTap: () {
                   showAboutDialog(
                     context: context,
-                    applicationName: 'CourseFunnels Student',
+                    applicationName: 'Manahg Student',
                     applicationVersion: '1.0.0',
-                    applicationLegalese: '© 2024 CourseFunnels. All rights reserved.',
+                    applicationLegalese: '© 2024 Manahg. All rights reserved.',
                     children: [
                       const Text('Your gateway to online learning and skill development.'),
                     ],
