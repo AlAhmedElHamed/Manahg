@@ -2,11 +2,11 @@
 
 **Current Status: Phase 8 Implementation Complete**
 
-This document provides comprehensive documentation for the CourseFunnels Marketplace features, which enable course creators to sell their courses and digital products through the platform.
+This document provides comprehensive documentation for the manahg Marketplace features, which enable course creators to sell their courses and digital products through the platform.
 
 ## Overview
 
-The CourseFunnels Marketplace is a comprehensive ecosystem that allows:
+The manahg Marketplace is a comprehensive ecosystem that allows:
 - Course creators to sell their educational content
 - Students to discover and purchase high-quality courses
 - Platform administrators to manage the marketplace ecosystem
@@ -419,7 +419,7 @@ The marketplace system provides webhooks for integrating with external systems:
 ## Support and Resources
 
 For marketplace-related support:
-- **Seller Support**: marketplace-sellers@coursefunnels.com
-- **Affiliate Support**: affiliates@coursefunnels.com
-- **Technical Documentation**: [Developer Portal](https://developers.coursefunnels.com/marketplace)
-- **API Reference**: [API Documentation](https://api.coursefunnels.com/docs/marketplace)
+- **Seller Support**: marketplace-sellers@manahg.com
+- **Affiliate Support**: affiliates@manahg.com
+- **Technical Documentation**: [Developer Portal](https://developers.manahg.com/marketplace)
+- **API Reference**: [API Documentation](https://api.manahg.com/docs/marketplace)

@@ -9,6 +9,24 @@ const authenticate = require('../middleware/auth') // Import directly, not destr
  * Routes for blockchain verification of certificates
  */
 
+/**
+ * @route   GET /api/certificate-verification
+ * @desc    Get certificate verification overview
+ * @access  Public
+ */
+router.get('/', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Certificate Verification API',
+    endpoints: [
+      '/certificates/:certificateId/verify',
+      '/certificates/:certificateId/blockchain-status'
+    ],
+    verificationEnabled: true,
+    version: '1.0.0'
+  });
+});
+
 // Public route to verify a certificate
 router.get('/certificates/:certificateId/verify', certificateVerificationController.verifyCertificate);
 

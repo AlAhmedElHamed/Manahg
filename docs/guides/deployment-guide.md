@@ -1,6 +1,6 @@
-# CourseFunnels Deployment Guide
+# manahg Deployment Guide
 
-This guide provides detailed instructions for deploying the CourseFunnels platform to Digital Ocean and Hostinger for both development and production environments.
+This guide provides detailed instructions for deploying the manahg platform to Digital Ocean and Hostinger for both development and production environments.
 
 ## Table of Contents
 
@@ -18,7 +18,7 @@ This guide provides detailed instructions for deploying the CourseFunnels platfo
 
 ## Deployment Overview
 
-CourseFunnels uses a containerized deployment approach with Docker for consistent environments across development and production. The platform consists of:
+manahg uses a containerized deployment approach with Docker for consistent environments across development and production. The platform consists of:
 
 - Frontend (React)
 - Backend API (Node.js/Express)
@@ -46,7 +46,7 @@ CourseFunnels uses a containerized deployment approach with Docker for consisten
    - Basic plan ($20/month, 4GB RAM/2 CPUs) for development
    - Choose a datacenter region close to your team
    - Add your SSH key
-   - Choose a hostname (e.g., `coursefunnels-dev`)
+   - Choose a hostname (e.g., `manahg-dev`)
 
 #### Step 2: Set Up the Server
 
@@ -80,8 +80,8 @@ docker-compose --version
 ```bash
 mkdir -p /var/www
 cd /var/www
-git clone https://github.com/your-organization/coursefunnels.git
-cd coursefunnels
+git clone https://github.com/your-organization/manahg.git
+cd manahg
 ```
 
 #### Step 4: Configure Environment Variables
@@ -97,7 +97,7 @@ Update the following variables for development:
 NODE_ENV=development
 API_URL=http://your-droplet-ip:3001
 FRONTEND_URL=http://your-droplet-ip:3000
-MONGO_URI=mongodb://mongo:27017/coursefunnels_dev
+MONGO_URI=mongodb://mongo:27017/manahg_dev
 REDIS_URL=redis://redis:6379
 ```
 
@@ -183,7 +183,7 @@ apt install -y nginx
 3. Configure Nginx:
 
 ```bash
-nano /etc/nginx/sites-available/coursefunnels-dev
+nano /etc/nginx/sites-available/manahg-dev
 ```
 
 Add the following configuration:
@@ -191,7 +191,7 @@ Add the following configuration:
 ```nginx
 server {
     listen 80;
-    server_name dev.coursefunnels.com;
+    server_name dev.manahg.com;
 
     location / {
         proxy_pass http://localhost:3000;
@@ -216,7 +216,7 @@ server {
 4. Enable the site and restart Nginx:
 
 ```bash
-ln -s /etc/nginx/sites-available/coursefunnels-dev /etc/nginx/sites-enabled/
+ln -s /etc/nginx/sites-available/manahg-dev /etc/nginx/sites-enabled/
 nginx -t
 systemctl restart nginx
 ```
@@ -225,7 +225,7 @@ systemctl restart nginx
 
 ```bash
 apt install -y certbot python3-certbot-nginx
-certbot --nginx -d dev.coursefunnels.com
+certbot --nginx -d dev.manahg.com
 ```
 
 ### Digital Ocean Production Environment
@@ -239,7 +239,7 @@ For production, use a more powerful droplet:
 - Choose a datacenter region close to your users
 - Add your SSH key
 - Enable backups
-- Choose a hostname (e.g., `coursefunnels-prod`)
+- Choose a hostname (e.g., `manahg-prod`)
 
 #### Step 2: Set Up the Server
 
@@ -250,8 +250,8 @@ Follow the same steps as for the development environment to update the system an
 ```bash
 mkdir -p /var/www
 cd /var/www
-git clone https://github.com/your-organization/coursefunnels.git -b main
-cd coursefunnels
+git clone https://github.com/your-organization/manahg.git -b main
+cd manahg
 ```
 
 #### Step 4: Configure Environment Variables
@@ -265,9 +265,9 @@ Update the following variables for production:
 
 ```
 NODE_ENV=production
-API_URL=https://api.coursefunnels.com
-FRONTEND_URL=https://coursefunnels.com
-MONGO_URI=mongodb://mongo:27017/coursefunnels_prod
+API_URL=https://api.manahg.com
+FRONTEND_URL=https://manahg.com
+MONGO_URI=mongodb://mongo:27017/manahg_prod
 REDIS_URL=redis://redis:6379
 JWT_SECRET=your-strong-secret-key
 ```
@@ -360,8 +360,8 @@ docker-compose -f docker-compose.prod.yml up -d
 #### Step 6: Set Up Domain and SSL
 
 1. Add A records in your domain's DNS settings:
-   - `coursefunnels.com` pointing to your droplet's IP
-   - `api.coursefunnels.com` pointing to your droplet's IP
+   - `manahg.com` pointing to your droplet's IP
+   - `api.manahg.com` pointing to your droplet's IP
 
 2. Configure Nginx:
 
@@ -375,16 +375,16 @@ Add the following configuration:
 ```nginx
 server {
     listen 80;
-    server_name coursefunnels.com www.coursefunnels.com;
+    server_name manahg.com www.manahg.com;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl;
-    server_name coursefunnels.com www.coursefunnels.com;
+    server_name manahg.com www.manahg.com;
 
-    ssl_certificate /etc/nginx/ssl/coursefunnels.com.crt;
-    ssl_certificate_key /etc/nginx/ssl/coursefunnels.com.key;
+    ssl_certificate /etc/nginx/ssl/manahg.com.crt;
+    ssl_certificate_key /etc/nginx/ssl/manahg.com.key;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers on;
 
@@ -400,16 +400,16 @@ server {
 
 server {
     listen 80;
-    server_name api.coursefunnels.com;
+    server_name api.manahg.com;
     return 301 https://$host$request_uri;
 }
 
 server {
     listen 443 ssl;
-    server_name api.coursefunnels.com;
+    server_name api.manahg.com;
 
-    ssl_certificate /etc/nginx/ssl/api.coursefunnels.com.crt;
-    ssl_certificate_key /etc/nginx/ssl/api.coursefunnels.com.key;
+    ssl_certificate /etc/nginx/ssl/api.manahg.com.crt;
+    ssl_certificate_key /etc/nginx/ssl/api.manahg.com.key;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers on;
 
@@ -431,8 +431,8 @@ mkdir -p nginx/ssl
 cd nginx/ssl
 
 # Generate self-signed certificates for initial setup
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout coursefunnels.com.key -out coursefunnels.com.crt
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout api.coursefunnels.com.key -out api.coursefunnels.com.crt
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout manahg.com.key -out manahg.com.crt
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout api.manahg.com.key -out api.manahg.com.crt
 
 # Restart Nginx container
 docker-compose -f docker-compose.prod.yml restart nginx
@@ -449,17 +449,17 @@ apt install -y certbot
 Obtain certificates:
 
 ```bash
-certbot certonly --standalone -d coursefunnels.com -d www.coursefunnels.com
-certbot certonly --standalone -d api.coursefunnels.com
+certbot certonly --standalone -d manahg.com -d www.manahg.com
+certbot certonly --standalone -d api.manahg.com
 ```
 
 Copy certificates to Nginx volume:
 
 ```bash
-cp /etc/letsencrypt/live/coursefunnels.com/fullchain.pem nginx/ssl/coursefunnels.com.crt
-cp /etc/letsencrypt/live/coursefunnels.com/privkey.pem nginx/ssl/coursefunnels.com.key
-cp /etc/letsencrypt/live/api.coursefunnels.com/fullchain.pem nginx/ssl/api.coursefunnels.com.crt
-cp /etc/letsencrypt/live/api.coursefunnels.com/privkey.pem nginx/ssl/api.coursefunnels.com.key
+cp /etc/letsencrypt/live/manahg.com/fullchain.pem nginx/ssl/manahg.com.crt
+cp /etc/letsencrypt/live/manahg.com/privkey.pem nginx/ssl/manahg.com.key
+cp /etc/letsencrypt/live/api.manahg.com/fullchain.pem nginx/ssl/api.manahg.com.crt
+cp /etc/letsencrypt/live/api.manahg.com/privkey.pem nginx/ssl/api.manahg.com.key
 
 # Restart Nginx container
 docker-compose -f docker-compose.prod.yml restart nginx
@@ -474,7 +474,7 @@ crontab -e
 Add the following line:
 
 ```
-0 3 * * * certbot renew --quiet && cp /etc/letsencrypt/live/coursefunnels.com/fullchain.pem /var/www/coursefunnels/nginx/ssl/coursefunnels.com.crt && cp /etc/letsencrypt/live/coursefunnels.com/privkey.pem /var/www/coursefunnels/nginx/ssl/coursefunnels.com.key && cp /etc/letsencrypt/live/api.coursefunnels.com/fullchain.pem /var/www/coursefunnels/nginx/ssl/api.coursefunnels.com.crt && cp /etc/letsencrypt/live/api.coursefunnels.com/privkey.pem /var/www/coursefunnels/nginx/ssl/api.coursefunnels.com.key && docker-compose -f /var/www/coursefunnels/docker-compose.prod.yml restart nginx
+0 3 * * * certbot renew --quiet && cp /etc/letsencrypt/live/manahg.com/fullchain.pem /var/www/manahg/nginx/ssl/manahg.com.crt && cp /etc/letsencrypt/live/manahg.com/privkey.pem /var/www/manahg/nginx/ssl/manahg.com.key && cp /etc/letsencrypt/live/api.manahg.com/fullchain.pem /var/www/manahg/nginx/ssl/api.manahg.com.crt && cp /etc/letsencrypt/live/api.manahg.com/privkey.pem /var/www/manahg/nginx/ssl/api.manahg.com.key && docker-compose -f /var/www/manahg/docker-compose.prod.yml restart nginx
 ```
 
 ## Hostinger Deployment
@@ -527,8 +527,8 @@ docker-compose --version
 ```bash
 mkdir -p /var/www
 cd /var/www
-git clone https://github.com/your-organization/coursefunnels.git
-cd coursefunnels
+git clone https://github.com/your-organization/manahg.git
+cd manahg
 ```
 
 #### Step 4: Configure Environment Variables
@@ -544,7 +544,7 @@ Update the following variables for development:
 NODE_ENV=development
 API_URL=http://your-vps-ip:3001
 FRONTEND_URL=http://your-vps-ip:3000
-MONGO_URI=mongodb://mongo:27017/coursefunnels_dev
+MONGO_URI=mongodb://mongo:27017/manahg_dev
 REDIS_URL=redis://redis:6379
 ```
 
@@ -579,8 +579,8 @@ Follow the same steps as for the development environment to update the system an
 ```bash
 mkdir -p /var/www
 cd /var/www
-git clone https://github.com/your-organization/coursefunnels.git -b main
-cd coursefunnels
+git clone https://github.com/your-organization/manahg.git -b main
+cd manahg
 ```
 
 #### Step 4: Configure Environment Variables
@@ -594,9 +594,9 @@ Update the following variables for production:
 
 ```
 NODE_ENV=production
-API_URL=https://api.coursefunnels.com
-FRONTEND_URL=https://coursefunnels.com
-MONGO_URI=mongodb://mongo:27017/coursefunnels_prod
+API_URL=https://api.manahg.com
+FRONTEND_URL=https://manahg.com
+MONGO_URI=mongodb://mongo:27017/manahg_prod
 REDIS_URL=redis://redis:6379
 JWT_SECRET=your-strong-secret-key
 ```
@@ -608,8 +608,8 @@ Follow the same Docker Compose setup as described in the Digital Ocean productio
 #### Step 6: Set Up Domain and SSL
 
 1. Add A records in your domain's DNS settings:
-   - `coursefunnels.com` pointing to your VPS IP
-   - `api.coursefunnels.com` pointing to your VPS IP
+   - `manahg.com` pointing to your VPS IP
+   - `api.manahg.com` pointing to your VPS IP
 
 2. Follow the same Nginx and SSL setup as described in the Digital Ocean production environment section
 
@@ -685,7 +685,7 @@ jobs:
           ssh-keyscan -H ${{ env.DEPLOY_HOST }} >> ~/.ssh/known_hosts
       - name: Deploy to server
         run: |
-          ssh ${{ env.DEPLOY_USER }}@${{ env.DEPLOY_HOST }} "cd /var/www/coursefunnels && git pull && docker-compose -f ${{ env.COMPOSE_FILE }} down && docker-compose -f ${{ env.COMPOSE_FILE }} build && docker-compose -f ${{ env.COMPOSE_FILE }} up -d"
+          ssh ${{ env.DEPLOY_USER }}@${{ env.DEPLOY_HOST }} "cd /var/www/manahg && git pull && docker-compose -f ${{ env.COMPOSE_FILE }} down && docker-compose -f ${{ env.COMPOSE_FILE }} build && docker-compose -f ${{ env.COMPOSE_FILE }} up -d"
 ```
 
 ### Set Up GitHub Secrets
@@ -806,7 +806,7 @@ scrape_configs:
     static_configs:
       - targets: ['cadvisor:8080']
 
-  - job_name: 'coursefunnels-api'
+  - job_name: 'manahg-api'
     static_configs:
       - targets: ['your-server-ip:3001']
 ```
@@ -931,7 +931,7 @@ input {
 }
 
 filter {
-  if [container][labels][com_docker_compose_service] =~ /coursefunnels/ {
+  if [container][labels][com_docker_compose_service] =~ /manahg/ {
     json {
       source => "message"
       target => "log"
@@ -942,7 +942,7 @@ filter {
 output {
   elasticsearch {
     hosts => ["elasticsearch:9200"]
-    index => "coursefunnels-%{+YYYY.MM.dd}"
+    index => "manahg-%{+YYYY.MM.dd}"
   }
 }
 ```
@@ -974,8 +974,8 @@ Add the following script:
 # Configuration
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 BACKUP_DIR="/var/www/backups"
-MONGO_CONTAINER="coursefunnels_mongo_1"
-S3_BUCKET="coursefunnels-backups"
+MONGO_CONTAINER="manahg_mongo_1"
+S3_BUCKET="manahg-backups"
 
 # Create backup directory
 mkdir -p $BACKUP_DIR/mongodb
@@ -1033,7 +1033,7 @@ if [ -z "$1" ]; then
 fi
 
 BACKUP_FILE=$1
-MONGO_CONTAINER="coursefunnels_mongo_1"
+MONGO_CONTAINER="manahg_mongo_1"
 TEMP_DIR="/tmp/mongodb_restore"
 
 # Extract backup
@@ -1097,7 +1097,7 @@ docker ps | grep mongo
 Check MongoDB logs:
 
 ```bash
-docker logs coursefunnels_mongo_1
+docker logs manahg_mongo_1
 ```
 
 Verify MongoDB connection string in `.env` file:
@@ -1111,13 +1111,13 @@ grep MONGO_URI .env
 Check Nginx configuration:
 
 ```bash
-docker exec coursefunnels_nginx_1 nginx -t
+docker exec manahg_nginx_1 nginx -t
 ```
 
 Check Nginx logs:
 
 ```bash
-docker logs coursefunnels_nginx_1
+docker logs manahg_nginx_1
 ```
 
 #### SSL Certificate Issues
@@ -1125,7 +1125,7 @@ docker logs coursefunnels_nginx_1
 Check certificate expiration:
 
 ```bash
-openssl x509 -in /var/www/coursefunnels/nginx/ssl/coursefunnels.com.crt -text -noout | grep "Not After"
+openssl x509 -in /var/www/manahg/nginx/ssl/manahg.com.crt -text -noout | grep "Not After"
 ```
 
 Manually renew certificates:

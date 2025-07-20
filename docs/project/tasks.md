@@ -1,6 +1,6 @@
-# CourseFunnels MVP Development Tasks
+# manahg MVP Development Tasks
 
-This document tracks our progress through the different phases of the CourseFunnels MVP development as outlined in the technical specification.
+This document tracks our progress through the different phases of the manahg MVP development as outlined in the technical specification.
 
 ## Development Phases Overview
 
@@ -672,7 +672,7 @@ The project has progressed significantly beyond the original timeline, with deve
       - [x] YouTube Integration (In Progress)
         - [x] YouTube API Integration for Video Embedding
         - [x] YouTube Analytics Integration for View Tracking
-        - [x] Custom YouTube Player with CourseFunnels Branding
+        - [x] Custom YouTube Player with manahg Branding
         - [x] Playlist Support for Course Modules
         - [x] Private/Unlisted Video Support with Secure Access
       - [x] Vimeo Integration (Professional Plan)
@@ -680,7 +680,7 @@ The project has progressed significantly beyond the original timeline, with deve
         - [x] Advanced Privacy Controls and Domain Restrictions
         - [x] Vimeo Analytics Integration
         - [x] Review Notes and Collaboration Features
-        - [x] Custom Vimeo Player with CourseFunnels Branding
+        - [x] Custom Vimeo Player with manahg Branding
       - [x] Wistia Integration (Enterprise Plan)
         - [x] Wistia API Integration for Advanced Video Hosting
         - [x] Detailed Engagement Analytics (Heatmaps, Viewer Trends)

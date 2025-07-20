@@ -87,7 +87,7 @@ const SecurityTestDashboard = () => {
   });
   const [testConfig, setTestConfig] = useState({
     scanType: 'comprehensive',
-    targetUrl: 'https://staging.coursefunnels.com',
+    targetUrl: 'https://staging.manahg.com',
     authRequired: true,
     username: '',
     password: '',

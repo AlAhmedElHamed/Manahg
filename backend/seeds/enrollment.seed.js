@@ -1,5 +1,5 @@
 /**
- * Enrollment Seed Script for CourseFunnels
+ * Enrollment Seed Script for manahg
  * 
  * Creates test enrollments for development testing.
  */

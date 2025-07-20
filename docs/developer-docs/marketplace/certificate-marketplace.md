@@ -2,7 +2,7 @@
 
 **Current Status: Phase 9.5 Implementation Complete**
 
-This document outlines the Certificate Marketplace functionality in CourseFunnels, which allows users to buy, sell, and trade blockchain-verified certificates.
+This document outlines the Certificate Marketplace functionality in manahg, which allows users to buy, sell, and trade blockchain-verified certificates.
 
 ## Overview
 
@@ -494,4 +494,4 @@ The Certificate Marketplace includes specialized analytics:
 - **API Documentation**: See the [API Reference](../api/overview.md) for detailed endpoint information
 - **Blockchain Integration**: See the [Blockchain Documentation](../integrations/blockchain.md) for details on the verification system
 - **Frontend Components**: See the [Component Library](../../components/component-library.md) for reusable UI components
-- **Support Contact**: marketplace-support@coursefunnels.com
+- **Support Contact**: marketplace-support@manahg.com

@@ -13,7 +13,7 @@ import SmartRecommendationEngine from '../ai/SmartRecommendationEngine';
 import CourseIntegrationPanel from '../courses/CourseIntegrationPanel';
 import BundleRecommendationEngine from '../courses/BundleRecommendationEngine';
 import OfferPerformanceTracker from '../analytics/OfferPerformanceTracker';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './NodeStyles.css';
 
 const CourseOfferNode = ({ data, isConnectable, selected }) => {
@@ -46,7 +46,7 @@ const CourseOfferNode = ({ data, isConnectable, selected }) => {
     
     try {
       // Load available courses
-      const coursesResponse = await courseFunnelsService.getCourses({
+      const coursesResponse = await manahgService.getCourses({
         includeStats: true,
         status: 'published'
       });
@@ -70,7 +70,7 @@ const CourseOfferNode = ({ data, isConnectable, selected }) => {
       }
       
       // Load AI recommendations
-      const recommendationsResponse = await courseFunnelsService.getCourseRecommendations({
+      const recommendationsResponse = await manahgService.getCourseRecommendations({
         context: 'offer_node',
         includeMetrics: true
       });

@@ -1,6 +1,6 @@
 # Administrator Guides
 
-This directory contains documentation focused on administrators and operators of the CourseFunnels platform.
+This directory contains documentation focused on administrators and operators of the manahg platform.
 
 ## Contents
 
@@ -12,7 +12,7 @@ This directory contains documentation focused on administrators and operators of
 
 These guides are intended for system administrators and operators who are responsible for:
 
-- Configuring and maintaining the CourseFunnels platform
+- Configuring and maintaining the manahg platform
 - Managing user accounts and permissions
 - Monitoring system performance and health
 - Troubleshooting issues

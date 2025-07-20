@@ -11,6 +11,7 @@ import {
   FaGlobe
 } from 'react-icons/fa';
 import ThemeSwitcher from '../common/ThemeSwitcher';
+import Logo from '../common/Logo';
 import './Navbar.css';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useTranslation } from 'react-i18next';
@@ -83,6 +84,15 @@ const Navbar = ({ toggleSidebar, id }) => {
   return (
     <nav className="navbar" id={id}>
       <div className="navbar-left">
+        <div className="navbar-logo">
+          <Logo 
+            height="36px" 
+            className="navbar"
+            alt="Manahg"
+            clickable={true}
+            onClick={() => navigate('/')}
+          />
+        </div>
         <div className="navbar-search">
           <label htmlFor="navbar-search-input" className="visually-hidden">Search</label>
           <FaSearch className="navbar-search-icon" />

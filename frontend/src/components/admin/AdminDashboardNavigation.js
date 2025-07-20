@@ -85,7 +85,7 @@ const AdminDashboardNavigation = ({ activeSection, onSectionChange, userRole }) 
       <div className={`admin-dashboard-navigation ${expanded ? 'expanded' : 'collapsed'} ${mobileMenuOpen ? 'mobile-open' : ''}`}>
         <div className="admin-nav-header">
           <div className="admin-nav-logo">
-            {expanded ? t('admin.navigation.courseFunnelsAdmin') : t('admin.navigation.cf')}
+            {expanded ? t('admin.navigation.manahgAdmin') : t('admin.navigation.cf')}
           </div>
           <button className="toggle-button" onClick={toggleExpanded}>
             {expanded ? '«' : '»'}

@@ -181,7 +181,7 @@ class LocalizationService {
   Map<String, String> _getFallbackStrings() {
     return {
       // Common
-      'app_name': 'CourseFunnels Student',
+      'app_name': 'manahg Student',
       'ok': 'OK',
       'cancel': 'Cancel',
       'yes': 'Yes',

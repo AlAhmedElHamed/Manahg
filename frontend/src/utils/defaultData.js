@@ -1,5 +1,5 @@
 /**
- * Default data for the CourseFunnels application
+ * Default data for the manahg application
  * 
  * This file provides minimal placeholder data structures to replace the previous mock data.
  * It's designed to be a drop-in replacement for mockData.js with minimal data structures.

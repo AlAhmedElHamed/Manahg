@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import api from '../../utils/api';
 import { UserIcon, EnvelopeIcon, LockIcon, GoogleIcon, EyeIcon, EyeSlashIcon, CheckIcon, KeyIcon } from '../common/icons';
 import AuthFooter from './AuthFooter';
+import Logo from '../common/Logo';
 import StyledInput from '../common/StyledInput';
 import StyledButton from '../common/StyledButton';
 import './Register.css';
@@ -206,7 +207,7 @@ const Register = () => {
       
       <div className="register-card">
         <div className="register-logo">
-          <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="courseFunnels" style={{ height: '40px' }} />
+          <Logo height="60px" alt="Manahg" />
         </div>
         
         <h1 className="register-title">{t('createAccount')}</h1>

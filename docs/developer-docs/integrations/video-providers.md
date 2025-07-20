@@ -1,6 +1,6 @@
 # Multi-Provider Video Hosting Integration
 
-This document outlines the implementation details for CourseFunnels' multi-provider video hosting integration, which allows course creators to use various video hosting platforms based on their subscription tier.
+This document outlines the implementation details for manahg' multi-provider video hosting integration, which allows course creators to use various video hosting platforms based on their subscription tier.
 
 ## Supported Video Providers
 
@@ -81,7 +81,7 @@ video: {
 
 - **API Integration**: Uses YouTube Data API v3 for video metadata and YouTube Player API for embedding
 - **Features**:
-  - Custom player with CourseFunnels branding
+  - Custom player with manahg branding
   - Playlist support for course modules
   - Private/unlisted video support with secure access
   - Analytics integration for view tracking
@@ -93,7 +93,7 @@ video: {
   - Advanced privacy controls and domain restrictions
   - Analytics integration for detailed viewing data
   - Review notes and collaboration features
-  - Custom player with CourseFunnels branding
+  - Custom player with manahg branding
 
 ### Wistia Integration (Enterprise Plan)
 

@@ -1,10 +1,10 @@
 # User Guides
 
-This directory contains documentation focused on end-users of the CourseFunnels platform.
+This directory contains documentation focused on end-users of the manahg platform.
 
 ## Contents
 
-- **Platform-Overview.md** - High-level overview of the CourseFunnels platform
+- **Platform-Overview.md** - High-level overview of the manahg platform
 - **Account-Management.md** - Guide for managing your account settings and profile
 - **Getting-Started.md** - Introduction to using the platform for new users
 

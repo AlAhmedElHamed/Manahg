@@ -1,8 +1,8 @@
-# CourseFunnels Marketplace
+# manahg Marketplace
 
 ## Overview
 
-The CourseFunnels Marketplace is a comprehensive digital marketplace that enables course creators, educators, and service providers to buy, sell, and exchange digital products and services within the CourseFunnels ecosystem. The marketplace is designed to enhance the platform's value by providing a rich ecosystem of educational content, templates, integrations, and services.
+The manahg Marketplace is a comprehensive digital marketplace that enables course creators, educators, and service providers to buy, sell, and exchange digital products and services within the manahg ecosystem. The marketplace is designed to enhance the platform's value by providing a rich ecosystem of educational content, templates, integrations, and services.
 
 ## Marketplace Components
 
@@ -143,7 +143,7 @@ The marketplace roadmap includes:
 
 For marketplace-related assistance:
 
-- **Seller Support**: marketplace-sellers@coursefunnels.com
-- **Buyer Support**: marketplace-support@coursefunnels.com
+- **Seller Support**: marketplace-sellers@manahg.com
+- **Buyer Support**: marketplace-support@manahg.com
 - **Documentation**: [Marketplace API Documentation](../developer-docs/api/marketplace-api.md)
-- **Community Forum**: [Marketplace Seller Community](https://community.coursefunnels.com/marketplace)
+- **Community Forum**: [Marketplace Seller Community](https://community.manahg.com/marketplace)

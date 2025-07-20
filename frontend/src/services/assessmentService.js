@@ -2,7 +2,7 @@
  * Assessment Service
  * 
  * This module provides methods for interacting with the assessment-related endpoints
- * of the CourseFunnels API.
+ * of the manahg API.
  */
 
 import apiClient from './apiClient';
@@ -14,8 +14,10 @@ import apiClient from './apiClient';
  */
 export const getAssessments = async (params = {}) => {
   try {
-    const response = await apiClient.get('/api/instructor/assessments', { params });
-    return response.data;
+    const response = await apiClient.get('/instructor/assessments', { params });
+    // Ensure we're returning an array, even if the API returns {data: [...]} structure
+    return Array.isArray(response.data) ? response.data : 
+           (response.data && Array.isArray(response.data.assessments) ? response.data.assessments : []);
   } catch (error) {
     console.error('Error fetching assessments:', error);
     return []; // Return empty array as fallback
@@ -29,7 +31,7 @@ export const getAssessments = async (params = {}) => {
  */
 export const getAssessmentById = async (id) => {
   try {
-    const response = await apiClient.get(`/api/instructor/assessments/${id}`);
+    const response = await apiClient.get(`/instructor/assessments/${id}`);
     return response.data;
   } catch (error) {
     console.error(`Error fetching assessment ${id}:`, error);
@@ -60,7 +62,7 @@ export const createAssessment = async (assessmentData) => {
  */
 export const updateAssessment = async (id, assessmentData) => {
   try {
-    const response = await apiClient.put(`/api/instructor/assessments/${id}`, assessmentData);
+    const response = await apiClient.put(`/instructor/assessments/${id}`, assessmentData);
     return response.data;
   } catch (error) {
     console.error(`Error updating assessment ${id}:`, error);
@@ -75,7 +77,7 @@ export const updateAssessment = async (id, assessmentData) => {
  */
 export const deleteAssessment = async (id) => {
   try {
-    await apiClient.delete(`/api/instructor/assessments/${id}`);
+    await apiClient.delete(`/instructor/assessments/${id}`);
     return true;
   } catch (error) {
     console.error(`Error deleting assessment ${id}:`, error);
@@ -90,8 +92,10 @@ export const deleteAssessment = async (id) => {
  */
 export const getQuestionBank = async (params = {}) => {
   try {
-    const response = await apiClient.get('/api/instructor/question-bank', { params });
-    return response.data;
+    const response = await apiClient.get('/instructor/question-bank', { params });
+    // Ensure we're returning an array, even if the API returns {data: [...]} structure
+    return Array.isArray(response.data) ? response.data : 
+           (response.data && Array.isArray(response.data.questions) ? response.data.questions : []);
   } catch (error) {
     console.error('Error fetching question bank:', error);
     return [];
@@ -105,7 +109,7 @@ export const getQuestionBank = async (params = {}) => {
  */
 export const getQuestionById = async (id) => {
   try {
-    const response = await apiClient.get(`/question-bank/${id}`);
+    const response = await apiClient.get(`/instructor/question-bank/${id}`);
     return response.data;
   } catch (error) {
     console.error(`Error fetching question ${id}:`, error);
@@ -120,7 +124,7 @@ export const getQuestionById = async (id) => {
  */
 export const createQuestion = async (questionData) => {
   try {
-    const response = await apiClient.post('/question-bank', questionData);
+    const response = await apiClient.post('/instructor/question-bank', questionData);
     return response.data;
   } catch (error) {
     console.error('Error creating question:', error);
@@ -136,7 +140,7 @@ export const createQuestion = async (questionData) => {
  */
 export const updateQuestion = async (id, questionData) => {
   try {
-    const response = await apiClient.put(`/question-bank/${id}`, questionData);
+    const response = await apiClient.put(`/instructor/question-bank/${id}`, questionData);
     return response.data;
   } catch (error) {
     console.error(`Error updating question ${id}:`, error);
@@ -151,7 +155,7 @@ export const updateQuestion = async (id, questionData) => {
  */
 export const deleteQuestion = async (id) => {
   try {
-    await apiClient.delete(`/question-bank/${id}`);
+    await apiClient.delete(`/instructor/question-bank/${id}`);
     return true;
   } catch (error) {
     console.error(`Error deleting question ${id}:`, error);
@@ -168,7 +172,9 @@ export const deleteQuestion = async (id) => {
 export const getAssessmentSubmissions = async (assessmentId, params = {}) => {
   try {
     const response = await apiClient.get(`/assessments/${assessmentId}/submissions`, { params });
-    return response.data;
+    // Ensure we're returning an array, even if the API returns {data: [...]} structure
+    return Array.isArray(response.data) ? response.data : 
+           (response.data && Array.isArray(response.data.submissions) ? response.data.submissions : []);
   } catch (error) {
     console.error(`Error fetching submissions for assessment ${assessmentId}:`, error);
     return [];

@@ -1,5 +1,5 @@
 /**
- * School Seed Script for CourseFunnels
+ * School Seed Script for manahg
  * 
  * Creates test schools for development testing.
  */

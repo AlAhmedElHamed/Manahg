@@ -1,5 +1,5 @@
 /**
- * Default i18n resources for the CourseFunnels application
+ * Default i18n resources for the manahg application
  * 
  * This file provides standard i18n resources for the application.
  * It's designed to be used by i18n.js for consistent translations across the application.

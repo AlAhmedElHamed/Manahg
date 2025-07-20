@@ -1,6 +1,6 @@
 # Marketplace Enhancement - Phase 1 Implementation
 
-This document outlines the Phase 1 implementation of the unified marketplace architecture for CourseFunnels.
+This document outlines the Phase 1 implementation of the unified marketplace architecture for manahg.
 
 ## Overview
 

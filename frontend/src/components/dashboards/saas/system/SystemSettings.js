@@ -148,7 +148,7 @@ const SystemSettings = () => {
         }
       },
       config: {
-        systemName: 'CourseFunnels SaaS Platform',
+        systemName: 'manahg SaaS Platform',
         environment: 'production',
         defaultLanguage: 'en-US',
         defaultTimezone: 'UTC',
@@ -158,8 +158,8 @@ const SystemSettings = () => {
         twoFactorAuth: true,
         sessionTimeout: 60,
         passwordPolicy: 'high',
-        databaseHost: 'db.coursefunnels.com',
-        databaseName: 'coursefunnels_prod',
+        databaseHost: 'db.manahg.com',
+        databaseName: 'manahg_prod',
         automaticBackups: true,
         backupFrequency: 24,
         enableAPI: true,

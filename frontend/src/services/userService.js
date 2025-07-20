@@ -2,7 +2,7 @@
  * User Service
  * 
  * This module provides methods for user authentication and profile management
- * using the CourseFunnels API.
+ * using the manahg API.
  */
 
 import apiClient from './apiClient';

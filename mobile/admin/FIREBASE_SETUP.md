@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide provides instructions for completing the Firebase Cloud Messaging (FCM) setup for the CourseFunnels Admin Mobile App. The code implementation for FCM has been completed, but you need to create a Firebase project and add the configuration files to enable push notifications.
+This guide provides instructions for completing the Firebase Cloud Messaging (FCM) setup for the manahg Admin Mobile App. The code implementation for FCM has been completed, but you need to create a Firebase project and add the configuration files to enable push notifications.
 
 ## Prerequisites
 

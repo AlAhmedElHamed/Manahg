@@ -1,5 +1,5 @@
 /**
- * User Seed Script for CourseFunnels
+ * User Seed Script for manahg
  * 
  * Creates test users with different roles for development testing.
  */
@@ -28,7 +28,7 @@ async function seedUsers() {
     if (!adminExists) {
       await User.create({
         name: 'Admin User',
-        email: 'admin@coursefunnels.com',
+        email: 'admin@manahg.com',
         password: 'admin123', // In production, use proper password hashing
         role: 'admin',
         isActive: true

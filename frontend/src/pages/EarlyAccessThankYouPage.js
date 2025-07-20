@@ -62,7 +62,7 @@ const EarlyAccessThankYouPage = () => {
             <p>{t('earlyAccess:shareWithFriends', 'Know someone who might be interested? Share this opportunity with them!')}</p>
             <div className="social-buttons">
               <a 
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(t('earlyAccess:twitterShareText', 'I just applied for early access to CourseFunnels! Join me and get access to this amazing course creation platform.'))}&url=${encodeURIComponent(window.location.origin)}`}
+                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(t('earlyAccess:twitterShareText', 'I just applied for early access to manahg! Join me and get access to this amazing course creation platform.'))}&url=${encodeURIComponent(window.location.origin)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="social-button twitter"

@@ -61,7 +61,7 @@ class AnalyticsService {
       console.log('Fetching admin dashboard stats...');
       try {
         // Use the correct admin dashboard stats endpoint
-        const response = await this.api.get('/api/admin/dashboard/stats', { params });
+        const response = await this.api.get('/admin/dashboard/stats', { params });
         
         console.log('Successfully fetched admin dashboard stats');
         return response.data;
@@ -114,7 +114,7 @@ class AnalyticsService {
       try {
         console.log('Fetching system health metrics...');
         // Use the correct admin dashboard system health endpoint
-        const response = await this.api.get('/api/admin/dashboard/system-health', { params });
+        const response = await this.api.get('/admin/dashboard/system-health', { params });
         console.log('Successfully fetched system health');
         return response.data;
       } catch (err) {

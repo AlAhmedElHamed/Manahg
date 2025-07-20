@@ -1,6 +1,6 @@
 # Installation Guide
 
-This guide will walk you through the process of installing and setting up CourseFunnels on your system.
+This guide will walk you through the process of installing and setting up manahg on your system.
 
 ## System Requirements
 
@@ -14,8 +14,8 @@ This guide will walk you through the process of installing and setting up Course
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/alahmedelhamed/coursefunnels.git
-cd coursefunnels
+git clone https://github.com/alahmedelhamed/manahg.git
+cd manahg
 ```
 
 ### 2. Install Dependencies
@@ -42,7 +42,7 @@ Create `.env` files in both the backend and frontend directories:
 **Backend .env file:**
 ```
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/coursefunnels
+MONGODB_URI=mongodb://localhost:27017/manahg
 JWT_SECRET=your_jwt_secret_key
 REDIS_URL=redis://localhost:6379
 ```
@@ -80,7 +80,7 @@ After installation, you should be able to access:
 
 ## Next Steps
 
-Once you have successfully installed CourseFunnels, proceed to the [Quick Start Guide](quick-start.md) to learn how to use the platform.
+Once you have successfully installed manahg, proceed to the [Quick Start Guide](quick-start.md) to learn how to use the platform.
 
 ## Troubleshooting
 

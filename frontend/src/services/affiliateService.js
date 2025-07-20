@@ -2,7 +2,7 @@
  * Affiliate Service
  * 
  * This module provides methods for interacting with the affiliate-related endpoints
- * of the CourseFunnels API.
+ * of the manahg API.
  */
 
 import apiClient from './apiClient';

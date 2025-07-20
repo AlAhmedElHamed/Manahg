@@ -128,7 +128,7 @@ router.post('/setup-2fa', auth, async (req, res) => {
     if (method === 'app') {
       // Generate a secret
       const secretObj = speakeasy.generateSecret({
-        name: `CourseFunnels:${user.email}`
+        name: `manahg:${user.email}`
       });
       
       secret = secretObj.base32;
@@ -261,12 +261,12 @@ router.post('/recover-with-questions', async (req, res) => {
     // Send email
     await sendEmail({
       to: user.email,
-      subject: 'CourseFunnels - Account Recovery',
+      subject: 'manahg - Account Recovery',
       text: `You requested account recovery. Please click the following link to reset your password: ${resetUrl}. This link will expire in 1 hour.`,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
           <h2 style="color: #333; text-align: center;">Account Recovery</h2>
-          <p>You requested account recovery for your CourseFunnels account.</p>
+          <p>You requested account recovery for your manahg account.</p>
           <p>Please click the button below to reset your password:</p>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${resetUrl}" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Reset Password</a>
@@ -275,7 +275,7 @@ router.post('/recover-with-questions', async (req, res) => {
           <p><a href="${resetUrl}">${resetUrl}</a></p>
           <p>This link will expire in 1 hour.</p>
           <p>If you didn't request account recovery, please ignore this email or contact support if you have concerns.</p>
-          <p>Best regards,<br>The CourseFunnels Team</p>
+          <p>Best regards,<br>The manahg Team</p>
         </div>
       `
     });
@@ -330,12 +330,12 @@ router.post('/recover-with-email', async (req, res) => {
     await Promise.all([
       sendEmail({
         to: user.email,
-        subject: 'CourseFunnels - Account Recovery',
+        subject: 'manahg - Account Recovery',
         text: `You requested account recovery. Please click the following link to reset your password: ${resetUrl}. This link will expire in 1 hour.`,
         html: `
           <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
             <h2 style="color: #333; text-align: center;">Account Recovery</h2>
-            <p>You requested account recovery for your CourseFunnels account.</p>
+            <p>You requested account recovery for your manahg account.</p>
             <p>Please click the button below to reset your password:</p>
             <div style="text-align: center; margin: 30px 0;">
               <a href="${resetUrl}" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Reset Password</a>
@@ -344,18 +344,18 @@ router.post('/recover-with-email', async (req, res) => {
             <p><a href="${resetUrl}">${resetUrl}</a></p>
             <p>This link will expire in 1 hour.</p>
             <p>If you didn't request account recovery, please ignore this email or contact support if you have concerns.</p>
-            <p>Best regards,<br>The CourseFunnels Team</p>
+            <p>Best regards,<br>The manahg Team</p>
           </div>
         `
       }),
       sendEmail({
         to: user.recoveryEmail,
-        subject: 'CourseFunnels - Account Recovery',
+        subject: 'manahg - Account Recovery',
         text: `You requested account recovery. Please click the following link to reset your password: ${resetUrl}. This link will expire in 1 hour.`,
         html: `
           <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
             <h2 style="color: #333; text-align: center;">Account Recovery</h2>
-            <p>You requested account recovery for your CourseFunnels account.</p>
+            <p>You requested account recovery for your manahg account.</p>
             <p>Please click the button below to reset your password:</p>
             <div style="text-align: center; margin: 30px 0;">
               <a href="${resetUrl}" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Reset Password</a>
@@ -364,7 +364,7 @@ router.post('/recover-with-email', async (req, res) => {
             <p><a href="${resetUrl}">${resetUrl}</a></p>
             <p>This link will expire in 1 hour.</p>
             <p>If you didn't request account recovery, please ignore this email or contact support if you have concerns.</p>
-            <p>Best regards,<br>The CourseFunnels Team</p>
+            <p>Best regards,<br>The manahg Team</p>
           </div>
         `
       })

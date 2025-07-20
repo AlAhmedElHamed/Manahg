@@ -23,7 +23,7 @@ class CustomLogOutput extends LogOutput {
         // In debug mode, use developer.log for better IDE integration
         developer.log(
           line,
-          name: 'CourseFunnels Student',
+          name: 'manahg Student',
           level: _getLogLevel(event.level),
         );
       } else {

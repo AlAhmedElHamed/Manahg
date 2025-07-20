@@ -1,19 +1,19 @@
 openapi: 3.0.3
 info:
-  title: CourseFunnels API
+  title: manahg API
   description: |
-    API documentation for the CourseFunnels platform.
+    API documentation for the manahg platform.
     This API provides access to all the functionality needed to build, manage, and run 
     online courses, funnels, and sales pipelines for educational content.
   version: 1.0.0
   contact:
-    name: CourseFunnels Support
-    url: https://coursefunnels.com/support
-    email: api@coursefunnels.com
+    name: manahg Support
+    url: https://manahg.com/support
+    email: api@manahg.com
 servers:
-  - url: https://api.coursefunnels.com/v1
+  - url: https://api.manahg.com/v1
     description: Production server
-  - url: https://staging-api.coursefunnels.com/v1
+  - url: https://staging-api.manahg.com/v1
     description: Staging server
   - url: http://localhost:3000/api/v1
     description: Local development server

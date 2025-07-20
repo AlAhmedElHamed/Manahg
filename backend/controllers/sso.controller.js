@@ -13,7 +13,7 @@ const { Issuer, generators, custom } = require('openid-client');
 custom.setHttpOptionsDefaults({
   timeout: 10000,
   headers: {
-    'User-Agent': 'CourseFunnels-OIDC-Client/1.0'
+    'User-Agent': 'manahg-OIDC-Client/1.0'
   }
 });
 

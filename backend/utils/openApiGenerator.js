@@ -1,25 +1,75 @@
 /**
  * OpenAPI Specification Generator
  * 
- * This utility generates an OpenAPI specification for the CourseFunnels API.
+ * This utility generates an OpenAPI specification for the Manahg API.
  * It scans route files and JSDoc comments to automatically generate documentation.
  */
 
 const fs = require('fs');
 const path = require('path');
 const glob = require('glob');
-const { mockData } = require('.const baseSpec = mockData.openApiGenerator_baseSpec; access'
-            }
-          }
-        }
-    const modelSchemas = mockData.openApiGenerator_modelSchemas; 'date-time', description: 'Last update timestamp' }
+
+// Base OpenAPI specification
+const baseSpec = {
+  openapi: '3.0.0',
+  info: {
+    title: 'Manahg API',
+    version: '1.0.0',
+    description: 'API documentation for Manahg platform'
+  },
+  servers: [
+    {
+      url: '/api/v1',
+      description: 'API v1'
+    }
+  ],
+  paths: {},
+  components: {
+    schemas: {},
+    securitySchemes: {
+      BearerAuth: {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        description: 'JWT Authorization header using the Bearer scheme'
+      },
+      ApiKeyAuth: {
+        type: 'apiKey',
+        in: 'header',
+        name: 'x-api-key',
+        description: 'API Key for accessing protected endpoints'
+      }
+    }
+  },
+  tags: []
+};
+
+// Model schemas for common data types
+const modelSchemas = {
+  User: {
+    type: 'object',
+    properties: {
+      id: { type: 'string', format: 'uuid', description: 'Unique identifier' },
+      email: { type: 'string', format: 'email', description: 'User email' },
+      name: { type: 'string', description: 'User full name' },
+      role: { type: 'string', enum: ['user', 'admin', 'instructor'], description: 'User role' },
+      createdAt: { type: 'string', format: 'date-time', description: 'Creation timestamp' },
+      updatedAt: { type: 'string', format: 'date-time', description: 'Last update timestamp' }
     }
   }
 };
 
 // Add model schemas to the OpenAPI specification
 Object.keys(modelSchemas).forEach(modelName => {
-  baseSpec.components.schemconst apiTags = mockData.openApiGenerator_apiTags;om Endpoints', description: 'Custom API endpoint management' }
+  baseSpec.components.schemas[modelName] = modelSchemas[modelName];
+});
+
+// API tags for grouping endpoints
+const apiTags = [
+  { name: 'Users', description: 'User management operations' },
+  { name: 'Courses', description: 'Course management operations' },
+  { name: 'Enrollments', description: 'Enrollment management operations' },
+  { name: 'Custom Endpoints', description: 'Custom API endpoint management' }
 ];
 
 // Add tags to the OpenAPI specification
@@ -37,11 +87,27 @@ function parseRouteFile(routeFile) {
   const paths = {};
   
   // Regular expression to match JSDoc comments and router definitions
-  const routeRegex = /\/\*\*\s*([\s\S]*?)\s*\*\/\s*router\.(get|post|put|delete|patch)\s*\(\s*['"]([^'"]*)['"]/g;const routeRegexResult = mockData.openApiGenerator_routeRegexResult;/g;
+  const routeRegex = /\/\*\*\s*([\s\S]*?)\s*\*\/\s*router\.(get|post|put|delete|patch)\s*\(\s*['"]([^'"]*)['"]/g;
   const routeRegexResult = [...content.matchAll(routeRegex)];
   
   routeRegexResult.forEach(match => {
-    const [_, jsdoc, method, routconst routeInfo = mockData.openApiGenerator_routeInfo;ternal server error'
+    const [_, jsdoc, method, route] = match;
+    
+    // Initialize route info object
+    const routeInfo = {
+      parameters: [],
+      responses: {
+        '200': {
+          description: 'Successful operation'
+        },
+        '400': {
+          description: 'Bad request'
+        },
+        '401': {
+          description: 'Unauthorized'
+        },
+        '500': {
+          description: 'Internal server error'
         }
       },
       security: []
@@ -76,7 +142,12 @@ function parseRouteFile(routeFile) {
       routeInfo.tags = [tagMatch[1].trim()];
     } else {
       // Try to infer tag from route file name
-    const tagMap = mockData.openApiGenerator_tagMap;t': 'Custom Endpoints',
+      const fileName = path.basename(routeFile, '.routes.js');
+      const tagMap = {
+        'users': 'Users',
+        'courses': 'Courses',
+        'enrollments': 'Enrollments',
+        'custom': 'Custom Endpoints',
         'auth': 'Authentication'
       };
       
@@ -86,6 +157,7 @@ function parseRouteFile(routeFile) {
     }
     
     // Extract parameters
+    const paramRegex = /@param\s+\{([^}]+)\}\s+([^\s]+)\s+(.*)/g;
     let paramMatch;
     while ((paramMatch = paramRegex.exec(jsdoc)) !== null) {
       const [_, type, name, description] = paramMatch;

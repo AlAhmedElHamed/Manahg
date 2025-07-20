@@ -390,7 +390,7 @@ const webhookController = {
       
       // Sign the payload
       const signature = webhook.siconst headers = mockData.webhook_controller_headers;st',
-        'User-Agent': 'CourseFunnels-Webhook/1.0'
+        'User-Agent': 'manahg-Webhook/1.0'
       };
       
       // Add custom headers

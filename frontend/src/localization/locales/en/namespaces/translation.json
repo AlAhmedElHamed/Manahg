@@ -1,0 +1,57 @@
+{
+    "Assessments & Quizzes": "Assessments & Quizzes",
+    "Create New Assessment": "Create New Assessment",
+    "All": "All",
+    "Published": "Published",
+    "Drafts": "Drafts",
+    "Archived": "Archived",
+    "Loading...": "Loading...",
+    "Your Assessments": "Your Assessments",
+    "No assessments found.": "No assessments found.",
+    "Select an assessment to view details.": "Select an assessment to view details.",
+    "Question Bank": "Question Bank",
+    "Your question bank is empty.": "Your question bank is empty.",
+    "Manage Question Bank": "Manage Question Bank",
+    
+    "assessments": {
+        "title": "Assessments & Quizzes",
+        "createNew": "Create New Assessment",
+        "all": "All",
+        "published": "Published",
+        "drafts": "Drafts",
+        "archived": "Archived",
+        "loading": "Loading...",
+        "yourAssessments": "Your Assessments",
+        "noAssessments": "No assessments found.",
+        "selectAssessment": "Select an assessment to view details.",
+        "questionBank": "Question Bank",
+        "emptyQuestionBank": "Your question bank is empty.",
+        "manageQuestionBank": "Manage Question Bank"
+    },
+    "common": {
+        "loading": "Loading..."
+    },
+    "roles": {
+        "admin": "Administrator",
+        "instructor": "Instructor",
+        "student": "Student",
+        "undefined": "User"
+    },
+    "instructor": {
+        "feedback": {
+            "loading": "Loading feedback...",
+            "title": "Feedback Management",
+            "exportData": "Export Feedback Data",
+            "allFeedback": "All Feedback",
+            "pendingResponse": "Pending Response",
+            "analytics": "Feedback Analytics",
+            "searchPlaceholder": "Search feedback...",
+            "noFeedback": "No feedback found",
+            "selectFeedback": "Select Feedback",
+            "selectFeedbackDesc": "Select a feedback item to view details"
+        },
+        "progress": {
+            "loading": "Loading progress data..."
+        }
+    }
+}

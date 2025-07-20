@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Predictive Analytics System leverages machine learning simulations to provide valuable insights for schools using the CourseFunnels platform. This advanced feature helps administrators make data-driven decisions by forecasting trends, identifying at-risk students, and optimizing course offerings based on historical data patterns.
+The Predictive Analytics System leverages machine learning simulations to provide valuable insights for schools using the manahg platform. This advanced feature helps administrators make data-driven decisions by forecasting trends, identifying at-risk students, and optimizing course offerings based on historical data patterns.
 
 ## Key Features
 
@@ -109,7 +109,7 @@ The system implements several security measures:
 
 ### Accessing Predictive Analytics
 
-1. Log in to your CourseFunnels school administrator account
+1. Log in to your manahg school administrator account
 2. Navigate to "Analytics" in the main navigation
 3. Select "Predictive Analytics" from the dropdown menu
 
@@ -172,7 +172,7 @@ The predictive analytics system exposes several RESTful API endpoints:
 
 ## Integration with Other Features
 
-The Predictive Analytics System integrates with several other CourseFunnels features:
+The Predictive Analytics System integrates with several other manahg features:
 
 - **School Analytics**: Provides historical data for predictions
 - **Notification System**: Triggers alerts for at-risk students

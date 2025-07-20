@@ -36,10 +36,10 @@ const copyToClipboard = useCallback((code, id) => { {
       icon: <FaPython />,
       version: '1.8.2',
       lastUpdated: '2025-04-28',
-      githubUrl: 'https://github.com/coursefunnels/sdk-python',
-      docsUrl: 'https://docs.coursefunnels.com/sdk/python',
-      installCommand: 'pip install coursefunnels',
-      description: 'The official Python SDK for CourseFunnels API. Compatible with Python 3.7+.',
+      githubUrl: 'https://github.com/manahg/sdk-python',
+      docsUrl: 'https://docs.manahg.com/sdk/python',
+      installCommand: 'pip install manahg',
+      description: 'The official Python SDK for manahg API. Compatible with Python 3.7+.',
       features: [
         'Complete API coverage',
         'Type hints',
@@ -51,22 +51,22 @@ const copyToClipboard = useCallback((code, id) => { {
       examples: [
         {
           title: 'Installation',
-          code: `pip install coursefunnels`,
+          code: `pip install manahg`,
           language: 'bash'
         },
         {
           title: 'Basic Usage',
-          code: `import coursefunnels\n\n# Initialize the client\ncf = coursefunnels.Client(api_key='YOUR_API_KEY')\n\n# Get all courses\ncourses = cf.courses.list()\nfor course in courses:\n    print(course.title)`,
+          code: `import manahg\n\n# Initialize the client\ncf = manahg.Client(api_key='YOUR_API_KEY')\n\n# Get all courses\ncourses = cf.courses.list()\nfor course in courses:\n    print(course.title)`,
           language: 'python'
         },
         {
           title: 'Create a Course',
-          code: `import coursefunnels\n\n# Initialize the client\ncf = coursefunnels.Client(api_key='YOUR_API_KEY')\n\n# Create a new course\ncourse = cf.courses.create(\n    title='My New Course',\n    description='This is a course created via the SDK',\n    price=99.99,\n    published=False\n)\n\nprint(f'Created course with ID: {course.id}')`,
+          code: `import manahg\n\n# Initialize the client\ncf = manahg.Client(api_key='YOUR_API_KEY')\n\n# Create a new course\ncourse = cf.courses.create(\n    title='My New Course',\n    description='This is a course created via the SDK',\n    price=99.99,\n    published=False\n)\n\nprint(f'Created course with ID: {course.id}')`,
           language: 'python'
         },
         {
           title: 'Async Usage',
-          code: `import asyncio\nimport coursefunnels\n\nasync def main():\n    # Initialize the async client\n    cf = coursefunnels.AsyncClient(api_key='YOUR_API_KEY')\n    \n    # Get courses and users concurrently\n    courses, users = await asyncio.gather(\n        cf.courses.list(),\n        cf.users.list()\n    )\n    \n    print(f'Found {len(courses)} courses and {len(users)} users')\n    \n    # Don't forget to close the client\n    await cf.close()\n\n# Run the async function\nasyncio.run(main())`,
+          code: `import asyncio\nimport manahg\n\nasync def main():\n    # Initialize the async client\n    cf = manahg.AsyncClient(api_key='YOUR_API_KEY')\n    \n    # Get courses and users concurrently\n    courses, users = await asyncio.gather(\n        cf.courses.list(),\n        cf.users.list()\n    )\n    \n    print(f'Found {len(courses)} courses and {len(users)} users')\n    \n    # Don't forget to close the client\n    await cf.close()\n\n# Run the async function\nasyncio.run(main())`,
           language: 'python'
         }
       ]
@@ -77,10 +77,10 @@ const copyToClipboard = useCallback((code, id) => { {
       icon: <FaPhp />,
       version: '1.5.0',
       lastUpdated: '2025-04-15',
-      githubUrl: 'https://github.com/coursefunnels/sdk-php',
-      docsUrl: 'https://docs.coursefunnels.com/sdk/php',
-      installCommand: 'composer require coursefunnels/sdk',
-      description: 'The official PHP SDK for CourseFunnels API. Requires PHP 7.4+.',
+      githubUrl: 'https://github.com/manahg/sdk-php',
+      docsUrl: 'https://docs.manahg.com/sdk/php',
+      installCommand: 'composer require manahg/sdk',
+      description: 'The official PHP SDK for manahg API. Requires PHP 7.4+.',
       features: [
         'Complete API coverage',
         'PSR-18 HTTP client compatibility',
@@ -92,22 +92,22 @@ const copyToClipboard = useCallback((code, id) => { {
       examples: [
         {
           title: 'Installation',
-          code: `composer require coursefunnels/sdk`,
+          code: `composer require manahg/sdk`,
           language: 'bash'
         },
         {
           title: 'Basic Usage',
-          code: `<?php\n\nrequire_once 'vendor/autoload.php';\n\nuse CourseFunnels\\Client;\n\n// Initialize the client\n$cf = new Client('YOUR_API_KEY');\n\n// Get all courses\n$courses = $cf->courses->list();\n\nforeach ($courses as $course) {\n    echo $course->title . \"\\n\";\n}`,
+          code: `<?php\n\nrequire_once 'vendor/autoload.php';\n\nuse manahg\\Client;\n\n// Initialize the client\n$cf = new Client('YOUR_API_KEY');\n\n// Get all courses\n$courses = $cf->courses->list();\n\nforeach ($courses as $course) {\n    echo $course->title . \"\\n\";\n}`,
           language: 'php'
         },
         {
           title: 'Create a Course',
-          code: `<?php\n\nrequire_once 'vendor/autoload.php';\n\nuse CourseFunnels\\Client;\n\n// Initialize the client\n$cf = new Client('YOUR_API_KEY');\n\n// Create a new course\n$course = $cf->courses->create([\n    'title' => 'My New Course',\n    'description' => 'This is a course created via the SDK',\n    'price' => 99.99,\n    'published' => false\n]);\n\necho \"Created course with ID: {$course->id}\\n\";`,
+          code: `<?php\n\nrequire_once 'vendor/autoload.php';\n\nuse manahg\\Client;\n\n// Initialize the client\n$cf = new Client('YOUR_API_KEY');\n\n// Create a new course\n$course = $cf->courses->create([\n    'title' => 'My New Course',\n    'description' => 'This is a course created via the SDK',\n    'price' => 99.99,\n    'published' => false\n]);\n\necho \"Created course with ID: {$course->id}\\n\";`,
           language: 'php'
         },
         {
           title: 'Laravel Integration',
-          code: `<?php\n\n// In your service provider\npublic function register()\n{\n    $this->app->singleton('coursefunnels', function ($app) {\n        return new \\CourseFunnels\\Client(\n            config('services.coursefunnels.api_key')\n        );\n    });\n}\n\n// In your controller\npublic function getCourses(Request $request)\n{\n    $cf = app('coursefunnels');\n    $courses = $cf->courses->list();\n    \n    return view('courses.index', ['courses' => $courses]);\n}`,
+          code: `<?php\n\n// In your service provider\npublic function register()\n{\n    $this->app->singleton('manahg', function ($app) {\n        return new \\manahg\\Client(\n            config('services.manahg.api_key')\n        );\n    });\n}\n\n// In your controller\npublic function getCourses(Request $request)\n{\n    $cf = app('manahg');\n    $courses = $cf->courses->list();\n    \n    return view('courses.index', ['courses' => $courses]);\n}`,
           language: 'php'
         }
       ]
@@ -118,10 +118,10 @@ const copyToClipboard = useCallback((code, id) => { {
       icon: <FaJava />,
       version: '1.2.3',
       lastUpdated: '2025-03-22',
-      githubUrl: 'https://github.com/coursefunnels/sdk-java',
-      docsUrl: 'https://docs.coursefunnels.com/sdk/java',
-      installCommand: 'implementation \'com.coursefunnels:sdk:1.2.3\'',
-      description: 'The official Java SDK for CourseFunnels API. Compatible with Java 8+.',
+      githubUrl: 'https://github.com/manahg/sdk-java',
+      docsUrl: 'https://docs.manahg.com/sdk/java',
+      installCommand: 'implementation \'com.manahg:sdk:1.2.3\'',
+      description: 'The official Java SDK for manahg API. Compatible with Java 8+.',
       features: [
         'Complete API coverage',
         'Fluent interface',
@@ -133,17 +133,17 @@ const copyToClipboard = useCallback((code, id) => { {
       examples: [
         {
           title: 'Installation',
-          code: `// Gradle\nimplementation 'com.coursefunnels:sdk:1.2.3'\n\n// Maven\n<dependency>\n    <groupId>com.coursefunnels</groupId>\n    <artifactId>sdk</artifactId>\n    <version>1.2.3</version>\n</dependency>`,
+          code: `// Gradle\nimplementation 'com.manahg:sdk:1.2.3'\n\n// Maven\n<dependency>\n    <groupId>com.manahg</groupId>\n    <artifactId>sdk</artifactId>\n    <version>1.2.3</version>\n</dependency>`,
           language: 'markup'
         },
         {
           title: 'Basic Usage',
-          code: `import com.coursefunnels.CourseFunnelsClient;\nimport com.coursefunnels.model.Course;\n\npublic class Example {\n    public static void main(String[] args) {\n        // Initialize the client\n        CourseFunnelsClient client = new CourseFunnelsClient.Builder()\n            .apiKey("YOUR_API_KEY")\n            .build();\n            \n        // Get all courses\n        List<Course> courses = client.courses().list();\n        \n        for (Course course : courses) {\n            System.out.println(course.getTitle());\n        }\n    }\n}`,
+          code: `import com.manahg.manahgClient;\nimport com.manahg.model.Course;\n\npublic class Example {\n    public static void main(String[] args) {\n        // Initialize the client\n        manahgClient client = new manahgClient.Builder()\n            .apiKey("YOUR_API_KEY")\n            .build();\n            \n        // Get all courses\n        List<Course> courses = client.courses().list();\n        \n        for (Course course : courses) {\n            System.out.println(course.getTitle());\n        }\n    }\n}`,
           language: 'java'
         },
         {
           title: 'Create a Course',
-          code: `import com.coursefunnels.CourseFunnelsClient;\nimport com.coursefunnels.model.Course;\nimport com.coursefunnels.request.CourseCreateRequest;\n\npublic class Example {\n    public static void main(String[] args) {\n        // Initialize the client\n        CourseFunnelsClient client = new CourseFunnelsClient.Builder()\n            .apiKey("YOUR_API_KEY")\n            .build();\n            \n        // Create a new course\n        CourseCreateRequest request = new CourseCreateRequest.Builder()\n            .title("My New Course")\n            .description("This is a course created via the SDK")\n            .price(99.99)\n            .published(false)\n            .build();\n            \n        Course course = client.courses().create(request);\n        \n        System.out.println("Created course with ID: " + course.getId());\n    }\n}`,
+          code: `import com.manahg.manahgClient;\nimport com.manahg.model.Course;\nimport com.manahg.request.CourseCreateRequest;\n\npublic class Example {\n    public static void main(String[] args) {\n        // Initialize the client\n        manahgClient client = new manahgClient.Builder()\n            .apiKey("YOUR_API_KEY")\n            .build();\n            \n        // Create a new course\n        CourseCreateRequest request = new CourseCreateRequest.Builder()\n            .title("My New Course")\n            .description("This is a course created via the SDK")\n            .price(99.99)\n            .published(false)\n            .build();\n            \n        Course course = client.courses().create(request);\n        \n        System.out.println("Created course with ID: " + course.getId());\n    }\n}`,
  
 
           language: 'java'
@@ -156,10 +156,10 @@ const copyToClipboard = useCallback((code, id) => { {
       icon: <FaRuby />,
       version: '0.9.5',
       lastUpdated: '2025-03-10',
-      githubUrl: 'https://github.com/coursefunnels/sdk-ruby',
-      docsUrl: 'https://docs.coursefunnels.com/sdk/ruby',
-      installCommand: 'gem install coursefunnels',
-      description: 'The official Ruby SDK for CourseFunnels API. Compatible with Ruby 2.7+.',
+      githubUrl: 'https://github.com/manahg/sdk-ruby',
+      docsUrl: 'https://docs.manahg.com/sdk/ruby',
+      installCommand: 'gem install manahg',
+      description: 'The official Ruby SDK for manahg API. Compatible with Ruby 2.7+.',
       features: [
         'Complete API coverage',
         'Rails integration',
@@ -171,22 +171,22 @@ const copyToClipboard = useCallback((code, id) => { {
       examples: [
         {
           title: 'Installation',
-          code: `# Gemfile\ngem 'coursefunnels', '~> 0.9.5'\n\n# Or install directly\ngem install coursefunnels`,
+          code: `# Gemfile\ngem 'manahg', '~> 0.9.5'\n\n# Or install directly\ngem install manahg`,
           language: 'ruby'
         },
         {
           title: 'Basic Usage',
-          code: `require 'coursefunnels'\n\n# Initialize the client\ncf = CourseFunnels::Client.new(api_key: 'YOUR_API_KEY')\n\n# Get all courses\ncourses = cf.courses.list\n\ncourses.each do |course|\n  puts course.title\nend`,
+          code: `require 'manahg'\n\n# Initialize the client\ncf = manahg::Client.new(api_key: 'YOUR_API_KEY')\n\n# Get all courses\ncourses = cf.courses.list\n\ncourses.each do |course|\n  puts course.title\nend`,
           language: 'ruby'
         },
         {
           title: 'Create a Course',
-          code: `require 'coursefunnels'\n\n# Initialize the client\ncf = CourseFunnels::Client.new(api_key: 'YOUR_API_KEY')\n\n# Create a new course\ncourse = cf.courses.create(\n  title: 'My New Course',\n  description: 'This is a course created via the SDK',\n  price: 99.99,\n  published: false\n)\n\nputs "Created course with ID: #{course.id}"`,
+          code: `require 'manahg'\n\n# Initialize the client\ncf = manahg::Client.new(api_key: 'YOUR_API_KEY')\n\n# Create a new course\ncourse = cf.courses.create(\n  title: 'My New Course',\n  description: 'This is a course created via the SDK',\n  price: 99.99,\n  published: false\n)\n\nputs "Created course with ID: #{course.id}"`,
           language: 'ruby'
         },
         {
           title: 'Rails Integration',
-          code: `# config/initializers/coursefunnels.rb\nCourseFunnels.configure do |config|\n  config.api_key = Rails.application.credentials.coursefunnels_api_key\nend\n\n# In your controller\nclass CoursesController < ApplicationController\n  def index\n    @courses = CourseFunnels::Client.new.courses.list\n  end\nend`,
+          code: `# config/initializers/manahg.rb\nmanahg.configure do |config|\n  config.api_key = Rails.application.credentials.manahg_api_key\nend\n\n# In your controller\nclass CoursesController < ApplicationController\n  def index\n    @courses = manahg::Client.new.courses.list\n  end\nend`,
           language: 'ruby'
         }
       ]
@@ -198,7 +198,7 @@ const copyToClipboard = useCallback((code, id) => { {
       version: 'v1',
       lastUpdated: '2025-05-15',
       githubUrl: null,
-      docsUrl: 'https://docs.coursefunnels.com/api/reference',
+      docsUrl: 'https://docs.manahg.com/api/reference',
       installCommand: null,
       description: 'Direct REST API access for platforms not covered by our official SDKs.',
       features: [
@@ -212,22 +212,22 @@ const copyToClipboard = useCallback((code, id) => { {
       examples: [
         {
           title: 'Authentication',
-          code: `curl -X GET \\\n  https://api.coursefunnels.com/v1/courses \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json"`,
+          code: `curl -X GET \\\n  https://api.manahg.com/v1/courses \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json"`,
           language: 'bash'
         },
         {
           title: 'List Courses',
-          code: `curl -X GET \\\n  https://api.coursefunnels.com/v1/courses \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json"`,
+          code: `curl -X GET \\\n  https://api.manahg.com/v1/courses \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json"`,
           language: 'bash'
         },
         {
           title: 'Create a Course',
-          code: `curl -X POST \\\n  https://api.coursefunnels.com/v1/courses \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "title": "My New Course",\n    "description": "This is a course created via the API",\n    "price": 99.99,\n    "published": false\n  }'`,
+          code: `curl -X POST \\\n  https://api.manahg.com/v1/courses \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{\n    "title": "My New Course",\n    "description": "This is a course created via the API",\n    "price": 99.99,\n    "published": false\n  }'`,
           language: 'bash'
         },
         {
           title: 'Get a Course',
-          code: `curl -X GET \\\n  https://api.coursefunnels.com/v1/courses/COURSE_ID \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json"`,
+          code: `curl -X GET \\\n  https://api.manahg.com/v1/courses/COURSE_ID \\\n  -H "Authorization: Bearer YOUR_API_KEY" \\\n  -H "Content-Type: application/json"`,
           language: 'bash'
         }
       ]
@@ -250,7 +250,7 @@ const copyToClipboard = useCallback((code, id) => { {
     <div className="sdk-partners">
       <div className="sdk-header">
         <h2>SDK for Partners</h2>
-        <p>Integrate with CourseFunnels using our official SDKs for various programming languages</p>
+        <p>Integrate with manahg using our official SDKs for various programming languages</p>
       </div>
       
       <div className="sdk-tabs">

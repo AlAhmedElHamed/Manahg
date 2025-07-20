@@ -30,10 +30,10 @@ const SystemSettings = () => {
   const [performanceMetrics, setPerformanceMetrics] = useState(null);
   const [settings, setSettings] = useState({
     general: {
-      siteName: 'CourseFunnels',
+      siteName: 'manahg',
       siteDescription: 'The ultimate platform for creating and selling online courses',
-      adminEmail: 'admin@coursefunnels.com',
-      supportEmail: 'support@coursefunnels.com',
+      adminEmail: 'admin@manahg.com',
+      supportEmail: 'support@manahg.com',
       defaultLanguage: 'en',
       defaultTimezone: 'UTC',
       logoUrl: 'https://cdn.salla.network/images/logo/logo-wide.svg'
@@ -44,8 +44,8 @@ const SystemSettings = () => {
       smtpUsername: 'smtp_user',
       smtpPassword: '********',
       smtpEncryption: 'tls',
-      senderName: 'CourseFunnels',
-      senderEmail: 'no-reply@coursefunnels.com',
+      senderName: 'manahg',
+      senderEmail: 'no-reply@manahg.com',
       enableEmailQueue: true
     },
     security: {
@@ -67,7 +67,7 @@ const SystemSettings = () => {
     storage: {
       storageProvider: 's3',
       s3Region: 'us-east-1',
-      s3Bucket: 'coursefunnels-assets',
+      s3Bucket: 'manahg-assets',
       maxUploadSize: 50,
       allowedFileTypes: 'jpg,jpeg,png,gif,pdf,doc,docx,ppt,pptx,xls,xlsx,zip,mp4,mp3'
     }

@@ -2,11 +2,11 @@
 
 **Current Status: Phase 9.5 Implementation Complete**
 
-This document outlines the AI Marketplace components and integration in CourseFunnels, which allows users to discover, purchase, and utilize AI-powered educational tools.
+This document outlines the AI Marketplace components and integration in manahg, which allows users to discover, purchase, and utilize AI-powered educational tools.
 
 ## Overview
 
-The AI Marketplace is a specialized section within the CourseFunnels marketplace that focuses on AI-powered educational tools, services, and content. It provides a platform for developers to offer AI solutions and for educators to enhance their courses with cutting-edge AI technology.
+The AI Marketplace is a specialized section within the manahg marketplace that focuses on AI-powered educational tools, services, and content. It provides a platform for developers to offer AI solutions and for educators to enhance their courses with cutting-edge AI technology.
 
 ## Core Components
 
@@ -456,4 +456,4 @@ The AI Marketplace includes specialized analytics:
 - **API Documentation**: See the [API Reference](../api/overview.md) for detailed endpoint information
 - **Integration Guide**: See the [AI Integration Documentation](./ai-integration.md) for integration details
 - **Frontend Components**: See the [Component Library](../../components/component-library.md) for reusable UI components
-- **Support Contact**: ai-marketplace@coursefunnels.com
+- **Support Contact**: ai-marketplace@manahg.com

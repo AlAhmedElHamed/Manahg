@@ -1,7 +1,7 @@
-# CourseFunnels Mobile Strategy
+# manahg Mobile Strategy
 
 ## Overview
-This document outlines the comprehensive mobile strategy for the CourseFunnels platform, including two distinct Flutter applications designed to serve different user roles within the educational ecosystem.
+This document outlines the comprehensive mobile strategy for the manahg platform, including two distinct Flutter applications designed to serve different user roles within the educational ecosystem.
 
 ## Mobile Applications Architecture
 

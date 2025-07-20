@@ -11,7 +11,7 @@ class OfflineContentService {
   constructor() {
     this.baseUrl = '/api/offline-content';
     this.db = null;
-    this.dbName = 'coursefunnels-offline-content';
+    this.dbName = 'manahg-offline-content';
     this.contentStoreName = 'content-packages';
     this.progressStoreName = 'offline-progress';
     this.dbVersion = 1;

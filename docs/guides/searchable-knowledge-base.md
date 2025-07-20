@@ -1,8 +1,8 @@
-# CourseFunnels Searchable Knowledge Base
+# manahg Searchable Knowledge Base
 
 ## Overview
 
-The CourseFunnels Searchable Knowledge Base provides a comprehensive system for storing, organizing, and retrieving help content and documentation. This document outlines the implementation, architecture, and usage of the knowledge base system.
+The manahg Searchable Knowledge Base provides a comprehensive system for storing, organizing, and retrieving help content and documentation. This document outlines the implementation, architecture, and usage of the knowledge base system.
 
 ## Architecture
 
@@ -44,7 +44,7 @@ slug: how-to-create-course
 category: courses
 topic: course-creation
 tags: [course, create, new, setup]
-author: coursefunnels
+author: manahg
 createdAt: 2025-01-15
 updatedAt: 2025-05-10
 relatedArticles: [course-settings, course-modules, course-pricing]
@@ -52,7 +52,7 @@ relatedArticles: [course-settings, course-modules, course-pricing]
 
 # How to Create a Course
 
-This guide walks you through the process of creating a new course on the CourseFunnels platform.
+This guide walks you through the process of creating a new course on the manahg platform.
 
 ## Prerequisites
 

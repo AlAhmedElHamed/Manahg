@@ -119,7 +119,7 @@ const AffiliateCommissionDashboard = () => {
         date: '2025-05-20',
         status: 'paid',
         paidDate: '2025-06-18',
-        referralLink: 'https://coursefunnels.com/js-advanced?ref=af123'
+        referralLink: 'https://manahg.com/js-advanced?ref=af123'
       }
     ];
     

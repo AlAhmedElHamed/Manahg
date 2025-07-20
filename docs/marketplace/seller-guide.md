@@ -4,7 +4,7 @@
 
 ### Seller Registration
 
-To become a seller on the CourseFunnels Marketplace:
+To become a seller on the manahg Marketplace:
 
 1. **Create a Seller Account**
    - Navigate to the marketplace and click "Become a Seller"
@@ -185,7 +185,7 @@ The marketplace supports four main categories:
 - Appropriate content ratings
 
 ### Technical Requirements
-- Compatible with CourseFunnels platform
+- Compatible with manahg platform
 - Tested and functional products
 - Secure and malware-free files
 - Proper documentation included
@@ -219,10 +219,10 @@ The marketplace supports four main categories:
 ## Support and Resources
 
 ### Getting Help
-- **Seller Support**: marketplace-sellers@coursefunnels.com
-- **Technical Issues**: tech-support@coursefunnels.com
-- **Payment Questions**: billing@coursefunnels.com
-- **Partnership Inquiries**: partnerships@coursefunnels.com
+- **Seller Support**: marketplace-sellers@manahg.com
+- **Technical Issues**: tech-support@manahg.com
+- **Payment Questions**: billing@manahg.com
+- **Partnership Inquiries**: partnerships@manahg.com
 
 ### Educational Resources
 - Seller webinars and training sessions
@@ -239,4 +239,4 @@ The marketplace supports four main categories:
 ---
 
 *Last updated: December 2024*
-*For the most current information, visit the [Marketplace Seller Portal](https://marketplace.coursefunnels.com/sellers)*
+*For the most current information, visit the [Marketplace Seller Portal](https://marketplace.manahg.com/sellers)*

@@ -5,7 +5,7 @@ import {
   FaPlay, FaPause, FaBookmark, FaTag, FaArrowRight, FaPlus
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './CourseIntegrationPanel.css';
 
 const CourseIntegrationPanel = ({ 
@@ -180,7 +180,7 @@ const CourseIntegrationPanel = ({
       setLoading(true);
       setError(null);
       
-      const response = await courseFunnelsService.getCourses({
+      const response = await manahgService.getCourses({
         limit: 50,
         includeStats: true
       });
@@ -237,7 +237,7 @@ const CourseIntegrationPanel = ({
   const loadUserProgress = async () => {
     try {
       const courseIds = selectedCourses.map(course => course.id);
-      const response = await courseFunnelsService.getUserProgress('current-user', courseIds);
+      const response = await manahgService.getUserProgress('current-user', courseIds);
       
       if (response.success && response.data) {
         const progressData = {};

@@ -1,5 +1,5 @@
 /**
- * Analytics Seed Script for CourseFunnels
+ * Analytics Seed Script for manahg
  * 
  * Creates test analytics data for development testing.
  */

@@ -1,6 +1,6 @@
 # Testing Guidelines
 
-This document outlines the testing strategy and guidelines for the CourseFunnels React application.
+This document outlines the testing strategy and guidelines for the manahg React application.
 
 ## Testing Philosophy
 

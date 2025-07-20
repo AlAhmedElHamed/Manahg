@@ -12,6 +12,26 @@ const { body, param, query } = require('express-validator');
  * All routes require authentication and instructor/admin authorization
  */
 
+/**
+ * @route   GET /api/assignments
+ * @desc    Get assignments overview
+ * @access  Public
+ */
+router.get('/', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Assignments API',
+    endpoints: [
+      '/assignments',
+      '/assignments/:assignmentId',
+      '/assignments/:assignmentId/submissions',
+      '/assignments/submissions/:submissionId/grade'
+    ],
+    assignmentsEnabled: true,
+    version: '1.0.0'
+  });
+});
+
 // Apply authentication to all routes
 router.use(authenticate);
 

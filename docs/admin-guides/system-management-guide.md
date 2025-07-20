@@ -1,6 +1,6 @@
 # System Management Guide
 
-This guide covers the comprehensive system management features implemented in CourseFunnels, including performance monitoring, security audits, and documentation generation.
+This guide covers the comprehensive system management features implemented in manahg, including performance monitoring, security audits, and documentation generation.
 
 ## Overview
 
@@ -341,4 +341,4 @@ For additional support:
 - **Phase 3.3**: Advanced security features
 - **Phase 3.4**: Third-party integrations
 
-This system management module provides a comprehensive foundation for maintaining and optimizing the CourseFunnels platform, ensuring optimal performance, security, and user experience.
+This system management module provides a comprehensive foundation for maintaining and optimizing the manahg platform, ensuring optimal performance, security, and user experience.

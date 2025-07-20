@@ -1,12 +1,12 @@
 # Quick Start Guide
 
-This guide will help you get started with CourseFunnels quickly after installation.
+This guide will help you get started with manahg quickly after installation.
 
 ## Logging In
 
-1. Navigate to the CourseFunnels login page at `http://localhost:3000/login` (or your production URL)
+1. Navigate to the manahg login page at `http://localhost:3000/login` (or your production URL)
 2. Log in with the default administrator credentials:
-   - Username: `admin@coursefunnels.com`
+   - Username: `admin@manahg.com`
    - Password: `admin123` (be sure to change this immediately)
 
 ## First-Time Setup
@@ -70,4 +70,4 @@ If you need assistance:
 
 1. Check the [FAQ](faq.md) for common questions
 2. Explore the [User Guides](../user-guides/) for detailed instructions
-3. Contact support at support@coursefunnels.com
+3. Contact support at support@manahg.com

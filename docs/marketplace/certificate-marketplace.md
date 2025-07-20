@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Certificate Marketplace is a specialized section of the CourseFunnels Marketplace dedicated to digital certificate templates, blockchain-verified certificates, and certificate-related services. It enables educators and institutions to create, customize, buy, sell, and verify professional certificates for their courses and programs.
+The Certificate Marketplace is a specialized section of the manahg Marketplace dedicated to digital certificate templates, blockchain-verified certificates, and certificate-related services. It enables educators and institutions to create, customize, buy, sell, and verify professional certificates for their courses and programs.
 
 ## Features
 
@@ -232,7 +232,7 @@ class CertificateGenerator {
     });
     
     // Add verification QR code
-    const verificationUrl = `https://verify.coursefunnels.com/${blockchainRecord.id}`;
+    const verificationUrl = `https://verify.manahg.com/${blockchainRecord.id}`;
     await this.renderQRCode({
       position: { x: 250, y: 20 },
       size: 50
@@ -590,12 +590,12 @@ class CertificateAnalytics {
 
 ### Contact Information
 
-- **Certificate Support**: certificates@coursefunnels.com
-- **Technical Issues**: tech-support@coursefunnels.com
-- **Designer Support**: designers@coursefunnels.com
-- **Blockchain Verification**: blockchain@coursefunnels.com
+- **Certificate Support**: certificates@manahg.com
+- **Technical Issues**: tech-support@manahg.com
+- **Designer Support**: designers@manahg.com
+- **Blockchain Verification**: blockchain@manahg.com
 
 ---
 
 *Last updated: December 2024*
-*For the latest certificate templates and features, visit the [Certificate Marketplace](https://marketplace.coursefunnels.com/certificates)*
+*For the latest certificate templates and features, visit the [Certificate Marketplace](https://marketplace.manahg.com/certificates)*

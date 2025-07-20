@@ -9,7 +9,7 @@ import '../widgets/loading_indicator.dart';
 import '../widgets/error_message.dart';
 
 class CreateSchoolPage extends StatefulWidget {
-  const CreateSchoolPage({Key? key}) : super(key: key);
+  const CreateSchoolPage({super.key});
 
   @override
   _CreateSchoolPageState createState() => _CreateSchoolPageState();
@@ -196,7 +196,7 @@ class _CreateSchoolPageState extends State<CreateSchoolPage> {
             CustomTextField(
               controller: _domainController,
               labelText: 'Domain',
-              hintText: 'example.coursefunnels.com',
+              hintText: 'example.manahg.com',
               prefixIcon: const Icon(Icons.language),
               validator: (value) {
                 if (value == null || value.isEmpty) {

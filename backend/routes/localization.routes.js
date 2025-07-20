@@ -17,7 +17,7 @@ router.get('/:language', (req, res) => {
       en: {
         translation: {
           common: {
-            welcome: "Welcome to CourseFunnels",
+            welcome: "Welcome to manahg",
             login: "Log In",
             signup: "Sign Up",
             logout: "Log Out",
@@ -37,7 +37,7 @@ router.get('/:language', (req, res) => {
       ar: {
         translation: {
           common: {
-            welcome: "مرحبًا بك في CourseFunnels",
+            welcome: "مرحبًا بك في manahg",
             login: "تسجيل الدخول",
             signup: "التسجيل",
             logout: "تسجيل الخروج",
@@ -79,7 +79,7 @@ router.get('/', (req, res) => {
       en: {
         translation: {
           common: {
-            welcome: "Welcome to CourseFunnels",
+            welcome: "Welcome to manahg",
             login: "Log In",
             signup: "Sign Up",
             logout: "Log Out"
@@ -89,7 +89,7 @@ router.get('/', (req, res) => {
       ar: {
         translation: {
           common: {
-            welcome: "مرحبًا بك في CourseFunnels",
+            welcome: "مرحبًا بك في manahg",
             login: "تسجيل الدخول",
             signup: "التسجيل",
             logout: "تسجيل الخروج"

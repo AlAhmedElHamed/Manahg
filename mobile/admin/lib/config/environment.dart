@@ -18,9 +18,9 @@ class EnvironmentConfig {
       case Environment.development:
         return 'http://localhost:3000/api';
       case Environment.staging:
-        return 'https://staging-api.coursefunnels.com/api';
+        return 'https://staging-api.manahg.com/api';
       case Environment.production:
-        return 'https://api.coursefunnels.com/api';
+        return 'https://api.manahg.com/api';
     }
   }
   
@@ -49,11 +49,11 @@ class EnvironmentConfig {
   static String get firebaseProjectId {
     switch (_environment) {
       case Environment.development:
-        return 'coursefunnels-dev';
+        return 'manahg-dev';
       case Environment.staging:
-        return 'coursefunnels-staging';
+        return 'manahg-staging';
       case Environment.production:
-        return 'coursefunnels-prod';
+        return 'manahg-prod';
     }
   }
   

@@ -17,85 +17,85 @@ class AuthException implements Exception {
 /// Thrown when login credentials are invalid
 class InvalidCredentialsException extends AuthException {
   const InvalidCredentialsException([
-    String message = 'Invalid email or password',
-  ]) : super(message, code: 'INVALID_CREDENTIALS');
+    super.message = 'Invalid email or password',
+  ]) : super(code: 'INVALID_CREDENTIALS');
 }
 
 /// Thrown when user account is not found
 class UserNotFoundException extends AuthException {
   const UserNotFoundException([
-    String message = 'User account not found',
-  ]) : super(message, code: 'USER_NOT_FOUND');
+    super.message = 'User account not found',
+  ]) : super(code: 'USER_NOT_FOUND');
 }
 
 /// Thrown when user account is disabled or suspended
 class AccountDisabledException extends AuthException {
   const AccountDisabledException([
-    String message = 'Account has been disabled or suspended',
-  ]) : super(message, code: 'ACCOUNT_DISABLED');
+    super.message = 'Account has been disabled or suspended',
+  ]) : super(code: 'ACCOUNT_DISABLED');
 }
 
 /// Thrown when email is not verified
 class EmailNotVerifiedException extends AuthException {
   const EmailNotVerifiedException([
-    String message = 'Email address is not verified',
-  ]) : super(message, code: 'EMAIL_NOT_VERIFIED');
+    super.message = 'Email address is not verified',
+  ]) : super(code: 'EMAIL_NOT_VERIFIED');
 }
 
 /// Thrown when access token is expired
 class TokenExpiredException extends AuthException {
   const TokenExpiredException([
-    String message = 'Access token has expired',
-  ]) : super(message, code: 'TOKEN_EXPIRED');
+    super.message = 'Access token has expired',
+  ]) : super(code: 'TOKEN_EXPIRED');
 }
 
 /// Thrown when refresh token is invalid or expired
 class RefreshTokenException extends AuthException {
   const RefreshTokenException([
-    String message = 'Refresh token is invalid or expired',
-  ]) : super(message, code: 'REFRESH_TOKEN_INVALID');
+    super.message = 'Refresh token is invalid or expired',
+  ]) : super(code: 'REFRESH_TOKEN_INVALID');
 }
 
 /// Thrown when user doesn't have required permissions
 class InsufficientPermissionsException extends AuthException {
   const InsufficientPermissionsException([
-    String message = 'Insufficient permissions to perform this action',
-  ]) : super(message, code: 'INSUFFICIENT_PERMISSIONS');
+    super.message = 'Insufficient permissions to perform this action',
+  ]) : super(code: 'INSUFFICIENT_PERMISSIONS');
 }
 
 /// Thrown when session has expired
 class SessionExpiredException extends AuthException {
   const SessionExpiredException([
-    String message = 'Session has expired. Please login again',
-  ]) : super(message, code: 'SESSION_EXPIRED');
+    super.message = 'Session has expired. Please login again',
+  ]) : super(code: 'SESSION_EXPIRED');
 }
 
 /// Thrown when too many login attempts are made
 class TooManyAttemptsException extends AuthException {
   const TooManyAttemptsException([
-    String message = 'Too many login attempts. Please try again later',
-  ]) : super(message, code: 'TOO_MANY_ATTEMPTS');
+    super.message = 'Too many login attempts. Please try again later',
+  ]) : super(code: 'TOO_MANY_ATTEMPTS');
 }
 
 /// Thrown when network connection is unavailable
 class NetworkException extends AuthException {
   const NetworkException([
-    String message = 'Network connection is unavailable',
-  ]) : super(message, code: 'NETWORK_ERROR');
+    super.message = 'Network connection is unavailable',
+  ]) : super(code: 'NETWORK_ERROR');
 }
 
 /// Thrown when server is unavailable
 class ServerException extends AuthException {
   const ServerException([
-    String message = 'Server is currently unavailable',
-  ]) : super(message, code: 'SERVER_ERROR');
+    super.message = 'Server is currently unavailable',
+  ]) : super(code: 'SERVER_ERROR');
 }
 
 /// Thrown when request times out
 class TimeoutException extends AuthException {
   const TimeoutException([
-    String message = 'Request timed out. Please try again',
-  ]) : super(message, code: 'TIMEOUT');
+    super.message = 'Request timed out. Please try again',
+  ]) : super(code: 'TIMEOUT');
 }
 
 /// Thrown when validation fails
@@ -103,9 +103,9 @@ class ValidationException extends AuthException {
   final Map<String, List<String>>? fieldErrors;
 
   const ValidationException(
-    String message, {
+    super.message, {
     this.fieldErrors,
-  }) : super(message, code: 'VALIDATION_ERROR');
+  }) : super(code: 'VALIDATION_ERROR');
 
   /// Get error message for a specific field
   String? getFieldError(String field) {
@@ -122,15 +122,15 @@ class ValidationException extends AuthException {
 /// Thrown when biometric authentication fails
 class BiometricException extends AuthException {
   const BiometricException([
-    String message = 'Biometric authentication failed',
-  ]) : super(message, code: 'BIOMETRIC_ERROR');
+    super.message = 'Biometric authentication failed',
+  ]) : super(code: 'BIOMETRIC_ERROR');
 }
 
 /// Thrown when device is not supported for certain features
 class UnsupportedDeviceException extends AuthException {
   const UnsupportedDeviceException([
-    String message = 'This device is not supported for this feature',
-  ]) : super(message, code: 'UNSUPPORTED_DEVICE');
+    super.message = 'This device is not supported for this feature',
+  ]) : super(code: 'UNSUPPORTED_DEVICE');
 }
 
 /// Factory class to create appropriate exceptions based on error codes

@@ -71,7 +71,7 @@ const LtiProviderSchema = new Schema({
   issuer: {
     type: String,
     required: true,
-    default: 'https://coursefunnels.com'
+    default: 'https://manahg.com'
   },
   
   // Public key in PEM format
@@ -114,13 +114,13 @@ const LtiProviderSchema = new Schema({
   toolName: {
     type: String,
     required: true,
-    default: 'CourseFunnels LTI Tool'
+    default: 'manahg LTI Tool'
   },
   
   // Tool description
   toolDescription: {
     type: String,
-    default: 'CourseFunnels LTI integration for course content'
+    default: 'manahg LTI integration for course content'
   },
   
   // Tool URL

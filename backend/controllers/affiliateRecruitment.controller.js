@@ -664,8 +664,8 @@ class AffiliateRecruitmentController {
     return courses.map(course => ({
       courseId: course._id,
       courseTitle: course.title,
-      trackingLink: `https://coursefunnels.com/course/${course._id}?ref=${affiliate.trackingCode}`,
-      qrCode: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://coursefunnels.com/course/${course._id}?ref=${affiliate.trackingCode}`,
+      trackingLink: `https://manahg.com/course/${course._id}?ref=${affiliate.trackingCode}`,
+      qrCode: `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://manahg.com/course/${course._id}?ref=${affiliate.trackingCode}`,
       shortLink: `https://cf.ly/${affiliate.trackingCode}${course._id.slice(-4)}`
     }));
   }

@@ -60,7 +60,7 @@ router.post('/login', async (req, res) => {
     
     jwt.sign(
       payload,
-      process.env.JWT_SECRET || 'coursefunnels-secret-key',
+      process.env.JWT_SECRET || 'manahg-secret-key',
       { expiresIn: '7d' },
       (err, token) => {
         if (err) throw err;
@@ -146,7 +146,7 @@ router.post('/register', async (req, res) => {
     try {
       await sendEmail({
         to: email,
-        subject: 'Verify your CourseFunnels account',
+        subject: 'Verify your manahg account',
         html: `<p>Please verify your email by clicking <a href="${verificationUrl}">here</a></p>`
       });
     } catch (emailError) {

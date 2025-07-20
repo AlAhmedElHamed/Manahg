@@ -4,7 +4,7 @@
 
 ### Browsing the Marketplace
 
-The CourseFunnels Marketplace offers a wide variety of digital products and services to enhance your educational platform:
+The manahg Marketplace offers a wide variety of digital products and services to enhance your educational platform:
 
 1. **Access the Marketplace**
    - Navigate to the marketplace from your dashboard
@@ -13,7 +13,7 @@ The CourseFunnels Marketplace offers a wide variety of digital products and serv
    - Filter by category, price, and ratings
 
 2. **Account Requirements**
-   - Active CourseFunnels account required
+   - Active manahg account required
    - Payment method on file
    - Verified email address
    - Accepted terms of service
@@ -316,4 +316,4 @@ The CourseFunnels Marketplace offers a wide variety of digital products and serv
 ---
 
 *Last updated: December 2024*
-*For the most current information, visit the [Marketplace Help Center](https://help.coursefunnels.com/marketplace)*
+*For the most current information, visit the [Marketplace Help Center](https://help.manahg.com/marketplace)*

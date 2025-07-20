@@ -1,4 +1,4 @@
-package com.coursefunnels.coursefunnels_student
+package com.manahg.manahg_student
 
 import io.flutter.embedding.android.FlutterActivity
 

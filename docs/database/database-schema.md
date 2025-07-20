@@ -1,10 +1,10 @@
-# CourseFunnels Database Schema
+# manahg Database Schema
 
-This document outlines the database schema for the CourseFunnels platform. We use MongoDB as our primary database, which provides a flexible schema design suitable for our evolving application requirements.
+This document outlines the database schema for the manahg platform. We use MongoDB as our primary database, which provides a flexible schema design suitable for our evolving application requirements.
 
 ## Database Overview
 
-The CourseFunnels database is organized into several collections, each serving a specific domain within the application:
+The manahg database is organized into several collections, each serving a specific domain within the application:
 
 1. Users and Authentication
 2. Courses and Learning Content

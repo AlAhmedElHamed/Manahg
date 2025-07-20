@@ -2,11 +2,11 @@
 
 **Current Status: Phase 9.5 Implementation**
 
-This document outlines the advanced Learning Management System (LMS) features implemented in CourseFunnels as part of Phase 9.5.
+This document outlines the advanced Learning Management System (LMS) features implemented in manahg as part of Phase 9.5.
 
 ## Overview
 
-The advanced LMS features extend the core functionality of CourseFunnels with sophisticated learning tools, enhanced assessment capabilities, and improved content management options.
+The advanced LMS features extend the core functionality of manahg with sophisticated learning tools, enhanced assessment capabilities, and improved content management options.
 
 ## Key Features
 

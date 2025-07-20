@@ -2,7 +2,7 @@
  * Instructor Service
  * 
  * This module provides methods for interacting with the instructor-related endpoints
- * of the CourseFunnels API.
+ * of the manahg API.
  */
 
 import apiClient from './apiClient';
@@ -110,7 +110,7 @@ export const getCourses = async (params = {}) => {
  */
 export const getCourseById = async (courseId) => {
   try {
-    const response = await apiClient.get(`/api/instructor/courses/${courseId}`);
+    const response = await apiClient.get(`/instructor/courses/${courseId}`);
     return response.data;
   } catch (error) {
     console.error('Error fetching course:', error);
@@ -141,7 +141,7 @@ export const createCourse = async (courseData) => {
  */
 export const updateCourse = async (courseId, courseData) => {
   try {
-    const response = await apiClient.put(`/api/instructor/courses/${courseId}`, courseData);
+    const response = await apiClient.put(`/instructor/courses/${courseId}`, courseData);
     return response.data;
   } catch (error) {
     console.error('Error updating course:', error);
@@ -156,7 +156,7 @@ export const updateCourse = async (courseId, courseData) => {
  */
 export const deleteCourse = async (courseId) => {
   try {
-    const response = await apiClient.delete(`/api/instructor/courses/${courseId}`);
+    const response = await apiClient.delete(`/instructor/courses/${courseId}`);
     return response.data;
   } catch (error) {
     console.error('Error deleting course:', error);
@@ -188,7 +188,7 @@ export const getAnalytics = async (params = {}) => {
   try {
     // Make sure dashboardId is defined to avoid 'undefined' in URL
     const dashboardId = params.dashboardId || 'overview';
-    const response = await apiClient.get(`/api/instructor/analytics/dashboard/${dashboardId}`, { params });
+    const response = await apiClient.get(`/instructor/analytics/dashboard/${dashboardId}`, { params });
     return response.data;
   } catch (error) {
     console.error('Error fetching analytics:', error);

@@ -40,7 +40,7 @@ const profileValidationSchema = mockData.FormsDemo_profileValidationSchema;    i
     <div className="forms-demo">
       <h1>Form Components</h1>
       <p className="description">
-        This demo showcases the form components available in the CourseFunnels application.
+        This demo showcases the form components available in the manahg application.
         Each component is designed to be reusable, accessible, and includes built-in validation.
       </p>
 

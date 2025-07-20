@@ -5,7 +5,7 @@ const { Pool } = require('pg');
 const pgPool = new Pool({
   user: process.env.PG_USER || 'postgres',
   host: process.env.PG_HOST || 'localhost',
-  database: process.env.PG_DATABASE || 'coursefunnels',
+  database: process.env.PG_DATABASE || 'manahg',
   password: process.env.PG_PASSWORD || 'postgres',
   port: process.env.PG_PORT || 5432,
 });
@@ -13,9 +13,9 @@ const pgPool = new Pool({
 // MongoDB Connection
 const connectMongoDB = async () => {
   try {
-    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
     await mongoose.connect(MONGO_URI);
-    console.log('MongoDB connected');
+    console.log('Connected to Manahg database');
   } catch (error) {
     console.error('MongoDB connection error:', error);
     process.exit(1);

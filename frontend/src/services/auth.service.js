@@ -2,6 +2,15 @@ import api from '../utils/api';
 import { handleApiError } from '../utils/errorHandlers';
 import setAuthToken from '../utils/setAuthToken';
 
+// Cache for getCurrentUser to prevent multiple calls
+let userRequestCache = {
+  promise: null,
+  timestamp: 0
+};
+
+// Cache expiration time in milliseconds (5 seconds)
+const CACHE_EXPIRATION = 5000;
+
 /**
  * Service for authentication-related API calls
  */
@@ -15,6 +24,9 @@ const AuthService = {
    */
   async login(email, password, rememberMe = false) {
     try {
+      // Clear the user cache before login to ensure we get fresh data
+      this.clearUserCache();
+      
       console.log('Login attempt with:', { email, password: '***', rememberMe });
       const response = await api.post('/auth/login', { email, password, rememberMe });
       
@@ -67,6 +79,8 @@ const AuthService = {
     sessionStorage.removeItem('token');
     // Remove auth header from axios
     setAuthToken(null);
+    // Clear the user cache
+    this.clearUserCache();
   },
 
   /**
@@ -117,19 +131,44 @@ const AuthService = {
    * @returns {Promise} - Promise with user data
    */
   async getCurrentUser() {
-    try {
-      const response = await api.get('/auth/me');
-      // Extract user object from response if it exists
-      if (response.data && response.data.user) {
-        console.log('User data received from API:', response.data.user);
-        return response.data.user; // Return the user object directly
-      } else {
-        console.warn('User data not found in API response:', response.data);
-        return response.data; // Fallback to returning the whole response
-      }
-    } catch (error) {
-      return handleApiError('Error getting current user', error);
+    const now = Date.now();
+    
+    // If we have a cached promise that hasn't expired, return it
+    if (userRequestCache.promise && (now - userRequestCache.timestamp < CACHE_EXPIRATION)) {
+      console.log('Using cached user request');
+      return userRequestCache.promise;
     }
+    
+    // Create a new promise for the user request
+    userRequestCache.timestamp = now;
+    userRequestCache.promise = new Promise(async (resolve, reject) => {
+      try {
+        const response = await api.get('/auth/me');
+        // Extract user object from response if it exists
+        if (response.data && response.data.user) {
+          console.log('User data received from API:', response.data.user);
+          resolve(response.data.user); // Return the user object directly
+        } else {
+          console.warn('User data not found in API response:', response.data);
+          resolve(response.data); // Fallback to returning the whole response
+        }
+      } catch (error) {
+        const result = handleApiError('Error getting current user', error);
+        resolve(result); // Resolve with error result instead of rejecting to prevent unhandled promise rejections
+      }
+    });
+    
+    return userRequestCache.promise;
+  },
+  
+  /**
+   * Clear the user request cache
+   */
+  clearUserCache() {
+    userRequestCache = {
+      promise: null,
+      timestamp: 0
+    };
   },
 
   /**
@@ -142,4 +181,5 @@ const AuthService = {
   }
 };
 
+// Add the new methods to the exported object
 export default AuthService;

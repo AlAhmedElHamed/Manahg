@@ -1,12 +1,10 @@
 /**
- * AI Helper Functions for CourseFunnels
+ * AI Helper Functions for Manahg
  * Provides utility methods for AI content generation and analysis
  */
 
 const axios = require('axios');
 const config = require('../config/config');
- 
-
 
 /**
  * Generate AI content using OpenAI API
@@ -18,7 +16,14 @@ async function generateContent(prompt, options = {}) {
   try {
     const apiKey = config.ai.openaiApiKey;
     if (!apiKey) {
-  const defaultOptions = mockData.aiHelpers_defaultOptions;: 1,
+      throw new Error('OpenAI API key not configured');
+    }
+    
+    const defaultOptions = {
+      model: config.ai.defaultModel || 'gpt-4',
+      temperature: 0.7,
+      max_tokens: 1000,
+      top_p: 1,
       frequency_penalty: 0,
       presence_penalty: 0
     };
@@ -30,7 +35,7 @@ async function generateContent(prompt, options = {}) {
       {
         model: requestOptions.model,
         messages: [
-          { role: 'system', content: 'You are an educational content expert for CourseFunnels.' },
+          { role: 'system', content: 'You are an educational content expert for Manahg.' },
           { role: 'user', content: prompt }
         ],
         temperature: requestOptions.temperature,

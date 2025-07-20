@@ -1,7 +1,153 @@
 const Role = require('../models/role.model');
 const mongoose = require('mongoose');
 const AuditLog = require('../models/audit.model');
-const { mockData } = require('../frontend/src/uconst roleController = mockData.role_controller_roleController;state for audit log
+
+/**
+ * Role Controller
+ * Manages role creation, retrieval, updates, and deletion
+ */
+const roleController = {
+  /**
+   * Create a new role
+   */
+  async createRole(req, res) {
+    try {
+      const { name, description, permissions, level, canManageRoles, scope, metadata } = req.body;
+      const userId = req.user.id;
+      
+      // Validate required fields
+      if (!name) {
+        return res.status(400).json({ message: 'Role name is required' });
+      }
+      
+      // Check if role with same name exists
+      const existingRole = await Role.findOne({ name });
+      if (existingRole) {
+        return res.status(409).json({ message: 'Role with this name already exists' });
+      }
+      
+      // Create new role
+      const role = new Role({
+        name,
+        description,
+        permissions: permissions || [],
+        level: level || 1,
+        canManageRoles: canManageRoles || false,
+        scope: scope || 'tenant',
+        metadata: metadata || {},
+        owner: userId,
+        createdAt: new Date(),
+        updatedAt: new Date()
+      });
+      
+      await role.save();
+      
+      // Log the action
+      const auditLog = new AuditLog({
+        user: userId,
+        action: 'create',
+        resourceType: 'role',
+        resourceId: role._id,
+        description: `Created role: ${role.name}`,
+        newState: role.toObject(),
+        ipAddress: req.ip,
+        userAgent: req.headers['user-agent'],
+        status: 'success',
+        createdAt: new Date()
+      });
+      
+      await auditLog.save();
+      
+      res.status(201).json(role);
+    } catch (error) {
+      console.error('Error creating role:', error);
+      res.status(500).json({ message: 'Error creating role', error: error.message });
+    }
+  },
+
+  /**
+   * Get all roles
+   */
+  async getRoles(req, res) {
+    try {
+      const userId = req.user.id;
+      
+      // Get roles owned by user or system roles
+      const roles = await Role.find({
+        $or: [
+          { owner: userId },
+          { isSystem: true }
+        ]
+      });
+      
+      res.status(200).json(roles);
+    } catch (error) {
+      console.error('Error getting roles:', error);
+      res.status(500).json({ message: 'Error getting roles', error: error.message });
+    }
+  },
+
+  /**
+   * Get a role by ID
+   */
+  async getRoleById(req, res) {
+    try {
+      const { id } = req.params;
+      const userId = req.user.id;
+      
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ message: 'Invalid role ID' });
+      }
+      
+      const role = await Role.findById(id);
+      
+      if (!role) {
+        return res.status(404).json({ message: 'Role not found' });
+      }
+      
+      // Check if user owns the role or if it's a system role
+      if (role.owner.toString() !== userId && !role.isSystem) {
+        return res.status(403).json({ message: 'Not authorized to access this role' });
+      }
+      
+      res.status(200).json(role);
+    } catch (error) {
+      console.error('Error getting role:', error);
+      res.status(500).json({ message: 'Error getting role', error: error.message });
+    }
+  },
+
+  /**
+   * Update a role
+   */
+  async updateRole(req, res) {
+    try {
+      const { id } = req.params;
+      const updates = req.body;
+      const userId = req.user.id;
+      
+      if (!mongoose.Types.ObjectId.isValid(id)) {
+        return res.status(400).json({ message: 'Invalid role ID' });
+      }
+      
+      // Find the role
+      const role = await Role.findById(id);
+      
+      if (!role) {
+        return res.status(404).json({ message: 'Role not found' });
+      }
+      
+      // Check if user owns the role
+      if (role.owner.toString() !== userId) {
+        return res.status(403).json({ message: 'Not authorized to update this role' });
+      }
+      
+      // Check if it's a system role
+      if (role.isSystem) {
+        return res.status(403).json({ message: 'System roles cannot be modified' });
+      }
+      
+      // Store previous state for audit log
       const previousState = { ...role.toObject() };
       
       // Update fields

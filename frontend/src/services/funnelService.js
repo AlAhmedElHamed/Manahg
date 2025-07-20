@@ -2,7 +2,7 @@
  * Funnel Service
  * 
  * This module provides methods for interacting with the funnel-related endpoints
- * of the CourseFunnels API.
+ * of the manahg API.
  */
 
 import apiClient from './apiClient';

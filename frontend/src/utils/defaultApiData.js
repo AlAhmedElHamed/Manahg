@@ -1,5 +1,5 @@
 /**
- * Default API data for the CourseFunnels application
+ * Default API data for the manahg application
  * This file provides minimal placeholder data for API responses without mock data dependencies
  */
 

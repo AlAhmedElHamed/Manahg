@@ -10,40 +10,40 @@ class ApiException implements Exception {
 
 /// 400 Bad Request
 class BadRequestException extends ApiException {
-  BadRequestException(String message) : super(message);
+  BadRequestException(super.message);
 }
 
 /// 401 Unauthorized
 class UnauthorizedException extends ApiException {
-  UnauthorizedException(String message) : super(message);
+  UnauthorizedException(super.message);
 }
 
 /// 403 Forbidden
 class ForbiddenException extends ApiException {
-  ForbiddenException(String message) : super(message);
+  ForbiddenException(super.message);
 }
 
 /// 404 Not Found
 class NotFoundException extends ApiException {
-  NotFoundException(String message) : super(message);
+  NotFoundException(super.message);
 }
 
 /// 409 Conflict
 class ConflictException extends ApiException {
-  ConflictException(String message) : super(message);
+  ConflictException(super.message);
 }
 
 /// 422 Unprocessable Entity
 class ValidationException extends ApiException {
-  ValidationException(String message) : super(message);
+  ValidationException(super.message);
 }
 
 /// 429 Too Many Requests
 class TooManyRequestsException extends ApiException {
-  TooManyRequestsException(String message) : super(message);
+  TooManyRequestsException(super.message);
 }
 
 /// 500, 501, 502, 503 Server Errors
 class ServerException extends ApiException {
-  ServerException(String message) : super(message);
+  ServerException(super.message);
 }

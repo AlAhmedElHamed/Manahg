@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Consolidated Server
+ * manahg Consolidated Server
  * 
  * This is a unified server implementation that combines the best features from all server variants:
  * - Production-ready configuration with proper error handling
@@ -46,7 +46,7 @@ const logger = winston.createLogger({
     winston.format.timestamp(),
     winston.format.json()
   ),
-  defaultMeta: { service: 'coursefunnels-backend' },
+  defaultMeta: { service: 'manahg-backend' },
   transports: [
     // Write all logs to console
     new winston.transports.Console({
@@ -134,7 +134,7 @@ if (isDev) {
 
 // Session configuration
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'coursefunnels_secret',
+  secret: process.env.SESSION_SECRET || 'manahg_secret',
   resave: false,
   saveUninitialized: false,
   cookie: { 
@@ -163,7 +163,7 @@ try {
 // MongoDB Connection
 async function connectMongoDB() {
   try {
-    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
     // Updated Mongoose options - removed deprecated options
     await mongoose.connect(MONGO_URI);
     logger.info('MongoDB connected successfully');

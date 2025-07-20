@@ -1,10 +1,10 @@
 # Blockchain-Verified Certificates
 
-This document details the implementation of blockchain-verified certificates in CourseFunnels, providing tamper-proof verification of course completion and credentials.
+This document details the implementation of blockchain-verified certificates in manahg, providing tamper-proof verification of course completion and credentials.
 
 ## Overview
 
-The blockchain certificate system uses distributed ledger technology to create immutable records of student achievements. This ensures certificates cannot be forged and can be independently verified by third parties without requiring access to CourseFunnels' database.
+The blockchain certificate system uses distributed ledger technology to create immutable records of student achievements. This ensures certificates cannot be forged and can be independently verified by third parties without requiring access to manahg' database.
 
 As of Phase 9.5, blockchain-verified certificates are fully integrated with the [Certificate Marketplace](../marketplace/certificate-marketplace.md), allowing students to list their verified certificates for sale or transfer.
 
@@ -201,7 +201,7 @@ Certificates are registered as NFTs (Non-Fungible Tokens) on the blockchain:
    import "@openzeppelin/contracts/token/ERC721/extensions/ERC721URIStorage.sol";
    import "@openzeppelin/contracts/access/Ownable.sol";
 
-   contract CourseFunnelsCertificates is ERC721URIStorage, Ownable {
+   contract manahgCertificates is ERC721URIStorage, Ownable {
        mapping(string => uint256) private certificateHashToTokenId;
        mapping(string => bool) private revokedCertificates;
        mapping(uint256 => string) private tokenIdToCertificateHash;
@@ -210,7 +210,7 @@ Certificates are registered as NFTs (Non-Fungible Tokens) on the blockchain:
        event CertificateIssued(string certificateHash, uint256 tokenId);
        event CertificateRevoked(string certificateHash, uint256 tokenId);
 
-       constructor() ERC721("CourseFunnels Certificate", "CFC") {}
+       constructor() ERC721("manahg Certificate", "CFC") {}
 
        function mintCertificate(
            address recipient,

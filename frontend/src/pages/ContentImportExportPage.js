@@ -56,7 +56,7 @@ const ContentImportExportPage = () => {
   return (
     <>
       <Helmet>
-        <title>Content Import/Export | CourseFunnels</title>
+        <title>Content Import/Export | manahg</title>
         <meta name="description" content="Import and export course content in bulk" />
       </Helmet>
 

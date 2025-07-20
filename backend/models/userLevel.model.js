@@ -183,7 +183,10 @@ UserLevelSchema.methods.addXP = async function(amount, source, sourceId, descrip
   let newLevel = oldLevel;
   let levelsGained = [];
   
-  while (this.xp >= calculateXpForLevel(newLeconst levelUpRecord = mockData.userLevel_model_levelUpRecord;newLevel),
+  while (this.xp >= calculateXpForLevel(newLevel)) {
+    // Use mock data for development/testing during rebranding
+    const levelUpRecord = mockData.userLevel_model_levelUpRecord || {
+      level: newLevel,
       earnedDate: new Date(),
       rewards: []
     };

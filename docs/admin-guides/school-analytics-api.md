@@ -2,7 +2,7 @@
 
 ## Overview
 
-The School-level Analytics API provides detailed analytics data specifically for schools within the CourseFunnels platform. This comprehensive API enables school administrators to access and analyze various metrics related to student performance, course engagement, and overall school activity. The API is designed with security in mind, ensuring that each school can only access its own data.
+The School-level Analytics API provides detailed analytics data specifically for schools within the manahg platform. This comprehensive API enables school administrators to access and analyze various metrics related to student performance, course engagement, and overall school activity. The API is designed with security in mind, ensuring that each school can only access its own data.
 
 ## Key Features
 
@@ -59,7 +59,7 @@ Authorization: Bearer YOUR_JWT_TOKEN
 ### Base URL
 
 ```
-https://api.coursefunnels.com/v1/schools/{schoolId}/analytics
+https://api.manahg.com/v1/schools/{schoolId}/analytics
 ```
 
 ### School Overview Endpoints
@@ -468,7 +468,7 @@ The School-level Analytics API implements several security measures:
 
 ## Integration with Other Features
 
-The School-level Analytics API integrates with several other CourseFunnels features:
+The School-level Analytics API integrates with several other manahg features:
 
 - **Dashboard**: Powers the analytics dashboard for school administrators
 - **Reporting System**: Provides data for custom reports

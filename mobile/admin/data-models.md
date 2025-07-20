@@ -1,4 +1,4 @@
-# CourseFunnels Admin App - Data Models
+# manahg Admin App - Data Models
 
 This document defines the data models used in the Admin mobile application for platform administration and management.
 

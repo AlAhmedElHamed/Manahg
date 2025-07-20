@@ -5,7 +5,7 @@ import { FaSync, FaExclamationTriangle, FaCheckCircle } from 'react-icons/fa';
 import './StateSync.css';
 
 const StateSync = ({ 
-  websocketEndpoint = 'wss://api.coursefunnels.com/ws/dashboard',
+  websocketEndpoint = 'wss://api.manahg.com/ws/dashboard',
   showStatus = true,
   autoConnect = true
 }) => {

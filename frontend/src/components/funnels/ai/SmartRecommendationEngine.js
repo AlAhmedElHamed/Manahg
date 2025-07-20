@@ -4,7 +4,7 @@ import {
   FaTarget, FaCog, FaSync, FaCheckCircle, FaExclamationTriangle
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './SmartRecommendationEngine.css';
 
 const SmartRecommendationEngine = ({ 
@@ -54,7 +54,7 @@ const SmartRecommendationEngine = ({
     
     try {
       // Get AI recommendations from backend
-      const response = await courseFunnelsService.getCourseRecommendations({
+      const response = await manahgService.getCourseRecommendations({
         userId,
         funnelId,
         currentStep,

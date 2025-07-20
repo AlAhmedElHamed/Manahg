@@ -2,7 +2,7 @@
 
 ## Overview
 
-The CourseFunnels Student Mobile App provides learners with a comprehensive mobile learning experience, allowing them to access course content, track progress, complete assignments, and engage with instructors and peers on the go. The app is designed to be intuitive, responsive, and feature-rich while maintaining excellent performance across various devices.
+The manahg Student Mobile App provides learners with a comprehensive mobile learning experience, allowing them to access course content, track progress, complete assignments, and engage with instructors and peers on the go. The app is designed to be intuitive, responsive, and feature-rich while maintaining excellent performance across various devices.
 
 ## Key Features
 
@@ -84,15 +84,15 @@ The CourseFunnels Student Mobile App provides learners with a comprehensive mobi
 
 ### Download Options
 
-- **Apple App Store**: [CourseFunnels Student App](https://apps.apple.com/app/coursefunnels-student/id123456789)
-- **Google Play Store**: [CourseFunnels Student App](https://play.google.com/store/apps/details?id=com.coursefunnels.student)
+- **Apple App Store**: [manahg Student App](https://apps.apple.com/app/manahg-student/id123456789)
+- **Google Play Store**: [manahg Student App](https://play.google.com/store/apps/details?id=com.manahg.student)
 - **Direct APK**: Available for enterprise deployments
 
 ### First-Time Setup
 
 1. Download and install the app from your device's app store
 2. Launch the app and select "Sign In" or "Create Account"
-3. Enter your CourseFunnels credentials or create a new account
+3. Enter your manahg credentials or create a new account
 4. Complete the onboarding process to set preferences
 5. Grant necessary permissions for optimal functionality
 6. Explore the dashboard to discover available courses
@@ -158,8 +158,8 @@ To complete quizzes and exams:
 ### Support Resources
 
 - **In-App Help**: Access through Profile > Help & Support
-- **Knowledge Base**: [support.coursefunnels.com/mobile](https://support.coursefunnels.com/mobile)
-- **Email Support**: mobile-support@coursefunnels.com
+- **Knowledge Base**: [support.manahg.com/mobile](https://support.manahg.com/mobile)
+- **Email Support**: mobile-support@manahg.com
 - **Live Chat**: Available during business hours through the app
 
 ## Privacy and Security
@@ -191,4 +191,4 @@ The development roadmap for the Student Mobile App includes:
 - **Expanded Offline Capabilities**: Enhanced functionality without connectivity
 - **Improved Accessibility**: Additional assistive technology support
 
-For questions, feedback, or support regarding the Student Mobile App, please contact our mobile support team at mobile-support@coursefunnels.com.
+For questions, feedback, or support regarding the Student Mobile App, please contact our mobile support team at mobile-support@manahg.com.

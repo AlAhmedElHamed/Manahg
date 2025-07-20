@@ -22,7 +22,7 @@ const auth = async (req, res, next) => {
     }
     
     // Verify token
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'coursefunnels_jwt_secret');
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'manahg_jwt_secret');
     
     // Find user with the id from token
     const user = await User.findById(decoded.id);

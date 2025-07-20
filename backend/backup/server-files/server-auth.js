@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Authentication Server
+ * manahg Authentication Server
  * 
  * This specialized server handles authentication-related endpoints only.
  * It can be used for dedicated authentication services or for testing
@@ -29,7 +29,7 @@ app.use(express.urlencoded({ extended: true }));
 // Connect to MongoDB
 const connectMongoDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels');
+    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/manahg');
     console.log('MongoDB connected');
   } catch (err) {
     console.error('MongoDB connection error:', err.message);

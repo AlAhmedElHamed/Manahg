@@ -1,7 +1,7 @@
 # Admin Mobile App - Project Structure
 
 ## Overview
-This document outlines the internal project structure for the CourseFunnels Admin Mobile App, built with Flutter following MVVM architecture pattern.
+This document outlines the internal project structure for the manahg Admin Mobile App, built with Flutter following MVVM architecture pattern.
 
 ## Directory Structure
 

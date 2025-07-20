@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 const User = require('./models/user.model');
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/coursefunnels', {
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/manahg', {
   useNewUrlParser: true,
   useUnifiedTopology: true
 });

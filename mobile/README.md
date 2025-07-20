@@ -1,4 +1,4 @@
-# CourseFunnels Mobile App
+# manahg Mobile App
 
 A comprehensive mobile learning platform built with Flutter that provides students with access to courses, progress tracking, interactive learning features, and social collaboration tools.
 
@@ -90,7 +90,7 @@ lib/
 1. **Clone the repository**
    ```bash
    git clone <repository-url>
-   cd coursefunnels/mobile
+   cd manahg/mobile
    ```
 
 2. **Install dependencies**
@@ -108,7 +108,7 @@ lib/
 4. **Environment Configuration**
    Create a `.env` file in the root directory:
    ```env
-   API_BASE_URL=https://api.coursefunnels.com
+   API_BASE_URL=https://api.manahg.com
    FIREBASE_PROJECT_ID=your-project-id
    GOOGLE_SIGN_IN_CLIENT_ID=your-client-id
    ```
@@ -307,8 +307,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 For support and questions:
-- **Email**: support@coursefunnels.com
-- **Documentation**: [docs.coursefunnels.com](https://docs.coursefunnels.com)
+- **Email**: support@manahg.com
+- **Documentation**: [docs.manahg.com](https://docs.manahg.com)
 - **Issues**: GitHub Issues
 
 ## 🔄 Changelog

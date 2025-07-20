@@ -78,11 +78,11 @@ router.post('/', auth, checkRole(['admin', 'instructor']), async (req, res) => {
     // Send invitation email
     await sendEmail({
       to: email,
-      subject: `You're invited to join CourseFunnels as a ${role}`,
+      subject: `You're invited to join manahg as a ${role}`,
       text: `
         Hello ${name},
         
-        You have been invited by ${req.user.name} to join CourseFunnels as a ${role}.
+        You have been invited by ${req.user.name} to join manahg as a ${role}.
         
         ${message ? `Personal message: "${message}"` : ''}
         
@@ -92,15 +92,15 @@ router.post('/', auth, checkRole(['admin', 'instructor']), async (req, res) => {
         This invitation will expire on ${expiresAt.toLocaleDateString()}.
         
         Best regards,
-        The CourseFunnels Team
+        The manahg Team
       `,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
-          <h2 style="color: #333; text-align: center;">You're Invited to CourseFunnels!</h2>
+          <h2 style="color: #333; text-align: center;">You're Invited to manahg!</h2>
           
           <p>Hello ${name},</p>
           
-          <p>You have been invited by <strong>${req.user.name}</strong> to join CourseFunnels as a <strong>${role}</strong>.</p>
+          <p>You have been invited by <strong>${req.user.name}</strong> to join manahg as a <strong>${role}</strong>.</p>
           
           ${message ? `<p style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; font-style: italic;">
             "${message}"
@@ -117,7 +117,7 @@ router.post('/', auth, checkRole(['admin', 'instructor']), async (req, res) => {
           
           <p>This invitation will expire on ${expiresAt.toLocaleDateString()}.</p>
           
-          <p>Best regards,<br>The CourseFunnels Team</p>
+          <p>Best regards,<br>The manahg Team</p>
         </div>
       `
     });
@@ -162,11 +162,11 @@ router.post('/:id/resend', auth, checkRole(['admin', 'instructor']), async (req,
     // Send invitation email
     await sendEmail({
       to: invitation.email,
-      subject: `You're invited to join CourseFunnels as a ${invitation.role}`,
+      subject: `You're invited to join manahg as a ${invitation.role}`,
       text: `
         Hello ${invitation.name},
         
-        You have been invited by ${req.user.name} to join CourseFunnels as a ${invitation.role}.
+        You have been invited by ${req.user.name} to join manahg as a ${invitation.role}.
         
         ${invitation.message ? `Personal message: "${invitation.message}"` : ''}
         
@@ -176,15 +176,15 @@ router.post('/:id/resend', auth, checkRole(['admin', 'instructor']), async (req,
         This invitation will expire on ${invitation.expiresAt.toLocaleDateString()}.
         
         Best regards,
-        The CourseFunnels Team
+        The manahg Team
       `,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
-          <h2 style="color: #333; text-align: center;">You're Invited to CourseFunnels!</h2>
+          <h2 style="color: #333; text-align: center;">You're Invited to manahg!</h2>
           
           <p>Hello ${invitation.name},</p>
           
-          <p>You have been invited by <strong>${req.user.name}</strong> to join CourseFunnels as a <strong>${invitation.role}</strong>.</p>
+          <p>You have been invited by <strong>${req.user.name}</strong> to join manahg as a <strong>${invitation.role}</strong>.</p>
           
           ${invitation.message ? `<p style="background-color: #f8f9fa; padding: 15px; border-radius: 4px; font-style: italic;">
             "${invitation.message}"
@@ -201,7 +201,7 @@ router.post('/:id/resend', auth, checkRole(['admin', 'instructor']), async (req,
           
           <p>This invitation will expire on ${invitation.expiresAt.toLocaleDateString()}.</p>
           
-          <p>Best regards,<br>The CourseFunnels Team</p>
+          <p>Best regards,<br>The manahg Team</p>
         </div>
       `
     });

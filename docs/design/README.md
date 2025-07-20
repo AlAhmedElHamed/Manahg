@@ -1,6 +1,6 @@
 # Design Documentation
 
-This directory contains design-related documentation for the CourseFunnels platform.
+This directory contains design-related documentation for the manahg platform.
 
 ## Contents
 
@@ -16,7 +16,7 @@ This directory contains design-related documentation for the CourseFunnels platf
 
 This documentation is intended for designers and developers who are:
 
-- Working on the user interface of CourseFunnels
+- Working on the user interface of manahg
 - Ensuring consistent design across the platform
 - Implementing new UI components
 - Understanding the design system

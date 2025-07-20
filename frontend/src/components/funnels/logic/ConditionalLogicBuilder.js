@@ -5,7 +5,7 @@ import {
   FaCode, FaRobot, FaLightbulb, FaCheck, FaTimes
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './ConditionalLogicBuilder.css';
 
 const ConditionalLogicBuilder = ({ 
@@ -305,7 +305,7 @@ const ConditionalLogicBuilder = ({
     setLoadingRecommendations(true);
     
     try {
-      const response = await courseFunnelsService.getLogicRecommendations({
+      const response = await manahgService.getLogicRecommendations({
         context,
         existingRules: rules,
         includeConfidence: true

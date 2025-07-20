@@ -3,7 +3,7 @@ const router = express.Router();
 const assignmentSubmissionManagementController = require('../controllers/assignmentSubmissionManagement.controller');
 const { body, param, query } = require('express-validator');
 const auth = require('../middleware/auth');
-const authorize = require('../middleware/authorize');
+const { authorize, authorizeRole } = require('../middleware/authorize');
 const rateLimit = require('express-rate-limit');
 
 // Rate limiting

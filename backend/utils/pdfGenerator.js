@@ -1,5 +1,5 @@
 /**
- * PDF Generation Utility for CourseFunnels
+ * PDF Generation Utility for Manahg
  * Provides functions for generating various PDF documents like certificates, reports, and invoices
  */
 
@@ -147,7 +147,7 @@ async function generateCertificate(certificateData, outputPath) {
         .fillColor('#888888')
         .text(
           `This certificate can be verified at ${config.server.env === 'production' ? 
-            'https://coursefunnels.com/verify-certificate' : 
+            'https://manahg.com/verify-certificate' : 
             'http://localhost:3000/verify-certificate'}`,
           { align: 'center' }
         );
@@ -401,13 +401,13 @@ async function generateInvoice(invoiceData, outputPath) {
       doc.fontSize(14)
         .fillColor('#1f77b4')
         .font('Helvetica-Bold')
-        .text('CourseFunnels')
+        .text('Manahg')
         .fontSize(12)
         .fillColor('#444444')
         .font('Helvetica')
         .text('123 Education Street')
         .text('Learning City, ED 12345')
-        .text('support@coursefunnels.com')
+        .text('support@manahg.com')
         .moveDown(1);
 
       // Add customer info

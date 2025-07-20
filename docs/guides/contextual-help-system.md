@@ -1,6 +1,6 @@
-# CourseFunnels Contextual Help System
+# manahg Contextual Help System
 
-This document outlines the implementation and usage of the contextual help system in the CourseFunnels platform. The contextual help system provides users with relevant assistance based on their current location and actions within the application.
+This document outlines the implementation and usage of the contextual help system in the manahg platform. The contextual help system provides users with relevant assistance based on their current location and actions within the application.
 
 ## Implementation Overview
 

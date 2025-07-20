@@ -1,14 +1,14 @@
 const express = require('express');
 const router = express.Router();
 const achievementController = require('../controllers/achievement.controller');
-const { authenticate, isAdmin } = require('../middleware/auth');
+const auth = require('../middleware/auth');
 
 // Public routes
 router.get('/', achievementController.getAllAchievements);
 router.get('/:id', achievementController.getAchievement);
 
 // Protected routes
-router.use(authenticate);
+router.use(auth);
 
 // User achievement routes
 router.get('/user/:userId', achievementController.getUserAchievements);

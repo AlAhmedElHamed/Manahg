@@ -1,4 +1,4 @@
-/* Navbar Styles based on CourseFunnels Design System */
+/* Navbar Styles based on manahg Design System */
 .navbar {
   display: flex;
   align-items: center;
@@ -16,6 +16,13 @@
 .navbar-left {
   display: flex;
   align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
 }
 
 .navbar-search {

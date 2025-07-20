@@ -18,7 +18,7 @@ describe('Phase 1 API Implementation Tests', () => {
 
   beforeAll(async () => {
     // Connect to test database
-    await mongoose.connect(process.env.MONGODB_TEST_URI || 'mongodb://localhost:27017/coursefunnels_test');
+    await mongoose.connect(process.env.MONGODB_TEST_URI || 'mongodb://localhost:27017/manahg_test');
     
     // Clean up test data
     await User.deleteMany({});

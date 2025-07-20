@@ -33,6 +33,26 @@ const upload = multer({
  * Routes for batch certificate generation and management
  */
 
+/**
+ * @route   GET /api/batch-certificate
+ * @desc    Get batch certificate overview
+ * @access  Private
+ */
+router.get('/', authenticate, (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Batch Certificate API',
+    endpoints: [
+      '/courses/:courseId/certificates/batch',
+      '/certificates/batch/:batchId/status',
+      '/certificates/batch/:batchId/verify',
+      '/certificates/batch/:batchId'
+    ],
+    batchCertificateEnabled: true,
+    version: '1.0.0'
+  });
+});
+
 // Generate certificates in batch from CSV file (authenticated)
 router.post('/courses/:courseId/certificates/batch', 
   authenticate, 

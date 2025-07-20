@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Backend Cleanup Implementation
+ * Manahg Backend Cleanup Implementation
  * 
  * This script implements the recommendations from the cleanup analysis:
  * 1. Documents server variants with clear purpose comments
@@ -14,14 +14,38 @@
 
 const fs = require('fs');
 const path = require('path');
- 
-
 
 // Configuration
 const rootDir = path.join(__dirname, '..');
 const backupDir = path.join(rootDir, 'backups', `cleanup-${Date.now()}`);
-const dryRun = process.arconst filesToDocument = mockData.implementCleanup_filesToDocument;DEPRECATED: Use rateLimit.js instead for const filesToRemove = mockData.implementCleanup_filesToRemove;ping.routes.fixed.js',
-  'routes/subscripconst filesToRename = mockData.implementCleanup_filesToRename;er.routes.new.js', to: 'routes/subscription-tiers.routes.js' }
+const dryRun = process.argv.includes('--dry-run');
+
+// Files to add documentation to
+const filesToDocument = [
+  {
+    path: 'server.js',
+    docComment: '/**\n * Main API Server\n * \n * This is the primary server for the Manahg API.\n * It includes all routes, middleware, and database connections.\n */'
+  },
+  {
+    path: 'server-worker.js',
+    docComment: '/**\n * Worker Server\n * \n * This server handles background processing tasks like:\n * - Email sending\n * - Report generation\n * - Scheduled jobs\n */'
+  },
+  {
+    path: 'middleware/auth.js',
+    docComment: '/**\n * Authentication Middleware\n * \n * Handles JWT verification and user authentication.\n * Used by protected routes to verify user identity.\n */'
+  }
+];
+
+// Files to remove (duplicates or deprecated)
+const filesToRemove = [
+  'middleware/rate-limit-old.js',  // DEPRECATED: Use rateLimit.js instead
+  'routes/content-dripping.routes.duplicate.js',
+  'routes/content-dripping.routes.fixed.js'
+];
+
+// Files to rename for standardization
+const filesToRename = [
+  { from: 'routes/subscription-tier.routes.js', to: 'routes/subscription-tiers.routes.js' }
 ];
 
 // Create backup directory
@@ -154,7 +178,7 @@ function renameFile(fromPath, toPath) {
 
 // Main execution
 async function main() {
-  console.log(`Starting CourseFunnels Backend Cleanup ${dryRun ? '(DRY RUN)' : ''}`);
+  console.log(`Starting Manahg Backend Cleanup ${dryRun ? '(DRY RUN)' : ''}`);
   
   // Create backup directory
   createBackupDir();

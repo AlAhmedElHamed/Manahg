@@ -1,8 +1,8 @@
-# Video Compression Algorithm Development for CourseFunnels
+# Video Compression Algorithm Development for manahg
 
 ## Overview
 
-This document outlines the development strategy for exclusive video compression algorithms tailored for the CourseFunnels LMS platform. The goal is to achieve significant file size reduction without quality loss, optimized specifically for educational content.
+This document outlines the development strategy for exclusive video compression algorithms tailored for the manahg LMS platform. The goal is to achieve significant file size reduction without quality loss, optimized specifically for educational content.
 
 ## Current State Analysis
 
@@ -320,4 +320,4 @@ app.get('/api/video/status/:jobId', async (req, res) => {
 
 ---
 
-*This document outlines the comprehensive strategy for developing exclusive video compression algorithms optimized for educational content in the CourseFunnels LMS platform.*
+*This document outlines the comprehensive strategy for developing exclusive video compression algorithms optimized for educational content in the manahg LMS platform.*

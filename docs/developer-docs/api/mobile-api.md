@@ -9,7 +9,7 @@ This document provides comprehensive documentation for the mobile-specific API e
 All mobile API requests should be made to the following base URL:
 
 ```
-https://api.coursefunnels.com/v1/mobile
+https://api.manahg.com/v1/mobile
 ```
 
 For local development environments, use:
@@ -189,8 +189,8 @@ Retrieves content available for offline access.
         "type": "video|document|quiz",
         "size": 15000000,
         "duration": 1800,
-        "downloadUrl": "https://cdn.coursefunnels.com/content/download/id",
-        "thumbnailUrl": "https://cdn.coursefunnels.com/thumbnails/id.jpg",
+        "downloadUrl": "https://cdn.manahg.com/content/download/id",
+        "thumbnailUrl": "https://cdn.manahg.com/thumbnails/id.jpg",
         "courseId": "course-id",
         "moduleId": "module-id",
         "lastUpdated": "2023-10-15T14:30:00Z"
@@ -226,7 +226,7 @@ Initiates content download for offline access.
   "data": {
     "downloadId": "download-job-id",
     "estimatedSize": 15000000,
-    "downloadUrl": "https://cdn.coursefunnels.com/content/download/id",
+    "downloadUrl": "https://cdn.manahg.com/content/download/id",
     "expiresAt": "2023-12-31T23:59:59Z"
   }
 }
@@ -417,7 +417,7 @@ Retrieves products available for purchase.
         "price": 19.99,
         "currency": "USD",
         "platformProductId": {
-          "ios": "com.coursefunnels.product1",
+          "ios": "com.manahg.product1",
           "android": "product_1"
         },
         "features": [
@@ -498,7 +498,7 @@ Processes a scanned QR code.
     "action": "view|register|download|verify",
     "title": "Item Title",
     "description": "Item Description",
-    "url": "https://coursefunnels.com/item/id",
+    "url": "https://manahg.com/item/id",
     "resourceId": "resource-id"
   }
 }
@@ -526,7 +526,7 @@ Generates a QR code for sharing.
 {
   "success": true,
   "data": {
-    "qrCodeUrl": "https://cdn.coursefunnels.com/qr/id.png",
+    "qrCodeUrl": "https://cdn.manahg.com/qr/id.png",
     "qrCodeData": "encoded-qr-data",
     "expiresAt": "2023-12-31T23:59:59Z"
   }
@@ -910,9 +910,9 @@ The mobile API follows semantic versioning. Breaking changes will be introduced 
 
 For easier integration with the mobile API, use our official mobile SDKs:
 
-- [iOS SDK](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/mobile/ios/sdk)
-- [Android SDK](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/mobile/android/sdk)
-- [Flutter SDK](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/mobile/flutter/sdk)
+- [iOS SDK](https://github.com/AlAhmedElHamed/manahg/tree/master/mobile/ios/sdk)
+- [Android SDK](https://github.com/AlAhmedElHamed/manahg/tree/master/mobile/android/sdk)
+- [Flutter SDK](https://github.com/AlAhmedElHamed/manahg/tree/master/mobile/flutter/sdk)
 
 ## Error Handling
 
@@ -933,4 +933,4 @@ The mobile API is designed to support offline functionality. Applications should
 
 ## Support
 
-For mobile API support, contact mobile-api-support@coursefunnels.com or visit the [Mobile Developer Portal](https://developers.coursefunnels.com/mobile).
+For mobile API support, contact mobile-api-support@manahg.com or visit the [Mobile Developer Portal](https://developers.manahg.com/mobile).

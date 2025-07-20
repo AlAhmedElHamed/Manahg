@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document provides comprehensive documentation for the Phase 1 Critical APIs implementation for the CourseFunnels platform. Phase 1 includes Critical Dashboard APIs, Core Analytics Systems, and User Management Core functionality.
+This document provides comprehensive documentation for the Phase 1 Critical APIs implementation for the manahg platform. Phase 1 includes Critical Dashboard APIs, Core Analytics Systems, and User Management Core functionality.
 
 ## Implementation Status
 
@@ -400,8 +400,8 @@ npm test -- --testNamePattern="Admin Dashboard APIs"
 
 ```env
 # Database
-MONGODB_URI=mongodb://localhost:27017/coursefunnels
-MONGODB_TEST_URI=mongodb://localhost:27017/coursefunnels_test
+MONGODB_URI=mongodb://localhost:27017/manahg
+MONGODB_TEST_URI=mongodb://localhost:27017/manahg_test
 
 # JWT
 JWT_SECRET=your_jwt_secret_key

@@ -14,7 +14,7 @@ const OfflineContentPage = () => {
   return (
     <>
       <Helmet>
-        <title>Offline Content | CourseFunnels</title>
+        <title>Offline Content | manahg</title>
         <meta name="description" content="Manage your offline content to access courses without an internet connection." />
       </Helmet>
 

@@ -334,7 +334,7 @@ const handlePermissionToggle = useCallback((resourceId, roleName, action) => {
                 <label>{t('admin.accessControl.tenantDomain')}</label>
                 <input 
                   type="text" 
-                  value={`${selectedTenant.id}.coursefunnels.com`}
+                  value={`${selectedTenant.id}.manahg.com`}
                   readOnly={!hasRoleLevel(ROLES.SUPER_ADMIN.level)}
                 />
               </div>

@@ -1,8 +1,8 @@
-# CourseFunnels Server Consolidation
+# manahg Server Consolidation
 
 ## Overview
 
-This document explains the server consolidation performed on the CourseFunnels backend. We've combined multiple server variants into a single, robust implementation with enhanced logging and monitoring capabilities.
+This document explains the server consolidation performed on the manahg backend. We've combined multiple server variants into a single, robust implementation with enhanced logging and monitoring capabilities.
 
 ## Changes Made
 

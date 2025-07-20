@@ -560,7 +560,7 @@ const oauthController = {
             scope: authCode.scope,
             type: 'access_token'
           },
-          process.env.JWT_SECRET || 'coursefunnels-secret-key',
+          process.env.JWT_SECRET || 'manahg-secret-key',
           { expiresIn: '1h' }
         );
         
@@ -666,7 +666,7 @@ const oauthController = {
             scope: oauthToken.scope,
             type: 'access_token'
           },
-          process.env.JWT_SECRET || 'coursefunnels-secret-key',
+          process.env.JWT_SECRET || 'manahg-secret-key',
           { expiresIn: '1h' }
         );
         
@@ -749,7 +749,7 @@ const oauthController = {
         // If token_type_hint is not provided or is invalid, try to determine the token type
         // For access tokens (JWT), try to decode it
         try {
-          const decoded = jwt.verify(token, process.env.JWT_SECRET || 'coursefunnels-secret-key');
+          const decoded = jwt.verify(token, process.env.JWT_SECRET || 'manahg-secret-key');
           if (decoded.type === 'access_token') {
             tokenType = 'access_token';
           }
@@ -763,7 +763,7 @@ const oauthController = {
       if (tokenType === 'access_token') {
         try {
           // Verify the token to get the client ID and user ID
-          const decoded = jwt.verify(token, process.env.JWT_SECRET || 'coursefunnels-secret-key');
+          const decoded = jwt.verify(token, process.env.JWT_SECRET || 'manahg-secret-key');
           
           // Check if the token was issued for this client
           if (decoded.clientId !== client_id) {

@@ -49,7 +49,7 @@ const StudentCertificates = () => {
         certificateId: 'CF-PDS-2025-001',
         imageUrl: 'https://via.placeholder.com/800x600?text=Python+Certificate',
         downloadUrl: '#',
-        verificationUrl: 'https://coursefunnels.com/verify/CF-PDS-2025-001'
+        verificationUrl: 'https://manahg.com/verify/CF-PDS-2025-001'
       },
       {
         id: 2,
@@ -64,7 +64,7 @@ const StudentCertificates = () => {
         certificateId: 'CF-DME-2025-002',
         imageUrl: 'https://via.placeholder.com/800x600?text=Marketing+Certificate',
         downloadUrl: '#',
-        verificationUrl: 'https://coursefunnels.com/verify/CF-DME-2025-002'
+        verificationUrl: 'https://manahg.com/verify/CF-DME-2025-002'
       },
       {
         id: 3,
@@ -79,7 +79,7 @@ const StudentCertificates = () => {
         certificateId: 'CF-WDF-2025-003',
         imageUrl: 'https://via.placeholder.com/800x600?text=Web+Development+Certificate',
         downloadUrl: '#',
-        verificationUrl: 'https://coursefunnels.com/verify/CF-WDF-2025-003'
+        verificationUrl: 'https://manahg.com/verify/CF-WDF-2025-003'
       },
       {
         id: 4,
@@ -94,7 +94,7 @@ const StudentCertificates = () => {
         certificateId: 'CF-BA-2025-004',
         imageUrl: 'https://via.placeholder.com/800x600?text=Business+Analytics+Certificate',
         downloadUrl: '#',
-        verificationUrl: 'https://coursefunnels.com/verify/CF-BA-2025-004'
+        verificationUrl: 'https://manahg.com/verify/CF-BA-2025-004'
       }
     ];
     

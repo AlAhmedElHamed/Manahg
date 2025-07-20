@@ -587,7 +587,7 @@ const AffiliateDashboard = () => {
                     <input 
                       type="text" 
                       id="custom-url" 
-                      placeholder="https://coursefunnels.com/courses/web-development" 
+                      placeholder="https://manahg.com/courses/web-development" 
                     />
                   </div>
                   

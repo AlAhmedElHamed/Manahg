@@ -1,5 +1,5 @@
 /**
- * Comprehensive health check for CourseFunnels backend services
+ * Comprehensive health check for Manahg backend services
  * This script tests all major components of the backend to ensure they're working correctly
  */
 
@@ -11,7 +11,7 @@ const path = require('path');
 
 // Configuration
 const API_BASE_URL = `http://localhost:${process.env.PORT || 5000}`;
-const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
 
 // Results tracking
 const results = {
@@ -200,7 +200,11 @@ function checkModelFiles() {
   const modelsDir = path.join(__dirname, '..', 'models');
   const modelFiles = fs.readdirSync(modelsDir).filter(file => file.endsWith('.js'));
   
-  printInfo(`Found ${modeconst modelCategories = mockData.serviceHealthCheck_modelCategories;l: [],
+  printInfo(`Found ${modelFiles.length} model files`);
+  
+  const modelCategories = {
+    user: [],
+    course: [],
     analytics: [],
     certificate: [],
     other: []
@@ -249,7 +253,11 @@ function checkControllerFiles() {
   const controllersDir = path.join(__dirname, '..', 'controllers');
   const controllerFiles = fs.readdirSync(controllersDir).filter(file => file.endsWith('.js'));
   
-  printInfo(`Found ${controllerFiles.length} contconst advancedFeatures = mockData.serviceHealthCheck_advancedFeatures;: ['studyGroup.controller.js', 'discussion.controller.js'] }
+  printInfo(`Found ${controllerFiles.length} controller files`);
+  
+  const advancedFeatures = [
+    { name: 'Study Groups', files: ['studyGroup.controller.js'] },
+    { name: 'Discussions', files: ['discussion.controller.js'] }
   ];
   
   advancedFeatures.forEach(feature => {
@@ -276,7 +284,10 @@ function checkUtilFiles() {
   const utilsDir = path.join(__dirname, '..', 'utils');
   const utilFiles = fs.readdirSync(utilsDir).filter(file => file.endsWith('.js'));
   
-  printInfo(`Found ${utilFileconst keyUtils = mockData.serviceHealthCheck_keyUtils;,
+  printInfo(`Found ${utilFiles.length} utility files`);
+  
+  const keyUtils = [
+    { name: 'Email Utilities', files: ['emailUtils.js'] },
     { name: 'PDF Generation', files: ['pdfGenerator.js'] }
   ];
   
@@ -299,7 +310,7 @@ function checkUtilFiles() {
 
 // Main function to run all checks
 async function runAllChecks() {
-  console.log(`${colors.magenta}CourseFunnels Backend Health Check${colors.reset}`);
+  console.log(`${colors.magenta}Manahg Backend Health Check${colors.reset}`);
   console.log(`Running at: ${new Date().toLocaleString()}`);
   
   await checkDatabase();

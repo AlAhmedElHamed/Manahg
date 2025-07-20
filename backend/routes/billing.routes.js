@@ -6,6 +6,26 @@ const { authorize } = require('../middleware/authorize');
 const { PERMISSIONS } = require('../models/user.model');
 
 /**
+ * @route   GET /api/billing
+ * @desc    Get billing overview and summary
+ * @access  Private
+ */
+router.get('/', authenticate, (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Billing API',
+    endpoints: [
+      '/invoices',
+      '/invoices/:id',
+      '/receipts',
+      '/statistics'
+    ],
+    billingEnabled: true,
+    version: '1.0.0'
+  });
+});
+
+/**
  * @route   GET /api/billing/invoices
  * @desc    Get all invoices for the current user
  * @access  Private

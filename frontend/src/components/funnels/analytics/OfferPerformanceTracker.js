@@ -6,7 +6,7 @@ import {
   FaTrendingDown, FaEquals, FaChartBar, FaChartPie, FaTable
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './OfferPerformanceTracker.css';
 
 const OfferPerformanceTracker = ({ 
@@ -143,9 +143,9 @@ const OfferPerformanceTracker = ({
       setError(null);
       
       const [offerAnalytics, funnelAnalytics, engagementData] = await Promise.all([
-        courseFunnelsService.getOfferAnalytics(offerId, { dateRange }),
-        courseFunnelsService.getFunnelAnalytics(offerId, { dateRange }),
-        courseFunnelsService.getEngagementAnalytics({ offerId, dateRange })
+        manahgService.getOfferAnalytics(offerId, { dateRange }),
+        manahgService.getFunnelAnalytics(offerId, { dateRange }),
+        manahgService.getEngagementAnalytics({ offerId, dateRange })
       ]);
       
       if (offerAnalytics.success && funnelAnalytics.success && engagementData.success) {
@@ -273,7 +273,7 @@ const OfferPerformanceTracker = ({
   
   const handleExport = async () => {
     try {
-      const response = await courseFunnelsService.exportAnalytics('csv', {
+      const response = await manahgService.exportAnalytics('csv', {
         offerId,
         dateRange,
         viewMode

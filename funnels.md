@@ -1,8 +1,8 @@
-# Sales Funnel System - Advanced Feature Enhancement for CourseFunnels Platform
+# Sales Funnel System - Advanced Feature Enhancement for manahg Platform
 
 ## Overview
 
-This document outlines the enhancement of the existing sales funnel system in the CourseFunnels React/Node.js platform with advanced features. The platform already has basic funnel functionality implemented with models (`Funnel.js`, `offer.model.js`), controllers (`conversionTracking.controller.js`), and routes (`funnels.routes.js`, `conversionTracking.routes.js`). This enhancement adds drag-and-drop builder capabilities, advanced offer management, comprehensive analytics, A/B testing, and automation features specifically designed for online course sales and marketing.
+This document outlines the enhancement of the existing sales funnel system in the manahg React/Node.js platform with advanced features. The platform already has basic funnel functionality implemented with models (`Funnel.js`, `offer.model.js`), controllers (`conversionTracking.controller.js`), and routes (`funnels.routes.js`, `conversionTracking.routes.js`). This enhancement adds drag-and-drop builder capabilities, advanced offer management, comprehensive analytics, A/B testing, and automation features specifically designed for online course sales and marketing.
 
 ## Current Implementation Status
 
@@ -36,7 +36,7 @@ This document outlines the enhancement of the existing sales funnel system in th
 
 #### Modern Technology Stack:
 ```javascript
-// CourseFunnels Platform Architecture
+// manahg Platform Architecture
 const TechnologyStack = {
   // Frontend
   'React 18+': 'Component-based UI with TypeScript',
@@ -551,7 +551,7 @@ const PaymentPackages = {
 ### 8. Conditional Logic & Flow Control
 
 #### Advanced Conditional Steps:
-CourseFunnels provides sophisticated conditional logic for dynamic funnel paths based on user behavior, learning progress, and engagement data:
+manahg provides sophisticated conditional logic for dynamic funnel paths based on user behavior, learning progress, and engagement data:
 
 - **Course Progress Conditions**: Route based on completion percentage and quiz scores
 - **Learning Path Logic**: Adaptive content delivery based on skill level
@@ -932,7 +932,7 @@ CREATE TABLE offer_skip_rules (
 
 #### Core Endpoints:
 ```javascript
-// API Routes for CourseFunnels
+// API Routes for manahg
 const APIRoutes = {
   // Funnel Management
   'GET /api/v1/funnels': 'List all funnels with pagination and filtering',
@@ -1261,7 +1261,7 @@ const PaymentGatewayManager = () => {
 }
 ```
 
-## Implementation Roadmap for CourseFunnels Enhancement
+## Implementation Roadmap for manahg Enhancement
 
 ### Phase 1: Frontend Enhancement (Weeks 1-3)
 
@@ -1283,7 +1283,7 @@ const PaymentGatewayManager = () => {
 #### **Week 2: UI/UX Improvements**
 **Task 2.1: Component Library Integration (Days 6-8)**
 - Subtask 2.1.1: Integrate Ant Design or Material-UI components
-- Subtask 2.1.2: Create custom theme for CourseFunnels branding
+- Subtask 2.1.2: Create custom theme for manahg branding
 - Subtask 2.1.3: Standardize button, form, and modal components
 - Subtask 2.1.4: Implement dark/light mode toggle
 - **Deliverable**: Consistent UI component library
@@ -1570,7 +1570,7 @@ const PaymentGatewayManager = () => {
   - Advanced security implementation
   - Comprehensive monitoring and maintenance systems
 
-## Key Considerations for CourseFunnels
+## Key Considerations for manahg
 
 ### 1. Course-Specific Adaptations
 - **Learning Path Funnels**: Multi-course progression paths
@@ -1595,9 +1595,9 @@ const PaymentGatewayManager = () => {
 - **Database Optimization**: Indexed queries for analytics
 - **Microservices Architecture**: Scalable service separation
 
-## CourseFunnels Enhancement Summary
+## manahg Enhancement Summary
 
-This comprehensive `funnels.md` documentation details the enhancement of the existing CourseFunnels React/Node.js platform with advanced sales funnel capabilities:
+This comprehensive `funnels.md` documentation details the enhancement of the existing manahg React/Node.js platform with advanced sales funnel capabilities:
 
 ### Current Architecture (Already Implemented):
 - **Frontend**: React with modern component architecture
@@ -1661,6 +1661,6 @@ This comprehensive `funnels.md` documentation details the enhancement of the exi
 
 ## Conclusion
 
-WPFunnels Pro provides a comprehensive foundation for building advanced sales funnel functionality. The key features - visual builder, offer management, analytics, A/B testing, and automation - can be effectively adapted for the CourseFunnels platform with course-specific enhancements. The modular architecture and REST API approach make it suitable for a React/Node.js implementation while maintaining scalability and performance.
+WPFunnels Pro provides a comprehensive foundation for building advanced sales funnel functionality. The key features - visual builder, offer management, analytics, A/B testing, and automation - can be effectively adapted for the manahg platform with course-specific enhancements. The modular architecture and REST API approach make it suitable for a React/Node.js implementation while maintaining scalability and performance.
 
-This comprehensive analysis provides the foundation for implementing a robust, feature-rich funnel system specifically tailored for the CourseFunnels platform, incorporating all the advanced capabilities found in WPFunnels Pro while adapting them for the unique needs of online course sales and marketing.
+This comprehensive analysis provides the foundation for implementing a robust, feature-rich funnel system specifically tailored for the manahg platform, incorporating all the advanced capabilities found in WPFunnels Pro while adapting them for the unique needs of online course sales and marketing.

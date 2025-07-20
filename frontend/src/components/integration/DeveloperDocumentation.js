@@ -74,10 +74,10 @@ const DeveloperDocumentation = () => {
             <h3>Base URL</h3>
             <p>All API requests should be made to the following base URL:</p>
             <div className="code-block">
-              <code>https://api.coursefunnels.com/v1</code>
+              <code>https://api.manahg.com/v1</code>
               <button 
                 className="copy-button"
-                onClick={() => copyToClipboard('https://api.coursefunnels.com/v1', 'base-url')}
+                onClick={() => copyToClipboard('https://api.manahg.com/v1', 'base-url')}
               >
                 {copiedSnippet === 'base-url' ? <FaCheck /> : <FaClipboard />}
               </button>
@@ -102,8 +102,8 @@ const DeveloperDocumentation = () => {
           <h2>Getting Access</h2>
           
           <p>
-            To use the CourseFunnels API, you'll need an API key. You can generate one in your 
-            CourseFunnels dashboard under Settings → API & Integrations.
+            To use the manahg API, you'll need an API key. You can generate one in your 
+            manahg dashboard under Settings → API & Integrations.
           </p>
           
           <div className="warning-box">
@@ -130,7 +130,7 @@ const DeveloperDocumentation = () => {
           <h1>Authentication</h1>
           
           <p>
-            The CourseFunnels API uses OAuth 2.0 for authentication. You need to generate an API key 
+            The manahg API uses OAuth 2.0 for authentication. You need to generate an API key 
             from your dashboard and include it in your requests.
           </p>
           
@@ -173,11 +173,11 @@ const DeveloperDocumentation = () => {
           
           <div className="code-block">
             <code>
-              https://api.coursefunnels.com/v1/courses?api_key=YOUR_API_KEY
+              https://api.manahg.com/v1/courses?api_key=YOUR_API_KEY
             </code>
             <button 
               className="copy-button"
-              onClick={() => copyToClipboard('https://api.coursefunnels.com/v1/courses?api_key=YOUR_API_KEY', 'query-param')}
+              onClick={() => copyToClipboard('https://api.manahg.com/v1/courses?api_key=YOUR_API_KEY', 'query-param')}
             >
               {copiedSnippet === 'query-param' ? <FaCheck /> : <FaClipboard />}
             </button>
@@ -189,14 +189,14 @@ const DeveloperDocumentation = () => {
             <pre>
               <code>
 {`curl -X GET \\
-  https://api.coursefunnels.com/v1/courses \\
+  https://api.manahg.com/v1/courses \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json"`}
               </code>
               <button 
                 className="copy-button"
                 onClick={() => copyToClipboard(`curl -X GET \\
-  https://api.coursefunnels.com/v1/courses \\
+  https://api.manahg.com/v1/courses \\
   -H "Authorization: Bearer YOUR_API_KEY" \\
   -H "Content-Type: application/json"`, 'curl-example')}
               >
@@ -225,16 +225,16 @@ const DeveloperDocumentation = () => {
           <h1>Webhooks Overview</h1>
           
           <p>
-            Webhooks allow you to receive real-time notifications when certain events occur in your CourseFunnels account. 
+            Webhooks allow you to receive real-time notifications when certain events occur in your manahg account. 
             Instead of constantly polling the API for changes, webhooks push data to your application as events happen.
           </p>
           
           <h2>How Webhooks Work</h2>
           
           <ol>
-            <li>You register a URL endpoint in your CourseFunnels dashboard</li>
+            <li>You register a URL endpoint in your manahg dashboard</li>
             <li>You select which events you want to be notified about</li>
-            <li>When an event occurs, CourseFunnels sends an HTTP POST request to your endpoint</li>
+            <li>When an event occurs, manahg sends an HTTP POST request to your endpoint</li>
             <li>Your application processes the webhook payload and takes appropriate action</li>
           </ol>
           
@@ -277,7 +277,7 @@ const DeveloperDocumentation = () => {
           </p>
           
           <ol>
-            <li>Go to your CourseFunnels dashboard</li>
+            <li>Go to your manahg dashboard</li>
             <li>Navigate to Settings → API & Integrations → Webhooks</li>
             <li>Click "Add Webhook"</li>
             <li>Enter your endpoint URL</li>
@@ -288,11 +288,11 @@ const DeveloperDocumentation = () => {
           <h2>Best Practices</h2>
           
           <ul>
-            <li><strong>Verify webhook signatures</strong> to ensure requests are coming from CourseFunnels</li>
+            <li><strong>Verify webhook signatures</strong> to ensure requests are coming from manahg</li>
             <li><strong>Respond quickly</strong> with a 200 status code to acknowledge receipt</li>
             <li><strong>Process webhooks asynchronously</strong> to avoid timeout issues</li>
             <li><strong>Implement retry logic</strong> in case your endpoint is temporarily unavailable</li>
-            <li><strong>Monitor webhook deliveries</strong> in your CourseFunnels dashboard</li>
+            <li><strong>Monitor webhook deliveries</strong> in your manahg dashboard</li>
           </ul>
           
           <p>

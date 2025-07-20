@@ -11,7 +11,7 @@ const EarlyAccessPage = () => {
       <div className="early-access-hero">
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title">{t('earlyAccess:heroTitle', 'Get Early Access to CourseFunnels')}</h1>
+            <h1 className="hero-title">{t('earlyAccess:heroTitle', 'Get Early Access to manahg')}</h1>
             <p className="hero-subtitle">
               {t('earlyAccess:heroSubtitle', 'Join our exclusive beta program and be among the first to experience our powerful course creation platform')}
             </p>

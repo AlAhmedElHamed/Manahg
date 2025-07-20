@@ -5,7 +5,7 @@ import {
   FaGraduationCap, FaBookmark, FaHeart, FaShoppingCart
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './BundleRecommendationEngine.css';
 
 const BundleRecommendationEngine = ({ 
@@ -384,7 +384,7 @@ const BundleRecommendationEngine = ({
       setLoading(true);
       setError(null);
       
-      const response = await courseFunnelsService.getBundles({
+      const response = await manahgService.getBundles({
         featured: true,
         includeStats: true
       });
@@ -442,7 +442,7 @@ const BundleRecommendationEngine = ({
   // Load AI-powered recommendations
   const loadAIRecommendations = async () => {
     try {
-      const response = await courseFunnelsService.getBundleRecommendations(userProfile);
+      const response = await manahgService.getBundleRecommendations(userProfile);
       
       if (response.success && response.data) {
         // Update bundles with AI recommendations

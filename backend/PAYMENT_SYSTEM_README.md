@@ -1,6 +1,6 @@
 # Payment System Implementation
 
-This document outlines the enhanced payment system implementation for the CourseFunnels platform, based on Phase 1 of the payment roadmap.
+This document outlines the enhanced payment system implementation for the manahg platform, based on Phase 1 of the payment roadmap.
 
 ## Overview
 

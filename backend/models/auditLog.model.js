@@ -50,4 +50,5 @@ auditLogSchema.index({ user: 1, timestamp: -1 });
 auditLogSchema.index({ targetUser: 1, timestamp: -1 });
 auditLogSchema.index({ action: 1, timestamp: -1 });
 
-module.exports = mongoose.model('AuditLog', auditLogSchema);
+// Check if model already exists to prevent overwrite errors
+module.exports = mongoose.models.AuditLog || mongoose.model('AuditLog', auditLogSchema);

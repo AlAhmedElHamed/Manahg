@@ -1,5 +1,5 @@
 /**
- * Simple Database Seed Script for CourseFunnels
+ * Simple Database Seed Script for manahg
  * 
  * This script populates the database with minimal test data for development
  * after removing frontend mock data.
@@ -15,7 +15,7 @@ const User = require('../models/user.model');
 // Connect to MongoDB
 async function connectDB() {
   try {
-    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
     await mongoose.connect(MONGO_URI);
     console.log('MongoDB connected for seeding');
     return true;
@@ -38,7 +38,7 @@ async function seedDatabase() {
     console.log('----------------------------');
     
     // Create or update superadmin user
-    const superAdminUser = await User.findOne({ email: 'superadmin@coursefunnels.com' });
+    const superAdminUser = await User.findOne({ email: 'superadmin@manahg.com' });
     
     // Hash the password
     const superAdminSalt = await bcrypt.genSalt(10);
@@ -47,7 +47,7 @@ async function seedDatabase() {
     if (!superAdminUser) {
       await User.create({
         name: 'Super Admin',
-        email: 'superadmin@coursefunnels.com',
+        email: 'superadmin@manahg.com',
         password: superAdminHashedPassword,
         role: 'superadmin',
         isActive: true,
@@ -64,7 +64,7 @@ async function seedDatabase() {
     }
     
     // Create or update test admin user
-    const adminUser = await User.findOne({ email: 'admin@coursefunnels.com' });
+    const adminUser = await User.findOne({ email: 'admin@manahg.com' });
     
     // Hash the password
     const adminSalt = await bcrypt.genSalt(10);
@@ -73,7 +73,7 @@ async function seedDatabase() {
     if (!adminUser) {
       await User.create({
         name: 'Admin User',
-        email: 'admin@coursefunnels.com',
+        email: 'admin@manahg.com',
         password: adminHashedPassword,
         role: 'admin',
         isActive: true,
@@ -90,7 +90,7 @@ async function seedDatabase() {
     }
     
     // Create or update test instructor
-    const instructor = await User.findOne({ email: 'instructor@coursefunnels.com' });
+    const instructor = await User.findOne({ email: 'instructor@manahg.com' });
     
     // Hash the password
     const instructorSalt = await bcrypt.genSalt(10);
@@ -99,7 +99,7 @@ async function seedDatabase() {
     if (!instructor) {
       await User.create({
         name: 'Test Instructor',
-        email: 'instructor@coursefunnels.com',
+        email: 'instructor@manahg.com',
         password: instructorHashedPassword,
         role: 'instructor',
         isActive: true,
@@ -116,7 +116,7 @@ async function seedDatabase() {
     }
     
     // Create or update test student
-    const student = await User.findOne({ email: 'student@coursefunnels.com' });
+    const student = await User.findOne({ email: 'student@manahg.com' });
     
     // Hash the password
     const studentSalt = await bcrypt.genSalt(10);
@@ -125,7 +125,7 @@ async function seedDatabase() {
     if (!student) {
       await User.create({
         name: 'Test Student',
-        email: 'student@coursefunnels.com',
+        email: 'student@manahg.com',
         password: studentHashedPassword,
         role: 'student',
         isActive: true,
@@ -142,7 +142,7 @@ async function seedDatabase() {
     }
     
     // Create or update test affiliate
-    const affiliate = await User.findOne({ email: 'affiliate@coursefunnels.com' });
+    const affiliate = await User.findOne({ email: 'affiliate@manahg.com' });
     
     // Hash the password
     const affiliateSalt = await bcrypt.genSalt(10);
@@ -151,7 +151,7 @@ async function seedDatabase() {
     if (!affiliate) {
       await User.create({
         name: 'Test Affiliate',
-        email: 'affiliate@coursefunnels.com',
+        email: 'affiliate@manahg.com',
         password: affiliateHashedPassword,
         role: 'affiliate',
         isActive: true,
@@ -168,7 +168,7 @@ async function seedDatabase() {
     }
     
     // Create or update test school admin
-    const schoolAdmin = await User.findOne({ email: 'schooladmin@coursefunnels.com' });
+    const schoolAdmin = await User.findOne({ email: 'schooladmin@manahg.com' });
     
     // Hash the password
     const schoolAdminSalt = await bcrypt.genSalt(10);
@@ -177,7 +177,7 @@ async function seedDatabase() {
     if (!schoolAdmin) {
       await User.create({
         name: 'Test School Admin',
-        email: 'schooladmin@coursefunnels.com',
+        email: 'schooladmin@manahg.com',
         password: schoolAdminHashedPassword,
         role: 'school_admin',
         isActive: true,

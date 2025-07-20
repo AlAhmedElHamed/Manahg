@@ -425,7 +425,7 @@ const sendStaffInvitationEmail = async (email, data) => {
     <p>Click the link below to accept this invitation:</p>
     <p><a href="${acceptUrl}" style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 4px;">Accept Invitation</a></p>
     <p>If you don't want to accept this invitation, you can simply ignore this email.</p>
-    <p>Thank you,<br>The CourseFunnels Team</p>
+    <p>Thank you,<br>The manahg Team</p>
   `;
   
   try {

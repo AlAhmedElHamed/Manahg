@@ -4,7 +4,7 @@ class CommunicationService {
   constructor() {
     this.baseURL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
     this.api = axios.create({
-      baseURL: this.baseURL,
+      baseURL: `${this.baseURL}/api`,
       timeout: 30000,
       headers: {
         'Content-Type': 'application/json',
@@ -53,7 +53,7 @@ class CommunicationService {
   // Get all announcements for instructor
   async getAnnouncements(instructorId, filters = {}) {
     return this.retryRequest(async () => {
-      const response = await this.api.get(`/api/instructor/communication/announcements`, {
+      const response = await this.api.get(`/instructor/communication/announcements`, {
         params: filters
       });
       return response.data;
@@ -63,7 +63,7 @@ class CommunicationService {
   // Get instructor's courses for announcement targeting
   async getInstructorCourses(instructorId) {
     return this.retryRequest(async () => {
-      const response = await this.api.get(`/api/courses`, {
+      const response = await this.api.get(`/courses`, {
         params: { instructor: instructorId }
       });
       return response.data;
@@ -73,7 +73,7 @@ class CommunicationService {
   // Create new announcement
   async createAnnouncement(instructorId, announcementData) {
     return this.retryRequest(async () => {
-      const response = await this.api.post(`/api/instructor/communication/announcements`, announcementData);
+      const response = await this.api.post(`/instructor/communication/announcements`, announcementData);
       return response.data;
     });
   }
@@ -81,7 +81,7 @@ class CommunicationService {
   // Update announcement
   async updateAnnouncement(instructorId, announcementId, announcementData) {
     return this.retryRequest(async () => {
-      const response = await this.api.put(`/api/instructor/communication/announcements/${announcementId}`, announcementData);
+      const response = await this.api.put(`/instructor/communication/announcements/${announcementId}`, announcementData);
       return response.data;
     });
   }
@@ -89,7 +89,7 @@ class CommunicationService {
   // Delete announcement
   async deleteAnnouncement(instructorId, announcementId) {
     return this.retryRequest(async () => {
-      const response = await this.api.delete(`/api/instructor/communication/announcements/${announcementId}`);
+      const response = await this.api.delete(`/instructor/communication/announcements/${announcementId}`);
       return response.data;
     });
   }
@@ -97,7 +97,7 @@ class CommunicationService {
   // Publish announcement
   async publishAnnouncement(instructorId, announcementId) {
     return this.retryRequest(async () => {
-      const response = await this.api.post(`/api/instructor/communication/announcements/${announcementId}/send`);
+      const response = await this.api.post(`/instructor/communication/announcements/${announcementId}/send`);
       return response.data;
     });
   }

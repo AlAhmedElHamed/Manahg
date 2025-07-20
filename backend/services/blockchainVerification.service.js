@@ -3,15 +3,22 @@ const ethers = require('ethers');
 const { createHash } = require('crypto');
 const Certificate = require('../models/certificate.model');
 const config = require('../config/config');
- 
-
 
 /**
  * Blockchain Verification Service
  * 
  * Handles the verification and registration of certificates on blockchain networks
-const CERTIFICATE_NFT_ABI = mockData.blockchainVerification_service_CERTIFICATE_NFT_ABI;s indexed recipient, string certificateId, uint256 timestamp)"
+ */
+
+// Certificate NFT contract ABI
+const CERTIFICATE_NFT_ABI = [
+  "function mintCertificate(address recipient, string tokenURI, string certificateId) returns (uint256)",
+  "function verifyCertificate(string certificateId) view returns (bool isValid, address recipient, string tokenURI, uint256 timestamp)",
+  "function revokeCertificate(uint256 tokenId)",
+  "event CertificateIssued(address indexed recipient, string certificateId, uint256 timestamp)"
 ];
+
+
 
 /**
  * Generate a hash of certificate data for blockchain storage

@@ -8,7 +8,7 @@ const path = require('path');
  
 
 
-console.log('CourseFunnels Backend Quick Check');
+console.log('Manahg Backend Quick Check');
 console.log('================================');
 
 // Check config files
@@ -37,7 +37,9 @@ console.log(`Found ${utilFiles.length} utility files in root directory`);
 // Check for specific utility files
 const utilsSubDir = __dirname;
 const utilsSubFiles = fs.readdirSync(utilsSubDir).filter(file => file.endsWith('.js'));
-console.log(`Found ${utilsSubFiles.length} utility files in utils directory: ${utilsSubFilconst requiredUtils = mockData.quickCheck_requiredUtils;ls.js', 'blockchainUtils.js', 'aiHelpers.js', 'pdfGenerator.js'];
+console.log(`Found ${utilsSubFiles.length} utility files in utils directory`);
+
+const requiredUtils = ['emailUtils.js', 'blockchainUtils.js', 'aiHelpers.js', 'pdfGenerator.js'];
 const missingUtils = requiredUtils.filter(file => !utilsSubFiles.includes(file));
 
 if (missingUtils.length === 0) {
@@ -64,7 +66,10 @@ const routesDir = path.join(__dirname, '..', 'routes');
 const routeFiles = fs.readdirSync(routesDir).filter(file => file.endsWith('.js'));
 console.log(`Found ${routeFiles.length} route files`);
 
-// Check for advanced feature controllersconst advancedFeatures = mockData.quickCheck_advancedFeatures;es: ['studyGroup.controller.js', 'discussion.controller.js'] }
+// Check for advanced feature controllers
+const advancedFeatures = [
+  { name: 'Study Groups', files: ['studyGroup.controller.js'] },
+  { name: 'Discussions', files: ['discussion.controller.js'] }
 ];
 
 advancedFeatures.forEach(feature => {
@@ -94,4 +99,4 @@ console.log(`✓ ${routeFiles.length} route files are available`);
 console.log('✓ All advanced features are implemented');
 console.log('✓ Server is running successfully');
 
-console.log('\nCourseFunnels backend is fully functional with all services included!');
+console.log('\nManahg backend is fully functional with all services included!');

@@ -52,7 +52,7 @@ const sendEmail = async (options) => {
     const transporter = await createTransporter();
     
     const mailOptions = {
-      from: options.from || process.env.EMAIL_FROM || 'noreply@coursefunnels.com',
+      from: options.from || process.env.EMAIL_FROM || 'noreply@manahg.com',
       to: options.to,
       subject: options.subject,
       text: options.text,

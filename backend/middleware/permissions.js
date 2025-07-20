@@ -32,7 +32,10 @@ exports.checkPermission = (permission) => {
       }
 
       // Check OAuth token scopes if request is authenticated with OAuth
-      if (req.const scopeMap = mockData.permissions_scopeMap;ts': 'admin',
+      if (req.oauth) {
+        // Use mock data for development/testing during rebranding
+        const scopeMap = mockData.permissions_scopeMap || {
+          'admin': 'admin',
           // Add more mappings as needed
         };
 

@@ -470,14 +470,14 @@ const fetchTest = useCallback(async () => { {
               <button 
                 className="btn-copy"
                 onClick={() => {
-                  navigator.clipboard.writeText(`<script src="https://coursefunnels.com/api/ab-testing/script/${testId}"></script>`);
+                  navigator.clipboard.writeText(`<script src="https://manahg.com/api/ab-testing/script/${testId}"></script>`);
                   alert('Code copied to clipboard!');
                 }}
               >
                 <i className="fas fa-copy"></i> Copy
               </button>
             </div>
-            <pre><code>{`<script src="https://coursefunnels.com/api/ab-testing/script/${testId}"></script>`}</code></pre>
+            <pre><code>{`<script src="https://manahg.com/api/ab-testing/script/${testId}"></script>`}</code></pre>
           </div>
           
           <div className="implementation-notes">

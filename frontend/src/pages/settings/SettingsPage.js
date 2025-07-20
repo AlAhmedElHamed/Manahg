@@ -70,7 +70,7 @@ const SettingsPage = () => {
                         <Col md={6}>
                           <Form.Group className="mb-3">
                             <Form.Label>Site URL</Form.Label>
-                            <Form.Control type="text" defaultValue="https://coursefunnels.com" />
+                            <Form.Control type="text" defaultValue="https://manahg.com" />
                           </Form.Group>
                         </Col>
                       </Row>
@@ -79,7 +79,7 @@ const SettingsPage = () => {
                         <Col md={6}>
                           <Form.Group className="mb-3">
                             <Form.Label>Admin Email</Form.Label>
-                            <Form.Control type="email" defaultValue="admin@coursefunnels.com" />
+                            <Form.Control type="email" defaultValue="admin@manahg.com" />
                           </Form.Group>
                         </Col>
                         <Col md={6}>

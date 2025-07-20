@@ -11,7 +11,7 @@ const User = require('./models/user.model');
 // Connect to MongoDB
 async function connectDB() {
   try {
-    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
     await mongoose.connect(MONGO_URI);
     console.log('MongoDB connected for checking users');
     return true;

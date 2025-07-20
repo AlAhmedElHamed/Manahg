@@ -2,7 +2,7 @@
 
 ## Overview
 
-The LTI Content Provider Framework enables course creators to easily create, manage, and share content via Learning Tools Interoperability (LTI) with external Learning Management Systems (LMS). This framework extends CourseFunnels' LTI capabilities by allowing content to be shared through LTI deep linking, providing a seamless integration experience for users of external LMS platforms.
+The LTI Content Provider Framework enables course creators to easily create, manage, and share content via Learning Tools Interoperability (LTI) with external Learning Management Systems (LMS). This framework extends manahg' LTI capabilities by allowing content to be shared through LTI deep linking, providing a seamless integration experience for users of external LMS platforms.
 
 ## Key Components
 
@@ -149,8 +149,8 @@ Creates a new LTI content item.
   "title": "Introduction to Biology",
   "description": "An introductory video about biology concepts",
   "type": "ltiResourceLink",
-  "url": "https://coursefunnels.com/courses/biology/intro",
-  "thumbnail": "https://coursefunnels.com/thumbnails/biology-intro.jpg",
+  "url": "https://manahg.com/courses/biology/intro",
+  "thumbnail": "https://manahg.com/thumbnails/biology-intro.jpg",
   "courseId": "course-id",
   "metadata": {
     "difficulty": "beginner",
@@ -168,8 +168,8 @@ Creates a new LTI content item.
     "title": "Introduction to Biology",
     "description": "An introductory video about biology concepts",
     "type": "ltiResourceLink",
-    "url": "https://coursefunnels.com/courses/biology/intro",
-    "thumbnail": "https://coursefunnels.com/thumbnails/biology-intro.jpg",
+    "url": "https://manahg.com/courses/biology/intro",
+    "thumbnail": "https://manahg.com/thumbnails/biology-intro.jpg",
     "courseId": "course-id",
     "createdBy": "user-id",
     "schoolId": "school-id",
@@ -211,8 +211,8 @@ Retrieves a list of LTI content items.
         "title": "Introduction to Biology",
         "description": "An introductory video about biology concepts",
         "type": "ltiResourceLink",
-        "url": "https://coursefunnels.com/courses/biology/intro",
-        "thumbnail": "https://coursefunnels.com/thumbnails/biology-intro.jpg",
+        "url": "https://manahg.com/courses/biology/intro",
+        "thumbnail": "https://manahg.com/thumbnails/biology-intro.jpg",
         "courseId": "course-id",
         "usageStats": {
           "timesShared": 5,
@@ -238,7 +238,7 @@ Updates an existing LTI content item.
 {
   "title": "Updated Biology Introduction",
   "description": "An updated introductory video about biology concepts",
-  "thumbnail": "https://coursefunnels.com/thumbnails/biology-intro-updated.jpg"
+  "thumbnail": "https://manahg.com/thumbnails/biology-intro-updated.jpg"
 }
 ```
 
@@ -251,8 +251,8 @@ Updates an existing LTI content item.
     "title": "Updated Biology Introduction",
     "description": "An updated introductory video about biology concepts",
     "type": "ltiResourceLink",
-    "url": "https://coursefunnels.com/courses/biology/intro",
-    "thumbnail": "https://coursefunnels.com/thumbnails/biology-intro-updated.jpg",
+    "url": "https://manahg.com/courses/biology/intro",
+    "thumbnail": "https://manahg.com/thumbnails/biology-intro-updated.jpg",
     "updatedAt": "2023-12-15T11:30:00Z"
   }
 }

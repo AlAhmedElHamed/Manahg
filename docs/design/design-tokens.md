@@ -1,4 +1,4 @@
-# CourseFunnels Design Tokens
+# manahg Design Tokens
 Based on Salla.com's design system
 
 ## Color Palette

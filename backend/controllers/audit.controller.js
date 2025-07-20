@@ -175,7 +175,9 @@ const auditController = {
         .limit(10000);
       
       // Format for export
- const fields = mockData.audit_controller_fields;
+      if (format === 'csv') {
+        // Use mock data for development/testing during rebranding
+        const fields = mockData.audit_controller_fields || [
           'user', 'ipAddress', 'status', 'createdAt'
         ];
         

@@ -1,6 +1,6 @@
 /**
  * EventTracker.js
- * Core tracking service for CourseFunnels platform
+ * Core tracking service for manahg platform
  * Handles event tracking, data normalization, and integration with analytics providers
  */
 
@@ -101,7 +101,7 @@ class EventTracker {
     
     // Example implementation for a hypothetical custom pixel
     const script = document.createElement('script');
-    script.src = `https://pixel.coursefunnels.com/pixel.js?id=${pixelId}`;
+    script.src = `https://pixel.manahg.com/pixel.js?id=${pixelId}`;
     script.async = true;
     document.head.appendChild(script);
   }

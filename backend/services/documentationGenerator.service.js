@@ -233,12 +233,12 @@ class DocumentationGeneratorService {
     const spec = {
       openapi: '3.0.0',
       info: {
-        title: 'CourseFunnels API',
+        title: 'Manahg API',
         version: '2.0.0',
-        description: 'Comprehensive API for the CourseFunnels learning management system',
+        description: 'Comprehensive API for the Manahg learning management system',
         contact: {
-          name: 'CourseFunnels Support',
-          email: 'support@coursefunnels.com'
+          name: 'Manahg Support',
+          email: 'support@manahg.com'
         }
       },
       servers: [
@@ -247,7 +247,7 @@ class DocumentationGeneratorService {
           description: 'Development server'
         },
         {
-          url: 'https://api.coursefunnels.com',
+          url: 'https://api.manahg.com',
           description: 'Production server'
         }
       ],
@@ -362,11 +362,11 @@ class DocumentationGeneratorService {
    * Generate markdown API documentation
    */
   async generateMarkdownApiDocs(endpoints) {
-    let markdown = `# CourseFunnels API Reference\n\n`;
-    markdown += `This document provides comprehensive information about the CourseFunnels API endpoints.\n\n`;
+    let markdown = `# Manahg API Reference\n\n`;
+    markdown += `This document provides comprehensive information about the Manahg API endpoints.\n\n`;
     markdown += `## Base URL\n\n`;
     markdown += `- Development: \`http://localhost:5000\`\n`;
-    markdown += `- Production: \`https://api.coursefunnels.com\`\n\n`;
+    markdown += `- Production: \`https://api.manahg.com\`\n\n`;
     markdown += `## Authentication\n\n`;
     markdown += `All API requests require authentication using JWT tokens. Include the token in the Authorization header:\n\n`;
     markdown += `\`\`\`\nAuthorization: Bearer <your-jwt-token>\n\`\`\`\n\n`;
@@ -428,8 +428,8 @@ class DocumentationGeneratorService {
   async generatePostmanCollection(endpoints) {
     const collection = {
       info: {
-        name: 'CourseFunnels API',
-        description: 'Complete API collection for CourseFunnels',
+        name: 'Manahg API',
+        description: 'Complete API collection for Manahg',
         schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json'
       },
       auth: {
@@ -516,14 +516,14 @@ class DocumentationGeneratorService {
    * Generate Quick Start Guide
    */
   async generateQuickStartGuide() {
-    return `# CourseFunnels Quick Start Guide
+    return `# Manahg Quick Start Guide
 
-Welcome to CourseFunnels! This guide will help you get started quickly.
+Welcome to Manahg! This guide will help you get started quickly.
 
 ## Getting Started
 
 ### 1. Account Setup
-1. Sign up for a CourseFunnels account
+1. Sign up for a Manahg account
 2. Verify your email address
 3. Complete your profile setup
 4. Choose your role (Student, Instructor, or Administrator)
@@ -595,7 +595,7 @@ For detailed instructions on any feature, refer to the complete user manual or w
    * Generate User Manual
    */
   async generateUserManual() {
-    return `# CourseFunnels User Manual
+    return `# Manahg User Manual
 
 ## Table of Contents
 
@@ -612,7 +612,7 @@ For detailed instructions on any feature, refer to the complete user manual or w
 
 ## Introduction
 
-CourseFunnels is a comprehensive learning management system designed to facilitate online education and training. This manual provides detailed instructions for all user types.
+Manahg is a comprehensive learning management system designed to facilitate online education and training. This manual provides detailed instructions for all user types.
 
 ## Getting Started
 
@@ -798,18 +798,18 @@ For additional questions, please contact our support team.
    * Generate Video Scripts
    */
   async generateVideoScripts() {
-    return `# CourseFunnels Video Tutorial Scripts
+    return `# manahg Video Tutorial Scripts
 
-## Script 1: Getting Started with CourseFunnels
+## Script 1: Getting Started with manahg
 
 **Duration**: 5 minutes
 **Target Audience**: New users (all roles)
 
 ### Introduction (30 seconds)
-"Welcome to CourseFunnels! I'm [Name], and I'll guide you through getting started with our learning management system. Whether you're a student, instructor, or administrator, this tutorial will help you navigate the platform effectively."
+"Welcome to manahg! I'm [Name], and I'll guide you through getting started with our learning management system. Whether you're a student, instructor, or administrator, this tutorial will help you navigate the platform effectively."
 
 ### Account Setup (1 minute)
-"First, let's create your account. Navigate to coursefunnels.com and click 'Sign Up'. Fill in your details - name, email, and password. Choose your role carefully as this determines your available features. After submitting, check your email for verification."
+"First, let's create your account. Navigate to manahg.com and click 'Sign Up'. Fill in your details - name, email, and password. Choose your role carefully as this determines your available features. After submitting, check your email for verification."
 
 ### Dashboard Tour (2 minutes)
 "Once logged in, you'll see your dashboard. The navigation menu on the left provides access to all features. The main area shows your recent activity and quick actions. Notice the notification bell for important updates and the profile menu for account settings."
@@ -818,7 +818,7 @@ For additional questions, please contact our support team.
 "For students: Click 'Browse Courses' to explore available content. For instructors: Use 'Create Course' to start building. For administrators: Visit 'School Settings' to configure your institution. Each role has tailored quick actions on the dashboard."
 
 ### Conclusion (30 seconds)
-"That's your introduction to CourseFunnels! Explore the platform, and don't hesitate to use our help resources. Next, watch our role-specific tutorials for detailed guidance. Happy learning!"
+"That's your introduction to manahg! Explore the platform, and don't hesitate to use our help resources. Next, watch our role-specific tutorials for detailed guidance. Happy learning!"
 
 ---
 
@@ -828,7 +828,7 @@ For additional questions, please contact our support team.
 **Target Audience**: Instructors
 
 ### Introduction (30 seconds)
-"Ready to create your first course on CourseFunnels? I'll walk you through our intuitive Course Builder, from initial setup to publishing your course."
+"Ready to create your first course on manahg? I'll walk you through our intuitive Course Builder, from initial setup to publishing your course."
 
 ### Course Setup (1.5 minutes)
 "Click 'Create Course' from your dashboard. Start with basic information - course title, description, and learning objectives. Set your pricing, enrollment limits, and prerequisites. Choose appropriate categories and tags for discoverability."
@@ -853,7 +853,7 @@ For additional questions, please contact our support team.
 **Target Audience**: Students
 
 ### Introduction (30 seconds)
-"Assessments are a key part of your learning journey on CourseFunnels. Let me show you how to navigate different question types and maximize your performance."
+"Assessments are a key part of your learning journey on manahg. Let me show you how to navigate different question types and maximize your performance."
 
 ### Accessing Assessments (1 minute)
 "Find assessments within your course modules. They're marked with a quiz icon. Check due dates and attempt limits before starting. Some assessments may have prerequisites - complete required content first."
@@ -875,7 +875,7 @@ For additional questions, please contact our support team.
 **Target Audience**: All users
 
 ### Introduction (30 seconds)
-"Effective communication enhances learning. CourseFunnels offers multiple ways to connect with instructors and peers. Let's explore these tools."
+"Effective communication enhances learning. manahg offers multiple ways to connect with instructors and peers. Let's explore these tools."
 
 ### Discussion Forums (2.5 minutes)
 "Access course discussions from the course menu. Browse existing topics or create new threads. Use clear, descriptive titles for your posts. Format text with the editor tools. Attach files when relevant. Follow forum etiquette - be respectful and constructive."
@@ -905,11 +905,11 @@ These scripts can be used to create professional video tutorials for your platfo
 ## Tutorial 1: Platform Navigation
 
 ### Overview
-Guided tour of the CourseFunnels interface with interactive hotspots and step-by-step instructions.
+Guided tour of the manahg interface with interactive hotspots and step-by-step instructions.
 
 ### Steps
 1. **Welcome Screen**
-   - Overlay: "Welcome to CourseFunnels! Let's take a quick tour."
+   - Overlay: "Welcome to manahg! Let's take a quick tour."
    - Action: Click "Start Tour" button
 
 2. **Dashboard Highlight**
@@ -1101,18 +1101,18 @@ These interactive tutorials should be implemented using modern web technologies 
 
 ## General Questions
 
-### What is CourseFunnels?
-CourseFunnels is a comprehensive learning management system (LMS) designed for educational institutions, corporate training, and individual instructors. It provides tools for course creation, student management, assessments, and analytics.
+### What is manahg?
+manahg is a comprehensive learning management system (LMS) designed for educational institutions, corporate training, and individual instructors. It provides tools for course creation, student management, assessments, and analytics.
 
-### Who can use CourseFunnels?
-CourseFunnels is designed for:
+### Who can use manahg?
+manahg is designed for:
 - Educational institutions (schools, universities, training centers)
 - Corporate training departments
 - Individual instructors and trainers
 - Students and learners of all ages
 
 ### What devices and browsers are supported?
-CourseFunnels works on:
+manahg works on:
 - **Browsers**: Chrome, Firefox, Safari, Edge (latest versions)
 - **Devices**: Desktop computers, tablets, smartphones
 - **Operating Systems**: Windows, macOS, iOS, Android, Linux
@@ -1120,7 +1120,7 @@ CourseFunnels works on:
 ## Account and Access
 
 ### How do I create an account?
-1. Visit the CourseFunnels website
+1. Visit the manahg website
 2. Click "Sign Up"
 3. Fill in your information
 4. Verify your email address
@@ -1200,7 +1200,7 @@ Refund policies vary by institution and course. Check the specific refund policy
 5. Preview and publish your course
 
 ### Can I import content from other platforms?
-Yes, CourseFunnels supports importing content from various formats including SCORM packages, PowerPoint presentations, and other LMS exports.
+Yes, manahg supports importing content from various formats including SCORM packages, PowerPoint presentations, and other LMS exports.
 
 ### How do I grade assignments?
 1. Go to your course dashboard
@@ -1248,7 +1248,7 @@ Yes, administrators can customize branding, colors, logos, and domain names to m
 Access the analytics dashboard to view pre-built reports or create custom reports based on your specific needs.
 
 ### Can I integrate with other systems?
-CourseFunnels supports various integrations including SSO, SIS systems, payment gateways, and third-party tools via API.
+manahg supports various integrations including SSO, SIS systems, payment gateways, and third-party tools via API.
 
 ### How do I backup my data?
 Data backups are performed automatically. Contact support for information about data export options and backup schedules.
@@ -1273,18 +1273,18 @@ You'll receive an email notification about the failed payment. Update your payme
 We use industry-standard security measures including encryption, secure servers, and regular security audits to protect your data.
 
 ### Who can see my information?
-Your information is only visible to authorized personnel at your institution and CourseFunnels staff as needed for support.
+Your information is only visible to authorized personnel at your institution and manahg staff as needed for support.
 
 ### Can I export my data?
 Yes, you can request a copy of your personal data. Contact support for assistance with data export.
 
 ### How do I report a security concern?
-Contact our security team immediately at security@coursefunnels.com if you discover any security issues.
+Contact our security team immediately at security@manahg.com if you discover any security issues.
 
 ## Mobile App
 
 ### Is there a mobile app?
-Yes, CourseFunnels has mobile apps for iOS and Android devices. Download them from the App Store or Google Play.
+Yes, manahg has mobile apps for iOS and Android devices. Download them from the App Store or Google Play.
 
 ### Can I access all features on mobile?
 Most features are available on mobile, though some advanced functions may require a desktop browser.
@@ -1302,7 +1302,7 @@ Progress syncs automatically when you're connected to the internet. Offline prog
 ## Getting Help
 
 ### How do I contact support?
-- Email: support@coursefunnels.com
+- Email: support@manahg.com
 - Live chat: Available on the website during business hours
 - Help center: Access built-in help documentation
 - Community forums: Connect with other users
@@ -1331,7 +1331,7 @@ Yes, join our user community forums to connect with other users, share tips, and
    * Generate Troubleshooting Guide
    */
   async generateTroubleshootingGuide() {
-    return `# CourseFunnels Troubleshooting Guide
+    return `# manahg Troubleshooting Guide
 
 ## Quick Diagnostic Checklist
 
@@ -1532,7 +1532,7 @@ Before diving into specific issues, try these general troubleshooting steps:
    - Check spam/junk folder
    - Verify email address in profile
    - Check notification preferences
-   - Whitelist coursefunnels.com domain
+   - Whitelist manahg.com domain
 
 2. **In-App Notifications**
    - Refresh browser page
@@ -1701,7 +1701,7 @@ When contacting support, provide:
 
 ### Support Channels
 
-- **Email**: support@coursefunnels.com
+- **Email**: support@manahg.com
 - **Live Chat**: Available on website during business hours
 - **Phone**: Check website for current support number
 - **Help Center**: Built-in documentation and guides
@@ -1716,14 +1716,14 @@ When contacting support, provide:
    * Generate training index
    */
   async generateTrainingIndex(materials) {
-    return `# CourseFunnels Training Materials
+    return `# manahg Training Materials
 
-Welcome to the comprehensive training resource center for CourseFunnels. These materials are designed to help users of all levels master the platform effectively.
+Welcome to the comprehensive training resource center for manahg. These materials are designed to help users of all levels master the platform effectively.
 
 ## Quick Start Resources
 
 ### 🚀 [Quick Start Guide](./quickStartGuide.md)
-Get up and running with CourseFunnels in minutes. Perfect for new users who want to start immediately.
+Get up and running with manahg in minutes. Perfect for new users who want to start immediately.
 
 **What you'll learn:**
 - Account setup and first login
@@ -1788,7 +1788,7 @@ Hands-on, guided tutorials that let users learn by doing.
 ## Support Resources
 
 ### ❓ [Frequently Asked Questions](./faqDocument.md)
-Answers to the most common questions about using CourseFunnels.
+Answers to the most common questions about using manahg.
 
 **Categories covered:**
 - General platform questions
@@ -1942,11 +1942,11 @@ To suggest improvements or report issues with training materials, contact our do
    * Update main README
    */
   async updateMainReadme() {
-    const readme = `# CourseFunnels - Advanced Learning Management System
+    const readme = `# manahg - Advanced Learning Management System
 
 ## Overview
 
-CourseFunnels is a comprehensive, modern learning management system designed for educational institutions, corporate training, and individual instructors. Built with cutting-edge technology, it provides a seamless learning experience across all devices.
+manahg is a comprehensive, modern learning management system designed for educational institutions, corporate training, and individual instructors. Built with cutting-edge technology, it provides a seamless learning experience across all devices.
 
 ## Key Features
 
@@ -1994,10 +1994,10 @@ CourseFunnels is a comprehensive, modern learning management system designed for
 
 \`\`\`bash
 # Clone the repository
-git clone https://github.com/your-org/coursefunnels.git
+git clone https://github.com/your-org/manahg.git
 
 # Install dependencies
-cd coursefunnels
+cd manahg
 npm install
 
 # Set up environment variables
@@ -2013,7 +2013,7 @@ npm run dev
 \`\`\`env
 NODE_ENV=development
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/coursefunnels
+MONGODB_URI=mongodb://localhost:27017/manahg
 JWT_SECRET=your-secret-key
 EMAIL_SERVICE=your-email-service
 \`\`\`
@@ -2036,10 +2036,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-- **Email**: support@coursefunnels.com
+- **Email**: support@manahg.com
 - **Documentation**: [Help Center](./docs/)
-- **Community**: [User Forums](https://community.coursefunnels.com)
-- **Issues**: [GitHub Issues](https://github.com/your-org/coursefunnels/issues)
+- **Community**: [User Forums](https://community.manahg.com)
+- **Issues**: [GitHub Issues](https://github.com/your-org/manahg/issues)
 
 ## Roadmap
 
@@ -2052,7 +2052,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-**CourseFunnels** - Empowering education through technology.
+**manahg** - Empowering education through technology.
 `;
     
     await fs.writeFile(
@@ -2067,7 +2067,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
    * Generate role-specific guides
    */
   async generateStudentGuide() {
-    return `# Student Guide - CourseFunnels
+    return `# Student Guide - manahg
 
 ## Getting Started as a Student
 
@@ -2124,7 +2124,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
   }
 
   async generateInstructorGuide() {
-    return `# Instructor Guide - CourseFunnels
+    return `# Instructor Guide - manahg
 
 ## Getting Started as an Instructor
 
@@ -2191,7 +2191,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
   }
 
   async generateAdministratorGuide() {
-    return `# Administrator Guide - CourseFunnels
+    return `# Administrator Guide - manahg
 
 ## Getting Started as an Administrator
 

@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Backend Cleanup Utility
+ * manahg Backend Cleanup Utility
  * 
  * This script analyzes potentially redundant files in the backend and provides
  * recommendations for cleanup. It examines:
@@ -241,11 +241,11 @@ function analyzeCategory(category) {
 
 // Function to generate markdown report
 function generateReport(results) {
-  let markdown = '# CourseFunnels Backend Cleanup Recommendations\n\n';
+  let markdown = '# manahg Backend Cleanup Recommendations\n\n';
   markdown += `Generated on ${new Date().toISOString()}\n\n`;
   
   markdown += '## Summary\n\n';
-  markdown += 'This report analyzes potentially redundant files in the CourseFunnels backend and provides recommendations for cleanup.\n\n';
+  markdown += 'This report analyzes potentially redundant files in the manahg backend and provides recommendations for cleanup.\n\n';
   
   for (const result of results) {
     markdown += `## ${result.name}\n\n`;
@@ -287,7 +287,7 @@ function generateReport(results) {
 
 // Main execution
 async function main() {
-  console.log('Starting CourseFunnels Backend Cleanup Analysis...');
+  console.log('Starting manahg Backend Cleanup Analysis...');
   
   const results = [];
   for (const category of categories) {

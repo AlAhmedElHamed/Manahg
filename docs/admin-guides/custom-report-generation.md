@@ -71,7 +71,7 @@ The system implements several security measures:
 
 ### Creating a Custom Report
 
-1. Log in to your CourseFunnels school administrator account
+1. Log in to your manahg school administrator account
 2. Navigate to "Analytics" in the main navigation
 3. Select "Custom Reports" from the dropdown menu
 4. Click "Create New Report"
@@ -172,7 +172,7 @@ The custom report generation system exposes several RESTful API endpoints:
     },
     // Additional data points...
   ],
-  "downloadUrl": "https://api.coursefunnels.com/reports/download/r123456789"
+  "downloadUrl": "https://api.manahg.com/reports/download/r123456789"
 }
 ```
 
@@ -196,7 +196,7 @@ The custom report generation system exposes several RESTful API endpoints:
 
 ## Integration with Other Features
 
-The Custom Report Generation API integrates with several other CourseFunnels features:
+The Custom Report Generation API integrates with several other manahg features:
 
 - **School Analytics**: Pulls data from the core analytics system
 - **User Management**: Uses role-based permissions for report access

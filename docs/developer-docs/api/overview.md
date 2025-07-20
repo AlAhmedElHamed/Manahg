@@ -1,17 +1,17 @@
 # API Overview
 
-This document provides an overview of the CourseFunnels API, which allows developers to integrate with and extend the platform's functionality.
+This document provides an overview of the manahg API, which allows developers to integrate with and extend the platform's functionality.
 
 ## Introduction
 
-The CourseFunnels API is a RESTful API that uses standard HTTP methods and returns JSON responses. It provides access to resources such as courses, users, funnels, analytics, and more.
+The manahg API is a RESTful API that uses standard HTTP methods and returns JSON responses. It provides access to resources such as courses, users, funnels, analytics, and more.
 
 ## Base URL
 
 All API requests should be made to the following base URL:
 
 ```
-https://api.coursefunnels.com/v1
+https://api.manahg.com/v1
 ```
 
 For local development environments, use:
@@ -22,7 +22,7 @@ http://localhost:5000/api/v1
 
 ## Authentication
 
-The CourseFunnels API uses JWT (JSON Web Tokens) for authentication. To authenticate API requests, you need to include an `Authorization` header with a valid token:
+The manahg API uses JWT (JSON Web Tokens) for authentication. To authenticate API requests, you need to include an `Authorization` header with a valid token:
 
 ```
 Authorization: Bearer YOUR_JWT_TOKEN
@@ -84,7 +84,7 @@ The API version is included in the URL path (e.g., `/v1/`). When breaking change
 
 ## Available Endpoints
 
-The CourseFunnels API is organized into the following categories:
+The manahg API is organized into the following categories:
 
 - [Authentication](endpoints/authentication.md)
 - [Users](endpoints/users.md)
@@ -110,18 +110,18 @@ The CourseFunnels API is organized into the following categories:
 
 We provide official client libraries for easy integration:
 
-- [JavaScript/Node.js](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/sdk/js)
-- [Python](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/sdk/python)
-- [PHP](https://github.com/AlAhmedElHamed/coursefunnels/tree/master/sdk/php)
+- [JavaScript/Node.js](https://github.com/AlAhmedElHamed/manahg/tree/master/sdk/js)
+- [Python](https://github.com/AlAhmedElHamed/manahg/tree/master/sdk/python)
+- [PHP](https://github.com/AlAhmedElHamed/manahg/tree/master/sdk/php)
 
 ## API Explorer
 
-You can interactively explore the API using our [API Explorer](https://api.coursefunnels.com/explorer) tool, which provides a graphical interface for making API requests and viewing responses.
+You can interactively explore the API using our [API Explorer](https://api.manahg.com/explorer) tool, which provides a graphical interface for making API requests and viewing responses.
 
 ## Webhooks
 
-CourseFunnels supports webhooks for real-time notifications about events in your account. See the [Webhooks Documentation](webhooks.md) for details.
+manahg supports webhooks for real-time notifications about events in your account. See the [Webhooks Documentation](webhooks.md) for details.
 
 ## Support
 
-If you have questions or need assistance with the API, please contact our developer support team at api-support@coursefunnels.com.
+If you have questions or need assistance with the API, please contact our developer support team at api-support@manahg.com.

@@ -10,9 +10,9 @@ const SystemConfiguration = () => {
   
   // General settings state
   const [generalSettings, setGeneralSettings] = useState({
-    siteName: 'CourseFunnels',
+    siteName: 'manahg',
     siteDescription: 'The ultimate platform for creating and selling online courses',
-    adminEmail: 'admin@coursefunnels.com',
+    adminEmail: 'admin@manahg.com',
     userRegistration: true,
     defaultUserRole: 'student',
     dateFormat: 'MM/DD/YYYY',
@@ -30,11 +30,11 @@ const SystemConfiguration = () => {
     smtpUsername: '',
     smtpPassword: '',
     smtpEncryption: 'tls',
-    senderName: 'CourseFunnels',
-    senderEmail: 'noreply@coursefunnels.com',
+    senderName: 'manahg',
+    senderEmail: 'noreply@manahg.com',
     emailTemplate: 'default',
-    emailFooter: 'CourseFunnels © 2024. All rights reserved.',
-    emailSignature: 'The CourseFunnels Team',
+    emailFooter: 'manahg © 2024. All rights reserved.',
+    emailSignature: 'The manahg Team',
     testEmailRecipient: ''
   });
   

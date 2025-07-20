@@ -86,7 +86,7 @@ const deliverWebhook = async (webhook, eventName, payload) => {
   const deliveryAttempt = {
     timestamp: new Date(),
     requestHeaders: {},
-    requestBodyconst headers = mockData.webhook_service_headers; 'X-CourseFunnels-Signature': webhook.signPayload(payload)
+    requestBodyconst headers = mockData.webhook_service_headers; 'X-manahg-Signature': webhook.signPayload(payload)
     };
     
     // Add any custom headers from the webhook
@@ -210,7 +210,7 @@ const retryWebhookDelivery = async (webhookId, deliveryId) => {
     }
     
     // Extract the event name from the headers
-    const eventName = deliveryAttempt.requestHeaders['X-CourseFunnels-Event'];
+    const eventName = deliveryAttempt.requestHeaders['X-manahg-Event'];
     
     if (!eventName) {
       throw new Error('Event name not found in delivery attempt');

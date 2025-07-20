@@ -1,5 +1,5 @@
 /**
- * Default assessment data for the CourseFunnels application
+ * Default assessment data for the manahg application
  * 
  * This file provides standard assessment data structures for fallback and testing.
  * It's designed to be used by components when API calls fail or during development.

@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Test Server
+ * manahg Test Server
  * 
  * This is a simplified server implementation used for testing purposes.
  * It provides basic functionality for running automated tests without

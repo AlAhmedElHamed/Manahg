@@ -2,7 +2,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import axios from 'axios';
 import './UniversalVideoPlayer.css';
-import logo from '../../logo.svg';
+import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../contexts/LanguageContext';
+import { getLogoConfig } from '../../utils/logoUtils';
 import VideoAccessManager from '../../services/VideoAccessManager';
  
 
@@ -29,6 +31,10 @@ const UniversalVideoPlayer = ({
   userId = null,
   courseId = null
 }) => {
+  // Get theme and language contexts
+  const { theme } = useTheme();
+  const { language } = useLanguage();
+  
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [playerState, setPlayerState] = useState({
@@ -520,10 +526,11 @@ const UniversalVideoPlayer = ({
     const logoContainer = document.createElement('div');
     logoContainer.className = 'branding-logo';
     
-    // Create logo image
+    // Create logo image with dynamic theme and language support
+    const logoConfig = getLogoConfig(theme, language, 'Manahg');
     const logoImg = document.createElement('img');
-    logoImg.src = logo;
-    logoImg.alt = 'Manahg';
+    logoImg.src = logoConfig.url;
+    logoImg.alt = logoConfig.alt;
     
     // Create branding text
     const brandingText = document.createElement('div');

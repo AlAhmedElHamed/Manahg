@@ -31,7 +31,7 @@ app.use(express.json());
  
 // Define routes 
 app.get('/', function(req, res) { 
-  res.json({ message: 'Welcome to CourseFunnels API (Development Mode)' }); 
+  res.json({ message: 'Welcome to manahg API (Development Mode)' }); 
 }); 
  
 // Mock API endpoints for frontend development 

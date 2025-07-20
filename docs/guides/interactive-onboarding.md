@@ -1,6 +1,6 @@
-# CourseFunnels Interactive Onboarding System
+# manahg Interactive Onboarding System
 
-This document details the implementation and configuration of the interactive onboarding system in the CourseFunnels platform. The system is designed to guide new users through the platform's features and help them achieve their first success milestones.
+This document details the implementation and configuration of the interactive onboarding system in the manahg platform. The system is designed to guide new users through the platform's features and help them achieve their first success milestones.
 
 ## System Architecture
 
@@ -804,4 +804,4 @@ export const OnboardingCustomizer = () => {
 
 ## Conclusion
 
-The interactive onboarding system provides a structured, personalized introduction to the CourseFunnels platform. By guiding users through key features and helping them achieve initial success, the system increases engagement, reduces support requests, and improves user retention.
+The interactive onboarding system provides a structured, personalized introduction to the manahg platform. By guiding users through key features and helping them achieve initial success, the system increases engagement, reduces support requests, and improves user retention.

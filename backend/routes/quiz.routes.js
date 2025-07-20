@@ -1,5 +1,4 @@
 const express = require('express');
-const express = require('express');
 const router = express.Router();
 const quizController = require('../controllers/quiz.controller');
 const quizAttemptController = require('../controllers/quizAttempt.controller');
@@ -8,6 +7,26 @@ const { body, param, query } = require('express-validator');
 const auth = require('../middleware/auth');
 const authorize = require('../middleware/authorize');
 const rateLimit = require('express-rate-limit');
+
+/**
+ * @route   GET /api/quizzes
+ * @desc    Get quizzes overview
+ * @access  Public
+ */
+router.get('/', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Quizzes API',
+    endpoints: [
+      '/quizzes/:quizId',
+      '/courses/:courseId/quizzes',
+      '/quizzes/:quizId/attempts',
+      '/quizzes/:quizId/questions'
+    ],
+    quizzesEnabled: true,
+    version: '1.0.0'
+  });
+});
 
 // Rate limiting for quiz operations
 const quizRateLimit = rateLimit({

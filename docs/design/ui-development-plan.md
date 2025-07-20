@@ -1,8 +1,8 @@
-# CourseFunnels UI Development Plan
+# manahg UI Development Plan
 
 ## Overview
 
-This document outlines the detailed implementation plan for the UI Development phase (Phase 5) of the CourseFunnels project. The plan is based on the reference materials from LightFunnels and Salla.com, aiming to create a modern, consistent, and user-friendly interface across the application.
+This document outlines the detailed implementation plan for the UI Development phase (Phase 5) of the manahg project. The plan is based on the reference materials from LightFunnels and Salla.com, aiming to create a modern, consistent, and user-friendly interface across the application.
 
 ## Timeline
 

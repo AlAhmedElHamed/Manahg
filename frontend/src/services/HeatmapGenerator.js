@@ -1,6 +1,6 @@
 /**
  * HeatmapGenerator.js
- * Service for generating heatmaps in CourseFunnels platform
+ * Service for generating heatmaps in manahg platform
  * Creates click, scroll, and attention heatmaps for user interaction analysis
  */
 

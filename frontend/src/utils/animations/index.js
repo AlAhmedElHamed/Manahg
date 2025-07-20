@@ -11,7 +11,7 @@ import {
 } from '../defaultAnimationData';
 
 /**
- * Animation utilities for the CourseFunnels application
+ * Animation utilities for the manahg application
  * This file contains reusable animation configurations and helper functions
  */
 

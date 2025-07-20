@@ -170,7 +170,7 @@ if (rateLimit) {
 
 // Session configuration
 app.use(session({
-  secret: process.env.SESSION_SECRET || 'coursefunnels-secret',
+  secret: process.env.SESSION_SECRET || 'manahg-secret',
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -198,7 +198,7 @@ app.use((req, res, next) => {
 // MongoDB Connection
 const connectMongoDB = async () => {
   try {
-    const mongoURI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+    const mongoURI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
     // Updated Mongoose options - removed deprecated options
     await mongoose.connect(mongoURI);
     logger.info('MongoDB connected successfully');
@@ -343,7 +343,30 @@ const coreRoutes = [
   { path: './routes/auth.routes', mount: '/api/auth' },
   { path: './routes/courses.routes', mount: '/api/courses' },
   { path: './routes/users.routes', mount: '/api/users' },
-  { path: './routes/schools.routes', mount: '/api/schools' }
+  { path: './routes/schools.routes', mount: '/api/schools' },
+  // New explicit route registrations for previously missing endpoints
+  { path: './routes/assignments.routes', mount: '/api/assignments' },
+  { path: './routes/quizzes.routes', mount: '/api/quizzes' },
+  { path: './routes/settings.routes', mount: '/api/settings' },
+  { path: './routes/profile.routes', mount: '/api/profile' },
+  { path: './routes/notification.routes', mount: '/api/notifications' },
+  { path: './routes/reports.routes', mount: '/api/reports' },
+  { path: './routes/search.routes', mount: '/api/search' },
+  { path: './routes/instructors.routes', mount: '/api/instructors' },
+  { path: './routes/categories.routes', mount: '/api/categories' },
+  { path: './routes/billing.routes', mount: '/api/billing' },
+  { path: './routes/batchCertificate.routes', mount: '/api/batch-certificate' },
+  { path: './routes/certificateVerification.routes', mount: '/api/certificate-verification' },
+  { path: './routes/content-dripping.routes', mount: '/api/content-dripping' },
+  
+  // Instructor dashboard and related routes
+  { path: './routes/instructorDashboard.routes', mount: '/api/instructor/dashboard' },
+  { path: './routes/instructorAnalytics.routes', mount: '/api/instructor/analytics' },
+  { path: './routes/instructorAssessmentTools.routes', mount: '/api/instructor/assessments' },
+  { path: './routes/instructorCommunicationTools.routes', mount: '/api/instructor/communication' },
+  { path: './routes/instructorCourseManagement.routes', mount: '/api/instructor/courses' },
+  { path: './routes/instructorStudentManagement.routes', mount: '/api/instructor/students' },
+  { path: './routes/instructorMarketing.routes', mount: '/api/instructor/marketing' }
 ];
 
 coreRoutes.forEach(route => {

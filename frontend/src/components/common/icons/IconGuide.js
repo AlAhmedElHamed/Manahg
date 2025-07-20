@@ -37,7 +37,7 @@ const IconGuide = () => {
     <div className="icon-guide">
       <h1>Icon Guide</h1>
       <p className="icon-guide-description">
-        This guide displays all available icons in the CourseFunnels iconography system.
+        This guide displays all available icons in the manahg iconography system.
         Use these icons consistently throughout the application to maintain visual coherence.
       </p>
 

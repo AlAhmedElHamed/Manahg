@@ -107,7 +107,7 @@ cconst organizationSettingsController = mockData.organization_settings_controlle
       
       // Generate verification token
       const verificationToken = generateVerificationToken();
-      const verificationRecord = `coursefunnels-verification=${verificationToken}`;
+      const verificationRecord = `manahg-verification=${verificationToken}`;
       
       // Add domain to organization
       organization.domains.push({

@@ -37,7 +37,7 @@ const APIDocumentation = () => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'coursefunnels-api-spec.json';
+    a.download = 'manahg-api-spec.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -77,7 +77,7 @@ const APIDocumentation = () => {
           </Card.Header>
           <Card.Body>
             <p>
-              To authenticate with the CourseFunnels API using an API key, include your key in the request header:
+              To authenticate with the manahg API using an API key, include your key in the request header:
             </p>
             
             <div className="code-block mb-3">
@@ -197,7 +197,7 @@ const APIDocumentation = () => {
                     <Button 
                       variant="outline-secondary" 
                       size="sm"
-                      onClick={() => copyToClipboard(`fetch('https://api.coursefunnels.com/api/courses', {
+                      onClick={() => copyToClipboard(`fetch('https://api.manahg.com/api/courses', {
   method: 'GET',
   headers: {
     'X-API-Key': 'your_api_key_here',
@@ -212,7 +212,7 @@ const APIDocumentation = () => {
                     </Button>
                   </div>
                   <pre className="p-3 bg-light rounded">
-{`fetch('https://api.coursefunnels.com/api/courses', {
+{`fetch('https://api.manahg.com/api/courses', {
   method: 'GET',
   headers: {
     'X-API-Key': 'your_api_key_here',
@@ -239,14 +239,14 @@ const APIDocumentation = () => {
                       variant="outline-secondary" 
                       size="sm"
                       onClick={() => copyToClipboard(`// Step 1: Redirect user to authorization URL
-const authUrl = 'https://api.coursefunnels.com/api/oauth/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&scope=read write&state=RANDOM_STATE';
+const authUrl = 'https://api.manahg.com/api/oauth/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&scope=read write&state=RANDOM_STATE';
 window.location.href = authUrl;
 
 // Step 2: Exchange code for token (on your redirect page)
 const urlParams = new URLSearchParams(window.location.search);
 const code = urlParams.get('code');
 
-axios.post('https://api.coursefunnels.com/api/oauth/token', {
+axios.post('https://api.manahg.com/api/oauth/token', {
   grant_type: 'authorization_code',
   code: code,
   client_id: 'YOUR_CLIENT_ID',
@@ -262,7 +262,7 @@ axios.post('https://api.coursefunnels.com/api/oauth/token', {
 .catch(error => console.error('Error:', error));
 
 // Step 3: Use the access token
-axios.get('https://api.coursefunnels.com/api/courses', {
+axios.get('https://api.manahg.com/api/courses', {
   headers: {
     'Authorization': \`Bearer \${localStorage.getItem('access_token')}\`,
     'Content-Type': 'application/json'
@@ -276,14 +276,14 @@ axios.get('https://api.coursefunnels.com/api/courses', {
                   </div>
                   <pre className="p-3 bg-light rounded">
 {`// Step 1: Redirect user to authorization URL
-const authUrl = 'https://api.coursefunnels.com/api/oauth/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&scope=read write&state=RANDOM_STATE';
+const authUrl = 'https://api.manahg.com/api/oauth/authorize?response_type=code&client_id=YOUR_CLIENT_ID&redirect_uri=YOUR_REDIRECT_URI&scope=read write&state=RANDOM_STATE';
 window.location.href = authUrl;
 
 // Step 2: Exchange code for token (on your redirect page)
 const urlParams = new URLSearchParams(window.location.search);
 const code = urlParams.get('code');
 
-axios.post('https://api.coursefunnels.com/api/oauth/token', {
+axios.post('https://api.manahg.com/api/oauth/token', {
   grant_type: 'authorization_code',
   code: code,
   client_id: 'YOUR_CLIENT_ID',
@@ -299,7 +299,7 @@ axios.post('https://api.coursefunnels.com/api/oauth/token', {
 .catch(error => console.error('Error:', error));
 
 // Step 3: Use the access token
-axios.get('https://api.coursefunnels.com/api/courses', {
+axios.get('https://api.manahg.com/api/courses', {
   headers: {
     'Authorization': \`Bearer \${localStorage.getItem('access_token')}\`,
     'Content-Type': 'application/json'
@@ -333,7 +333,7 @@ headers = {
     'Content-Type': 'application/json'
 }
 
-response = requests.get('https://api.coursefunnels.com/api/courses', headers=headers)
+response = requests.get('https://api.manahg.com/api/courses', headers=headers)
 
 if response.status_code == 200:
     data = response.json()
@@ -354,7 +354,7 @@ headers = {
     'Content-Type': 'application/json'
 }
 
-response = requests.get('https://api.coursefunnels.com/api/courses', headers=headers)
+response = requests.get('https://api.manahg.com/api/courses', headers=headers)
 
 if response.status_code == 200:
     data = response.json()
@@ -384,7 +384,7 @@ from oauthlib.oauth2 import BackendApplicationClient
 # Client credentials
 client_id = 'YOUR_CLIENT_ID'
 client_secret = 'YOUR_CLIENT_SECRET'
-token_url = 'https://api.coursefunnels.com/api/oauth/token'
+token_url = 'https://api.manahg.com/api/oauth/token'
 
 # Create a session
 client = BackendApplicationClient(client_id=client_id)
@@ -403,7 +403,7 @@ headers = {
     'Content-Type': 'application/json'
 }
 
-response = oauth.get('https://api.coursefunnels.com/api/courses', headers=headers)
+response = oauth.get('https://api.manahg.com/api/courses', headers=headers)
 print(response.json())`)}
                     >
                       <FaCopy /> {copied ? 'Copied!' : 'Copy'}
@@ -416,7 +416,7 @@ from oauthlib.oauth2 import BackendApplicationClient
 # Client credentials
 client_id = 'YOUR_CLIENT_ID'
 client_secret = 'YOUR_CLIENT_SECRET'
-token_url = 'https://api.coursefunnels.com/api/oauth/token'
+token_url = 'https://api.manahg.com/api/oauth/token'
 
 # Create a session
 client = BackendApplicationClient(client_id=client_id)
@@ -435,7 +435,7 @@ headers = {
     'Content-Type': 'application/json'
 }
 
-response = oauth.get('https://api.coursefunnels.com/api/courses', headers=headers)
+response = oauth.get('https://api.manahg.com/api/courses', headers=headers)
 print(response.json())`}
                   </pre>
                 </div>
@@ -457,7 +457,7 @@ print(response.json())`}
                       size="sm"
                       onClick={() => copyToClipboard(`<?php
 $apiKey = 'your_api_key_here';
-$url = 'https://api.coursefunnels.com/api/courses';
+$url = 'https://api.manahg.com/api/courses';
 
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -485,7 +485,7 @@ if ($statusCode == 200) {
                   <pre className="p-3 bg-light rounded">
 {`<?php
 $apiKey = 'your_api_key_here';
-$url = 'https://api.coursefunnels.com/api/courses';
+$url = 'https://api.manahg.com/api/courses';
 
 $ch = curl_init($url);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);

@@ -1,13 +1,13 @@
-/// Application configuration constants for CourseFunnels Student App
+/// Application configuration constants for manahg Student App
 class AppConfig {
   // App Information
-  static const String appName = 'CourseFunnels Student';
+  static const String appName = 'manahg Student';
   static const String appVersion = '1.0.0';
   static const String buildNumber = '1';
-  static const String packageName = 'com.coursefunnels.student';
+  static const String packageName = 'com.manahg.student';
   
   // API Configuration
-  static const String baseUrl = 'https://api.coursefunnels.com';
+  static const String baseUrl = 'https://api.manahg.com';
   static const String apiVersion = 'v1';
   static const String studentApiPath = '/student';
   
@@ -127,9 +127,9 @@ class AppConfig {
   // Get environment-specific base URL
   static String get environmentBaseUrl {
     if (isDevelopment) {
-      return 'https://dev-api.coursefunnels.com';
+      return 'https://dev-api.manahg.com';
     } else if (isStaging) {
-      return 'https://staging-api.coursefunnels.com';
+      return 'https://staging-api.manahg.com';
     } else {
       return baseUrl;
     }

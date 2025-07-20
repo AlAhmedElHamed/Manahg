@@ -2,7 +2,7 @@
  * Course Service
  * 
  * This module provides methods for interacting with the course-related endpoints
- * of the CourseFunnels API.
+ * of the manahg API.
  */
 
 import apiClient from './apiClient';

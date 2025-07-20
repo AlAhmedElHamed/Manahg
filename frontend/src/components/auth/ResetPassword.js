@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { LockIcon } from '../common/icons';
 import AuthFooter from './AuthFooter';
+import Logo from '../common/Logo';
 import StyledInput from '../common/StyledInput';
 import StyledButton from '../common/StyledButton';
 import './ResetPassword.css';
@@ -244,7 +245,7 @@ const validateToken = useCallback(async () => {
       
       <div className="auth-card reset-password-card">
         <div className="auth-logo">
-          <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="courseFunnels" />
+          <Logo height="40px" alt="Manahg" />
         </div>
         
         <h1 className="auth-title">{t('resetPassword')}</h1>

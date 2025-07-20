@@ -3,7 +3,7 @@
 **Current Status: Phase 9.5 Implementation Complete**
 
 ## Overview
-This document details the AI-powered features integrated into the CourseFunnels platform across various user roles and system components. These features enhance learning experiences, content creation, assessment, and platform management through advanced machine learning algorithms. All core AI features planned for Phase 6 have been successfully implemented.
+This document details the AI-powered features integrated into the manahg platform across various user roles and system components. These features enhance learning experiences, content creation, assessment, and platform management through advanced machine learning algorithms. All core AI features planned for Phase 6 have been successfully implemented.
 
 ## 1. Student/Customer Dashboard AI Features
 

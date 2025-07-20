@@ -39,11 +39,11 @@ router.get('/script/:funnelId', (req, res) => {
   
   // Send the tracking script with the funnel ID embedded
   res.send(`
-    // CourseFunnels Conversion Tracking Script
+    // manahg Conversion Tracking Script
     (function() {
       // Configuration
       const funnelId = "${funnelId}";
-      const apiEndpoint = "${process.env.NODE_ENV === 'production' ? 'https://api.coursefunnels.com' : 'http://localhost:5000'}/api/conversion-tracking/events";
+      const apiEndpoint = "${process.env.NODE_ENV === 'production' ? 'https://api.manahg.com' : 'http://localhost:5000'}/api/conversion-tracking/events";
       
       // Helper functions
       function generateId() {
@@ -153,7 +153,7 @@ router.get('/script/:funnelId', (req, res) => {
       window.addEventListener('beforeunload', trackAbandonment);
       
       // Expose tracking functions globally
-      window.CourseFunnels = {
+      window.manahg = {
         trackConversion: trackConversion
       };
     })();

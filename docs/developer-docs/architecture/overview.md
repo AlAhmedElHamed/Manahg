@@ -1,10 +1,10 @@
 # Architecture Overview
 
-This document provides a high-level overview of the CourseFunnels system architecture.
+This document provides a high-level overview of the manahg system architecture.
 
 ## System Architecture
 
-CourseFunnels is built using a modern microservices architecture with a clear separation between the frontend and backend components.
+manahg is built using a modern microservices architecture with a clear separation between the frontend and backend components.
 
 ```
 ┌─────────────────┐     ┌─────────────────┐     ┌─────────────────┐
@@ -23,7 +23,7 @@ CourseFunnels is built using a modern microservices architecture with a clear se
 
 ### Client Layer
 
-The frontend of CourseFunnels is built as a Single Page Application (SPA) using React.js. Key components include:
+The frontend of manahg is built as a Single Page Application (SPA) using React.js. Key components include:
 
 - **React.js**: Core framework for building the user interface
 - **Redux**: State management for complex application state
@@ -83,7 +83,7 @@ Services communicate using a combination of:
 
 ## Security Architecture
 
-CourseFunnels implements multiple security measures:
+manahg implements multiple security measures:
 
 - JWT-based authentication
 - Role-based access control (RBAC)
@@ -106,7 +106,7 @@ The production environment uses containerization with Docker and orchestration w
 
 ## Scalability Considerations
 
-CourseFunnels is designed to scale horizontally:
+manahg is designed to scale horizontally:
 
 - Stateless API servers can be scaled independently
 - Database sharding for large data volumes

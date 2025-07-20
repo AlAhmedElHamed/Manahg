@@ -1,15 +1,15 @@
-# CourseFunnels System Architecture
+# manahg System Architecture
 
-This document describes the overall architecture of the CourseFunnels platform, including the system components, their interactions, and the technical decisions that shaped the implementation.
+This document describes the overall architecture of the manahg platform, including the system components, their interactions, and the technical decisions that shaped the implementation.
 
 ## Architecture Overview
 
-CourseFunnels is built as a modern web application with a clear separation between frontend and backend services. The architecture follows a microservices approach for scalability and maintainability.
+manahg is built as a modern web application with a clear separation between frontend and backend services. The architecture follows a microservices approach for scalability and maintainability.
 
 ```
 ┌───────────────────────────────────────────────────────────────────────┐
 │                                                                       │
-│                        CourseFunnels Platform                         │
+│                        manahg Platform                         │
 │                                                                       │
 ├───────────┬───────────────┬───────────────┬────────────┬─────────────┤
 │           │               │               │            │             │

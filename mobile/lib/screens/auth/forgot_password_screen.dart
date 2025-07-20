@@ -466,7 +466,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen>
           ),
           SizedBox(height: 12),
           Text(
-            'If you\'re having trouble resetting your password, please contact our support team at support@coursefunnels.com',
+            'If you\'re having trouble resetting your password, please contact our support team at support@manahg.com',
             style: TextStyle(
               fontSize: 14,
               color: Colors.grey[600],

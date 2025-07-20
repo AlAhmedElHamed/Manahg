@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Student Portfolio System allows learners to create and manage professional portfolios showcasing their work, achievements, and skills acquired through CourseFunnels courses. This feature enables students to build a comprehensive digital presence that demonstrates their learning journey and accomplishments to potential employers, educational institutions, or professional networks.
+The Student Portfolio System allows learners to create and manage professional portfolios showcasing their work, achievements, and skills acquired through manahg courses. This feature enables students to build a comprehensive digital presence that demonstrates their learning journey and accomplishments to potential employers, educational institutions, or professional networks.
 
 ## Features
 
@@ -42,7 +42,7 @@ The Student Portfolio System allows learners to create and manage professional p
 ### Creating Your Portfolio
 
 1. **Access the Portfolio Manager**
-   - Log in to your CourseFunnels account
+   - Log in to your manahg account
    - Navigate to "My Profile" in the user menu
    - Select "Portfolio" from the sidebar
 
@@ -127,7 +127,7 @@ The portfolio system exposes several RESTful API endpoints:
 
 ## Integration with Other Features
 
-The Student Portfolio System integrates with several other CourseFunnels features:
+The Student Portfolio System integrates with several other manahg features:
 
 - **Certificate System**: Automatically add earned certificates to portfolios
 - **Gamification**: Display badges and achievements in portfolios

@@ -1,5 +1,5 @@
 /**
- * Rate limiting middleware for CourseFunnels API
+ * Rate limiting middleware for manahg API
  */
 const rateLimit = require('express-rate-limit');
 const RedisStore = require('rate-limit-redis');

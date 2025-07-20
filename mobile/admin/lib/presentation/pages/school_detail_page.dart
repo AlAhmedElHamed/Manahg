@@ -11,7 +11,7 @@ import 'school_subscription_page.dart';
 class SchoolDetailPage extends StatefulWidget {
   final String schoolId;
 
-  const SchoolDetailPage({Key? key, required this.schoolId}) : super(key: key);
+  const SchoolDetailPage({super.key, required this.schoolId});
 
   @override
   _SchoolDetailPageState createState() => _SchoolDetailPageState();

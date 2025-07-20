@@ -1,21 +1,21 @@
-# CourseFunnels User Guide
+# manahg User Guide
 
 ## Introduction
 
-Welcome to CourseFunnels, the all-in-one platform for creating, marketing, and selling online courses. This guide will help you navigate the platform and make the most of its features.
+Welcome to manahg, the all-in-one platform for creating, marketing, and selling online courses. This guide will help you navigate the platform and make the most of its features.
 
 ## Getting Started
 
 ### Account Creation and Login
 
 1. **Registration**: 
-   - Visit [coursefunnels.com/register](https://coursefunnels.com/register)
+   - Visit [manahg.com/register](https://manahg.com/register)
    - Enter your name, email, and password
    - Select your account type (Instructor or Student)
    - Verify your email address via the link sent to your inbox
 
 2. **Login**:
-   - Go to [coursefunnels.com/login](https://coursefunnels.com/login)
+   - Go to [manahg.com/login](https://manahg.com/login)
    - Enter your email and password
    - Use "Remember Me" for quicker access on trusted devices
 

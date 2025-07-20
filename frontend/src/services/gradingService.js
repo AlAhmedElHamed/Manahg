@@ -15,7 +15,7 @@ class GradingService {
    */
   async getGradebook(courseId, params = {}) {
     try {
-      const response = await apiClient.get(`/api/instructor/grading/gradebook/${courseId}`, { params });
+      const response = await apiClient.get(`/instructor/grading/gradebook/${courseId}`, { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching gradebook:', error);
@@ -30,7 +30,7 @@ class GradingService {
    */
   async getPendingGrading(params = {}) {
     try {
-      const response = await apiClient.get('/api/instructor/grading/pending', { params });
+      const response = await apiClient.get('/instructor/grading/pending', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching pending grading:', error);
@@ -46,7 +46,7 @@ class GradingService {
    */
   async gradeSubmission(submissionId, gradeData) {
     try {
-      const response = await apiClient.post(`/api/instructor/grading/submissions/${submissionId}`, gradeData);
+      const response = await apiClient.post(`/instructor/grading/submissions/${submissionId}`, gradeData);
       return response.data;
     } catch (error) {
       console.error('Error grading submission:', error);
@@ -61,7 +61,7 @@ class GradingService {
    */
   async bulkGradeSubmissions(submissions) {
     try {
-      const response = await apiClient.post('/api/instructor/grading/bulk-grade', { submissions });
+      const response = await apiClient.post('/instructor/grading/bulk-grade', { submissions });
       return response.data;
     } catch (error) {
       console.error('Error bulk grading submissions:', error);
@@ -75,7 +75,7 @@ class GradingService {
    */
   async getFeedbackTemplates() {
     try {
-      const response = await apiClient.get('/api/instructor/grading/feedback-templates');
+      const response = await apiClient.get('/instructor/grading/feedback-templates');
       return response.data;
     } catch (error) {
       console.error('Error fetching feedback templates:', error);
@@ -91,8 +91,8 @@ class GradingService {
   async saveFeedbackTemplate(templateData) {
     try {
       const url = templateData.id 
-        ? `/api/instructor/grading/feedback-templates/${templateData.id}`
-        : '/api/instructor/grading/feedback-templates';
+        ? `/instructor/grading/feedback-templates/${templateData.id}`
+        : '/instructor/grading/feedback-templates';
       const method = templateData.id ? 'put' : 'post';
       const response = await apiClient[method](url, templateData);
       return response.data;
@@ -109,7 +109,7 @@ class GradingService {
    */
   async deleteFeedbackTemplate(templateId) {
     try {
-      const response = await apiClient.delete(`/api/instructor/grading/feedback-templates/${templateId}`);
+      const response = await apiClient.delete(`/instructor/grading/feedback-templates/${templateId}`);
       return response.data;
     } catch (error) {
       console.error('Error deleting feedback template:', error);
@@ -124,7 +124,7 @@ class GradingService {
    */
   async getGradingRubrics(params = {}) {
     try {
-      const response = await apiClient.get('/api/instructor/grading/rubrics', { params });
+      const response = await apiClient.get('/instructor/grading/rubrics', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching grading rubrics:', error);
@@ -140,8 +140,8 @@ class GradingService {
   async saveGradingRubric(rubricData) {
     try {
       const url = rubricData.id 
-        ? `/api/instructor/grading/rubrics/${rubricData.id}`
-        : '/api/instructor/grading/rubrics';
+        ? `/instructor/grading/rubrics/${rubricData.id}`
+        : '/instructor/grading/rubrics';
       const method = rubricData.id ? 'put' : 'post';
       const response = await apiClient[method](url, rubricData);
       return response.data;
@@ -158,7 +158,7 @@ class GradingService {
    */
   async getGradingAnalytics(courseId) {
     try {
-      const response = await apiClient.get(`/api/instructor/grading/analytics/${courseId}`);
+      const response = await apiClient.get(`/instructor/grading/analytics/${courseId}`);
       return response.data;
     } catch (error) {
       console.error('Error fetching grading analytics:', error);
@@ -174,7 +174,7 @@ class GradingService {
    */
   async exportGrades(courseId, options = {}) {
     try {
-      const response = await apiClient.post(`/api/instructor/grading/export/${courseId}`, options, {
+      const response = await apiClient.post(`/instructor/grading/export/${courseId}`, options, {
         responseType: 'blob'
       });
       return response.data;
@@ -192,7 +192,7 @@ class GradingService {
    */
   async importGrades(courseId, fileData) {
     try {
-      const response = await apiClient.post(`/api/instructor/grading/import/${courseId}`, fileData, {
+      const response = await apiClient.post(`/instructor/grading/import/${courseId}`, fileData, {
         headers: {
           'Content-Type': 'multipart/form-data'
         }
@@ -213,8 +213,8 @@ class GradingService {
   async getGradeDistribution(courseId, assignmentId = null) {
     try {
       const url = assignmentId 
-        ? `/api/instructor/grading/distribution/${courseId}/${assignmentId}`
-        : `/api/instructor/grading/distribution/${courseId}`;
+        ? `/instructor/grading/distribution/${courseId}/${assignmentId}`
+        : `/instructor/grading/distribution/${courseId}`;
       const response = await apiClient.get(url);
       return response.data;
     } catch (error) {
@@ -231,7 +231,7 @@ class GradingService {
    */
   async sendGradeNotifications(studentIds, assignmentId) {
     try {
-      const response = await apiClient.post('/api/instructor/grading/notifications', {
+      const response = await apiClient.post('/instructor/grading/notifications', {
         studentIds,
         assignmentId
       });
@@ -250,7 +250,7 @@ class GradingService {
    */
   async getInstructorFeedback(instructorId, params = {}) {
     try {
-      const response = await apiClient.get(`/api/instructor/feedback/${instructorId}`, { params });
+      const response = await apiClient.get(`/instructor/feedback/${instructorId}`, { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching instructor feedback:', error);
@@ -313,7 +313,7 @@ class GradingService {
    */
   async getStudentGrades(params = {}) {
     try {
-      const response = await apiClient.get('/api/student/grades', { params });
+      const response = await apiClient.get('/student/grades', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching student grades:', error);
@@ -328,7 +328,7 @@ class GradingService {
    */
   async getAssignmentGrade(assignmentId) {
     try {
-      const response = await apiClient.get(`/api/student/grades/assignment/${assignmentId}`);
+      const response = await apiClient.get(`/student/grades/assignment/${assignmentId}`);
       return response.data;
     } catch (error) {
       console.error('Error fetching assignment grade:', error);
@@ -344,7 +344,7 @@ class GradingService {
    */
   async requestGradeReview(gradeId, reason) {
     try {
-      const response = await apiClient.post(`/api/student/grades/${gradeId}/review-request`, { reason });
+      const response = await apiClient.post(`/student/grades/${gradeId}/review-request`, { reason });
       return response.data;
     } catch (error) {
       console.error('Error requesting grade review:', error);
@@ -375,7 +375,7 @@ class GradingService {
 
   async getGradeHistory(params = {}) {
     try {
-      const response = await apiClient.get('/api/student/grades/history', { params });
+      const response = await apiClient.get('/student/grades/history', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching grade history:', error);

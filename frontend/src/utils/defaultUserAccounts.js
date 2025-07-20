@@ -1,5 +1,5 @@
 /**
- * Default user accounts for the CourseFunnels application
+ * Default user accounts for the manahg application
  * This file provides minimal placeholder user data without mock data dependencies
  */
 

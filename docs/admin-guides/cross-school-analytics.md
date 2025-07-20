@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Cross-School Analytics Comparison Tools allow platform administrators to compare analytics data across multiple schools within the CourseFunnels ecosystem. This powerful feature enables data-driven decision making at the platform level, identification of best practices, and benchmarking of school performance against peers.
+The Cross-School Analytics Comparison Tools allow platform administrators to compare analytics data across multiple schools within the manahg ecosystem. This powerful feature enables data-driven decision making at the platform level, identification of best practices, and benchmarking of school performance against peers.
 
 ## Key Features
 
@@ -88,7 +88,7 @@ The system implements several security measures:
 
 ### Accessing Cross-School Analytics
 
-1. Log in to your CourseFunnels platform administrator account
+1. Log in to your manahg platform administrator account
 2. Navigate to "Platform Analytics" in the main navigation
 3. Select "Cross-School Comparison" from the dropdown menu
 
@@ -148,7 +148,7 @@ The cross-school analytics system exposes several RESTful API endpoints:
 
 ## Integration with Other Features
 
-The Cross-School Analytics Comparison Tools integrate with several other CourseFunnels features:
+The Cross-School Analytics Comparison Tools integrate with several other manahg features:
 
 - **School Analytics**: Pulls data from individual school analytics
 - **Predictive Analytics**: Incorporates predictions into cross-school comparisons

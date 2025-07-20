@@ -55,7 +55,7 @@ function generateHtml(title, content, breadcrumbs = []) {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>${title} - CourseFunnels Documentation</title>
+      <title>${title} - manahg Documentation</title>
       <link rel="stylesheet" href="/styles.css">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
       <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
@@ -64,7 +64,7 @@ function generateHtml(title, content, breadcrumbs = []) {
       <div class="container">
         <div class="sidebar">
           <div class="sidebar-header">
-            <h2><i class="fas fa-graduation-cap"></i> CourseFunnels</h2>
+            <h2><i class="fas fa-graduation-cap"></i> manahg</h2>
             <div class="tagline">Interactive Documentation</div>
           </div>
           <nav class="sidebar-nav">
@@ -80,7 +80,7 @@ function generateHtml(title, content, breadcrumbs = []) {
         
         <div class="mobile-menu">
           <button id="menu-toggle"><i class="fas fa-bars"></i></button>
-          <div class="mobile-title">CourseFunnels Docs</div>
+          <div class="mobile-title">manahg Docs</div>
         </div>
         
         <main class="content">
@@ -93,7 +93,7 @@ function generateHtml(title, content, breadcrumbs = []) {
           <footer>
             <div class="footer-content">
               <div class="footer-logo">
-                <i class="fas fa-graduation-cap"></i> CourseFunnels
+                <i class="fas fa-graduation-cap"></i> manahg
               </div>
               <div class="footer-links">
                 <a href="#"><i class="fas fa-code"></i> API</a>
@@ -101,7 +101,7 @@ function generateHtml(title, content, breadcrumbs = []) {
                 <a href="#"><i class="fas fa-book"></i> Guides</a>
               </div>
               <div class="copyright">
-                &copy; ${new Date().getFullYear()} CourseFunnels. All rights reserved.
+                &copy; ${new Date().getFullYear()} manahg. All rights reserved.
               </div>
             </div>
           </footer>

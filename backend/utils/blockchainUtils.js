@@ -1,15 +1,21 @@
 /**
- * Blockchain Utility Functions for CourseFunnels Certificate System
+ * Blockchain Integration Utilities for Manahg Certificate System
  * Provides helper methods for blockchain certificate verification and issuance
  */
 
 const ethers = require('ethers');
 const config = require('../config/config');
-const { mockData } = require('../fronconst CERTIFICATE_ABI = mockData.blockchainUtils_CERTIFICATE_ABI;string certificateId, string metadataHash, uint256 timestamp)"
+
+// Certificate contract ABI
+const CERTIFICATE_ABI = [
+  "function issueCertificate(address recipient, string certificateId, string metadataHash)",
+  "function verifyCertificate(string certificateId) view returns (bool isValid, address recipient, string metadataHash, uint256 timestamp)",
+  "function revokeCertificate(string certificateId)",
+  "event CertificateIssued(address indexed recipient, string certificateId, string metadataHash, uint256 timestamp)"
 ];
 
 /**
- * Initialize blockchain provider and contract
+ * Initialize blockchain provider and contract for Manahg certificate system
  * @returns {Object} Provider and contract instances
  */
 function initBlockchain() {
@@ -138,7 +144,7 @@ async function revokeCertificate(certificateId) {
 function generateStudentAddress(userId, email) {
   try {
     // Create deterministic wallet from user data
-    const seed = `coursefunnels-${userId}-${email}-${config.server.jwtSecret}`;
+    const seed = `manahg-${userId}-${email}-${config.server.jwtSecret}`;
     const wallet = ethers.Wallet.createRandom({ extraEntropy: seed });
     
     return wallet.address;

@@ -1,5 +1,5 @@
 /**
- * CourseFunnels Core Server Implementation
+ * manahg Core Server Implementation
  * 
  * This file contains the core server implementation with enhanced error handling
  * and all routes properly loaded. It was created as an improved version of server.js
@@ -68,7 +68,7 @@ try {
 // MongoDB Connection
 const connectMongoDB = async () => {
   try {
-    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels';
+    const MONGO_URI = process.env.MONGO_URI || 'mongodb://localhost:27017/manahg';
     await mongoose.connect(MONGO_URI);
     console.log('MongoDB connected');
   } catch (error) {
@@ -82,7 +82,7 @@ connectMongoDB();
 
 // Define routes
 app.get('/', (req, res) => {
-  res.json({ message: 'Welcome to CourseFunnels API' });
+  res.json({ message: 'Welcome to manahg API' });
 });
 
 // Test endpoint
@@ -188,5 +188,5 @@ app.use((err, req, res, next) => {
 // Start server
 app.listen(PORT, () => {
   console.log(`Server is running on port ${PORT}`);
-  console.log(`Full CourseFunnels backend with all features loaded`);
+  console.log(`Full manahg backend with all features loaded`);
 });

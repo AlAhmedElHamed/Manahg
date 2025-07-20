@@ -1,6 +1,6 @@
 /**
  * SessionRecorder.js
- * Service for recording user sessions in CourseFunnels platform
+ * Service for recording user sessions in manahg platform
  * Records user interactions for session replay and analysis
  */
 

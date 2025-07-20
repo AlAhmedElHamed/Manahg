@@ -1,5 +1,5 @@
 /**
- * Default animation data for the CourseFunnels application
+ * Default animation data for the manahg application
  * This file provides animation constants and configurations without mock data dependencies
  */
 

@@ -59,8 +59,8 @@ exports.createLtiProvider = async (req, res) => {
       jwksUrl: `${toolUrl}/api/lti/jwks`,
       authTokenUrl: `${toolUrl}/api/lti/auth-token`,
       oidcAuthUrl: `${toolUrl}/api/lti/oidc-auth`,
-      toolName: toolName || 'CourseFunnels LTI Tool',
-      toolDescription: toolDescription || 'CourseFunnels LTI integration for course content',
+      toolName: toolName || 'manahg LTI Tool',
+      toolDescription: toolDescription || 'manahg LTI integration for course content',
       toolUrl,
       redirectUris,
       status: 'active'

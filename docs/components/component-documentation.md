@@ -1,6 +1,6 @@
 # Component Documentation
 
-This document provides comprehensive documentation for all React components in the CourseFunnels application.
+This document provides comprehensive documentation for all React components in the manahg application.
 
 ## Documentation Standards
 

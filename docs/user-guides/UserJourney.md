@@ -1,10 +1,10 @@
-# CourseFunnels User Journey Documentation
+# manahg User Journey Documentation
 
-This document outlines the typical journeys of different user types through the CourseFunnels platform. Understanding these journeys helps us identify pain points, optimization opportunities, and ensure a seamless experience across the platform.
+This document outlines the typical journeys of different user types through the manahg platform. Understanding these journeys helps us identify pain points, optimization opportunities, and ensure a seamless experience across the platform.
 
 ## User Types
 
-CourseFunnels serves several distinct user types, each with their own goals and journeys:
+manahg serves several distinct user types, each with their own goals and journeys:
 
 1. **Course Creators/Instructors** - Professionals creating and selling educational content
 2. **Students/Learners** - End users consuming educational content

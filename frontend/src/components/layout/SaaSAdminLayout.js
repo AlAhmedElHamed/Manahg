@@ -1,6 +1,7 @@
 import React, {useState, useEffect, useCallback} from 'react';
 import { Container, Row, Col, Nav, Navbar, Button, Dropdown, Spinner, Alert } from 'react-bootstrap';
 import { Link, useLocation } from 'react-router-dom';
+import Logo from '../common/Logo';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faTachometerAlt, 
@@ -132,10 +133,9 @@ const SaaSAdminLayout = ({ children }) => {
           </Button>
           
           <Navbar.Brand as={Link} to="/admin/saas" className="me-auto d-flex align-items-center">
-            <img 
-              src="https://cdn.salla.network/images/logo/logo-wide.svg" 
+            <Logo 
+              height="40px" 
               alt="Manahg" 
-              height="30" 
               className="d-inline-block align-top me-2" 
             />
             <span className="fw-bold text-primary">SaaS Admin</span>

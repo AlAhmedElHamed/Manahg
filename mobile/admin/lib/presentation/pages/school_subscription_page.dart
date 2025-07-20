@@ -10,7 +10,7 @@ import '../widgets/error_message.dart';
 class SchoolSubscriptionPage extends StatefulWidget {
   final SchoolModel school;
 
-  const SchoolSubscriptionPage({Key? key, required this.school}) : super(key: key);
+  const SchoolSubscriptionPage({super.key, required this.school});
 
   @override
   _SchoolSubscriptionPageState createState() => _SchoolSubscriptionPageState();

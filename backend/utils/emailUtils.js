@@ -1,5 +1,5 @@
 /**
- * Email Utility Functions for CourseFunnels
+ * Email Utility Functions for Manahg
  * Provides helper methods for email template rendering and sending
  */
 
@@ -53,10 +53,10 @@ function renderTemplate(templateName, data) {
  */
 function getCommonEmailData(user) {
   return {
-    platformName: 'CourseFunnels',
-    supportEmail: config.email.from || 'support@coursefunnels.com',
+    platformName: 'Manahg',
+    supportEmail: config.email.from || 'support@manahg.com',
     year: new Date().getFullYear(),
-    baseUrl: process.env.FRONTEND_URL || 'https://coursefunnels.com',
+    baseUrl: process.env.FRONTEND_URL || 'https://manahg.com',
     user: user || {}
   };
 }
@@ -71,7 +71,7 @@ function generateUnsubscribeLink(email, type) {
   // Simple token generation for demo purposes
   // In production, use a proper signed token
   const token = Buffer.from(`${email}:${type}:${Date.now()}`).toString('base64');
-  const baseUrl = process.env.FRONTEND_URL || 'https://coursefunnels.com';
+  const baseUrl = process.env.FRONTEND_URL || 'https://manahg.com';
   return `${baseUrl}/unsubscribe?token=${token}`;
 }
 

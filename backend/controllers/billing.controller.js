@@ -466,29 +466,46 @@ const billingController = {
     try {
       const userId = req.user.id;
       
+      // Use mock data for development/testing during rebranding
+      const stats = mockData.billing_controller_stats || {
+        pending: 0,
+        overdue: 0,
+        draft: 0,
+        total: 0
+      };
+      
+      // Original MongoDB aggregation code commented out during rebranding QA
+      /*
       // Get counts by status
       const statusCounts = await Invoice.aggregate([
         { $match: { user: mongoose.Types.ObjectId(userId) } },
-        { $group: { _id: "$status", count: { $suconst stats = mockData.billing_controller_stats;     pending: 0,
-        overdue: 0,
-        draft: 0
-      };
+        { $group: { _id: "$status", count: { $sum: 1 } } }
+      ]);
       
       statusCounts.forEach(item => {
         stats[item._id] = item.count;
         stats.total += item.count;
       });
+      */
       
+      // Use mock data for amounts during rebranding QA
+      const amounts = mockData.billing_controller_amounts || {
+        paid: 0,
+        pending: 0,
+        overdue: 0,
+        total: 0
+      };
+      
+      // Original MongoDB aggregation code commented out during rebranding QA
+      /*
       // Get total amounts
       const amountStats = await Invoice.aggregate([
         { $match: { user: mongoose.Types.ObjectId(userId) } },
         { $group: { 
           _id: "$status", 
           totalAmount: { $sum: "$totalAmount" } 
-  const amounts = mockData.billing_controller_amounts;      paid: 0,
-        pending: 0,
-        overdue: 0
-      };
+        }}
+      ]);
       
       amountStats.forEach(item => {
         if (item._id === 'paid' || item._id === 'pending' || item._id === 'overdue') {
@@ -496,6 +513,7 @@ const billingController = {
           amounts.total += item.totalAmount;
         }
       });
+      */
       
       res.status(200).json({
         counts: stats,

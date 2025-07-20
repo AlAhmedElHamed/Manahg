@@ -3,7 +3,7 @@
 **Status: Implemented in Phase 9.5**
 
 ## Overview
-This document outlines how AI-powered features will be integrated into each of the three role-based dashboards in the CourseFunnels platform.
+This document outlines how AI-powered features will be integrated into each of the three role-based dashboards in the manahg platform.
 
 ## 1. Student/Customer Dashboard AI Features
 

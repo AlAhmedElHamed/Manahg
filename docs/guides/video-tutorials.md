@@ -1,8 +1,8 @@
-# CourseFunnels Video Tutorials
+# manahg Video Tutorials
 
 ## Overview
 
-This document outlines the video tutorial system implemented for CourseFunnels. The video tutorials provide visual step-by-step guidance for key workflows, helping users learn how to use the platform effectively.
+This document outlines the video tutorial system implemented for manahg. The video tutorials provide visual step-by-step guidance for key workflows, helping users learn how to use the platform effectively.
 
 ## Video Tutorial Library
 
@@ -748,4 +748,4 @@ Guidelines for creating effective video tutorials:
 
 ## Conclusion
 
-The video tutorial system provides a comprehensive learning resource for CourseFunnels users. By offering visual step-by-step guidance for key workflows, the tutorials help users quickly master the platform and achieve their goals.
+The video tutorial system provides a comprehensive learning resource for manahg users. By offering visual step-by-step guidance for key workflows, the tutorials help users quickly master the platform and achieve their goals.

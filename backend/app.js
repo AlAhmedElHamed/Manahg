@@ -14,7 +14,7 @@ dotenv.config();
 const app = express();
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/coursefunnels', {
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/manahg', {
   useNewUrlParser: true,
   useUnifiedTopology: true
 })
@@ -131,7 +131,7 @@ const courseReportRoutes = require('./routes/courseReport.routes');
 const tenantRoutes = require('./routes/tenant.routes');
 
 // Dashboard routes
-const adminDashboardRoutes = require('./routes/adminDashboard.routes');
+// adminDashboardRoutes already imported above
 const studentDashboardRoutes = require('./routes/studentDashboard.routes');
 const instructorDashboardRoutes = require('./routes/instructorDashboard.routes');
 const schoolAdminDashboardRoutes = require('./routes/schoolAdminDashboard.routes');
@@ -181,7 +181,7 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/marketplace', marketplaceRoutes);
 
 // Dashboard routes
-app.use('/api/admin/dashboard', adminDashboardRoutes);
+// app.use('/api/admin/dashboard', adminDashboardRoutes); // Already registered above
 app.use('/api/student/dashboard', studentDashboardRoutes);
 app.use('/api/student/courses', studentDashboardRoutes); // For continue-learning endpoint
 app.use('/api/instructor/dashboard', instructorDashboardRoutes);
@@ -218,6 +218,7 @@ const adminEmailMarketingRoutes = require('./routes/adminEmailMarketing.routes')
 const adminEcommerceRoutes = require('./routes/adminEcommerce.routes');
 const adminCommunityRoutes = require('./routes/adminCommunity.routes');
 const adminSettingsRoutes = require('./routes/adminSettings.routes');
+const adminDashboardRoutes = require('./routes/adminDashboard.routes');
 const adminCourseManagementController = require('./controllers/adminCourseManagement.controller');
 const adminAnalyticsController = require('./controllers/adminAnalytics.controller');
 app.use('/api/admin', adminRoutes);
@@ -226,6 +227,7 @@ app.use('/api/admin/email-marketing', adminEmailMarketingRoutes);
 app.use('/api/admin/ecommerce', adminEcommerceRoutes);
 app.use('/api/admin/community', adminCommunityRoutes);
 app.use('/api/admin/settings', adminSettingsRoutes);
+app.use('/api/admin/dashboard', adminDashboardRoutes);
 
 // Admin course management routes
 app.get('/api/admin/courses/bulk-operations', adminCourseManagementController.bulkCourseOperations);

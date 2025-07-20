@@ -185,21 +185,21 @@ const AffiliateMarketingMaterials = () => {
         id: 1,
         courseId: 1,
         title: 'React Course - Responsive Widget',
-        code: '<div class="cf-course-widget" data-course-id="react-intro" data-affiliate="[AFFILIATE_ID]"><script src="https://coursefunnels.com/widgets/course.js"></script></div>',
+        code: '<div class="cf-course-widget" data-course-id="react-intro" data-affiliate="[AFFILIATE_ID]"><script src="https://manahg.com/widgets/course.js"></script></div>',
         type: 'widget'
       },
       {
         id: 2,
         courseId: 2,
         title: 'JavaScript Course - Sidebar Banner',
-        code: '<a href="https://coursefunnels.com/js-advanced?ref=[AFFILIATE_ID]"><img src="https://coursefunnels.com/banners/js-advanced-sidebar.png" alt="Advanced JavaScript Course" width="300" height="250"></a>',
+        code: '<a href="https://manahg.com/js-advanced?ref=[AFFILIATE_ID]"><img src="https://manahg.com/banners/js-advanced-sidebar.png" alt="Advanced JavaScript Course" width="300" height="250"></a>',
         type: 'banner'
       },
       {
         id: 3,
         courseId: 3,
         title: 'MERN Stack - Course Card',
-        code: '<div class="cf-course-card" data-course-id="mern-stack" data-affiliate="[AFFILIATE_ID]" data-theme="dark"><script src="https://coursefunnels.com/widgets/card.js"></script></div>',
+        code: '<div class="cf-course-card" data-course-id="mern-stack" data-affiliate="[AFFILIATE_ID]" data-theme="dark"><script src="https://manahg.com/widgets/card.js"></script></div>',
         type: 'card'
       }
     ];

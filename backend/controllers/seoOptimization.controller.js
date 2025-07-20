@@ -1007,7 +1007,7 @@ function generateStructuredData(course) {
     description: course.description,
     provider: {
       '@type': 'Organization',
-      name: 'CourseFunnels'
+      name: 'manahg'
     },
     instructor: {
       '@type': 'Person',

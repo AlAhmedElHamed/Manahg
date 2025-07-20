@@ -1,5 +1,5 @@
 /**
- * Funnel Seed Script for CourseFunnels
+ * Funnel Seed Script for manahg
  * 
  * Creates test marketing funnels for development testing.
  */

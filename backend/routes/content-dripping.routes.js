@@ -11,6 +11,27 @@ const ContentDrippingController = require('../controllers/content-dripping.contr
  * API endpoints for managing content dripping schedules and content availability.
  */
 
+/**
+ * @route   GET /api/content-dripping
+ * @desc    Get content dripping overview
+ * @access  Public
+ */
+router.get('/', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Content Dripping API',
+    endpoints: [
+      '/courses/:courseId/schedule',
+      '/courses/:courseId/rules',
+      '/courses/:courseId/available',
+      '/courses/:courseId/release',
+      '/courses/:courseId/process'
+    ],
+    contentDrippingEnabled: true,
+    version: '1.0.0'
+  });
+});
+
 // @route   GET /api/content-dripping/courses/:courseId/schedule
 // @desc    Get content drip schedule for a course
 // @access  Private (Instructor, Admin)

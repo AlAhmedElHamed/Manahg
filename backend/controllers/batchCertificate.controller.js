@@ -9,7 +9,7 @@ const fs = require('fs');
 const path = require('path');
 const csv = require('csv-parser');
 const { v4: uuidv4 } = require('uuid');
- 
+const config = require('../config/config');
 
 
 /**
@@ -113,7 +113,17 @@ exports.generateBatchCertificates = async (req, res) => {
             
             // Save PDF path to certificate
             certificate.pdfPath = `/certificates/${certificateId}.pdf`;
-            await certificate.save();const emailData = mockData.batchCertificate_controller_emailData;RL}/certificates/${certificateId}`
+            await certificate.save();
+            
+            // Prepare email data for certificate notification
+            const emailData = {
+              to: user.email,
+              subject: `Your Certificate for ${course.title}`,
+              template: 'certificate-issued',
+              context: {
+                name: user.name,
+                courseName: course.title,
+                certificateUrl: `${config.server.frontendURL}/certificates/${certificateId}`
               }
             };
             

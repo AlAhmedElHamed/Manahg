@@ -12,7 +12,7 @@ import 'school_detail_page.dart';
 import 'create_school_page.dart';
 
 class SchoolListPage extends StatefulWidget {
-  const SchoolListPage({Key? key}) : super(key: key);
+  const SchoolListPage({super.key});
 
   @override
   _SchoolListPageState createState() => _SchoolListPageState();

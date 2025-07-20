@@ -1,4 +1,4 @@
-## 📄 Technical Specification Document: CourseFunnels MVP
+## 📄 Technical Specification Document: manahg MVP
 
 ### 1. **Product Overview**
 
@@ -16,7 +16,7 @@ Develop a SaaS platform enabling educators and course creators to build high-con
 "Empower course creators with a streamlined platform to market, sell, and deliver online courses effectively."
 
 **Platform Structure:**
-CourseFunnels will operate as a **multi-app ecosystem**. The core system will offer:
+manahg will operate as a **multi-app ecosystem**. The core system will offer:
 
 * **Subscription-based plans** (Free, Pro, Premium)
 * **Modular apps** within a marketplace (e.g., Funnels App, LMS App, Analytics App, CRM App, Webinar App)

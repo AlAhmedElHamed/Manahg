@@ -1,5 +1,5 @@
 /**
- * Global configuration settings for CourseFunnels platform
+ * Global configuration settings for manahg platform
  */
 
 require('dotenv').config();
@@ -15,13 +15,13 @@ module.exports = {
   
   // Database configuration
   database: {
-    mongoURI: process.env.MONGO_URI || 'mongodb://localhost:27017/coursefunnels',
-    postgresURI: process.env.POSTGRES_URI || 'postgres://postgres:postgres@localhost:5432/coursefunnels',
+    mongoURI: process.env.MONGO_URI || 'mongodb://localhost:27017/manahg',
+    postgresURI: process.env.POSTGRES_URI || 'postgres://postgres:postgres@localhost:5432/manahg',
   },
   
   // Email configuration
   email: {
-    from: process.env.EMAIL_FROM || 'noreply@coursefunnels.com',
+    from: process.env.EMAIL_FROM || 'noreply@manahg.com',
     sendgridKey: process.env.SENDGRID_API_KEY,
   },
   
@@ -30,7 +30,7 @@ module.exports = {
     accessKeyId: process.env.AWS_ACCESS_KEY_ID,
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
     region: process.env.AWS_REGION || 'us-east-1',
-    s3Bucket: process.env.AWS_S3_BUCKET || 'coursefunnels-uploads',
+    s3Bucket: process.env.AWS_S3_BUCKET || 'manahg-uploads',
   },
   
   // OAuth providers
@@ -49,8 +49,8 @@ module.exports = {
   
   // LTI configuration
   lti: {
-    keyId: process.env.LTI_KEY_ID || 'coursefunnels_lti_key',
-    issuer: process.env.LTI_ISSUER || 'https://coursefunnels.com',
+    keyId: process.env.LTI_KEY_ID || 'manahg_lti_key',
+    issuer: process.env.LTI_ISSUER || 'https://manahg.com',
     tokenLifetime: 3600,
   },
   

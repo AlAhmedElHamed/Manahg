@@ -123,7 +123,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         children: [
           // Logo or app name
           Text(
-            'CourseFunnels',
+            'manahg',
             style: TextStyle(
               color: Colors.white,
               fontSize: 20,

@@ -86,7 +86,7 @@ exports.sendEmail = async (options) => {
     
     // Configure email data
     const mailOptions = {
-      from: process.env.EMAIL_FROM || '"Course Funnels" <noreply@coursefunnels.com>',
+      from: process.env.EMAIL_FROM || '"Manahg" <noreply@manahg.com>',
       to,
       subject,
       html,
@@ -116,7 +116,7 @@ exports.sendWelcomeEmail = async (user) => {
     context: {
       name: user.firstName || user.username,
       loginUrl: process.env.FRONTEND_URL + '/login',
-      supportEmail: process.env.SUPPORT_EMAIL || 'support@coursefunnels.com'
+      supportEmail: process.env.SUPPORT_EMAIL || 'support@manahg.com'
     }
   });
 };
@@ -138,7 +138,7 @@ exports.sendPasswordResetEmail = async (user, resetToken) => {
       name: user.firstName || user.username,
       resetUrl,
       expiryTime: '1 hour', // Token expiry time
-      supportEmail: process.env.SUPPORT_EMAIL || 'support@coursefunnels.com'
+      supportEmail: process.env.SUPPORT_EMAIL || 'support@manahg.com'
     }
   });
 };
@@ -160,7 +160,7 @@ exports.sendEnrollmentConfirmation = async (enrollment) => {
       courseName: course.title,
       courseUrl: `${process.env.FRONTEND_URL}/courses/${course.slug}`,
       instructorName: course.instructor ? (course.instructor.firstName + ' ' + course.instructor.lastName) : 'Our Instructor',
-      supportEmail: process.env.SUPPORT_EMAIL || 'support@coursefunnels.com'
+      supportEmail: process.env.SUPPORT_EMAIL || 'support@manahg.com'
     }
   });
 };
@@ -182,7 +182,7 @@ exports.sendTeacherInvitationEmail = async (invitation, acceptUrl) => {
       acceptUrl,
       schoolName: invitation.school ? invitation.school.name : 'Course Funnels',
       expiryDays: 7, // Invitation expiry in days
-      supportEmail: process.env.SUPPORT_EMAIL || 'support@coursefunnels.com'
+      supportEmail: process.env.SUPPORT_EMAIL || 'support@manahg.com'
     }
   });
 };
@@ -206,7 +206,7 @@ exports.sendCertificateEmail = async (options) => {
       name: user.firstName || user.username,
       courseName: course.title,
       courseUrl: `${process.env.FRONTEND_URL}/courses/${course.slug}`,
-      supportEmail: process.env.SUPPORT_EMAIL || 'support@coursefunnels.com'
+      supportEmail: process.env.SUPPORT_EMAIL || 'support@manahg.com'
     },
     attachments: [
       {

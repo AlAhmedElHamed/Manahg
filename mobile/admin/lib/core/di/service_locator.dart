@@ -2,7 +2,6 @@ import 'package:get_it/get_it.dart';
 import '../network/api_client.dart';
 import '../storage/secure_storage_service.dart';
 import '../services/firebase_messaging_service.dart';
-import '../services/localization_service.dart';
 import '../../data/services/auth_service.dart';
 import '../../presentation/providers/auth_provider.dart';
 import '../../presentation/providers/language_provider.dart';

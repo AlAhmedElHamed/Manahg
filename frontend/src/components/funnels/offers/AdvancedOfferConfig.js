@@ -6,7 +6,7 @@ import {
 } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import ConditionalLogicBuilder from '../logic/ConditionalLogicBuilder';
-import courseFunnelsService from '../../../services/courseFunnels.service';
+import manahgService from '../../../services/manahg.service';
 import './AdvancedOfferConfig.css';
 
 const AdvancedOfferConfig = ({ 
@@ -136,7 +136,7 @@ const AdvancedOfferConfig = ({
     
     setLoadingRecommendations(true);
     try {
-      const response = await courseFunnelsService.getOfferRecommendations({
+      const response = await manahgService.getOfferRecommendations({
         courseId: offerData.courseId,
         currentPrice: offerData.price,
         offerType: offerData.type,

@@ -1,10 +1,10 @@
 # Deployment Documentation
 
-This directory contains documentation related to deploying and maintaining the CourseFunnels platform in production environments.
+This directory contains documentation related to deploying and maintaining the manahg platform in production environments.
 
 ## Contents
 
-- **Deployment-Guide.md** - Comprehensive guide for deploying CourseFunnels
+- **Deployment-Guide.md** - Comprehensive guide for deploying manahg
 - **Environments.md** - Information about different deployment environments (development, staging, production)
 - **CI-CD.md** - Continuous Integration and Continuous Deployment pipeline documentation
 - **Monitoring.md** - System monitoring and alerting guidelines
@@ -13,7 +13,7 @@ This directory contains documentation related to deploying and maintaining the C
 
 This documentation is intended for DevOps engineers and system administrators who are:
 
-- Deploying CourseFunnels to production environments
+- Deploying manahg to production environments
 - Setting up CI/CD pipelines
 - Configuring monitoring and alerting
 - Managing different deployment environments

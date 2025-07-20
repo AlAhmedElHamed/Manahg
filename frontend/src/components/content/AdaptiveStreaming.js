@@ -70,7 +70,7 @@ const fetchStreamingConfig = useCallback(async () => { {
       await new Promise(resolve => setTimeout(resolve, 1500));
       
       // Mock preview URL
-      setPreviewUrl('https://coursefunnels.com/streaming/preview/sample-video');
+      setPreviewUrl('https://manahg.com/streaming/preview/sample-video');
     } catch (error) {
       console.error('Error generating preview:', error);
       setPreviewError('Failed to generate streaming preview');

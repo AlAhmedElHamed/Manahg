@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide provides comprehensive information for developers and administrators on integrating with the CourseFunnels Marketplace. Whether you're building custom integrations, developing marketplace items, or implementing marketplace functionality in your applications, this guide covers all technical aspects.
+This guide provides comprehensive information for developers and administrators on integrating with the manahg Marketplace. Whether you're building custom integrations, developing marketplace items, or implementing marketplace functionality in your applications, this guide covers all technical aspects.
 
 ## Architecture Overview
 
@@ -223,7 +223,7 @@ The marketplace provides reusable React components for integration:
 
 #### MarketplaceHome Component
 ```jsx
-import { MarketplaceHome } from '@coursefunnels/marketplace';
+import { MarketplaceHome } from '@manahg/marketplace';
 
 function App() {
   return (
@@ -238,7 +238,7 @@ function App() {
 
 #### MarketplaceSearch Component
 ```jsx
-import { MarketplaceSearch } from '@coursefunnels/marketplace';
+import { MarketplaceSearch } from '@manahg/marketplace';
 
 function SearchPage() {
   return (
@@ -254,7 +254,7 @@ function SearchPage() {
 
 #### MarketplaceItemDetail Component
 ```jsx
-import { MarketplaceItemDetail } from '@coursefunnels/marketplace';
+import { MarketplaceItemDetail } from '@manahg/marketplace';
 
 function ItemPage({ itemId }) {
   return (
@@ -306,7 +306,7 @@ The marketplace uses Redux for state management:
 
 ```javascript
 // useMarketplace hook
-import { useMarketplace } from '@coursefunnels/marketplace';
+import { useMarketplace } from '@manahg/marketplace';
 
 function MyComponent() {
   const {
@@ -322,7 +322,7 @@ function MyComponent() {
 }
 
 // useVendor hook
-import { useVendor } from '@coursefunnels/marketplace';
+import { useVendor } from '@manahg/marketplace';
 
 function VendorDashboard() {
   const {
@@ -892,12 +892,12 @@ describe('Payment Integration', () => {
 
 ```bash
 # Marketplace environment variables
-MARKETPLACE_API_URL=https://api.coursefunnels.com/marketplace
+MARKETPLACE_API_URL=https://api.manahg.com/marketplace
 STRIPE_PUBLIC_KEY=pk_live_...
 STRIPE_SECRET_KEY=sk_live_...
 PAYPAL_CLIENT_ID=...
 PAYPAL_CLIENT_SECRET=...
-AWS_S3_MARKETPLACE_BUCKET=coursefunnels-marketplace
+AWS_S3_MARKETPLACE_BUCKET=manahg-marketplace
 ELASTICSEARCH_URL=https://search-marketplace.es.amazonaws.com
 REDIS_URL=redis://marketplace-cache.redis.amazonaws.com:6379
 ```
@@ -939,7 +939,7 @@ spec:
     spec:
       containers:
       - name: marketplace-api
-        image: coursefunnels/marketplace-api:latest
+        image: manahg/marketplace-api:latest
         ports:
         - containerPort: 3000
         env:
@@ -984,4 +984,4 @@ spec:
 ---
 
 *Last updated: December 2024*
-*For technical support, contact: dev-support@coursefunnels.com*
+*For technical support, contact: dev-support@manahg.com*

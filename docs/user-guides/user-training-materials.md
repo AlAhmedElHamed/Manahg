@@ -1,6 +1,6 @@
 # User Training Materials
 
-Comprehensive training materials for all CourseFunnels users, organized by role and experience level.
+Comprehensive training materials for all manahg users, organized by role and experience level.
 
 ## Table of Contents
 
@@ -346,7 +346,7 @@ Comprehensive training materials for all CourseFunnels users, organized by role 
 
 ## Video Training Scripts
 
-### Video 1: "Welcome to CourseFunnels" (5 minutes)
+### Video 1: "Welcome to manahg" (5 minutes)
 
 **Target Audience**: All users
 
@@ -427,7 +427,7 @@ Comprehensive training materials for all CourseFunnels users, organized by role 
 A: Click "Forgot Password" on the login page, enter your email, and follow the reset instructions sent to your inbox.
 
 **Q: Can I access courses on mobile devices?**
-A: Yes, CourseFunnels is fully responsive and offers dedicated mobile apps for iOS and Android.
+A: Yes, manahg is fully responsive and offers dedicated mobile apps for iOS and Android.
 
 **Q: How do I change my notification settings?**
 A: Go to your profile settings and adjust notification preferences under the "Notifications" tab.
@@ -449,7 +449,7 @@ A: Go to the course discussion forum, select a topic, and click "Reply" to add y
 A: Use the gradebook's bulk grading features, rubrics for consistent scoring, and audio/video feedback for detailed responses.
 
 **Q: Can I import content from other platforms?**
-A: Yes, CourseFunnels supports content import from various formats including SCORM packages and common file types.
+A: Yes, manahg supports content import from various formats including SCORM packages and common file types.
 
 **Q: How do I track student engagement?**
 A: Use the analytics dashboard to view engagement metrics, participation rates, and learning progress.
@@ -460,7 +460,7 @@ A: Use the analytics dashboard to view engagement metrics, participation rates, 
 A: Use the CSV import feature in User Management to upload multiple users at once with their roles and information.
 
 **Q: Can I integrate with our existing SIS?**
-A: Yes, CourseFunnels supports integration with major Student Information Systems through APIs and standard protocols.
+A: Yes, manahg supports integration with major Student Information Systems through APIs and standard protocols.
 
 **Q: How do I monitor system performance?**
 A: Access the System Management dashboard for real-time performance metrics, security monitoring, and health reports.
@@ -588,4 +588,4 @@ A: Access the System Management dashboard for real-time performance metrics, sec
 - External assessment tools
 - Learning analytics platforms
 
-This comprehensive training material ensures all users can effectively utilize CourseFunnels regardless of their technical expertise or role within the educational institution.
+This comprehensive training material ensures all users can effectively utilize manahg regardless of their technical expertise or role within the educational institution.

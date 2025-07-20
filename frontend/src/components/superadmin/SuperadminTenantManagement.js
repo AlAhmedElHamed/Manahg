@@ -56,7 +56,7 @@ const SuperadminTenantManagement = () => {
         {
           id: 1,
           name: 'TechEdu Academy',
-          domain: 'techedu.coursefunnels.com',
+          domain: 'techedu.manahg.com',
           plan: 'Enterprise',
           status: 'active',
           users: 1250,
@@ -72,7 +72,7 @@ const SuperadminTenantManagement = () => {
         {
           id: 2,
           name: 'EduCorp',
-          domain: 'educorp.coursefunnels.com',
+          domain: 'educorp.manahg.com',
           plan: 'Professional',
           status: 'active',
           users: 2100,
@@ -88,7 +88,7 @@ const SuperadminTenantManagement = () => {
         {
           id: 3,
           name: 'GlobalLearn',
-          domain: 'globallearn.coursefunnels.com',
+          domain: 'globallearn.manahg.com',
           plan: 'Standard',
           status: 'suspended',
           users: 890,
@@ -104,7 +104,7 @@ const SuperadminTenantManagement = () => {
         {
           id: 4,
           name: 'SkillBuilder',
-          domain: 'skillbuilder.coursefunnels.com',
+          domain: 'skillbuilder.manahg.com',
           plan: 'Enterprise',
           status: 'active',
           users: 1560,
@@ -120,7 +120,7 @@ const SuperadminTenantManagement = () => {
         {
           id: 5,
           name: 'LearnHub',
-          domain: 'learnhub.coursefunnels.com',
+          domain: 'learnhub.manahg.com',
           plan: 'Standard',
           status: 'trial',
           users: 750,

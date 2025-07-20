@@ -41,7 +41,7 @@ const VideoProviderManagementPanel = () => {
         enableRatings: true,
         category: 'Education'
       },
-      webhookUrl: 'https://api.coursefunnels.com/webhooks/youtube',
+      webhookUrl: 'https://api.manahg.com/webhooks/youtube',
       isDefault: true
     },
     {
@@ -66,7 +66,7 @@ const VideoProviderManagementPanel = () => {
         enableRatings: false,
         category: 'Education'
       },
-      webhookUrl: 'https://api.coursefunnels.com/webhooks/vimeo',
+      webhookUrl: 'https://api.manahg.com/webhooks/vimeo',
       isDefault: false
     },
     {
@@ -91,7 +91,7 @@ const VideoProviderManagementPanel = () => {
         enableRatings: false,
         category: 'Business'
       },
-      webhookUrl: 'https://api.coursefunnels.com/webhooks/wistia',
+      webhookUrl: 'https://api.manahg.com/webhooks/wistia',
       isDefault: false
     },
     {
@@ -101,7 +101,7 @@ const VideoProviderManagementPanel = () => {
       status: 'inactive',
       apiKey: 'AKIAIOSFODNN7EXAMPLE',
       secretKey: 'wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY',
-      bucketName: 'coursefunnels-videos',
+      bucketName: 'manahg-videos',
       region: 'us-east-1',
       description: 'Self-hosted video solution with CDN',
       createdAt: '2024-01-18',
@@ -143,7 +143,7 @@ const VideoProviderManagementPanel = () => {
         enableRatings: true,
         category: 'Education'
       },
-      webhookUrl: 'https://api.coursefunnels.com/webhooks/jwplayer',
+      webhookUrl: 'https://api.manahg.com/webhooks/jwplayer',
       isDefault: false,
       errorMessage: 'API key expired. Please update credentials.'
     }
@@ -575,7 +575,7 @@ const VideoProviderManagementPanel = () => {
                   <h4>Webhook Settings</h4>
                   <div className="setting-item">
                     <label>Global Webhook URL</label>
-                    <input type="url" placeholder="https://api.coursefunnels.com/webhooks" />
+                    <input type="url" placeholder="https://api.manahg.com/webhooks" />
                   </div>
                   <div className="setting-item">
                     <label>Enable Webhook Notifications</label>

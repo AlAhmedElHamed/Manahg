@@ -8,6 +8,30 @@ const router = express.Router();
 const notificationController = require('../controllers/notification.controller');
 const { authJwt, multiLevelAccess } = require('../middleware');
 
+/**
+ * @route   GET /api/notifications
+ * @desc    Get notifications overview
+ * @access  Public
+ */
+router.get('/', (req, res) => {
+  res.json({
+    status: 'success',
+    message: 'Manahg Notifications API',
+    endpoints: [
+      '/notifications',
+      '/notifications/:notificationId/read',
+      '/notifications/read-all',
+      '/notifications/preferences',
+      '/notifications/send/user',
+      '/notifications/send/bulk',
+      '/notifications/send/school',
+      '/notifications/send/course'
+    ],
+    notificationsEnabled: true,
+    version: '1.0.0'
+  });
+});
+
 // Helper function to extract school ID from request
 const getSchoolIdFromBody = (req) => {
   return req.body.schoolId;

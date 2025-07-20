@@ -1,13 +1,13 @@
 /// Application constants for the student app
 class AppConstants {
   // App Information
-  static const String appName = 'CourseFunnels Student';
+  static const String appName = 'manahg Student';
   static const String appVersion = '1.0.0';
   static const String appBuildNumber = '1';
-  static const String packageName = 'com.coursefunnels.student';
+  static const String packageName = 'com.manahg.student';
   
   // API Endpoints
-  static const String baseUrl = 'https://api.coursefunnels.com';
+  static const String baseUrl = 'https://api.manahg.com';
   static const String apiVersion = 'v1';
   static const String apiPrefix = '/api/$apiVersion';
   
@@ -275,8 +275,8 @@ class AppConstants {
   static const bool mockApiResponses = false;
   
   // Firebase Configuration
-  static const String firebaseProjectId = 'coursefunnels-student';
-  static const String firebaseStorageBucket = 'coursefunnels-student.appspot.com';
+  static const String firebaseProjectId = 'manahg-student';
+  static const String firebaseStorageBucket = 'manahg-student.appspot.com';
   static const String firebaseMessagingSenderId = '123456789';
   
   // Push Notification Topics
@@ -287,28 +287,28 @@ class AppConstants {
   static const String socialTopic = 'social';
   
   // Deep Link Configuration
-  static const String deepLinkScheme = 'coursefunnels';
+  static const String deepLinkScheme = 'manahg';
   static const String deepLinkHost = 'student';
   static const String courseDeepLink = '$deepLinkScheme://$deepLinkHost/course';
   static const String lessonDeepLink = '$deepLinkScheme://$deepLinkHost/lesson';
   static const String profileDeepLink = '$deepLinkScheme://$deepLinkHost/profile';
   
   // Social Media
-  static const String facebookUrl = 'https://facebook.com/coursefunnels';
-  static const String twitterUrl = 'https://twitter.com/coursefunnels';
-  static const String instagramUrl = 'https://instagram.com/coursefunnels';
-  static const String linkedinUrl = 'https://linkedin.com/company/coursefunnels';
-  static const String youtubeUrl = 'https://youtube.com/coursefunnels';
+  static const String facebookUrl = 'https://facebook.com/manahg';
+  static const String twitterUrl = 'https://twitter.com/manahg';
+  static const String instagramUrl = 'https://instagram.com/manahg';
+  static const String linkedinUrl = 'https://linkedin.com/company/manahg';
+  static const String youtubeUrl = 'https://youtube.com/manahg';
   
   // Legal
-  static const String privacyPolicyUrl = 'https://coursefunnels.com/privacy';
-  static const String termsOfServiceUrl = 'https://coursefunnels.com/terms';
-  static const String supportUrl = 'https://support.coursefunnels.com';
-  static const String contactEmail = 'support@coursefunnels.com';
+  static const String privacyPolicyUrl = 'https://manahg.com/privacy';
+  static const String termsOfServiceUrl = 'https://manahg.com/terms';
+  static const String supportUrl = 'https://support.manahg.com';
+  static const String contactEmail = 'support@manahg.com';
   
   // App Store
   static const String appStoreId = '123456789';
-  static const String playStoreId = 'com.coursefunnels.student';
+  static const String playStoreId = 'com.manahg.student';
   static const String appStoreUrl = 'https://apps.apple.com/app/id$appStoreId';
   static const String playStoreUrl = 'https://play.google.com/store/apps/details?id=$playStoreId';
 }

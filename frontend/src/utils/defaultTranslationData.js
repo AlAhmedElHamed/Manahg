@@ -1,5 +1,5 @@
 /**
- * Default translation data for the CourseFunnels application
+ * Default translation data for the manahg application
  * This file provides basic translation data without mock data dependencies
  */
 

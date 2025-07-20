@@ -14,7 +14,7 @@ class QuizService {
    */
   async getInstructorQuizzes(params = {}) {
     try {
-      const response = await apiClient.get('/api/instructor/quizzes', { params });
+      const response = await apiClient.get('/instructor/quizzes', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching instructor quizzes:', error);
@@ -30,7 +30,7 @@ class QuizService {
    */
   async createQuiz(quizData) {
     try {
-      const response = await apiClient.post('/api/instructor/quizzes/create', quizData);
+      const response = await apiClient.post('/instructor/quizzes/create', quizData);
       return response.data;
     } catch (error) {
       console.error('Error creating quiz:', error);
@@ -46,7 +46,7 @@ class QuizService {
    */
   async updateQuiz(quizId, quizData) {
     try {
-      const response = await apiClient.put(`/api/instructor/quizzes/${quizId}`, quizData);
+      const response = await apiClient.put(`/instructor/quizzes/${quizId}`, quizData);
       return response.data;
     } catch (error) {
       console.error('Error updating quiz:', error);
@@ -61,7 +61,7 @@ class QuizService {
    */
   async deleteQuiz(quizId) {
     try {
-      const response = await apiClient.delete(`/api/instructor/quizzes/${quizId}`);
+      const response = await apiClient.delete(`/instructor/quizzes/${quizId}`);
       return response.data;
     } catch (error) {
       console.error('Error deleting quiz:', error);
@@ -76,7 +76,7 @@ class QuizService {
    */
   async getQuestionBank(params = {}) {
     try {
-      const response = await apiClient.get('/api/instructor/quizzes/question-bank', { params });
+      const response = await apiClient.get('/instructor/quizzes/question-bank', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching question bank:', error);
@@ -91,7 +91,7 @@ class QuizService {
    */
   async addQuestionToBank(questionData) {
     try {
-      const response = await apiClient.post('/api/instructor/quizzes/question-bank', questionData);
+      const response = await apiClient.post('/instructor/quizzes/question-bank', questionData);
       return response.data;
     } catch (error) {
       console.error('Error adding question to bank:', error);
@@ -107,7 +107,7 @@ class QuizService {
    */
   async updateQuestion(questionId, questionData) {
     try {
-      const response = await apiClient.put(`/api/instructor/quizzes/question-bank/${questionId}`, questionData);
+      const response = await apiClient.put(`/instructor/quizzes/question-bank/${questionId}`, questionData);
       return response.data;
     } catch (error) {
       console.error('Error updating question:', error);
@@ -122,7 +122,7 @@ class QuizService {
    */
   async deleteQuestion(questionId) {
     try {
-      const response = await apiClient.delete(`/api/instructor/quizzes/question-bank/${questionId}`);
+      const response = await apiClient.delete(`/instructor/quizzes/question-bank/${questionId}`);
       return response.data;
     } catch (error) {
       console.error('Error deleting question:', error);
@@ -137,7 +137,7 @@ class QuizService {
    */
   async getQuizAttempts(quizId) {
     try {
-      const response = await apiClient.get(`/api/instructor/quizzes/${quizId}/attempts`);
+      const response = await apiClient.get(`/instructor/quizzes/${quizId}/attempts`);
       return response.data;
     } catch (error) {
       console.error('Error fetching quiz attempts:', error);
@@ -152,7 +152,7 @@ class QuizService {
    */
   async autoGradeQuiz(quizId) {
     try {
-      const response = await apiClient.post(`/api/instructor/quizzes/${quizId}/auto-grading`);
+      const response = await apiClient.post(`/instructor/quizzes/${quizId}/auto-grading`);
       return response.data;
     } catch (error) {
       console.error('Error auto-grading quiz:', error);
@@ -168,7 +168,7 @@ class QuizService {
    */
   async gradeQuizAttempt(attemptId, gradeData) {
     try {
-      const response = await apiClient.post(`/api/instructor/quizzes/attempts/${attemptId}/grade`, gradeData);
+      const response = await apiClient.post(`/instructor/quizzes/attempts/${attemptId}/grade`, gradeData);
       return response.data;
     } catch (error) {
       console.error('Error grading quiz attempt:', error);
@@ -183,7 +183,7 @@ class QuizService {
    */
   async getQuizAnalytics(quizId) {
     try {
-      const response = await apiClient.get(`/api/instructor/quizzes/${quizId}/analytics`);
+      const response = await apiClient.get(`/instructor/quizzes/${quizId}/analytics`);
       return response.data;
     } catch (error) {
       console.error('Error fetching quiz analytics:', error);
@@ -200,7 +200,7 @@ class QuizService {
    */
   async getStudentQuizzes(params = {}) {
     try {
-      const response = await apiClient.get('/api/student/quizzes', { params });
+      const response = await apiClient.get('/student/quizzes', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching student quizzes:', error);
@@ -215,7 +215,7 @@ class QuizService {
    */
   async startQuizAttempt(quizId) {
     try {
-      const response = await apiClient.post(`/api/student/quizzes/${quizId}/start`);
+      const response = await apiClient.post(`/student/quizzes/${quizId}/start`);
       return response.data;
     } catch (error) {
       console.error('Error starting quiz attempt:', error);
@@ -231,7 +231,7 @@ class QuizService {
    */
   async submitQuizAnswers(attemptId, answers) {
     try {
-      const response = await apiClient.post(`/api/student/quizzes/attempts/${attemptId}/submit`, { answers });
+      const response = await apiClient.post(`/student/quizzes/attempts/${attemptId}/submit`, { answers });
       return response.data;
     } catch (error) {
       console.error('Error submitting quiz answers:', error);
@@ -245,7 +245,7 @@ class QuizService {
    */
   async getQuizRetakes() {
     try {
-      const response = await apiClient.get('/api/student/quizzes/retakes');
+      const response = await apiClient.get('/student/quizzes/retakes');
       return response.data;
     } catch (error) {
       console.error('Error fetching quiz retakes:', error);
@@ -261,7 +261,7 @@ class QuizService {
    */
   async requestQuizRetake(quizId, reason) {
     try {
-      const response = await apiClient.post(`/api/student/quizzes/${quizId}/retake-request`, { reason });
+      const response = await apiClient.post(`/student/quizzes/${quizId}/retake-request`, { reason });
       return response.data;
     } catch (error) {
       console.error('Error requesting quiz retake:', error);
@@ -276,7 +276,7 @@ class QuizService {
    */
   async getPracticeQuizzes(params = {}) {
     try {
-      const response = await apiClient.get('/api/student/quizzes/practice', { params });
+      const response = await apiClient.get('/student/quizzes/practice', { params });
       return response.data;
     } catch (error) {
       console.error('Error fetching practice quizzes:', error);
@@ -291,7 +291,7 @@ class QuizService {
    */
   async takePracticeQuiz(practiceQuizId) {
     try {
-      const response = await apiClient.get(`/api/student/quizzes/practice/${practiceQuizId}`);
+      const response = await apiClient.get(`/student/quizzes/practice/${practiceQuizId}`);
       return response.data;
     } catch (error) {
       console.error('Error taking practice quiz:', error);
@@ -307,7 +307,7 @@ class QuizService {
    */
   async submitPracticeQuiz(practiceQuizId, answers) {
     try {
-      const response = await apiClient.post(`/api/student/quizzes/practice/${practiceQuizId}/submit`, { answers });
+      const response = await apiClient.post(`/student/quizzes/practice/${practiceQuizId}/submit`, { answers });
       return response.data;
     } catch (error) {
       console.error('Error submitting practice quiz:', error);

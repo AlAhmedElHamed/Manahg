@@ -2,11 +2,11 @@
 
 **Current Status: Phase 9.5 Implementation Complete**
 
-This document provides detailed information about the AI services implemented in CourseFunnels.
+This document provides detailed information about the AI services implemented in manahg.
 
 ## Overview
 
-CourseFunnels integrates various AI services to enhance the learning experience, improve content creation, automate assessments, and provide personalized learning paths. These services are implemented as microservices that can be used independently or combined for more complex workflows.
+manahg integrates various AI services to enhance the learning experience, improve content creation, automate assessments, and provide personalized learning paths. These services are implemented as microservices that can be used independently or combined for more complex workflows.
 
 ## Core AI Services
 
@@ -532,4 +532,4 @@ module.exports = {
 - **API Documentation**: See the [API Reference](../api/overview.md) for detailed endpoint information
 - **AI Integration Guide**: See the [AI Integration Documentation](./ai-integration.md) for integration details
 - **Model Documentation**: See the [AI Model Documentation](./ai-models.md) for model details
-- **Support Contact**: ai-support@coursefunnels.com
+- **Support Contact**: ai-support@manahg.com

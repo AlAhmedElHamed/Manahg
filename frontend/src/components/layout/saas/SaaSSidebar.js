@@ -15,7 +15,6 @@ const SaaSSidebar = () => {
       items={roleBasedNavigation.saas}
       role="saas"
       title="SaaS Admin"
-      logoUrl="https://cdn.salla.network/images/logo/logo-wide.svg"
     />
   );
 };

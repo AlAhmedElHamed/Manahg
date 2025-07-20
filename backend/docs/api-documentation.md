@@ -1,6 +1,6 @@
-# CourseFunnels SaaS Dashboard API Documentation
+# manahg SaaS Dashboard API Documentation
 
-This document provides comprehensive documentation for all API endpoints implemented for the CourseFunnels SaaS Dashboard.
+This document provides comprehensive documentation for all API endpoints implemented for the manahg SaaS Dashboard.
 
 ## Table of Contents
 

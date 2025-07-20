@@ -1,6 +1,6 @@
 /**
  * PageViewTracker.js
- * Service for tracking page views in CourseFunnels platform
+ * Service for tracking page views in manahg platform
  * Tracks views for each funnel step, time spent, and entry/exit points
  */
 

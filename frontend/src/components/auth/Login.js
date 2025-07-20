@@ -5,6 +5,7 @@ import AuthService from '../../services/auth.service';
 import api from '../../utils/api';
 import { EnvelopeIcon, LockIcon, EyeIcon, EyeSlashIcon } from '../common/icons';
 import ThemeSwitcher from '../common/ThemeSwitcher';
+import Logo from '../common/Logo';
 import { changeLanguage } from '../../localization/i18n';
 import StyledInput from '../common/StyledInput';
 import StyledButton from '../common/StyledButton';
@@ -145,7 +146,7 @@ const Login = () => {
       <div className="login-container">
         <div className="login-card">
           <div className="login-logo">
-            <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="CourseFunnels" />
+            <Logo height="60px" alt="Manahg" />
           </div>
           
           <h1 className="login-title">{t('loginToAccount')}</h1>

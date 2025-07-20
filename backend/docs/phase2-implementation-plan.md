@@ -2,7 +2,7 @@
 
 ## Overview
 
-Phase 2 focuses on implementing Learning Experience APIs that enhance the core educational functionality of the CourseFunnels platform. This phase builds upon the solid foundation established in Phase 1 and introduces advanced learning management, assessment systems, and communication tools.
+Phase 2 focuses on implementing Learning Experience APIs that enhance the core educational functionality of the manahg platform. This phase builds upon the solid foundation established in Phase 1 and introduces advanced learning management, assessment systems, and communication tools.
 
 ## Phase 2 Scope
 
@@ -380,7 +380,7 @@ WS /api/student/study-groups/{groupId}/live
 ```env
 # File Storage
 FILE_STORAGE_TYPE=s3
-AWS_S3_BUCKET=coursefunnels-content
+AWS_S3_BUCKET=manahg-content
 MAX_FILE_SIZE=100MB
 
 # Real-time Communication

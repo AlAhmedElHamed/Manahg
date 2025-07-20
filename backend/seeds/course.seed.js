@@ -1,5 +1,5 @@
 /**
- * Course Seed Script for CourseFunnels
+ * Course Seed Script for manahg
  * 
  * Creates test courses, modules, and lessons for development testing.
  */

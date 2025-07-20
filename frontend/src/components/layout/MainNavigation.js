@@ -2,6 +2,7 @@ import React, {useState, useCallback} from 'react';
 import React, { useState } from 'react';
 import { Navbar, Nav, Container, NavDropdown, Button, Image } from 'react-bootstrap';
 import { Link, useNavigate } from 'react-router-dom';
+import Logo from '../common/Logo';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { 
   faHome, 
@@ -38,11 +39,10 @@ const MainNavigation = () => {
     <Navbar bg="light" expand="lg" className="shadow-sm" expanded={expanded} onToggle={setExpanded}>
       <Container>
         <Navbar.Brand as={Link} to="/" onClick={closeNavbar}>
-          <Image 
-            src="/logo.png" 
-            alt="Manahg Logo" 
-            height="30" 
+          <Logo 
+            height="30px" 
             className="d-inline-block align-top me-2"
+            alt="Manahg Logo"
           />
           Manahg
         </Navbar.Brand>

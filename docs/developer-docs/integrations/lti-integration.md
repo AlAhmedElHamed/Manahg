@@ -2,7 +2,7 @@
 
 ## Overview
 
-This guide explains how to integrate CourseFunnels as an LTI provider with Learning Management Systems (LMS) such as Canvas, Moodle, Blackboard, and others that support LTI 1.3 standards.
+This guide explains how to integrate manahg as an LTI provider with Learning Management Systems (LMS) such as Canvas, Moodle, Blackboard, and others that support LTI 1.3 standards.
 
 ## What is LTI?
 
@@ -10,9 +10,9 @@ Learning Tools Interoperability (LTI) is a standard developed by IMS Global Lear
 
 ## Features
 
-CourseFunnels LTI integration offers the following features:
+manahg LTI integration offers the following features:
 
-- **Seamless Authentication**: Students and teachers can access CourseFunnels content directly from their LMS without additional login.
+- **Seamless Authentication**: Students and teachers can access manahg content directly from their LMS without additional login.
 - **Deep Linking**: Instructors can select specific courses or content to embed in their LMS.
 - **Grade Passback**: Assessment results can be automatically sent back to the LMS gradebook.
 - **Content Embedding**: Rich content can be embedded directly within LMS pages.
@@ -22,13 +22,13 @@ CourseFunnels LTI integration offers the following features:
 
 ### Step 1: Create an LTI Provider Configuration
 
-1. Log in to your CourseFunnels school administrator account
+1. Log in to your manahg school administrator account
 2. Navigate to Settings > LTI Integration
 3. Click "Add LTI Provider"
 4. Fill in the required information:
    - Tool Name: A name for your LTI integration (e.g., "School Name Courses")
    - Tool Description: A brief description of the tool
-   - Tool URL: The base URL of your CourseFunnels instance (typically your domain)
+   - Tool URL: The base URL of your manahg instance (typically your domain)
 5. Click "Create" to generate the LTI configuration
 
 ### Step 2: Configure Your LMS
@@ -38,10 +38,10 @@ CourseFunnels LTI integration offers the following features:
 1. Go to Admin > Developer Keys > +Developer Key > +LTI Key
 2. Fill in the following details:
    - Key Name: Same as your Tool Name
-   - Redirect URIs: Copy the "Login Initiation URL" from your CourseFunnels LTI configuration
-   - Target Link URI: Copy the "Target Link URI" from your CourseFunnels LTI configuration
+   - Redirect URIs: Copy the "Login Initiation URL" from your manahg LTI configuration
+   - Target Link URI: Copy the "Target Link URI" from your manahg LTI configuration
    - JWK Method: Public JWK URL
-   - Public JWK URL: Copy the "JWKS URL" from your CourseFunnels LTI configuration
+   - Public JWK URL: Copy the "JWKS URL" from your manahg LTI configuration
 3. Configure additional settings as needed
 4. Click "Save"
 5. Enable the Developer Key by setting it to "On"
@@ -52,12 +52,12 @@ CourseFunnels LTI integration offers the following features:
 2. Click "Configure a tool manually"
 3. Fill in the following details:
    - Tool Name: Same as your Tool Name
-   - Tool URL: Copy the "Target Link URI" from your CourseFunnels LTI configuration
+   - Tool URL: Copy the "Target Link URI" from your manahg LTI configuration
    - LTI Version: LTI 1.3
    - Public Key Type: Keyset URL
-   - Public Keyset: Copy the "JWKS URL" from your CourseFunnels LTI configuration
-   - Initiate Login URL: Copy the "Login Initiation URL" from your CourseFunnels LTI configuration
-   - Redirection URI(s): Copy the "Target Link URI" from your CourseFunnels LTI configuration
+   - Public Keyset: Copy the "JWKS URL" from your manahg LTI configuration
+   - Initiate Login URL: Copy the "Login Initiation URL" from your manahg LTI configuration
+   - Redirection URI(s): Copy the "Target Link URI" from your manahg LTI configuration
 4. Configure additional settings as needed
 5. Click "Save"
 
@@ -65,21 +65,21 @@ CourseFunnels LTI integration offers the following features:
 
 1. Go to System Admin > LTI Tool Providers > Register Provider Domain
 2. Fill in the following details:
-   - Provider Domain: Your CourseFunnels domain
+   - Provider Domain: Your manahg domain
    - Provider Name: Same as your Tool Name
-   - Tool Provider Key: Copy the "Client ID" from your CourseFunnels LTI configuration
+   - Tool Provider Key: Copy the "Client ID" from your manahg LTI configuration
    - Tool Provider Secret: Leave blank (not used in LTI 1.3)
    - LTI Version: LTI 1.3
-   - Tool Provider JWKS URL: Copy the "JWKS URL" from your CourseFunnels LTI configuration
-   - Tool Provider OIDC Login Endpoint: Copy the "Login Initiation URL" from your CourseFunnels LTI configuration
+   - Tool Provider JWKS URL: Copy the "JWKS URL" from your manahg LTI configuration
+   - Tool Provider OIDC Login Endpoint: Copy the "Login Initiation URL" from your manahg LTI configuration
 3. Configure additional settings as needed
 4. Click "Submit"
 
 ### Step 3: Add a Deployment
 
-After configuring your LMS, you need to add the deployment information to CourseFunnels:
+After configuring your LMS, you need to add the deployment information to manahg:
 
-1. Go back to your CourseFunnels LTI Integration settings
+1. Go back to your manahg LTI Integration settings
 2. Find your LTI Provider and click "Add Deployment"
 3. Fill in the following details:
    - Deployment ID: Copy from your LMS (the exact location varies by LMS)
@@ -92,7 +92,7 @@ After configuring your LMS, you need to add the deployment information to Course
 
 1. Navigate to your course in Canvas
 2. Click "Modules" > "+" > "External Tool"
-3. Select your CourseFunnels integration from the list
+3. Select your manahg integration from the list
 4. Choose the specific content you want to link to
 5. Click "Add Item"
 
@@ -100,12 +100,12 @@ After configuring your LMS, you need to add the deployment information to Course
 
 If you encounter issues with your LTI integration, check the following:
 
-1. **Incorrect Configuration**: Verify all URLs and IDs match between CourseFunnels and your LMS
-2. **Missing Deployment ID**: Ensure you've added the correct deployment ID to CourseFunnels
+1. **Incorrect Configuration**: Verify all URLs and IDs match between manahg and your LMS
+2. **Missing Deployment ID**: Ensure you've added the correct deployment ID to manahg
 3. **Permission Issues**: Check that appropriate permissions are enabled for the tool in your LMS
 4. **HTTPS Required**: LTI 1.3 requires all communications to be over HTTPS
 
-For additional help, contact our support team or check the detailed logs in the CourseFunnels monitoring dashboard.
+For additional help, contact our support team or check the detailed logs in the manahg monitoring dashboard.
 
 ## Security Considerations
 
@@ -118,7 +118,7 @@ The LTI integration implements the following security measures:
 
 ## Advanced Customization
 
-For advanced users, CourseFunnels provides additional customization options:
+For advanced users, manahg provides additional customization options:
 
 - Custom parameters can be passed to tailor the user experience
 - API access can be configured for extended functionality

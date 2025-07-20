@@ -1,16 +1,16 @@
 # Getting Started
 
-This directory contains documentation to help new users get started with CourseFunnels quickly.
+This directory contains documentation to help new users get started with manahg quickly.
 
 ## Contents
 
-- **Installation.md** - Instructions for setting up and installing CourseFunnels
+- **Installation.md** - Instructions for setting up and installing manahg
 - **Quick-Start.md** - A guide for your first steps with the platform
-- **FAQ.md** - Frequently asked questions about CourseFunnels
+- **FAQ.md** - Frequently asked questions about manahg
 
 ## For New Users
 
-If you're new to CourseFunnels, we recommend following these documents in order:
+If you're new to manahg, we recommend following these documents in order:
 
 1. First, follow the installation instructions in `installation.md`
 2. Then, go through the quick start guide in `quick-start.md`

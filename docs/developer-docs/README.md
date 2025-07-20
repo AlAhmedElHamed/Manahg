@@ -1,6 +1,6 @@
 # Developer Documentation
 
-This directory contains technical documentation for developers working with the CourseFunnels platform.
+This directory contains technical documentation for developers working with the manahg platform.
 
 ## Contents
 
@@ -37,8 +37,8 @@ This directory contains technical documentation for developers working with the 
 
 This documentation is intended for developers who are:
 
-- Building new features for the CourseFunnels platform
-- Integrating with the CourseFunnels API
+- Building new features for the manahg platform
+- Integrating with the manahg API
 - Setting up development environments
 - Understanding the system architecture
 

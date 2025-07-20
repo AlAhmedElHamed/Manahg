@@ -1,0 +1,123 @@
+/* Logo Component Styles */
+.logo {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+}
+
+/* Hover effects for clickable logos */
+.logo:hover {
+  opacity: 0.8;
+}
+
+.logo:active {
+  opacity: 0.6;
+}
+
+/* Responsive logo sizes */
+.logo.small {
+  height: 24px;
+}
+
+.logo.medium {
+  height: 40px;
+}
+
+.logo.large {
+  height: 60px;
+}
+
+.logo.extra-large {
+  height: 80px;
+}
+
+/* Logo variants for different contexts */
+.logo.header {
+  height: 40px;
+}
+
+.logo.footer {
+  height: 32px;
+}
+
+.logo.sidebar {
+  height: 36px;
+}
+
+.logo.navbar {
+  height: 40px;
+  margin-right: 12px;
+}
+
+/* RTL support */
+[dir="rtl"] .logo.navbar {
+  margin-right: 0;
+  margin-left: 12px;
+}
+
+/* Dark theme adjustments */
+[data-theme="dark"] .logo {
+  filter: brightness(1.1);
+}
+
+/* Light theme adjustments */
+[data-theme="light"] .logo {
+  filter: brightness(1);
+}
+
+/* Animation for theme transitions */
+.logo {
+  transition: all 0.3s ease-in-out;
+}
+
+/* Loading state */
+.logo.loading {
+  opacity: 0.5;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+/* Error state */
+.logo.error {
+  opacity: 0.3;
+  filter: grayscale(100%);
+}
+
+/* Focus styles for accessibility */
+.logo:focus {
+  outline: 2px solid var(--primary-color, #007bff);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .logo {
+    filter: contrast(1.2);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .logo {
+    transition: none;
+    animation: none;
+  }
+}

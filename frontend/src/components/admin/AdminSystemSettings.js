@@ -18,7 +18,7 @@ const AdminSystemSettings = () => {
       <div className="admin-system-settings-header">
         <h2>System Settings</h2>
         <p className="text-muted">
-          Configure global system settings for your CourseFunnels platform
+          Configure global system settings for your manahg platform
         </p>
       </div>
       <SystemSettings />

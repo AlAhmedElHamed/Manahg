@@ -1,6 +1,7 @@
 import React, {useState, useCallback, useEffect} from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
+import Logo from '../common/Logo';
 import { 
   FaHome, 
   FaBook, 
@@ -186,7 +187,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       <div className={`sidebar ${isOpen ? '' : 'closed'}`}>
         <div className="sidebar-header">
           <Link to="/dashboard" className="sidebar-logo">
-            <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="Manahg" />
+            <Logo height="60px" alt="Manahg" className="sidebar" />
             <span>Manahg</span>
           </Link>
           <button className="sidebar-toggle" onClick={toggleSidebar}>

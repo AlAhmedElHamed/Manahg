@@ -13,7 +13,7 @@ const ContentDripSchedulerPage = () => {
   return (
     <>
       <Helmet>
-        <title>Content Drip Scheduler | CourseFunnels</title>
+        <title>Content Drip Scheduler | manahg</title>
         <meta name="description" content="Manage when your course content becomes available to students with flexible scheduling options." />
       </Helmet>
       

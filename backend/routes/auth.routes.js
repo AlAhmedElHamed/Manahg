@@ -46,7 +46,7 @@ router.post('/login', async (req, res) => {
 
     jwt.sign(
       payload,
-      process.env.JWT_SECRET || 'coursefunnels-secret-key',
+      process.env.JWT_SECRET || 'manahg-secret-key',
       { expiresIn: '7d' },
       (err, token) => {
         if (err) throw err;
@@ -114,11 +114,11 @@ router.post('/register', async (req, res) => {
     
     await sendEmail({
       to: email,
-      subject: 'CourseFunnels - Verify Your Email',
+      subject: 'manahg - Verify Your Email',
       text: `Please verify your email by clicking the following link: ${verificationUrl}`,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
-          <h2 style="color: #333; text-align: center;">Welcome to CourseFunnels!</h2>
+          <h2 style="color: #333; text-align: center;">Welcome to manahg!</h2>
           <p>Thank you for registering. Please verify your email address by clicking the button below:</p>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${verificationUrl}" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Verify Email</a>
@@ -220,11 +220,11 @@ router.post('/resend-verification', async (req, res) => {
     
     await sendEmail({
       to: email,
-      subject: 'CourseFunnels - Verify Your Email',
+      subject: 'manahg - Verify Your Email',
       text: `Please verify your email by clicking the following link: ${verificationUrl}`,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
-          <h2 style="color: #333; text-align: center;">Welcome to CourseFunnels!</h2>
+          <h2 style="color: #333; text-align: center;">Welcome to manahg!</h2>
           <p>Thank you for registering. Please verify your email address by clicking the button below:</p>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${verificationUrl}" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Verify Email</a>
@@ -400,12 +400,12 @@ router.post('/forgot-password', async (req, res) => {
     // Send email
     await sendEmail({
       to: user.email,
-      subject: 'CourseFunnels - Reset Your Password',
+      subject: 'manahg - Reset Your Password',
       text: `You requested a password reset. Please click the following link to reset your password: ${resetUrl}. This link will expire in 1 hour.`,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
           <h2 style="color: #333; text-align: center;">Reset Your Password</h2>
-          <p>You requested a password reset for your CourseFunnels account.</p>
+          <p>You requested a password reset for your manahg account.</p>
           <p>Please click the button below to reset your password:</p>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${resetUrl}" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Reset Password</a>
@@ -414,7 +414,7 @@ router.post('/forgot-password', async (req, res) => {
           <p><a href="${resetUrl}">${resetUrl}</a></p>
           <p>This link will expire in 1 hour.</p>
           <p>If you didn't request a password reset, please ignore this email or contact support if you have concerns.</p>
-          <p>Best regards,<br>The CourseFunnels Team</p>
+          <p>Best regards,<br>The manahg Team</p>
         </div>
       `
     });
@@ -498,18 +498,18 @@ router.post('/reset-password/:token', async (req, res) => {
     // Send confirmation email
     await sendEmail({
       to: user.email,
-      subject: 'CourseFunnels - Password Reset Successful',
+      subject: 'manahg - Password Reset Successful',
       text: `Your password has been successfully reset. If you did not perform this action, please contact support immediately.`,
       html: `
         <div style="max-width: 600px; margin: 0 auto; padding: 20px; font-family: Arial, sans-serif;">
           <h2 style="color: #333; text-align: center;">Password Reset Successful</h2>
-          <p>Your password for CourseFunnels has been successfully reset.</p>
+          <p>Your password for manahg has been successfully reset.</p>
           <p>You can now log in with your new password.</p>
           <div style="text-align: center; margin: 30px 0;">
             <a href="${process.env.FRONTEND_URL || 'http://localhost:3000'}/login" style="background-color: #4CAF50; color: white; padding: 12px 20px; text-decoration: none; border-radius: 4px; font-weight: bold;">Go to Login</a>
           </div>
           <p>If you did not perform this action, please contact support immediately.</p>
-          <p>Best regards,<br>The CourseFunnels Team</p>
+          <p>Best regards,<br>The manahg Team</p>
         </div>
       `
     });

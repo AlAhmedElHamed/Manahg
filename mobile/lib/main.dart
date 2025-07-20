@@ -29,16 +29,16 @@ void main() {
     DeviceOrientation.portraitDown,
   ]);
   
-  runApp(CourseFunnelsApp());
+  runApp(manahgApp());
 }
 
-class CourseFunnelsApp extends StatelessWidget {
-  const CourseFunnelsApp({Key? key}) : super(key: key);
+class manahgApp extends StatelessWidget {
+  const manahgApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CourseFunnels',
+      title: 'manahg',
       debugShowCheckedModeBanner: false,
       theme: _buildTheme(),
       initialRoute: '/splash',
@@ -462,7 +462,7 @@ class _SplashScreenState extends State<SplashScreen>
                   child: Column(
                     children: [
                       Text(
-                        'CourseFunnels',
+                        'manahg',
                         style: TextStyle(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,

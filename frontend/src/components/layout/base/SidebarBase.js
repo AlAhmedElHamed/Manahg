@@ -5,6 +5,7 @@ import { FaBars } from 'react-icons/fa';
 import { useAuth } from '../../../contexts/AuthContext';
 import { useTranslation } from 'react-i18next';
 import { translateNavItem } from '../../../utils/navigationTranslation';
+import Logo from '../../common/Logo';
 
 // Safe rendering helper for any potentially problematic value
 const SafeRender = ({ value }) => {
@@ -128,7 +129,7 @@ const SidebarBase = ({ items = [], role, logoUrl, title }) => {
   };
 
   // Default logo if not provided
-  const defaultLogo = "https://cdn.salla.network/images/logo/logo-wide.svg";
+  // Logo component will handle theme and language switching automatically
 
   return (
     <div className={`sidebar ${role}-sidebar ${isOpen ? 'open' : 'closed'}`}>
@@ -136,17 +137,17 @@ const SidebarBase = ({ items = [], role, logoUrl, title }) => {
         <div className="sidebar-brand">
           {isOpen ? (
             <>
-              <img 
-                src={logoUrl || defaultLogo} 
+              <Logo 
+                height="40px"
                 alt={title || "Manahg"} 
                 className="sidebar-logo" 
               />
               <span className="sidebar-title">{title || "Manahg"}</span>
             </>
           ) : (
-            <img 
-              src={logoUrl || defaultLogo} 
-              alt={title || "CourseFunnels"} 
+            <Logo 
+              height="24px"
+              alt={title || "Manahg"} 
               className="sidebar-logo-small" 
             />
           )}

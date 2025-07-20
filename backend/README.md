@@ -1,6 +1,6 @@
-# CourseFunnels Backend API
+# manahg Backend API
 
-This is the backend API for the CourseFunnels application, built with Node.js, Express, PostgreSQL, and MongoDB.
+This is the backend API for the manahg application, built with Node.js, Express, PostgreSQL, and MongoDB.
 
 ## Setup
 

@@ -18,7 +18,7 @@ const APIIntegrationDashboard = () => {
         <Col>
           <h1 className="page-title">API & Integrations</h1>
           <p className="text-muted">
-            Manage your API keys, OAuth clients, webhooks, and custom endpoints to integrate with the CourseFunnels platform.
+            Manage your API keys, OAuth clients, webhooks, and custom endpoints to integrate with the manahg platform.
           </p>
         </Col>
       </Row>

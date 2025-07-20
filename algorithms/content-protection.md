@@ -1,8 +1,8 @@
-# Content Protection Algorithm Development for CourseFunnels
+# Content Protection Algorithm Development for manahg
 
 ## Overview
 
-This document outlines the development strategy for exclusive content protection algorithms designed to safeguard educational content in the CourseFunnels LMS platform. The focus is on preventing unauthorized distribution, tracking content usage, and ensuring intellectual property protection for course creators.
+This document outlines the development strategy for exclusive content protection algorithms designed to safeguard educational content in the manahg LMS platform. The focus is on preventing unauthorized distribution, tracking content usage, and ensuring intellectual property protection for course creators.
 
 ## Current State Analysis
 
@@ -628,4 +628,4 @@ app.post('/api/security/report-piracy', async (req, res) => {
 
 ---
 
-*This document outlines the comprehensive strategy for developing exclusive content protection algorithms to safeguard educational content and intellectual property in the CourseFunnels LMS platform.*
+*This document outlines the comprehensive strategy for developing exclusive content protection algorithms to safeguard educational content and intellectual property in the manahg LMS platform.*

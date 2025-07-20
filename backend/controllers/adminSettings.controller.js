@@ -21,12 +21,12 @@ class AdminSettingsController {
       // For now, we'll simulate general settings data
       const generalSettings = {
         site: {
-          name: 'CourseFunnels',
+          name: 'manahg',
           tagline: 'Learn, Create, Succeed',
           description: 'A comprehensive learning management system for online education',
-          url: 'https://coursefunnels.com',
-          adminEmail: 'admin@coursefunnels.com',
-          supportEmail: 'support@coursefunnels.com',
+          url: 'https://manahg.com',
+          adminEmail: 'admin@manahg.com',
+          supportEmail: 'support@manahg.com',
           timezone: 'UTC',
           language: 'en',
           dateFormat: 'YYYY-MM-DD',
@@ -247,7 +247,7 @@ class AdminSettingsController {
         },
         footer: {
           enabled: true,
-          text: '© 2024 CourseFunnels. All rights reserved.',
+          text: '© 2024 manahg. All rights reserved.',
           links: [
             { text: 'Privacy Policy', url: '/privacy' },
             { text: 'Terms of Service', url: '/terms' },
@@ -415,7 +415,7 @@ class AdminSettingsController {
           rateLimitRequests: 100,
           rateLimitWindow: 900, // 15 minutes
           enableCORS: true,
-          allowedOrigins: ['https://coursefunnels.com'],
+          allowedOrigins: ['https://manahg.com'],
           enableCSRF: true,
           requireAPIKey: false
         },
@@ -534,10 +534,10 @@ class AdminSettingsController {
             host: 'smtp.gmail.com',
             port: 587,
             secure: false,
-            username: 'noreply@coursefunnels.com',
+            username: 'noreply@manahg.com',
             password: '***',
-            fromName: 'CourseFunnels',
-            fromEmail: 'noreply@coursefunnels.com'
+            fromName: 'manahg',
+            fromEmail: 'noreply@manahg.com'
           },
           sendgrid: {
             enabled: false,
@@ -564,7 +564,7 @@ class AdminSettingsController {
           },
           cloudinary: {
             enabled: true,
-            cloudName: 'coursefunnels',
+            cloudName: 'manahg',
             apiKey: '***',
             apiSecret: '***',
             folder: 'uploads'
@@ -830,11 +830,11 @@ class AdminSettingsController {
             host: 'smtp.gmail.com',
             port: 587,
             secure: false,
-            username: 'noreply@coursefunnels.com',
+            username: 'noreply@manahg.com',
             password: '***', // Hidden for security
-            fromName: 'CourseFunnels',
-            fromEmail: 'noreply@coursefunnels.com',
-            replyTo: 'support@coursefunnels.com'
+            fromName: 'manahg',
+            fromEmail: 'noreply@manahg.com',
+            replyTo: 'support@manahg.com'
           },
           sendgrid: {
             enabled: false,
@@ -847,7 +847,7 @@ class AdminSettingsController {
         templates: {
           welcome: {
             enabled: true,
-            subject: 'Welcome to CourseFunnels!',
+            subject: 'Welcome to manahg!',
             template: 'welcome-email',
             variables: ['firstName', 'lastName', 'activationLink']
           },
@@ -987,7 +987,7 @@ class AdminSettingsController {
 
       const {
         to,
-        subject = 'Test Email from CourseFunnels',
+        subject = 'Test Email from manahg',
         template = 'test',
         provider = 'smtp'
       } = req.body;
@@ -995,7 +995,7 @@ class AdminSettingsController {
       // In a real implementation, you would send an actual test email
       const testResult = {
         success: true,
-        messageId: `test-${Date.now()}@coursefunnels.com`,
+        messageId: `test-${Date.now()}@manahg.com`,
         provider,
         to,
         subject,

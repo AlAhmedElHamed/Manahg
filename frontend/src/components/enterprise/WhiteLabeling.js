@@ -426,7 +426,7 @@ const WhiteLabeling = () => {
               <div className="dns-record">
                 <div className="record-type">CNAME</div>
                 <div className="record-host">learn</div>
-                <div className="record-value">custom.coursefunnels.com</div>
+                <div className="record-value">custom.manahg.com</div>
               </div>
               <div className="dns-record">
                 <div className="record-type">TXT</div>

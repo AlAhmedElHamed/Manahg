@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import axios from 'axios';
 import { EnvelopeIcon, UserIcon, LockIcon, KeyIcon } from '../common/icons';
 import AuthFooter from './AuthFooter';
+import Logo from '../common/Logo';
 import StyledInput from '../common/StyledInput';
 import StyledButton from '../common/StyledButton';
 import './AccountRecovery.css';
@@ -219,7 +220,7 @@ const AccountRecovery = () => {
       
       <div className="auth-card account-recovery-card">
         <div className="auth-logo">
-          <img src="https://cdn.salla.network/images/logo/logo-wide.svg" alt="courseFunnels" />
+          <Logo height="60px" alt="Manahg" />
         </div>
         
         <h1 className="auth-title">{t('accountRecoveryOptions')}</h1>

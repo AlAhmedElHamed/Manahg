@@ -1,6 +1,6 @@
-# CourseFunnels Documentation
+# manahg Documentation
 
-This directory contains comprehensive documentation for the CourseFunnels platform, covering everything from user guides to technical specifications for developers.
+This directory contains comprehensive documentation for the manahg platform, covering everything from user guides to technical specifications for developers.
 
 ## Current Project Status
 
@@ -147,5 +147,5 @@ When contributing to this documentation, please follow these guidelines:
 
 For questions or suggestions about this documentation:
 
-- **Documentation Team**: docs@coursefunnels.com
-- **GitHub Issues**: Submit documentation issues [here](https://github.com/AlAhmedElHamed/coursefunnels/issues/new?labels=documentation)
+- **Documentation Team**: docs@manahg.com
+- **GitHub Issues**: Submit documentation issues [here](https://github.com/AlAhmedElHamed/manahg/issues/new?labels=documentation)

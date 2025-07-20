@@ -92,7 +92,7 @@ const DataExport = ({ analyticsData }) => {
     }
     
     const timestamp = formatDate(new Date(), 'short').replace(/\//g, '-');
-    const fileName = `coursefunnels_${exportConfig.dataType}_${timestamp}`;
+    const fileName = `manahg_${exportConfig.dataType}_${timestamp}`;
     
     switch (exportConfig.format) {
       case 'csv':

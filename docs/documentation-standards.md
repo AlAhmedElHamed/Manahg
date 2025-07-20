@@ -1,6 +1,6 @@
 # Documentation Standards
 
-This guide outlines the standards and best practices for creating and maintaining documentation in the CourseFunnels project. Following these standards ensures consistency, clarity, and maintainability across all documentation files.
+This guide outlines the standards and best practices for creating and maintaining documentation in the manahg project. Following these standards ensures consistency, clarity, and maintainability across all documentation files.
 
 ## File Organization
 

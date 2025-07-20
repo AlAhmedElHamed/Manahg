@@ -376,7 +376,7 @@ const BillingInvoiceManagement = () => {
                   <h4>Manahg</h4>
                   <p>123 E-Learning Street</p>
                   <p>San Francisco, CA 94103</p>
-                  <p>support@coursefunnels.com</p>
+                  <p>support@manahg.com</p>
                 </div>
                 
                 <div className="invoice-info">
